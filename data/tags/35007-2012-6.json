@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35007-2012-6", "questions": [
   {"id": "35007-2012-6-q1", "topics": ["analytic-geometry"], "contents": ["line", "circle", "parabola", "tangent-to-conic"], "summary": "מעגל חוסם משולש לפי צלעות ויחס חלוקה, ושטח משולש עם משיק לפרבולה", "confidence": "high", "note": ""},
   {"id": "35007-2012-6-q2", "topics": ["analytic-geometry"], "contents": ["circle", "locus", "line", "tangent-to-conic"], "summary": "שני מעגלים משיקים מבחוץ: נקודת המגע, והמשיק המשותף כאנך אמצעי", "confidence": "high", "note": ""},
-  {"id": "35007-2012-6-q3", "topics": ["vectors"], "contents": ["plane-equation", "distance-in-space"], "summary": "משוואות שני מישורים מקבילים לפי נקודות עליהם והמרחק ביניהם", "confidence": "high", "note": ""},
-  {"id": "35007-2012-6-q4", "topics": ["complex-numbers", "logarithmic-functions"], "contents": ["complex-roots", "proof", "derivative-graph", "area-integral"], "summary": "מכפלת שורשים מסדר שלישי; שטח מתחת לנגזרת של ln עם שורש", "confidence": "high", "note": ""},
+  {"id": "35007-2012-6-q3", "topics": ["vectors"], "contents": ["algebraic-vectors", "plane-equation", "distance-in-space"], "summary": "משוואות שני מישורים מקבילים לפי נקודות עליהם והמרחק ביניהם", "confidence": "high", "note": ""},
+  {"id": "35007-2012-6-q4", "topics": ["complex-numbers", "logarithmic-functions"], "contents": ["complex-roots", "proof", "derivative-graph", "area-integral", "polar-form", "de-moivre", "complex-equation"], "summary": "מכפלת שורשים מסדר שלישי; שטח מתחת לנגזרת של ln עם שורש", "confidence": "high", "note": ""},
   {"id": "35007-2012-6-q5", "topics": ["exponential-functions"], "contents": ["optimization", "circle"], "summary": "רדיוס מינימלי של מעגל סביב הראשית הפוגש גרף פעמון מעריכי", "confidence": "high", "note": ""}
 ] }

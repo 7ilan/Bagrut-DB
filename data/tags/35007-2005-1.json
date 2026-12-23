@@ -1,6 +1,6 @@
 { "schema": 1, "exam_id": "35007-2005-1", "questions": [
-  {"id": "35007-2005-1-q1", "topics": ["analytic-geometry"], "contents": ["locus", "parabola", "circle"], "summary": "מרכזי מעגלים המשיקים לציר ולמעגל נתון מבפנים יוצרים פרבולה", "confidence": "high", "note": ""},
-  {"id": "35007-2005-1-q2", "topics": ["vectors"], "contents": ["line-in-space", "plane-equation", "mutual-position", "parameter"], "summary": "ישר ומישור התלויים בפרמטר: מתי הישר מוכל ומתי הוא חותך בנקודה", "confidence": "high", "note": ""},
+  {"id": "35007-2005-1-q1", "topics": ["analytic-geometry"], "contents": ["locus", "parabola", "circle", "tangent-to-conic"], "summary": "מרכזי מעגלים המשיקים לציר ולמעגל נתון מבפנים יוצרים פרבולה", "confidence": "high", "note": ""},
+  {"id": "35007-2005-1-q2", "topics": ["vectors"], "contents": ["algebraic-vectors", "line-in-space", "plane-equation", "mutual-position", "parameter"], "summary": "ישר ומישור התלויים בפרמטר: מתי הישר מוכל ומתי הוא חותך בנקודה", "confidence": "high", "note": ""},
   {"id": "35007-2005-1-q3", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "prism"], "summary": "מנסרה ישרה שבסיסה מעוין: הבעת וקטור, זווית הבסיס ושוויון אורכים", "confidence": "high", "note": ""},
   {"id": "35007-2005-1-q4", "topics": ["complex-numbers"], "contents": ["complex-equation", "conjugate", "polar-form", "gauss-plane", "regular-polygon"], "summary": "משוואה עם מספר וצמודו על מעגל היחידה, והשלמה למשולש שווה־צלעות", "confidence": "high", "note": ""},
   {"id": "35007-2005-1-q5", "topics": ["exponential-functions"], "contents": ["tangent-line", "area-integral", "parameter"], "summary": "משיק לגרף מעריכי בנקודה כללית, ושטח בין הגרף, המשיק והציר", "confidence": "high", "note": ""},

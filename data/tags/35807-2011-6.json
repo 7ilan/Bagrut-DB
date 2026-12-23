@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35807-2011-6", "questions": [
   {"id": "35807-2011-6-q1", "topics": ["analytic-geometry"], "contents": ["line"], "summary": "משולש לפי שטח, צלע על ישר ומפגש תיכונים: קדקודים וישר מקביל לצלע", "confidence": "high", "note": ""},
   {"id": "35807-2011-6-q2", "topics": ["vectors"], "contents": ["box", "geometric-vectors", "dot-product", "angle-in-space", "pyramid", "volume"], "summary": "תיבה ונקודה על ישר המקצוע לפי פרמטר: זווית, הקבלה לפאה ונפח פירמידה", "confidence": "high", "note": ""},
-  {"id": "35807-2011-6-q3", "topics": ["complex-numbers", "sequences"], "contents": ["geometric-sequence", "gauss-plane", "regular-polygon", "polar-form", "complex-roots"], "summary": "סדרת חזקות i כקדקודי ריבוע וסכומיה; מצולע משוכלל כפתרונות משוואה", "confidence": "high", "note": ""},
+  {"id": "35807-2011-6-q3", "topics": ["complex-numbers", "sequences"], "contents": ["geometric-sequence", "gauss-plane", "regular-polygon", "polar-form", "complex-roots", "de-moivre"], "summary": "סדרת חזקות i כקדקודי ריבוע וסכומיה; מצולע משוכלל כפתרונות משוואה", "confidence": "high", "note": ""},
   {"id": "35807-2011-6-q4", "topics": ["logarithmic-functions", "exponential-functions"], "contents": ["tangent-line", "proof", "asymptote", "derivative-graph", "area-integral"], "summary": "ln של ביטוי מעריכי ועוד ישר: שיפוע משיק ומיתר, אסימפטוטות הנגזרת ושטח", "confidence": "high", "note": ""},
   {"id": "35807-2011-6-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "inflection", "extremum", "parameter"], "summary": "לוגריתם טבעי של ביטוי ריבועי עם פרמטר, שיפוע מקסימלי ומינימלי וקעירות", "confidence": "high", "note": ""}
 ] }

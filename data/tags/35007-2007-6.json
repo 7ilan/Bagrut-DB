@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35007-2007-6", "questions": [
-  {"id": "35007-2007-6-q1", "topics": ["analytic-geometry"], "contents": ["locus", "circle", "line"], "summary": "אנכים מנקודה לציר ולישר דרך הראשית: מרחק קבוע בין העקבים נותן מעגל", "confidence": "high", "note": ""},
+  {"id": "35007-2007-6-q1", "topics": ["analytic-geometry"], "contents": ["locus", "circle"], "summary": "אנכים מנקודה לציר ולישר דרך הראשית: מרחק קבוע בין העקבים נותן מעגל", "confidence": "high", "note": ""},
   {"id": "35007-2007-6-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "pyramid", "proof"], "summary": "הוכחה וקטורית של משפט שלושת האנכים בפירמידה", "confidence": "high", "note": ""},
-  {"id": "35007-2007-6-q3", "topics": ["vectors"], "contents": ["line-in-space", "plane-equation", "distance-in-space", "mutual-position"], "summary": "מישור דרך שני ישרים מקבילים, ומישור ניצב לו במרחק שווה משניהם", "confidence": "high", "note": ""},
+  {"id": "35007-2007-6-q3", "topics": ["vectors"], "contents": ["algebraic-vectors", "line-in-space", "plane-equation", "distance-in-space", "mutual-position"], "summary": "מישור דרך שני ישרים מקבילים, ומישור ניצב לו במרחק שווה משניהם", "confidence": "high", "note": ""},
   {"id": "35007-2007-6-q4", "topics": ["complex-numbers", "sequences"], "contents": ["geometric-sequence", "complex-roots", "de-moivre", "polar-form", "proof", "gauss-plane"], "summary": "סדרה הנדסית מרוכבת לפי שני איברים: מחזוריות, מנות אפשריות ומעגל האיברים", "confidence": "high", "note": ""},
   {"id": "35007-2007-6-q5", "topics": ["exponential-functions"], "contents": ["function-investigation", "asymptote", "area-integral", "exponential-equation", "parameter"], "summary": "חקירת מנה של סכום והפרש מעריכיים, ומציאת גבול שטח לפי ערכו", "confidence": "high", "note": ""}
 ] }

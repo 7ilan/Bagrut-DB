@@ -18,3 +18,6 @@ Only questions whose `same_as` is null are tagged by hand; `fill.py` copies the 
 5. `summary`: one short Hebrew line in our own words, about 5 to 14 words, naming the givens and what is asked. Never copy a sentence.
 6. `confidence: low` with a reason in `note` (Hebrew or English) when the picture is unclear, or the tags could reasonably differ.
 7. Use existing slugs only. A missing notion that several questions need: report it, do not add it.
+8. Conventions: nth-root questions get both `polar-form` and `de-moivre`; any question with a plane equation or a line
+   equation in space gets `algebraic-vectors`; hyperbola asymptotes get `asymptote`; tangents to circles and parabolas
+   get `tangent-to-conic`; triangular pyramids are `pyramid`; a parallelepiped is `prism`.

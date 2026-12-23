@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35007-2010-6", "questions": [
   {"id": "35007-2010-6-q1", "topics": ["analytic-geometry"], "contents": ["hyperbola", "locus"], "summary": "מפגש אנכים מקדקודי היפרבולה למיתרים: המקום הגאומטרי הוא היפרבולה", "confidence": "high", "note": ""},
   {"id": "35007-2010-6-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "proof"], "summary": "קטע בין אמצעי אלכסונים במרובע החסום במחומש: הוכחות וקטוריות וזווית בין וקטורים", "confidence": "high", "note": ""},
-  {"id": "35007-2010-6-q3", "topics": ["vectors"], "contents": ["line-in-space", "mutual-position", "plane-equation", "angle-in-space"], "summary": "שני ישרים מצטלבים: מצב הדדי, מישור המכיל ישר וזווית בין ישרים", "confidence": "high", "note": ""},
+  {"id": "35007-2010-6-q3", "topics": ["vectors"], "contents": ["algebraic-vectors", "line-in-space", "mutual-position", "plane-equation", "angle-in-space"], "summary": "שני ישרים מצטלבים: מצב הדדי, מישור המכיל ישר וזווית בין ישרים", "confidence": "high", "note": ""},
   {"id": "35007-2010-6-q4", "topics": ["complex-numbers"], "contents": ["regular-polygon", "gauss-plane", "polar-form", "complex-locus", "conjugate", "proof"], "summary": "קדקודי משולש שווה צלעות על מעגל: סכומם אפס ומציאתם לפי מקום גאומטרי", "confidence": "high", "note": ""},
-  {"id": "35007-2010-6-q5", "topics": ["logarithmic-functions", "exponential-functions"], "contents": ["area-integral", "definite-integral", "exponential-equation", "inequality"], "summary": "שלושה גרפים של ln ו־e: חיתוכים, שטח ביניהם והערכת אינטגרל", "confidence": "high", "note": ""}
+  {"id": "35007-2010-6-q5", "topics": ["logarithmic-functions", "exponential-functions"], "contents": ["area-integral", "definite-integral", "exponential-equation", "inequality", "graph-matching"], "summary": "שלושה גרפים של ln ו־e: חיתוכים, שטח ביניהם והערכת אינטגרל", "confidence": "high", "note": ""}
 ] }

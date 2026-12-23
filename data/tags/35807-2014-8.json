@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35807-2014-8", "questions": [
   {"id": "35807-2014-8-q1", "topics": ["analytic-geometry"], "contents": ["parabola", "tangent-to-conic"], "summary": "משיק לפרבולה המקביל למיתר מהראשית, הבעת שיעורים ומציאת נקודה לפי שטח משולש", "confidence": "high", "note": ""},
   {"id": "35807-2014-8-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product"], "summary": "גובה במשולש בעזרת וקטורים ומכפלה סקלרית, והבעת וקטור לפי שני וקטורים נתונים", "confidence": "high", "note": ""},
-  {"id": "35807-2014-8-q3", "topics": ["complex-numbers"], "contents": ["complex-equation", "complex-roots", "polar-form", "complex-locus"], "summary": "משוואה ממעלה רביעית של מנה מרוכבת ובדיקת הפתרונות מול תחום ארגומנטים", "confidence": "high", "note": ""},
+  {"id": "35807-2014-8-q3", "topics": ["complex-numbers"], "contents": ["complex-equation", "complex-roots", "polar-form", "complex-locus", "de-moivre"], "summary": "משוואה ממעלה רביעית של מנה מרוכבת ובדיקת הפתרונות מול תחום ארגומנטים", "confidence": "high", "note": ""},
   {"id": "35807-2014-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "derivative-graph", "extremum", "inflection", "parameter"], "summary": "מנה של ביטוי קווי ושורש של מעריכית עם פרמטר, קיצון ופיתול לפי גרף הנגזרת", "confidence": "high", "note": ""},
   {"id": "35807-2014-8-q5", "topics": ["logarithmic-functions"], "contents": ["area-integral", "antiderivative", "logarithmic-equation", "extremum"], "summary": "מנה עם לוגריתם טבעי, מציאת גבול לפי שטח ותחום שבו הפונקציה והנגזרת שליליות", "confidence": "high", "note": ""}
 ] }

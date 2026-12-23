@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35007-2006-6", "questions": [
-  {"id": "35007-2006-6-q1", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line"], "summary": "מעגלים המשיקים לשני הצירים דרך נקודה, וריבוע שצלעו משיקה למעגל", "confidence": "high", "note": ""},
+  {"id": "35007-2006-6-q1", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic"], "summary": "מעגלים המשיקים לשני הצירים דרך נקודה, וריבוע שצלעו משיקה למעגל", "confidence": "high", "note": ""},
   {"id": "35007-2006-6-q2", "topics": ["analytic-geometry"], "contents": ["locus", "parabola", "tangent-to-conic"], "summary": "מפגשי הגבהים במשולשים עם קדקוד נע על ציר יוצרים פרבולה, ומשיק לה", "confidence": "high", "note": ""},
-  {"id": "35007-2006-6-q3", "topics": ["vectors"], "contents": ["plane-equation", "line-in-space", "distance-in-space", "box", "volume"], "summary": "קובייה שפאותיה על מישורים נתונים: נפח והצגה פרמטרית של מקצוע", "confidence": "high", "note": ""},
+  {"id": "35007-2006-6-q3", "topics": ["vectors"], "contents": ["algebraic-vectors", "plane-equation", "line-in-space", "distance-in-space", "box", "volume"], "summary": "קובייה שפאותיה על מישורים נתונים: נפח והצגה פרמטרית של מקצוע", "confidence": "high", "note": ""},
   {"id": "35007-2006-6-q4", "topics": ["complex-numbers", "exponential-functions"], "contents": ["complex-equation", "complex-roots", "de-moivre", "polar-form", "inequality"], "summary": "שורשים שלישיים של מרוכב על מעגל היחידה, ואי־שוויון מעריכי", "confidence": "high", "note": ""},
   {"id": "35007-2006-6-q5", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "asymptote", "area-integral", "tangent-line"], "summary": "חקירת פונקציה רציונלית ושטח בין הגרף למשיק בנקודת המקסימום", "confidence": "high", "note": "הפונקציה רציונלית, אך האינטגרל שלה נותן ln"}
 ] }

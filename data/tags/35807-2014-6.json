@@ -1,5 +1,5 @@
 { "schema": 1, "exam_id": "35807-2014-6", "questions": [
-  {"id": "35807-2014-6-q1", "topics": ["analytic-geometry"], "contents": ["locus", "line", "circle"], "summary": "נקודות במרחק קבוע מישר, מרכזי מעגלים המשיקים לשני ישרים מקבילים ובדיקת השקה לציר", "confidence": "high", "note": ""},
+  {"id": "35807-2014-6-q1", "topics": ["analytic-geometry"], "contents": ["locus", "line", "circle", "tangent-to-conic"], "summary": "נקודות במרחק קבוע מישר, מרכזי מעגלים המשיקים לשני ישרים מקבילים ובדיקת השקה לציר", "confidence": "high", "note": ""},
   {"id": "35807-2014-6-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "linear-dependence", "pyramid"], "summary": "פירמידה משולשת ישרה, מציאת יחס על מקצוע כך ששלוש נקודות על ישר אחד", "confidence": "high", "note": ""},
   {"id": "35807-2014-6-q3", "topics": ["complex-numbers"], "contents": ["complex-locus", "circle", "polar-form", "gauss-plane"], "summary": "מעגל במישור גאוס המשיק לציר, דלתון עם הראשית והארגומנט הגדול ביותר", "confidence": "high", "note": ""},
   {"id": "35807-2014-6-q4", "topics": ["exponential-functions"], "contents": ["derivative-graph", "inflection", "parameter", "area-integral"], "summary": "קעירות וסקיצה של פונקציה מעריכית לפי גרף נגזרתה, מציאת פרמטר ושטח עם הצירים", "confidence": "high", "note": ""},

@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35007-2012-1", "questions": [
   {"id": "35007-2012-1-q1", "topics": ["analytic-geometry"], "contents": ["ellipse", "foci", "canonical-transformation"], "summary": "משוואת אליפסה, היקף משולש המוקדים, ומתיחה פי k המקרבת את המוקדים", "confidence": "high", "note": ""},
   {"id": "35007-2012-1-q2", "topics": ["analytic-geometry"], "contents": ["parabola", "foci", "directrix", "circle", "proof"], "summary": "מיתר דרך מוקד פרבולה ומעגל שהוא קוטרו: הוכחות לפי המדריך ומציאת המשוואה", "confidence": "high", "note": ""},
-  {"id": "35007-2012-1-q3", "topics": ["vectors"], "contents": ["pyramid", "plane-equation", "line-in-space", "mutual-position"], "summary": "פירמידה שבסיסה מקבילית: חיתוך ישר ומישור, היטל מקצוע ומצבו ביחס לאלכסון", "confidence": "high", "note": ""},
+  {"id": "35007-2012-1-q3", "topics": ["vectors"], "contents": ["algebraic-vectors", "pyramid", "plane-equation", "line-in-space", "mutual-position"], "summary": "פירמידה שבסיסה מקבילית: חיתוך ישר ומישור, היטל מקצוע ומצבו ביחס לאלכסון", "confidence": "high", "note": ""},
   {"id": "35007-2012-1-q4", "topics": ["exponential-functions"], "contents": ["derivative-graph", "antiderivative", "function-investigation", "extremum", "tangent-line"], "summary": "שתי פונקציות לפי נגזרותיהן: חקירת נגזרת מעריכית ומציאת הפונקציה לפי ישר משיק", "confidence": "high", "note": ""},
   {"id": "35007-2012-1-q5", "topics": ["complex-numbers", "logarithmic-functions"], "contents": ["conjugate", "gauss-plane", "polar-form", "optimization"], "summary": "משולש שיוצרים מספר מרוכב, צמודו והראשית; מרחק אופקי מינימלי בין גרפי ln", "confidence": "high", "note": ""}
 ] }
