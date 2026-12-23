@@ -97,3 +97,12 @@ contains). Ids are stable ASCII slugs; `he` is the label.
 
 1 and 2 run together. 3 follows 2. 4 follows 3, in batches. 5a and 5b can start as soon as a few exams have
 question files. 5c follows 1, 5a and 5b. 6 and 7 come last.
+
+## Rust crate boundaries
+
+- `bagr-core`: no UI, no PDF. `geom` and `sheet` hold the shared types. Loading and embedding of metadata,
+  filters and search, tag overlay, sheet operations (add, move, remove, renumber, defaults), user state, downloads.
+- `bagr-pdf`: depends on `bagr-core` types only. Input is a `Sheet` plus a resolver from question id to
+  (PDF path, segments, source label). It knows nothing about manifests or folders.
+  The live preview is the real export rendered back, so preview and PDF cannot disagree.
+- `bagr-app`: UI only; logic worth testing belongs in the other two.
