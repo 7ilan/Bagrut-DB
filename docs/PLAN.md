@@ -119,3 +119,12 @@ question files. 5c follows 1, 5a and 5b. 6 and 7 come last.
 - `fields` include their colon (`שם:`); bagr-pdf must not add one.
 - Tag edits also apply to identical twins; a twin is hidden only when its counterpart also matches.
 - `download` blocks: run it on a thread. If a `load_*` returns `Err`, do not save over that file.
+
+## data/solutions.json
+
+`solutions`: `exam_id`, `url`, `bytes`, `sha256`, `pages`, `kind` (`final-answers` | `full`), `questions` (number to 0-based
+start page), `show_pages` `[first, last]` 0-based inclusive, optional `show_bottom` (points from the top of the last shown page).
+`missing`: exam ids with none found.
+
+- 15 files also hold answers for versions ב and ג, whose numbers differ. Only `show_pages` may ever be shown.
+- An exam without a solution can still answer a question through its identical twin (`same_as`) when the twin's exam has one.
