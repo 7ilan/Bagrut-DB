@@ -40,7 +40,7 @@ impl SheetDoc {
                     Item::Chapter { uid: 2, text: chapter_label(2) },
                 ],
                 closing: "בהצלחה!".into(),
-                options: Options { show_source: false, page_numbers: false, question_per_page: false, margin_mm: 20.0 },
+                options: Options { show_source: false, page_numbers: false, question_per_page: false, margin_mm: 20.0, scaling: Default::default() },
             },
             name: String::new(),
             skipped: BTreeSet::new(),

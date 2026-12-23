@@ -41,4 +41,18 @@ pub struct Options {
     /// Start every question on a new page.
     pub question_per_page: bool,
     pub margin_mm: f32,
+    #[serde(default)]
+    pub scaling: Scaling,
+}
+
+/// Exams of different eras have text columns of 371 to 487 pt set in the same type size, so a sheet mixing them
+/// cannot both fill the width and keep one type size.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Scaling {
+    /// Every question fills the text width.
+    #[default]
+    FillWidth,
+    /// One scale for the whole sheet, chosen so that its widest column fills the text width.
+    SameType,
 }

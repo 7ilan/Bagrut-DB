@@ -65,6 +65,8 @@ Pages count from 0.
   content (about 3 pt of air).
 - `masks` = areas inside `rect` not to be drawn: the original question number, a stray footer, a crop mark.
   Exporters exclude them with a clip path, so they must not touch content that should stay.
+- Type size: columns are 371 pt (to 2017), 458 (2018-2022) and 487 (2023 on) in the same type, so filling the width makes
+  the oldest type up to 39% larger. `Options.scaling` in a sheet chooses between filling the width and one type size.
 - `review` = list of short reasons why a person should look at this cut. Empty = confident.
 - `same_as` = id of the canonical question when the content is identical to one in another paper of the same
   sitting (canonical = the lowest code), else null.

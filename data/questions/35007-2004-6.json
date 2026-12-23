@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "exam_id": "35007-2004-6",
+ "instructions": "ענה על שלוש מהשאלות 1-6 (לכל שאלה — 33⅓ נקודות).",
+ "questions": [
+  {
+   "id": "35007-2004-6-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "גאומטריה אנליטית",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      47.25,
+      421.83
+     ],
+     "rect": [
+      44.25,
+      212.25,
+      425.25,
+      300.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35007-2004-6-q2",
+   "number": 2,
+   "chapter": 2,
+   "chapter_title": "וקטורים",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      47.25,
+      421.83
+     ],
+     "rect": [
+      44.25,
+      354.5,
+      425.5,
+      605.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35007-2004-6-q3",
+   "number": 3,
+   "chapter": 2,
+   "chapter_title": "וקטורים",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      47.25,
+      421.83
+     ],
+     "rect": [
+      44.25,
+      127.0,
+      425.5,
+      315.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35007-2004-6-q4",
+   "number": 4,
+   "chapter": 3,
+   "chapter_title": "מספרים מרוכבים",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      47.25,
+      421.83
+     ],
+     "rect": [
+      44.25,
+      373.5,
+      425.5,
+      488.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35007-2004-6-q5",
+   "number": 5,
+   "chapter": 4,
+   "chapter_title": "פונקציות מעריכיות ולוגריתמיות",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      47.25,
+      421.83
+     ],
+     "rect": [
+      44.25,
+      151.0,
+      425.5,
+      315.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35007-2004-6-q6",
+   "number": 6,
+   "chapter": 4,
+   "chapter_title": "פונקציות מעריכיות ולוגריתמיות",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      47.25,
+      421.83
+     ],
+     "rect": [
+      44.25,
+      346.0,
+      425.5,
+      414.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}
