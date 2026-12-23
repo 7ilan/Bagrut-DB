@@ -1,0 +1,228 @@
+import { ListView } from "std-widgets.slint";
+
+export global Theme {
+    in-out property <bool> dark;
+    out property <color> bg: dark ? #15171c : #f3f4f7;
+    out property <color> surface: dark ? #1f2229 : #ffffff;
+    out property <color> line: dark ? #343945 : #dcdfe6;
+    out property <color> text: dark ? #eceef3 : #1b1e25;
+    out property <color> muted: dark ? #9aa1b1 : #636a79;
+    out property <color> accent: dark ? #7aa2ff : #2f5fe0;
+}
+
+export global Editing {
+    // Hebrew-aware caret movement; Slint's own keys are not bidi-aware. See src/main.rs.
+    pure callback move(string, int, int, string, bool, bool) -> int;
+    // The input holds an invisible RLM (U+200F, 3 bytes) before the text, so that a title starting
+    // with Latin keeps its right-to-left base direction. `mark` re-adds it, `strip` removes it.
+    pure callback mark(string) -> string;
+    pure callback strip(string) -> string;
+    pure callback marked-caret(string, int) -> int;
+}
+
+component Label inherits Text {
+    color: Theme.text;
+    horizontal-alignment: right;
+    font-size: 14px;
+}
+
+component HebrewField inherits Rectangle {
+    in-out property <string> text;
+    changed text => { if (Editing.strip(input.text) != text) { input.text = Editing.mark(text); } }
+    init => { input.text = Editing.mark(text); }
+    out property <int> cursor: input.cursor-position-byte-offset;
+    out property <int> anchor: input.anchor-position-byte-offset;
+    in property <bool> patched: true;
+    height: 38px;
+    border-radius: 8px;
+    border-width: input.has-focus ? 2px : 1px;
+    border-color: input.has-focus ? Theme.accent : Theme.line;
+    background: Theme.surface;
+    clip: true;
+    public function grab() { input.focus(); }
+    public function select(a: int, c: int) { input.set-selection-offsets(a, c); }
+    input := TextInput {
+        x: 10px;
+        width: parent.width - 20px;
+        height: parent.height;
+        single-line: true;
+        horizontal-alignment: right;
+        vertical-alignment: center;
+        font-size: 16px;
+        color: Theme.text;
+        selection-background-color: Theme.accent;
+        selection-foreground-color: Theme.dark ? #10131a : white;
+        accessible-role: text-input;
+        accessible-label: "כותרת השאלה";
+        edited => {
+            if (root.patched) {
+                let t = Editing.mark(self.text);
+                if (t != self.text) {
+                    let c = Editing.marked-caret(self.text, self.cursor-position-byte-offset);
+                    self.text = t;
+                    self.set-selection-offsets(c, c);
+                }
+            }
+            root.text = Editing.strip(self.text);
+        }
+        key-pressed(e) => {
+            if (!root.patched) { return reject; }
+            if (e.text == Key.LeftArrow || e.text == Key.RightArrow || e.text == Key.Home || e.text == Key.End) {
+                let to = Editing.move(self.text, self.anchor-position-byte-offset, self.cursor-position-byte-offset, e.text, e.modifiers.shift, e.modifiers.control);
+                self.set-selection-offsets(e.modifiers.shift ? self.anchor-position-byte-offset : to, to);
+                return accept;
+            }
+            reject
+        }
+    }
+}
+
+component Chip inherits Rectangle {
+    in property <string> label;
+    in property <bool> primary;
+    callback clicked;
+    height: 24px;
+    border-radius: 12px;
+    background: primary ? Theme.accent.with-alpha(ta.has-hover ? 1 : 0.85) : Theme.accent.with-alpha(ta.has-hover ? 0.28 : 0.12);
+    animate background { duration: 150ms; easing: ease-out; }
+    ta := TouchArea { clicked => { root.clicked(); } }
+    Text { text: root.label; font-size: 12px; color: root.primary ? (Theme.dark ? #10131a : white) : Theme.accent; }
+}
+
+// 60 sittings x 10 papers x 3 chips. ListView creates only the visible rows; the header sits outside it.
+component ExamTable inherits Rectangle {
+    in property <[string]> rows;
+    in property <bool> flat;
+    in property <bool> cached;
+    property <length> label-width: 120px;
+    property <length> cell: (self.width - label-width - 20px) / 10;
+    VerticalLayout {
+        Rectangle {
+            height: 40px;
+            for c in 10: Label {
+                x: root.width - root.label-width - (c + 1) * root.cell;
+                width: root.cell; height: 100%;
+                horizontal-alignment: center; vertical-alignment: center; font-weight: 600;
+                text: 571 + c + " (5 יח׳)";
+            }
+        }
+        ListView {
+            for r[i] in root.rows: Rectangle {
+                height: 112px;
+                cache-rendering-hint: root.cached;
+                Label { x: root.width - root.label-width - 8px; width: root.label-width - 12px; height: 100%; vertical-alignment: center; font-weight: 700; text: r; }
+                for c in 10: Rectangle {
+                    x: root.width - root.label-width - (c + 1) * root.cell + 4px;
+                    y: 5px;
+                    width: root.cell - 8px;
+                    height: 100px;
+                    border-radius: 12px;
+                    background: Theme.surface;
+                    drop-shadow-blur: root.flat ? 0px : 10px; drop-shadow-offset-y: root.flat ? 0px : 2px; drop-shadow-color: root.flat ? transparent : #00000022;
+                    border-width: root.flat ? 1px : 0px; border-color: Theme.line;
+                    if mod(i + c, 7) != 0: VerticalLayout {
+                        padding: 8px; spacing: 5px; alignment: center;
+                        Chip { label: "מבחן"; primary: true; }
+                        Chip { label: "פתרון"; }
+                        Chip { label: "שאלה 1"; }
+                    }
+                }
+            }
+        }
+    }
+}
+
+export component App inherits Window {
+    in property <bool> table;
+    in property <bool> flat;
+    in property <bool> cached;
+    in property <[string]> sittings;
+    in-out property <bool> panel-open;
+    callback anim-frame();
+    title: "Bagrut DB – Slint spike";
+    preferred-width: 1280px;
+    preferred-height: 800px;
+    background: Theme.bg;
+    default-font-family: "Segoe UI";
+    in property <[string]> rows;
+    in property <[image]> pages;
+    in-out property <string> field-text <=> field.text;
+    out property <int> field-cursor: field.cursor;
+    out property <int> field-anchor: field.anchor;
+    in property <bool> patched: true;
+    in-out property <int> selected: 0;
+    public function focus-field() { field.grab(); }
+    public function select-field(a: int, c: int) { field.select(a, c); }
+
+    if table: ExamTable { width: 100%; height: 100%; rows: root.sittings; flat: root.flat; cached: root.cached; }
+    // Sliding card: 180 ms, eased.
+    card := Rectangle {
+        property <length> shift: root.panel-open ? 0px : -320px;
+        animate shift { duration: 180ms; easing: cubic-bezier(0.2, 0, 0, 1); }
+        changed shift => { root.anim-frame(); }
+        visible: shift > -320px;
+        x: 20px + shift; y: 60px; z: 5; width: 300px; height: 420px;
+        border-radius: 18px;
+        background: Theme.surface;
+        drop-shadow-blur: 28px; drop-shadow-offset-y: 8px; drop-shadow-color: #00000044;
+        Label { x: 20px; y: 20px; width: parent.width - 40px; text: "דף המבחן"; font-size: 20px; font-weight: 700; }
+    }
+    HorizontalLayout {
+        visible: !root.table;
+        padding: 14px;
+        spacing: 14px;
+        // Children run left to right, so an RTL window lists them in reverse.
+        Rectangle {
+            horizontal-stretch: 3;
+            background: Theme.surface;
+            border-radius: 12px;
+            clip: true;
+            ListView {
+                for p in root.pages: Rectangle {
+                    height: self.width * 1700 / 1200;
+                    Image { x: 8px; y: 8px; width: parent.width - 16px; height: parent.height - 16px; source: p; image-rendering: smooth; }
+                }
+            }
+        }
+        Rectangle {
+            horizontal-stretch: 2;
+            background: Theme.surface;
+            border-radius: 12px;
+            clip: true;
+            ListView {
+                for r[i] in root.rows: Rectangle {
+                    height: 44px;
+                    background: i == root.selected ? Theme.accent.with-alpha(0.18) : ta.has-hover ? Theme.accent.with-alpha(0.08) : transparent;
+                    ta := TouchArea { clicked => { root.selected = i; } }
+                    Label { x: 14px; width: parent.width - 28px; height: 100%; vertical-alignment: center; text: r; overflow: elide; }
+                }
+            }
+        }
+        Rectangle {
+            width: 340px;
+            background: Theme.surface;
+            border-radius: 12px;
+            VerticalLayout {
+                padding: 18px;
+                spacing: 12px;
+                alignment: start;
+                Label { text: "מאגר הבגרויות"; font-size: 22px; font-weight: 700; }
+                Label { text: "כותרת השאלה"; color: Theme.muted; }
+                field := HebrewField { patched: root.patched; }
+                Label { text: "שאלה 1: גאומטרייה אנליטית"; }
+                Label { text: "ענו על שלוש מן השאלות 1–5 (לכל שאלה – 33⅓ נקודות)."; wrap: word-wrap; }
+                Label { text: "פונקציה f(x)=e^x, חלק 2"; }
+                Rectangle {
+                    height: 38px;
+                    border-radius: 8px;
+                    background: tt.has-hover ? Theme.accent.darker(0.1) : Theme.accent;
+                    animate background { duration: 120ms; }
+                    tt := TouchArea { clicked => { Theme.dark = !Theme.dark; } }
+                    Text { text: Theme.dark ? "מצב בהיר" : "מצב כהה"; color: Theme.dark ? #10131a : white; font-size: 14px; font-weight: 600; }
+                }
+            }
+        }
+    }
+    // Marker the measuring script looks for to time the first frame.
+    Rectangle { x: 0; y: 0; width: 12px; height: 12px; background: #c81e5a; }
+}

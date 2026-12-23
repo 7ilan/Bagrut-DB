@@ -1,0 +1,13 @@
+[package]
+name = "spike-iced"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+iced = { version = "0.14.0", default-features = false, features = ["tiny-skia", "thread-pool"] }
+
+[profile.release]
+strip = true
