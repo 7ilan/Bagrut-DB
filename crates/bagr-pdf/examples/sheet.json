@@ -1,0 +1,66 @@
+{
+ "schema": 1,
+ "id": "example",
+ "title": "מתכונת במתמטיקה",
+ "subtitle": "5 יחידות לימוד – שאלון 35572",
+ "fields": [
+  "שם:",
+  "תאריך:"
+ ],
+ "instructions": "ענו על __שלוש__ מן השאלות 1–5, על שאלה __אחת__ לפחות מכל פרק (לכל שאלה – {33 1/3} נקודות).",
+ "items": [
+  {
+   "kind": "chapter",
+   "uid": 1,
+   "text": "פרק ראשון"
+  },
+  {
+   "kind": "question",
+   "uid": 2,
+   "question_id": "35572-2023-6-q1",
+   "number": 1,
+   "title": "גאומטרייה אנליטית"
+  },
+  {
+   "kind": "question",
+   "uid": 3,
+   "question_id": "35007-2004-6-q2",
+   "number": 3,
+   "title": "וקטורים"
+  },
+  {
+   "kind": "question",
+   "uid": 4,
+   "question_id": "35582-2016-6-q1",
+   "number": 4,
+   "title": "גאומטרייה אנליטית"
+  },
+  {
+   "kind": "chapter",
+   "uid": 5,
+   "text": "פרק שני"
+  },
+  {
+   "kind": "question",
+   "uid": 6,
+   "question_id": "35007-2010-6-q1",
+   "number": 5,
+   "title": "מקום גאומטרי"
+  },
+  {
+   "kind": "question",
+   "uid": 7,
+   "question_id": "35582-2025-6-q1",
+   "number": 6,
+   "title": ""
+  }
+ ],
+ "closing": "בהצלחה!",
+ "options": {
+  "show_source": false,
+  "page_numbers": true,
+  "question_per_page": false,
+  "margin_mm": 20,
+  "scaling": "fill_width"
+ }
+}

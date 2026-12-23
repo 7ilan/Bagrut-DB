@@ -6,3 +6,24 @@ publish.workspace = true
 
 [dependencies]
 bagr-core = { path = "../bagr-core" }
+# The exams embed all their fonts; CJK cmaps would only add size.
+hayro = { version = "0.10", default-features = false, features = ["embed-fonts"] }
+krilla = { version = "0.8.2", default-features = false, features = ["pdf"] }
+rustybuzz = "0.20"
+unicode-bidi = "0.3"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Printing",
+    "Win32_Storage_Xps",
+    "Win32_System_Memory",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+png = "0.18"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

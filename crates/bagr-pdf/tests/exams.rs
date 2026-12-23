@@ -1,0 +1,414 @@
+//! Checks against real exams. The PDFs are not in git; without them these tests say so and pass.
+
+use bagr_core::geom::{Rect, Segment};
+use bagr_core::sheet::{Item, Options, Scaling, Sheet};
+use bagr_pdf::*;
+use std::path::{Path, PathBuf};
+
+fn pdf_dir() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/pdf")
+}
+
+/// The real regions of `data/questions`, and `long`: two questions as one, taller than a page.
+fn regions(id: &str) -> Option<QuestionSource> {
+    if id == "long" {
+        let mut q = regions(YEARS[1])?;
+        q.segments.extend(regions("35007-2006-1-q2")?.segments);
+        q.segments.extend_from_within(..);
+        return Some(q);
+    }
+    let exam = id.rsplit_once("-q")?.0;
+    let file = std::fs::read(pdf_dir().join(format!("../questions/{exam}.json"))).ok()?;
+    let file: serde_json::Value = serde_json::from_slice(&file).ok()?;
+    let q = file["questions"].as_array()?.iter().find(|q| q["id"] == id)?;
+    Some(QuestionSource {
+        pdf: pdf_dir().join(format!("{exam}.pdf")),
+        segments: serde_json::from_value(q["segments"].clone()).ok()?,
+        label: exam.into(),
+    })
+}
+
+/// One question from each era.
+const YEARS: [&str; 6] = [
+    "35007-2004-6-q2",
+    "35007-2006-1-q1",
+    "35007-2010-6-q1",
+    "35582-2016-6-q1",
+    "35572-2023-6-q1",
+    "35582-2025-6-q1",
+];
+
+fn have_exams() -> bool {
+    let ok = YEARS.iter().all(|y| regions(y).unwrap().pdf.exists());
+    if !ok {
+        eprintln!("skipped: the exam PDFs are not in {}", pdf_dir().display());
+    }
+    ok
+}
+
+fn question(uid: u64, id: &str) -> Item {
+    Item::Question { uid, question_id: id.into(), number: uid as u32, title: "וקטורים".into() }
+}
+
+fn chapter(uid: u64) -> Item {
+    Item::Chapter { uid, text: "פרק ראשון".into() }
+}
+
+fn sheet(items: Vec<Item>) -> Sheet {
+    Sheet {
+        schema: 1,
+        id: "t".into(),
+        title: "מתכונת במתמטיקה".into(),
+        subtitle: "5 יחידות לימוד".into(),
+        // As bagr-core stores them: the colon is part of the label.
+        fields: vec!["שם:".into(), "תאריך:".into()],
+        instructions: "ענו על __שלוש__ מן השאלות 1–5 (לכל שאלה – {33 1/3} נקודות).".into(),
+        items,
+        closing: "בהצלחה!".into(),
+        options: Options {
+            show_source: false,
+            page_numbers: false,
+            question_per_page: false,
+            margin_mm: 20.0,
+            scaling: Scaling::FillWidth,
+        },
+    }
+}
+
+fn lay(s: &Sheet) -> Layout {
+    layout(s, &regions, &PdfStore::new(8))
+}
+
+fn parts(l: &Layout, part: Part) -> Vec<(usize, Rect)> {
+    let on = |(n, p): (usize, &PageLayout)| -> Vec<_> {
+        p.items.iter().filter(|i| i.part == part).map(|i| (n, i.rect)).collect()
+    };
+    l.pages.iter().enumerate().flat_map(on).collect()
+}
+
+fn dark(b: &Bitmap, x: u32, y: u32) -> bool {
+    b.rgba[((y * b.width + x) * 4) as usize] < 160
+}
+
+/// Bounding box of the ink inside a part of the bitmap.
+fn ink(b: &Bitmap, [x0, y0, x1, y1]: [u32; 4]) -> Option<[u32; 4]> {
+    let mut r: Option<[u32; 4]> = None;
+    for y in y0..y1.min(b.height) {
+        for x in (x0..x1.min(b.width)).filter(|&x| dark(b, x, y)) {
+            let [a, t, c, d] = r.unwrap_or([x, y, x, y]);
+            r = Some([a.min(x), t.min(y), c.max(x), d.max(y)]);
+        }
+    }
+    r
+}
+
+#[test]
+fn layout_works_without_any_pdf() {
+    let mut s = sheet(vec![chapter(1), question(2, "nowhere")]);
+    let l = lay(&s);
+    assert_eq!((l.pages.len(), &l.missing[..]), (1, &[2][..]));
+    let order = [Part::Title, Part::Subtitle, Part::Field(0), Part::Instructions, Part::Chapter(1), Part::QuestionTitle(2)];
+    let tops: Vec<f32> = order.iter().map(|p| l.find(*p).unwrap().1[1]).collect();
+    assert!(tops.is_sorted(), "{tops:?}");
+    // The name is to the right of the date, on the same line.
+    let (name, date) = (l.find(Part::Field(0)).unwrap().1, l.find(Part::Field(1)).unwrap().1);
+    assert!(name[0] > date[2] && name[1] == date[1]);
+    let closing = l.find(Part::Closing).unwrap().1;
+    assert!((closing[3] - (l.page_size.1 - 20.0 * 72.0 / 25.4)).abs() < 0.1);
+    let title = l.find(Part::Title).unwrap().1;
+    assert_eq!(l.hit(0, 300.0, title[1] + 2.0), Some(Part::Title));
+
+    // An empty sheet, and very long text everywhere, still work.
+    s.items.clear();
+    s.fields = (0..9).map(|i| format!("שדה ארוך מספר {i}:")).collect();
+    s.instructions = "מילים ועוד מילים ".repeat(1500);
+    let long = lay(&s);
+    assert!(long.pages.len() > 2);
+    for p in &long.pages {
+        assert!(p.items.iter().all(|i| i.rect[3] <= long.page_size.1 && i.rect[0] >= 0.0));
+    }
+}
+
+#[test]
+fn breaks_and_question_per_page() {
+    let mut s = sheet(vec![
+        question(1, "x"),
+        chapter(2),
+        Item::PageBreak { uid: 3 },
+        question(4, "x"),
+        Item::PageBreak { uid: 5 },
+        Item::PageBreak { uid: 6 },
+        question(7, "x"),
+        Item::PageBreak { uid: 8 },
+    ]);
+    let l = lay(&s);
+    let page = |l: &Layout, p| l.find(p).unwrap().0;
+    // The heading goes with its question, and no page stays empty.
+    assert_eq!((page(&l, Part::Chapter(2)), page(&l, Part::QuestionTitle(4)), page(&l, Part::QuestionTitle(7))), (1, 1, 2));
+    assert_eq!(l.pages.len(), 3);
+
+    s.items.retain(|i| !matches!(i, Item::PageBreak { .. }));
+    assert_eq!(lay(&s).pages.len(), 1);
+    s.options.question_per_page = true;
+    s.options.page_numbers = true;
+    let l = lay(&s);
+    assert_eq!(l.pages.len(), 3);
+    assert_eq!(parts(&l, Part::PageNumber).len(), 3);
+}
+
+#[test]
+fn questions_stay_whole_and_with_their_titles() {
+    if !have_exams() {
+        return;
+    }
+    let mut items = vec![chapter(100)];
+    items.extend(YEARS.iter().enumerate().map(|(i, y)| question(i as u64, y)));
+    items.insert(4, chapter(101));
+    for show_source in [false, true] {
+        let mut s = sheet(items.clone());
+        s.options.show_source = show_source;
+        let l = lay(&s);
+        assert!(l.missing.is_empty());
+        for uid in 0..6 {
+            let body = parts(&l, Part::Question(uid));
+            assert_eq!(body.len(), 1, "question {uid} was split");
+            let title = l.find(Part::QuestionTitle(uid)).unwrap();
+            assert_eq!(title.0, body[0].0);
+            assert!(title.1[3] < body[0].1[1]);
+            assert_eq!(parts(&l, Part::QuestionTitle(uid)).len(), 1 + show_source as usize);
+        }
+        assert_eq!(l.find(Part::Chapter(100)).unwrap().0, l.find(Part::QuestionTitle(0)).unwrap().0);
+        assert_eq!(l.find(Part::Chapter(101)).unwrap().0, l.find(Part::QuestionTitle(3)).unwrap().0);
+        for p in &l.pages {
+            // Nothing overlaps.
+            let mut last = 0.0;
+            for i in p.items.iter().filter(|i| i.part != Part::Field(1)) {
+                assert!(i.rect[1] >= last - 0.1, "{:?} overlaps", i.part);
+                last = i.rect[3];
+            }
+            assert!(last <= l.page_size.1 - 56.0);
+        }
+    }
+}
+
+#[test]
+fn a_question_taller_than_a_page_breaks_between_lines() {
+    if !have_exams() {
+        return;
+    }
+    let store = PdfStore::new(8);
+    // Segment boundaries, and one tall segment (a whole exam page) that has to be cut inside.
+    let source = |id: &str| {
+        if id != "tall" {
+            return regions(id);
+        }
+        let mut q = regions(YEARS[1]).unwrap();
+        q.segments = vec![Segment { page: 1, column: [46.0, 447.0], rect: [42.0, 105.0, 450.0, 670.0], masks: vec![] }];
+        q.segments.push(q.segments[0].clone());
+        Some(q)
+    };
+    for id in ["long", "tall"] {
+        let out = export(&sheet(vec![question(1, YEARS[3]), question(2, id)]), &source, &store).unwrap();
+        let body = parts(&out.layout, Part::Question(2));
+        assert!(body.len() >= 2);
+        assert_eq!(out.layout.find(Part::QuestionTitle(2)).unwrap().0, body[0].0);
+        // If a line of text were cut, ink would touch the edge of a part.
+        for (page, r) in body {
+            assert!(r[3] <= out.layout.page_size.1 - 56.0);
+            let bmp = out.render_page(page, 1190).unwrap();
+            let k = 1190.0 / out.layout.page_size.0;
+            let edge = |y: f32| {
+                let y = (y * k) as u32;
+                ink(&bmp, [0, y.saturating_sub(1), bmp.width, y + 2])
+            };
+            assert_eq!((edge(r[1]), edge(r[3])), (None, None), "{id}: page {page} cuts a line");
+        }
+    }
+}
+
+#[test]
+fn export_shows_the_same_as_the_exam_at_full_width() {
+    if !have_exams() {
+        return;
+    }
+    let store = PdfStore::new(8);
+    std::thread::scope(|scope| {
+        for year in YEARS {
+            let store = &store;
+            scope.spawn(move || {
+                let q = regions(year).unwrap();
+                let file = store.open(&q.pdf).unwrap();
+                let out = export(&sheet(vec![question(1, year)]), &regions, store).unwrap();
+                let (page, rect) = out.layout.find(Part::Question(1)).unwrap();
+                let width = 1600;
+                let k = width as f32 / out.layout.page_size.0;
+                let sheet = out.render_page(page, width).unwrap();
+
+                // Full width: the column spans the text area exactly.
+                let margin = 20.0 * 72.0 / 25.4;
+                let column = ((out.layout.page_size.0 - 2.0 * margin) * k).round() as u32;
+                let alone = render_question(&file, &q.segments, column);
+                let area = rect.map(|v| (v * k).round() as u32);
+                let on_sheet = ink(&sheet, area).unwrap();
+                let single = ink(&alone.bitmap, [0, 0, alone.bitmap.width, alone.bitmap.height]).unwrap();
+                let size = |r: [u32; 4]| (r[2] - r[0], r[3] - r[1]);
+                let (a, b) = (size(on_sheet), size(single));
+                assert!(a.0.abs_diff(b.0) <= 3 && a.1.abs_diff(b.1) <= 3, "{year}: {a:?} {b:?}");
+                let x = (margin * k) as i32 + single[0] as i32 - alone.column_x as i32;
+                assert!((on_sheet[0] as i32 - x).abs() <= 3, "{year}: {} {x}", on_sheet[0]);
+            });
+        }
+    });
+}
+
+#[test]
+fn a_wide_figure_stays_on_the_paper() {
+    if !have_exams() {
+        return;
+    }
+    let resolver = |id: &str| {
+        let mut q = regions(YEARS[0])?;
+        // As if the text column were much narrower than what is shown.
+        q.segments[0].column = if id == "left" { [200.0, 447.0] } else { [45.0, 300.0] };
+        Some(q)
+    };
+    let l = layout(&sheet(vec![question(1, "left"), question(2, "right")]), &resolver, &PdfStore::new(8));
+    for uid in [1, 2] {
+        let (_, r) = l.find(Part::Question(uid)).unwrap();
+        assert!(r[0] >= 14.0 && r[2] <= l.page_size.0 - 14.0, "{r:?}");
+    }
+}
+
+#[test]
+fn a_page_used_twice_is_embedded_once() {
+    if !have_exams() {
+        return;
+    }
+    let store = PdfStore::new(8);
+    let size = |items| export(&sheet(items), &regions, &store).unwrap().pdf().len();
+    let once = size(vec![question(1, YEARS[3])]);
+    let twice = size(vec![question(1, YEARS[3]), question(2, YEARS[3])]);
+    assert!(twice < once + 3000, "{once} {twice}");
+}
+
+#[test]
+fn an_edit_draws_only_the_changed_page() {
+    if !have_exams() {
+        return;
+    }
+    let store = PdfStore::new(8);
+    let cache = BitmapCache::new(64 << 20);
+    let mut s = sheet(YEARS[..5].iter().enumerate().map(|(i, y)| question(i as u64, y)).collect());
+    let before = export(&s, &regions, &store).unwrap();
+    let pages = |e: &Exported| (0..e.page_count()).map(|p| cache.sheet_page(e, p, 900).unwrap()).collect::<Vec<_>>();
+    let old = pages(&before);
+    let Item::Question { title, .. } = &mut s.items[4] else { unreachable!() };
+    title.push_str(" ועוד");
+    let after = export(&s, &regions, &store).unwrap();
+    let (changed, _) = after.layout.find(Part::QuestionTitle(4)).unwrap();
+    for (i, (a, b)) in old.iter().zip(pages(&after)).enumerate() {
+        assert_eq!(std::sync::Arc::ptr_eq(a, &b), i != changed, "page {i}");
+    }
+}
+
+/// Microsoft Print to PDF writes to a file we name, so no paper and no dialog are involved.
+#[cfg(windows)]
+#[test]
+fn prints_to_microsoft_print_to_pdf() {
+    if !have_exams() {
+        return;
+    }
+    let out = export(&sheet(vec![question(1, YEARS[4]), question(2, YEARS[0])]), &regions, &PdfStore::new(8)).unwrap();
+    let job = match print::printer("Microsoft Print to PDF", out.page_count()) {
+        Ok(job) => job,
+        Err(e) => return eprintln!("skipped: {e}"),
+    };
+    let path = std::env::temp_dir().join(format!("bagr-print-test-{}.pdf", std::process::id()));
+    assert!(job.run(out.pdf(), "Bagrut DB test", Some(&path), &mut |_| true).unwrap());
+    // The spooler finishes the file a moment later.
+    let mut printed = None;
+    for _ in 0..100 {
+        std::thread::sleep(std::time::Duration::from_millis(100));
+        printed = PdfFile::open(&path).ok().filter(|f| f.page_count() == out.page_count());
+        if printed.is_some() {
+            break;
+        }
+    }
+    let printed = printed.expect("no printed file");
+    std::fs::remove_file(&path).ok();
+    let (w, h) = printed.page_size(0).unwrap();
+    assert!((w - 595.0).abs() < 2.0 && (h - 842.0).abs() < 2.0, "not A4: {w} x {h}");
+    for page in 0..out.page_count() {
+        let (a, b) = (out.render_page(page, 1000).unwrap(), printed.render_page(page, 1000).unwrap());
+        let (a, b) = (ink(&a, [0, 0, 1000, 1414]).unwrap(), ink(&b, [0, 0, 1000, 1414]).unwrap());
+        assert!(a.iter().zip(b).all(|(p, q)| p.abs_diff(q) <= 4), "{a:?} {b:?}");
+    }
+}
+
+#[test]
+fn masks_are_cut_out() {
+    if !have_exams() {
+        return;
+    }
+    // Wide enough to take in the original question number, which two overlapping masks remove again.
+    let mut q = regions(YEARS[1]).unwrap();
+    q.segments[0].rect[2] = 450.0;
+    let masked = |masks: Vec<Rect>| {
+        let mut q = q.clone();
+        q.segments[0].masks = masks;
+        let out = export(&sheet(vec![question(1, "x")]), &|_: &str| Some(q.clone()), &PdfStore::new(1)).unwrap();
+        let (page, r) = out.layout.find(Part::Question(1)).unwrap();
+        let k = 1600.0 / out.layout.page_size.0;
+        let area = [r[0], r[1], r[2], r[3]].map(|v| (v * k) as u32);
+        // The strip right of the text column, where only the number is.
+        let strip = [area[2] - 60, area[1], area[2], area[3]];
+        let bmp = out.render_page(page, 1600).unwrap();
+        (ink(&bmp, strip).is_some(), ink(&bmp, [area[0], area[1], strip[0], area[3]]))
+    };
+    let (number, text) = masked(vec![]);
+    let (gone, same) = masked(vec![[430.0, 204.0, 452.0, 222.0], [432.0, 210.0, 450.0, 228.0]]);
+    assert_eq!((number, gone), (true, false));
+    assert_eq!(text, same);
+}
+
+#[test]
+fn same_type_uses_one_scale_and_the_right_edge() {
+    if !have_exams() {
+        return;
+    }
+    let ids = ["35007-2006-1-q1", "35807-2014-6-q2", "35582-2024-6-q1"];
+    let mut s = sheet(ids.iter().enumerate().map(|(i, id)| question(i as u64, id)).collect());
+    let store = PdfStore::new(8);
+    // Scale of each question, from the height it takes.
+    let scales = |s: &Sheet| -> Vec<f32> {
+        let l = layout(s, &regions, &store);
+        let of = |i: usize| {
+            let r = l.find(Part::Question(i as u64)).unwrap().1;
+            let seg = regions(ids[i]).unwrap().segments[0].rect;
+            (r[3] - r[1]) / (seg[3] - seg[1])
+        };
+        (0..s.items.len()).map(of).collect()
+    };
+    let fill = scales(&s);
+    assert!(fill[0] / fill[2] > 1.25, "{fill:?}");
+    s.options.scaling = Scaling::SameType;
+    let same = scales(&s);
+    assert!(same.iter().all(|k| (k - fill[2]).abs() < 1e-3), "{same:?} {fill:?}");
+
+    // The narrow question ends at the right margin, where the wide one does, and leaves the left free.
+    let out = export(&s, &regions, &store).unwrap();
+    let k = 1600.0 / out.layout.page_size.0;
+    let edges = |i: u64| {
+        let (page, r) = out.layout.find(Part::Question(i)).unwrap();
+        let bmp = out.render_page(page, 1600).unwrap();
+        ink(&bmp, [0, (r[1] * k) as u32, 1600, (r[3] * k) as u32]).unwrap()
+    };
+    let (narrow, wide) = (edges(0), edges(2));
+    assert!(narrow[2].abs_diff(wide[2]) <= 6, "{narrow:?} {wide:?}");
+    // 374 of 487 points: about 300 pixels stay free beside the 151 of the margin.
+    assert!(narrow[0] > 430, "{narrow:?}");
+
+    // Alone, the two ways are the same.
+    s.items.truncate(1);
+    assert!((scales(&s)[0] - fill[0]).abs() < 1e-3);
+}

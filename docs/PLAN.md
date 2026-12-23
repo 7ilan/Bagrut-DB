@@ -128,3 +128,10 @@ start page), `show_pages` `[first, last]` 0-based inclusive, optional `show_bott
 
 - 15 files also hold answers for versions ב and ג, whose numbers differ. Only `show_pages` may ever be shown.
 - An exam without a solution can still answer a question through its identical twin (`same_as`) when the twin's exam has one.
+
+## Notes from bagr-pdf for the UI author
+
+- `crates/bagr-pdf/README.md` has the API. `export(&sheet, &resolver, &store)` gives `Exported { layout, pdf() }`; about 17 ms.
+- Unavailable questions print a placeholder: check `Layout::missing` before saving or printing.
+- `Layout::{find, hit}` map items to places on a page and back. `BitmapCache` is memory-bounded.
+- `print::dialog(hwnd, pages)` then `PrintJob::run`. The dialog itself has not been opened in tests.
