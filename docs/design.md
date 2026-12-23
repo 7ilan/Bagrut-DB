@@ -2,8 +2,8 @@
 
 Interactive reference: `design/mockup.html` (open in a browser; URL options are listed at the top of the file).
 Screenshots of every state: `design/screenshots/`. Where this file and the mockup disagree, this file wins.
-In the mockup, the list of sittings and the ellipse questions are real. Other tags, counts and which exams have a
-solution are placeholders, and so are the 3 and 4 unit papers.
+The mockup uses the project's real exams, tags and solution coverage. Question pictures load from `data/cuts` when it
+exists; without it, grey lines stand in. The 3 and 4 unit papers in `all=1` are invented, to test many columns.
 
 ## Idea
 
@@ -12,41 +12,49 @@ Every accent colour has one job, everywhere:
 
 | Colour | Means | Never used for |
 |---|---|---|
-| Green ink (`accent`) | things you do, and "already on the sheet" | decoration |
+| Green ink (`accent`) | things you do, and "already in my test" | decoration |
 | Marker yellow (`mark`) | "this matches your filter" | warnings, buttons |
 | Blue pen (`pen`) | "someone should check this" (doubtful tag), keyboard focus | links |
 | Red (`danger`) | window close hover, errors, destructive confirm | anything else |
 
-The signature element is the **squared strip**: the questions of an exam are joined squares, like a row of a squared
-page. Filtering draws a marker over the matching squares.
+The signature element is the **marker**: a search draws marker yellow behind the answer, in the table, on the question box and on the tag.
+
+## How it works, in one paragraph
+
+The first tab is a table of every bagrut. Click one and it opens in its own tab. In it, every question sits in its own
+box with a button that says `הוספה למבחן`. The last tab, `המבחן שלי`, is the test being built. That is all there is to learn.
+
+Words, everywhere: **בגרות** is an exam from the archive, **המבחן שלי** is the test being built, **שאלון** is only the paper
+code. Do not use "דף", "ארכיון" or "גיליון" in the interface. Prefer a word to an icon. If something needs a legend, change it.
 
 ## Colour tokens
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `bg` | `#EDF2EF` | `#0F1714` | window behind panels |
-| `surface` | `#FFFFFF` | `#18221E` | panels, table, inputs |
-| `raised` | `#FFFFFF` | `#212E29` | popovers, dragged row |
-| `well` | `#E2EAE6` | `#0B120F` | segmented control track, tags |
+| `bg` | `#EDF2EF` | `#0F1714` | window and tab bar |
+| `side` | `#F7FAF8` | `#151E1A` | filters, side lists, opened parts of a box |
+| `surface` | `#FFFFFF` | `#18221E` | main surface, table, boxes |
+| `raised` | `#FFFFFF` | `#212E29` | dragged row |
+| `well` | `#E2EAE6` | `#0B120F` | segmented control, tags, exam tabs |
 | `hover` | `#F0F5F2` | `#212D28` | hover fill |
 | `desk` | `#E4EBE7` | `#111A16` | behind pages |
 | `grid` | `#D8E2DD` | `#18231F` | squares on the desk |
-| `line` | `#DBE4DF` | `#2A3832` | panel borders, year rules |
-| `line2` | `#BFCDC6` | `#42534C` | button and strip borders, dashes |
-| `hair` | `#EAF0ED` | `#222E29` | rules between sittings |
+| `line` | `#DBE4DF` | `#2A3832` | dividing rules |
+| `line2` | `#BFCDC6` | `#42534C` | button and cell outlines, year rules |
+| `hair` | `#EAF0ED` | `#222E29` | reserve: very light rule |
 | `ctl` | `#7F9189` | `#74867E` | checkbox outline, switch off, grips |
 | `ink` | `#17231E` | `#E9F0EC` | text |
 | `ink2` | `#465650` | `#B4C2BB` | secondary text, icons |
-| `ink3` | `#5F6F68` | `#8FA098` | counts, hints, non-matches |
-| `accent` | `#14695A` | `#6CC7AE` | primary, on the sheet |
+| `ink3` | `#5F6F68` | `#8FA098` | counts, hints, no match |
+| `accent` | `#14695A` | `#6CC7AE` | primary buttons, hovered exam |
 | `accent2` | `#0E5548` | `#86D6C0` | primary hover |
 | `accentink` | `#14695A` | `#7FD3BC` | green text and links |
 | `on` | `#FFFFFF` | `#06201A` | text on accent |
 | `soft` | `#DCEEE8` | `#1D3D34` | selected fill, input halo |
-| `mark` | `#FFE24A` | `#F3DA55` | filter match |
-| `onmark` | `#332B00` | `#2A2300` | text and plus tile on a match |
-| `markline` | `#D9B400` | `#D6BC3A` | matching bars in the year histogram |
-| `bars` | `#8FB8AC` | `#3F7365` | other histogram bars |
+| `mark` | `#FFE24A` | `#F3DA55` | search match |
+| `onmark` | `#332B00` | `#2A2300` | text on a match |
+| `markline` | `#D9B400` | `#D6BC3A` | outline of a match |
+| `bars` | `#8FB8AC` | `#3F7365` | reserve: quiet green |
 | `pen` | `#2B5CA8` | `#8DB4F0` | doubtful, focus ring |
 | `pensoft` | `#EDF3FC` | `#1A2738` | doubtful note fill |
 | `penline` | `#BCD0EE` | `#35507A` | doubtful note border |
@@ -72,6 +80,8 @@ Text needs 4.5, control outlines need 3.
 | `ink3` on `surface` | 5.3 | 5.9 |
 | `ink3` on `hover` | 4.8 | 5.2 |
 | `ink3` on `bg` | 4.7 | 6.6 |
+| `ink3` on `side` | 5.0 | 6.2 |
+| `accentink` on `side` | 6.2 | 9.7 |
 | `on` on `accent` | 6.6 | 8.5 |
 | `on` on `accent2` | 8.7 | 10.1 |
 | `accentink` on `surface` | 6.6 | 9.3 |
@@ -87,9 +97,8 @@ Text needs 4.5, control outlines need 3.
 | `accent` on `surface` | 6.6 | 8.1 |
 | `mark` on `accent` | 5.1 | 1.4 |
 
-`mark` on `accent` is only 1.4 in dark, so a match that is already on the sheet never relies on it: it also shows a
-check mark. `line`, `line2` and `hair` are decorative. State is never shown by colour alone: match = larger square with
-a plus, on the sheet = check mark or short underline, doubtful = ring, no solution = dash.
+`mark` on `accent` is only 1.4 in dark, so never put one on the other. `line`, `line2` and `hair` are decorative. State is never
+shown by colour alone: a match says how many questions, an added question says `נוסף` with a check, a doubtful tag says so in words.
 
 ## Type
 
@@ -99,97 +108,112 @@ No other weights: do not fake a semibold. Fallback: Segoe UI, then David.
 
 | Role | Size / line | Weight |
 |---|---|---|
-| Year label | 20 / 24 | 700 |
-| View title | 18 / 24 | 700 |
-| App name, dock title, empty-state title | 16 / 24 | 700 |
+| Screen title | 20 / 28 | 700 |
+| Year label, paper code | 20 / 24 | 700 |
+| Empty-state title | 18 / 26 | 700 |
+| App name, panel title, question number and topic | 16 / 24 | 700, topic 400 |
 | Body, buttons, inputs | 14 / 20 | 400, 700 on primary |
-| Filters, chips, codes, section titles | 13 / 18 | 400, 700 on section titles and question numbers |
-| Secondary, counts, legend | 12 / 16 | 400 |
+| Filters, small text buttons, section titles | 13 / 18 | 400, 700 on section titles |
+| Secondary, counts, tags | 12 / 16 | 400 |
 
 Nothing below 12. Sheet page at A4: title 23, chapter 17, question title 14.5, body 13.5, `בהצלחה!` 26 (units: page width / 600).
 
 ## Space, shape, depth
 
-- Spacing: 4, 6, 8, 12, 16, 20, 24. Gap between panels 12, window edge 12, panel padding 16.
-- Radii: panel 16, popover and toast 14, search and segmented control 12, button 10, icon button and strip 9, square 8, tag 7, checkbox 5. Filter pills are fully round. Paper 3.
-- Every panel has a 1 px `line` border. Icons are 20 px, or 16 px inside text buttons.
+- Spacing: 4, 6, 8, 12, 16, 20, 24. Window edge 12, padding 16 to 20.
+- Radii: main surface 16, question box and toast 14, tab 12 (top corners only), search and segmented control 11, button and exam cell 10, icon button and number tile 8, tag 7, checkbox 5. Filter pills are fully round. Paper 3.
+- One rounded surface holds the whole screen. Inside it, areas are divided by 1 px `line` rules, not by separate cards. Icons are 20 px, or 16 px inside text buttons.
 
 | Shadow | Light | Dark | Used by |
 |---|---|---|---|
-| sh0 | 0 1 2, 6% | none | panels |
-| sh1 | 0 1 3, 18% | 0 1 3, 53% | selected tab, lit square |
-| sh2 | 0 4 16, 14% | 0 4 16, 47% | paper, dragged row, zoom bar |
-| sh3 | 0 12 36, 22% | 0 12 36, 67% | popover, toast, drawer |
+| sh0 | 0 1 2, 6% | none | main surface |
+| sh1 | 0 1 3, 18% | 0 1 3, 53% | question box, hovered exam cell, selected segment |
+| sh2 | 0 4 16, 14% | 0 4 16, 47% | paper, dragged row |
+| sh3 | 0 12 36, 22% | 0 12 36, 67% | toast |
 
 Values are x, y, blur, opacity. Shadow colour is `#173028` in light and `#000000` in dark.
 
-## Layout
+## Window and tabs
 
-Right to left. Title bar 52 high, then three zones that never change place between views:
+Right to left. A 52 high bar, then one rounded surface with 12 around it. The active tab joins the surface: same fill, no line between them.
 
-| Zone | Width | Archive | Exam | Sheet |
-|---|---|---|---|---|
-| Right | 252 | filters | questions and tags | sheet settings |
-| Centre | rest | table | page reader | A4 preview |
-| Left, the dock | 288, or a 64 rail | the sheet being built | same | same, as the outline |
+| Position | Tab | Closable |
+|---|---|---|
+| First, at the right | `כל הבגרויות` | no |
+| Next, in the order opened | each open exam: `572 · קיץ 2023 ב׳` | yes |
+| Last, pinned at the left | `המבחן שלי` with a count of its questions | no |
 
-The dock is why adding never loses your place: the sheet is always in view and nothing navigates when you add.
-Returning to the archive restores scroll, filters and focus.
+- Opening an exam that is already open goes to its tab. Closing the active tab goes to the one after it, else the one before.
+- Every tab keeps its own scroll place, filters included. Opening an exam from the table again starts it at the first match.
+- Exam tabs are 190 wide and shrink to 88, then the strip scrolls. Only the exam tabs shrink, never the two fixed ones.
+- Restore open tabs on the next start.
+- Window buttons sit at the far left, close outermost, after the theme button. If the toolkit cannot draw its own title bar well (snap layouts, resize edges, caption hit-testing), keep the system title bar and put the tab bar under it.
+- Minimum window 1024 x 700, default 1440 x 900. Below 1200 the app name is dropped and only the mark stays. Nothing else hides: there are no drawers.
 
-- Minimum window 1024 x 700. Default 1440 x 900.
-- Below 1280: the right zone becomes a drawer (268 wide, opened by the button at the start of the centre header), and the dock starts as a rail. In the sheet view the dock is always open, 280 wide.
-- Above 1700 the centre takes the extra width; squares gain topic names.
-- Window buttons sit at the far left, close outermost. If the toolkit cannot draw its own title bar well (snap layouts, resize edges, caption hit-testing), keep the system title bar and put this row under it.
+## Screen 1: כל הבגרויות
 
-## Archive table
+Filters at the right (256; 232 below 1200), table in the rest.
 
-Sizes: year column 72, sitting column 92, header 52, row 50 (one paper line). Group rows by year; a `line` rule between years, a `hair` rule between sittings.
-The header, the year and the sitting stay in place while scrolling. The year label also sticks to the top of its own group.
+### Table
 
-**A column is a role, not a code.** A column is "units + which paper", for example `5 יח׳ · שאלון שני`. 35007, 35807, 35582 and 35572 are all that paper in different years, so they share one column and there are no empty stretches:
+- **Rows** are sittings, newest first, grouped by year. Year column 86, sitting column 86 (`קיץ`, `קיץ` with a small `מועד ב׳`, `חורף`). Row height 52.
+- **Columns are papers, one per code.** Header: the last three digits large (`572`), under it the units and the years it ran (`5 יח׳ 2022–2026`). The years explain the empty stretches. The full code is the tooltip.
+- Order: units ascending, and inside a unit the newest paper first, so the top rows are filled next to their labels. With more than one unit, a band above the codes names the units and the header keeps only the years.
+- Columns share the width, at least 96 each, then the table scrolls sideways. Header, year and sitting stay in place.
+- A paper that did not exist in that sitting is blank: no box, no dash.
 
-1. One paper in that sitting: it fills the column, and its squares show short topic names.
-2. Two papers (a changeover year): side by side in equal halves when the column is at least 560 wide, otherwise stacked. Newer series first: 35582, 35572, 35807, 35007.
-3. Each cell shows its own code, so nobody has to infer it. The second header line lists the codes in the rows now on screen, and changes as you scroll.
-4. No paper in that sitting: a single dash.
+### Exam cell
 
-Many columns (3, 4 and 5 units): columns are at least 240 wide (214 while filtering), always stacked, 32 per paper line, and scroll sideways under the fixed labels. While "only sittings with matches" is on, columns with no match are hidden and the header says how many. The units filter is remembered.
+The whole cell is one button. Rest: `line2` outline, `5 שאלות`, and `יש פתרון` in small text if there is an official solution. Nothing is shown when there is none.
+Hover or keyboard focus: filled `accent` with the single word `פתיחה`. Click opens the tab. Ctrl+click or middle click opens it in the background.
+Below 136 wide the two texts stack.
 
-### Cell
+| With a search on | Cell |
+|---|---|
+| Matches | `markline` outline, count on a marker: `2 שאלות` |
+| No match, same row as one | no outline, `אין` in `ink3`; still opens |
+| Row with no match at all | hidden |
 
-In reading order: code (40), strip (fills), solution (26), open (26).
-
-- **Square**: 32 high (28 stacked), number in 13 bold, `line` divider. Topic name appears from 600 cell width.
-- **Hover** 350 ms or click: the peek card (312 wide) with a cut of the question, tags, solution link, "identical to" note, `הוספה לדף` and `פתיחה במבחן`. It flips above when there is no room. Plain click never adds.
-- **Match**: `mark` fill, 4 taller, 1.9 times wider, with a dark 24 px plus button. **The plus adds at once.** The rest of the square opens the peek card. Stacked cells: 42 wide with a 20 px plus, and the solution and open buttons are hidden (the code still opens the exam).
-- **On the sheet**: `accent` fill. A match on the sheet keeps a yellow inner outline and shows a check.
-- **Not a match** while filtering: number drops to 400 `ink3`. Still usable.
-- **Identical question** in the other paper of the sitting: `=` on a match. If one is on the sheet, both show as on the sheet.
-- **Doubtful tag**: 7 px blue ring at the top left of the square.
-- **Official solution**: icon button, opens the exam view on its solution. **None**: a 7 px dash in the same slot, tooltip `אין פתרון רשמי`, explained once in the legend. The slot keeps its width so the strips line up.
-- **Not downloaded**: the open icon becomes a download icon. While downloading, a 3 px bar under the cell. The square, tags and filter work before the PDF arrives.
+While an exam is downloading, a 3 px bar runs along the bottom of its cell. A cell that is not downloaded yet looks normal; opening it fetches it first.
 
 ### Filters
 
-Order: units, years (histogram of exams per year, bars turn yellow where there are matches), content, topic, sitting, paper, more (official solution, doubtful tags).
-Content tags combine with AND; topics, sittings and papers combine with OR; groups combine with AND. Each count ignores its own group, except content, which also ignores the other chosen contents. Zero-count rows go `ink3` and stay clickable.
-Active filters appear as removable marker pills in the centre header, next to `13 שאלות ב־11 מבחנים`.
-Use short topic names in the squares: אנליטית, וקטורים, מרוכבים, גדילה, מעריכית, לוגריתמית, חזקה.
+Heading `מה מחפשים?`, then: search field, units (only when there is more than one), `מה יש בשאלה` (ten common contents as pills, `עוד…` shows all), topic with counts, years slider, sitting, and two checkboxes: only with an official solution, only doubtful tags.
 
-## Exam view
+- The search field matches topics, contents, the one-line summaries and nothing else. All words must match.
+- Contents combine with AND, topics with OR, groups with AND. A topic count ignores the topic choice itself. Zero counts go `ink3` and stay clickable.
+- The title above the table is the answer in words: `אליפסה: 39 שאלות ב־37 בגרויות`, with one `ניקוי החיפוש` button. With no search it says what to do: `לוחצים על בגרות כדי לראות את השאלות שלה`.
+- Identical questions in two papers are counted in both, so the title equals the sum of the cells.
 
-Pages lie on a squared desk (24 px grid, `grid` on `desk`). Each question has its button in the margin on the dock side, level with the question's top. Matching questions get a 5 px marker bar on the reading side. The selected one gets a 2 px green outline.
-Arrows step through the current filter results, not through all exams, and the header says `1 מתוך 11`.
-A switch in the header flips between `שאלון` and `פתרון רשמי`, keeping the selected question. With no solution the switch is replaced by the quiet text `אין פתרון רשמי`, never by a disabled button.
+## Screen 2: a bagrut tab
 
-Tag editing: tags in the right panel each have a remove button, `+ תגית` opens a field with suggestions from the taxonomy only. Enter takes the first. A doubtful question shows a blue note with the reason and `התיוג נכון`. Edits save at once.
+Header: `בגרות קיץ 2023, מועד ב׳`, under it paper, units and number of questions. With a search on, a marker label says how many of its questions match.
+Under it, a squared desk (24 px grid, `grid` on `desk`) with one column of question boxes, at most 860 wide, 18 apart, chapter names between them. At the left, `המבחן שלי` (280; 224 below 1200).
 
-## Sheet view
+### Question box
 
-- Titles are edited on the page itself or in the dock. Both update together. Hover shows a thin outline; focus a 2 px `accent` one.
-- Drag by the grip. The numbers stay in place while the questions move, so a deliberate gap (1, 3, 4, 5) survives. A question dropped into another chapter joins it.
-- A new question goes to the end of its chapter with the next number, and later numbers shift only when they would collide. `מספור מחדש לפי הסדר` resets to 1, 2, 3.
-- The instruction line follows the numbers and the "how many to answer" stepper. Numbers that do not form a range are listed one by one.
+1. **Head**: `שאלה 1`, the topic, up to five tags with `ועוד 3`, and at the left the button.
+2. **The question** on white, in both themes. Scale by the text column width, never by the question's own ink.
+3. **Foot**: small text buttons. `הצגת הפתרון` or `הצגת התשובה` (when only final answers exist) opens the official solution inside the box. `עריכת תגיות`. A doubtful tag adds `תיוג לא ודאי, כדאי לבדוק` in blue at the far side. With no solution there is simply no button.
+
+**The button** is 150 x 36, primary: `הוספה למבחן`. After a click it becomes `נוסף ✓` in `soft` with `ביטול` under it, in the same place. An identical question from another paper shows as added too.
+
+**Matching boxes** have a 3 px marker outline, and the matching tag comes first, in yellow. On opening, the tab scrolls to the first match.
+
+**Tag editing** opens in the box: each tag gets a remove button, a field suggests tags from the taxonomy only, Enter takes the first. A doubtful question also shows the reason and `התיוג נכון`. Edits save at once.
+
+**`המבחן שלי` at the side** is only a list of what was added (number, title, source) and `מעבר למבחן שלי`. It is there so that adding has a visible result. It is not on the table screen, where nothing can be added.
+
+## Screen 3: המבחן שלי
+
+The A4 preview at the left of centre, the list and the options beside it (320; 288 below 1200). `הדפסה` and `שמירה כ־PDF` in the header.
+
+- Titles are edited on the page. Editable text has a thin green outline at all times, so it is clear what can be changed; the outline is never printed.
+- Drag a question by its grip. The numbers stay in place while the questions move, so a deliberate gap (1, 3, 4) survives. Click a number to change it. A question dropped into another chapter joins it.
+- A new question goes to the end of its chapter with the next number; later numbers move only when they would collide. `מספור מחדש` appears only when the numbers are not 1, 2, 3.
+- Options: how many questions to answer, name and date lines, source beside each question, `בהצלחה!`. The instruction line follows the numbers and the choice.
+- Removing shows a toast with `ביטול`.
+- Empty: says how to add, with a button to the table.
 
 ## Component states
 
@@ -197,18 +221,20 @@ Tag editing: tags in the right panel each have a remove button, `+ תגית` ope
 |---|---|---|---|---|---|
 | Primary button | `accent`, text `on` | `accent2` | scale 0.98 | | 55% opacity |
 | Button | `surface`, `line2` border | `hover` | scale 0.98 | `soft`, `accentink`, check | 55% opacity |
-| Icon button | no fill, `ink2` | `hover`, `ink` | `soft` | `soft`, `accentink` | hidden instead |
-| Segment, tab | `ink2` on `well` | `ink` | | `surface`, bold, sh1 | 55% opacity |
+| Exam cell | `line2` outline | `accent`, `פתיחה` | scale 0.98 | | |
+| Text button | `accentink` | `soft` | | | not shown |
+| Icon button | no fill, `ink2` | `line`, `ink` | `soft` | | not shown |
+| Tab | exam: `well`; fixed: no fill | `ink` | | `surface`, bold, `line` border | |
+| Segment | `ink2` on `well` | `ink` | | `surface`, bold, sh1 | 55% opacity |
 | Filter pill | `line2` border | `hover` | | `mark`, `onmark` | |
-| Checkbox row | `ctl` box | row `hover` | | `accent` box, check | |
+| Checkbox row | `ctl` box | row `hover` | | `mark` box, check | |
 | Input | `line2` border | `ctl` | | focus: `accent` border, 3 px `soft` halo | |
-| Dock row | none | `hover`, remove button appears | sh2 while dragged | `hover` | |
+| List row | none | `hover` | sh2 while dragged | | |
 
 Keyboard focus: a 2 px `pen` ring with a 2 px gap in the surface colour. Only for keyboard focus, not after a click. Text fields use their own halo instead.
 
-Toast: 380 x 48, bottom centre, 62 above the window edge. `שאלה 2, קיץ 2010: נוספה לדף` with `ביטול`. Four seconds, paused on hover. One at a time; a new one replaces it.
-Downloads: progress and a stop link at the end of the table footer, never a blocking dialog.
-Empty states: no matches (says which filters clash, with a clear button), empty dock, empty sheet view.
+Toast: 360 x 48, bottom centre, 32 above the window edge, only for removals: `השאלה הוסרה מהמבחן` with `ביטול`. Five seconds, paused on hover. Adding needs no toast, the button itself answers.
+Downloads: one line under the table with progress and `עצירה`, never a blocking dialog.
 
 ## Motion
 
@@ -217,51 +243,45 @@ Curve `cubic-bezier(0.2, 0.8, 0.2, 1)` unless noted. Animate position, size and 
 | What | ms |
 |---|---|
 | Hover fill, button press | 90, linear |
-| Switch, tab fill | 140 |
-| Peek card: fade and 6 px rise | 140 |
-| Marker sweep over matches, from the right | 260 |
-| Square widening | 220 |
-| View change: fade and 6 px rise | 180 |
-| Drawer: 24 px slide and fade | 200 |
-| Question flies from its square to the dock | 300 |
-| Dock row arrives | 240 |
+| Switch | 140 |
+| Marker drawn behind a count, from the right | 260 |
+| Screen change, new tab: fade and 6 px rise | 180 |
+| `שאלה 1` label flies from the button to the list | 320 |
+| List row arrives | 240 |
 | Rows making way while dragging | 160 |
 | Toast in | 200 |
 
 - Request frames only while something is moving. At rest there are **zero** timers and zero redraws: no pulsing, no spinner loops, no shimmer. The caret blink is the only exception.
 - Download bars redraw when the value changes, at most 4 times a second.
-- Only rows on screen animate. Scrolling cancels the sweep and closes the peek card.
-- Reduced motion (Windows "Animation effects" off, `SPI_GETCLIENTAREAANIMATION`): every duration is 0 and nothing flies. The toast still appears.
+- Only rows on screen animate. Scrolling cancels the marker sweep.
+- Reduced motion (Windows "Animation effects" off, `SPI_GETCLIENTAREAANIMATION`): every duration is 0 and nothing flies. The button and list still change.
 
 ## Hebrew and numbers
 
 - Isolate each number, code, year and percentage left to right (U+2066 … U+2069) inside Hebrew text.
 - `33⅓` **must** be isolated: `⅓` is a neutral character and otherwise jumps to the wrong side of 33. The same goes for ranges such as `1–5` and `2004–2026`.
 - `ב־` and `ל־` use the maqaf (U+05BE), `יח׳` the geresh (U+05F3).
-- Time runs right to left: 2004 is at the right of the year slider. "Back" points right, "next exam" points left.
-- Singular forms are words: `שאלה אחת`, `עמוד אחד`, not `1 שאלות`.
+- Time runs right to left: 2004 is at the right of the year slider. The first tab is at the right.
+- Singular forms are words: `שאלה אחת`, `בגרות אחת`, `עמוד אחד`, not `1 שאלות`.
 
 ## Keyboard
 
 | Keys | Action |
 |---|---|
-| Ctrl+K or Ctrl+F | search |
-| Arrows | move between squares and rows; left goes to the next question |
-| Enter | peek; again to open in the exam |
-| + or Space | add the focused question, or remove it if it is on the sheet |
-| N / Shift+N | next / previous match |
-| S | switch between exam and official solution |
-| Alt+Left / Alt+Right | next / previous exam in the results |
-| Esc | close popover or drawer, then clear search, then back to the archive |
-| Ctrl+1 / Ctrl+2 | archive / sheet |
-| Alt+Up / Alt+Down | move the selected question on the sheet |
-| Delete | remove from the sheet |
+| Ctrl+F or Ctrl+K | go to the table and search |
+| Arrows | move between exam cells |
+| Enter | open the exam; in an exam, press the focused button |
+| Ctrl+Tab / Ctrl+Shift+Tab | next / previous tab |
+| Ctrl+W | close the exam tab |
+| Ctrl+Shift+T | reopen the last closed tab |
+| Ctrl+1 / Ctrl+9 | table / my test |
+| N / Shift+N | next / previous question box; with a search on, the next match |
+| Esc | leave a text field, close tag editing, then clear the search |
+| Alt+Up / Alt+Down, Delete | move or remove the selected question in my test |
 | Ctrl+Z / Ctrl+Y | undo / redo |
-| Ctrl+E / Ctrl+P | export PDF / print |
-| Ctrl+B | open or collapse the dock |
-| Ctrl + plus / minus / 0 | page zoom |
+| Ctrl+S / Ctrl+P | save as PDF / print |
 
-The mockup implements Ctrl+K, Enter, plus and Esc only. Match shortcuts on physical keys, so they work in the Hebrew layout.
+The mockup implements only Ctrl+F, Ctrl+Tab, Ctrl+W and Enter, and a browser may keep some of them. Match shortcuts on physical keys, so they work in the Hebrew layout.
 
 ## Logo
 
@@ -283,7 +303,8 @@ UI icons: `design/icons`, own drawings, 20 px grid, 1.6 stroke, `currentColor`.
 
 - **Fixed header plus fixed label columns** with two-way scrolling: draw the table as one custom widget in four clipped regions sharing one scroll offset. Only draw visible rows.
 - **Editing titles on the page preview**: put a real text field over the title's rectangle while editing, then re-render. The caret must behave with mixed Hebrew and digits; test this first.
+- **Question boxes**: draw only those on screen, and keep each question's rendered image cached at the current width; the heights are known from the question data, so the scroll bar is right before anything is rendered.
 - **Marker sweep**: a clip rectangle growing from the right edge, not a scaled texture.
 - **Soft shadows**: pre-render each of the three as a nine-slice per theme and scale factor, rather than blurring every frame.
-- **Flying question**: needs a layer above all panels.
+- **Flying label**: needs a layer above everything; drop it if it costs much.
 - **Tabular digits**: if the toolkit cannot enable `tnum`, centre numbers in fixed-width boxes.
