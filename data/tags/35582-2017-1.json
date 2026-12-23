@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35582-2017-1", "questions": [
+  {"id": "35582-2017-1-q1", "topics": ["analytic-geometry"], "contents": ["parabola", "tangent-to-conic", "circle"], "summary": "שתי פרבולות סימטריות ומשיקים מאונכים להן, ריבוע ומעגל המשיק לשני הישרים", "confidence": "high", "note": ""},
+  {"id": "35582-2017-1-q2", "topics": ["vectors"], "contents": ["pyramid", "algebraic-vectors", "plane-equation", "volume", "angle-in-space"], "summary": "פירמידה משולשת על הצירים, מישור המקביל למקצוע, יחס נפחים וזווית ישר ומישור", "confidence": "high", "note": ""},
+  {"id": "35582-2017-1-q3", "topics": ["complex-numbers"], "contents": ["complex-locus", "circle", "conjugate", "arithmetic-sequence", "proof"], "summary": "שני מקומות גאומטריים שהם מעגלים, חיתוכם, וסדרה חשבונית של מספרים מרוכבים", "confidence": "high", "note": ""},
+  {"id": "35582-2017-1-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "even-odd", "inflection", "asymptote", "derivative-graph", "parameter", "proof"], "summary": "פונקציה זוגית מהצורה e בחזקת ריבועית: פרמטרים לפי פיתול וגרף הנגזרת", "confidence": "high", "note": ""},
+  {"id": "35582-2017-1-q5", "topics": ["logarithmic-functions", "exponential-functions"], "contents": ["function-investigation", "extremum", "inflection", "asymptote", "parameter", "proof"], "summary": "שתי פונקציות ln של ביטויים עם e^x: תחום משותף, קיצון, הוכחות וסקיצה", "confidence": "high", "note": ""}
+] }

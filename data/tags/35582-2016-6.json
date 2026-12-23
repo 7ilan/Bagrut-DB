@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35582-2016-6", "questions": [
+  {"id": "35582-2016-6-q1", "topics": ["analytic-geometry"], "contents": ["line", "circle"], "summary": "טרפז שהמשכי שוקיו נפגשים בראשית: משוואת בסיס, רדיוס מעגל וקודקוד", "confidence": "high", "note": ""},
+  {"id": "35582-2016-6-q2", "topics": ["vectors"], "contents": ["pyramid", "geometric-vectors", "dot-product", "volume"], "summary": "פירמידה שבסיסה ריבוע: מכפלות סקלריות, אורך מקצוע, משולש ישר זווית ונפח", "confidence": "high", "note": ""},
+  {"id": "35582-2016-6-q3", "topics": ["complex-numbers"], "contents": ["complex-equation", "polar-form", "conjugate", "gauss-plane"], "summary": "משוואה ריבועית עם מקדמים מרוכבים, זווית הפתרונות וערך מוחלט לפי שטח", "confidence": "high", "note": ""},
+  {"id": "35582-2016-6-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "absolute-value", "area-integral", "definite-integral"], "summary": "חקירת מכפלה עם e בחזקת x³ והערך המוחלט שלה, שטח ופונקציות המוגדרות כאינטגרל", "confidence": "high", "note": ""},
+  {"id": "35582-2016-6-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "inflection", "derivative-graph", "antiderivative", "area-integral"], "summary": "חקירת מכפלת x² בלוגריתם ושל נגזרתה, ושטח לפי ערכי הפונקציה הקדומה", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35007-2007-8", "questions": [
+  {"id": "35007-2007-8-q1", "topics": ["analytic-geometry"], "contents": ["locus", "hyperbola", "circle"], "summary": "מרכזי מעגלים החותכים מיתרים באורכים קבועים על שני הצירים יוצרים היפרבולה", "confidence": "high", "note": ""},
+  {"id": "35007-2007-8-q2", "topics": ["analytic-geometry"], "contents": ["hyperbola", "asymptote", "foci"], "summary": "היפרבולה: יחס הצירים לפי ישר החותך אסימפטוטות, ושטח משולש עם מוקד", "confidence": "high", "note": ""},
+  {"id": "35007-2007-8-q3", "topics": ["vectors"], "contents": ["geometric-vectors", "linear-dependence"], "summary": "טרפז: הבעת וקטור, יחסי חלוקה בנקודת חיתוך ויחס שטחי משולשים", "confidence": "high", "note": ""},
+  {"id": "35007-2007-8-q4", "topics": ["exponential-functions", "complex-numbers"], "contents": ["inequality", "complex-locus"], "summary": "אי־שוויון מעריכי, ומשוואה עם ערכים מוחלטים של מרוכב שפתרונותיה על ישר", "confidence": "high", "note": ""},
+  {"id": "35007-2007-8-q5", "topics": ["exponential-functions"], "contents": ["function-investigation", "parameter", "derivative-graph", "inflection"], "summary": "מעריכית חלקי ביטוי ריבועי: פרמטר, הסקה מגרף הנגזרת, פיתול וסקיצה", "confidence": "high", "note": ""}
+] }

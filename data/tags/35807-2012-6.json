@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35807-2012-6", "questions": [
+  {"id": "35807-2012-6-q1", "topics": ["analytic-geometry"], "contents": ["line", "circle", "parabola", "tangent-to-conic"], "summary": "מעגל חוסם משולש לפי צלעות ויחס חלוקה, ושטח משולש עם משיק לפרבולה", "confidence": "high", "note": ""},
+  {"id": "35807-2012-6-q2", "topics": ["vectors"], "contents": ["plane-equation", "distance-in-space"], "summary": "משוואות שני מישורים מקבילים לפי נקודות עליהם והמרחק ביניהם", "confidence": "high", "note": ""},
+  {"id": "35807-2012-6-q3", "topics": ["complex-numbers", "solid-trigonometry"], "contents": ["complex-roots", "complex-equation", "de-moivre", "pyramid", "angle-in-space", "volume"], "summary": "מכפלות של שורשים שלישיים של מספר מרוכב; זווית ראש ונפח בפירמידה ישרה מרובעת", "confidence": "high", "note": ""},
+  {"id": "35807-2012-6-q4", "topics": ["exponential-functions"], "contents": ["optimization", "circle"], "summary": "הרדיוס הקטן ביותר של מעגל סביב הראשית הפוגש גרף של פונקציה מעריכית", "confidence": "high", "note": ""},
+  {"id": "35807-2012-6-q5", "topics": ["logarithmic-functions", "rational-functions"], "contents": ["definite-integral", "function-investigation", "extremum", "parameter"], "summary": "פונקציה המוגדרת כאינטגרל של פונקציה רציונלית עם פרמטר בגבול, חקירתה וסקיצה", "confidence": "high", "note": ""}
+] }

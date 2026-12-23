@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35582-2024-8", "questions": [
+  {"id": "35582-2024-8-q1", "topics": ["analytic-geometry"], "contents": ["line", "circle", "locus", "parabola", "tangent-to-conic"], "summary": "מעגל חסום במעוין שאלכסוניו על הצירים, מקום גאומטרי שהוא פרבולה ומעגלים משיקים", "confidence": "high", "note": ""},
+  {"id": "35582-2024-8-q2", "topics": ["vectors"], "contents": ["pyramid", "geometric-vectors", "dot-product", "angle-in-space", "plane-equation", "algebraic-vectors"], "summary": "פירמידה שבסיסה ריבוע: מכפלה סקלרית, זווית בין מקצוע לבסיס, מישור הבסיס וקודקוד", "confidence": "high", "note": ""},
+  {"id": "35582-2024-8-q3", "topics": ["complex-numbers"], "contents": ["complex-equation", "complex-roots", "de-moivre", "polar-form", "gauss-plane"], "summary": "שורשים מסדר שש, מרובע מארבעה מהם ומכפלת קדקודיו לאחר סיבוב", "confidence": "high", "note": ""},
+  {"id": "35582-2024-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "asymptote", "extremum", "number-of-solutions"], "summary": "שתי פונקציות מעריכיות ונקודות החיתוך שלהן ככלי לחקירת מנה", "confidence": "high", "note": ""},
+  {"id": "35582-2024-8-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "derivative-graph", "antiderivative", "extremum", "asymptote", "parameter"], "summary": "מגרף נגזרת עם ln אל הפונקציה הקדומה, וזיהוי גרף של פונקציה עם פרמטר", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35572-2022-1", "questions": [
+  {"id": "35572-2022-1-q1", "topics": ["analytic-geometry"], "contents": ["ellipse", "parabola", "circle", "foci", "directrix", "parameter"], "summary": "פרבולה ואליפסה בעלות מוקד משותף, חיתוך עם המדריך ומעגל דרך ארבע נקודות", "confidence": "high", "note": ""},
+  {"id": "35572-2022-1-q2", "topics": ["vectors"], "contents": ["plane-equation", "angle-in-space", "distance-in-space", "line-in-space", "algebraic-vectors", "parameter"], "summary": "שני מישורים בזווית נתונה: פרמטר, מרחק נקודה ממישור, ישר חיתוך ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35572-2022-1-q3", "topics": ["complex-numbers"], "contents": ["conjugate", "de-moivre", "polar-form", "complex-locus", "circle", "gauss-plane", "parameter", "proof"], "summary": "מספרים צמודים עם פרמטר, חזקות ממשיות ומדומות, והמעגל שעליו הן נמצאות", "confidence": "high", "note": ""},
+  {"id": "35572-2022-1-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "asymptote", "extremum", "definite-integral", "parameter"], "summary": "חקירת פונקציה מעריכית עם פרמטר, הפונקציה ההופכית לה בכפל, וערך מרבי של אינטגרל", "confidence": "high", "note": ""},
+  {"id": "35572-2022-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "asymptote", "extremum", "number-of-solutions"], "summary": "חקירת מנה של ביטויים בריבוע ln, התאמת גרף, מספר פתרונות ושטח מלבן", "confidence": "high", "note": ""}
+] }

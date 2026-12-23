@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35007-2005-6", "questions": [
+  {"id": "35007-2005-6-q1", "topics": ["analytic-geometry"], "contents": ["locus", "hyperbola", "circle", "tangent-to-conic", "asymptote"], "summary": "נקודות שאורך המשיק מהן למעגל כפול ממרחקן לציר יוצרות היפרבולה, ואסימפטוטות", "confidence": "high", "note": ""},
+  {"id": "35007-2005-6-q2", "topics": ["vectors"], "contents": ["algebraic-vectors", "dot-product", "distance-in-space"], "summary": "נקודה על ישר דרך שני קדקודים לפי מרחק נתון, ושטח משולש במרחב", "confidence": "high", "note": ""},
+  {"id": "35007-2005-6-q3", "topics": ["vectors"], "contents": ["plane-equation", "line-in-space", "angle-in-space", "mutual-position", "parameter"], "summary": "ישר חיתוך של שני מישורים, ומישור שלישי דרכו בזווית נתונה", "confidence": "high", "note": ""},
+  {"id": "35007-2005-6-q4", "topics": ["complex-numbers"], "contents": ["complex-equation", "polar-form", "de-moivre", "gauss-plane", "regular-polygon"], "summary": "שני מרוכבים לפי הפרש ומכפלה, קדקודי ריבוע וחזקה שתים־עשרה", "confidence": "high", "note": ""},
+  {"id": "35007-2005-6-q5", "topics": ["logarithmic-functions"], "contents": ["inequality", "inflection", "parameter"], "summary": "אי־שוויון לוגריתמי, ומציאת פרמטר לפי תחומי קעירות של פונקציה עם ln", "confidence": "high", "note": ""}
+] }

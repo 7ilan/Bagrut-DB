@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35007-2009-8", "questions": [
+  {"id": "35007-2009-8-q1", "topics": ["analytic-geometry"], "contents": ["hyperbola", "locus", "foci"], "summary": "אמצעי קטעים מהראשית לנקודות היפרבולה: המקום הוא היפרבולה, ומציאת נקודה לפי שיפוע", "confidence": "high", "note": ""},
+  {"id": "35007-2009-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "circle"], "summary": "משולש שווה שוקיים וקטע אמצעים: משוואות צלעות ומרכז מעגל דרך קדקודי הבסיס", "confidence": "high", "note": ""},
+  {"id": "35007-2009-8-q3", "topics": ["vectors"], "contents": ["pyramid", "plane-equation", "line-in-space", "algebraic-vectors", "volume"], "summary": "פירמידה לפי קדקודים: מישור מאונך למקצוע ונפח הפירמידה הנחתכת", "confidence": "high", "note": ""},
+  {"id": "35007-2009-8-q4", "topics": ["complex-numbers"], "contents": ["complex-equation", "conjugate", "proof"], "summary": "משוואה ריבועית מרוכבת לפי פתרון נתון, והוכחת צמוד של מכפלה", "confidence": "high", "note": ""},
+  {"id": "35007-2009-8-q5", "topics": ["exponential-functions"], "contents": ["function-investigation", "inflection", "area-integral", "parameter"], "summary": "חקירת x כפול e בחזקת x בריבוע, ומציאת a לפי הפרש שטחים", "confidence": "high", "note": ""}
+] }

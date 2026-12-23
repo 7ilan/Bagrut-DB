@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35807-2011-8", "questions": [
+  {"id": "35807-2011-8-q1", "topics": ["analytic-geometry"], "contents": ["parabola", "tangent-to-conic", "proof"], "summary": "שני משיקים לפרבולה הנחתכים בנקודה: הוכחת קשר בין שיעורים וישר מקביל לציר", "confidence": "high", "note": ""},
+  {"id": "35807-2011-8-q2", "topics": ["vectors"], "contents": ["plane-equation", "line-in-space", "distance-in-space", "pyramid", "volume"], "summary": "שני מישורים מקבילים וישר החותך אותם: נפח פירמידה שבסיסה מלבן בין המישורים", "confidence": "high", "note": ""},
+  {"id": "35807-2011-8-q3", "topics": ["complex-numbers"], "contents": ["complex-equation", "polar-form", "de-moivre", "conjugate", "gauss-plane"], "summary": "מספר מרוכב שסכומו עם ההופכי ידוע, חזקותיו, ומיקום הופכי וצמוד ביחס למעגל היחידה", "confidence": "high", "note": ""},
+  {"id": "35807-2011-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "asymptote", "absolute-value", "parameter", "area-integral"], "summary": "פונקציה מעריכית בבסיס 2 עם פרמטר וערכה המוחלט: אסימפטוטות, סקיצות ושטח", "confidence": "high", "note": ""},
+  {"id": "35807-2011-8-q5", "topics": ["logarithmic-functions"], "contents": ["optimization", "extremum"], "summary": "אורך מינימלי של קטע בין גרף עם לוגריתם בריבוע לבין ישר נתון", "confidence": "high", "note": ""}
+] }

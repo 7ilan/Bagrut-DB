@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35807-2014-1", "questions": [
+  {"id": "35807-2014-1-q1", "topics": ["analytic-geometry"], "contents": ["parabola", "directrix", "foci"], "summary": "שיפוע מיתר בפרבולה לפי שיעורי הקצוות, הגדרת הפרבולה לפי מדריך ומוקד ומשוואת המיתר", "confidence": "high", "note": ""},
+  {"id": "35807-2014-1-q2", "topics": ["vectors", "solid-trigonometry"], "contents": ["geometric-vectors", "dot-product", "linear-dependence", "angle-in-space"], "summary": "שלושה וקטורים באורך שווה, בדיקה אם הם במישור אחד, אנך למישור וזווית בין מישורים", "confidence": "high", "note": ""},
+  {"id": "35807-2014-1-q3", "topics": ["complex-numbers"], "contents": ["complex-locus", "circle", "polar-form", "gauss-plane"], "summary": "מעגל וקרן במישור גאוס, סרטוטם והארגומנט של מכפלת נקודות החיתוך", "confidence": "high", "note": ""},
+  {"id": "35807-2014-1-q4", "topics": ["exponential-functions"], "contents": ["extremum", "composite-function", "area-integral", "exponential-equation"], "summary": "פונקציה מעריכית של שורש, קיצון של נגזרתה ומציאת גבול לפי שטח בין גרפים", "confidence": "high", "note": ""},
+  {"id": "35807-2014-1-q5", "topics": ["logarithmic-functions", "growth-decay"], "contents": ["even-odd", "tangent-line", "extremum", "parameter", "exponential-equation"], "summary": "גידול באחוזים של תשלום ומשכורת; זוגיות ומשיק אופקי לפונקציה עם לוגריתם וחזקה זוגית", "confidence": "high", "note": ""}
+] }

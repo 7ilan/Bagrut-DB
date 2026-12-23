@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35582-2023-1", "questions": [
+  {"id": "35582-2023-1-q1", "topics": ["analytic-geometry"], "contents": ["ellipse", "foci", "locus", "circle", "canonical-transformation", "proof"], "summary": "אליפסה שמוקדיה וקדקודיה יוצרים ריבוע, מקום גאומטרי שהוא מעגל, הזזתו וכיווצו לאליפסה", "confidence": "high", "note": ""},
+  {"id": "35582-2023-1-q2", "topics": ["vectors"], "contents": ["plane-equation", "mutual-position", "line-in-space", "angle-in-space", "parameter", "algebraic-vectors"], "summary": "שני מישורים עם פרמטר: ישר החיתוך, הזווית ביניהם ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35582-2023-1-q3", "topics": ["complex-numbers"], "contents": ["complex-equation", "complex-roots", "de-moivre", "polar-form", "gauss-plane", "regular-polygon", "circle", "proof"], "summary": "שורשים מסדר שש, הזזתם במישור גאוס, מעגל ומשושה משוכלל", "confidence": "high", "note": ""},
+  {"id": "35582-2023-1-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "asymptote", "extremum", "definite-integral", "area-integral"], "summary": "שתי פונקציות מעריכיות בעלות מכנה זהה: שיוך גרפים, סימן אינטגרלים ושטח ביניהן", "confidence": "high", "note": ""},
+  {"id": "35582-2023-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "even-odd", "extremum", "inflection", "asymptote", "number-of-solutions", "antiderivative"], "summary": "חקירת מכפלת x בלוגריתם, פונקציה אי־זוגית, ההופכית שלה בכפל ופונקציה קדומה", "confidence": "high", "note": ""}
+] }

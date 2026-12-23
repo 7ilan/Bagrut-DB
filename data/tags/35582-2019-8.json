@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35582-2019-8", "questions": [
+  {"id": "35582-2019-8-q1", "topics": ["analytic-geometry"], "contents": ["locus", "parabola", "circle", "tangent-to-conic", "parameter"], "summary": "מרכזי מעגלים המשיקים מבחוץ למעגל נתון ולציר y: פרבולה, וישר המשיק לה", "confidence": "high", "note": ""},
+  {"id": "35582-2019-8-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "algebraic-vectors", "pyramid", "mutual-position", "angle-in-space", "volume", "parameter"], "summary": "פירמידה שבסיסה ריבוע ונקודה על מקצוע לפי t: מקבילות למישור, זווית עם פאה ונפח", "confidence": "high", "note": ""},
+  {"id": "35582-2019-8-q3", "topics": ["complex-numbers", "sequences"], "contents": ["geometric-sequence", "complex-equation", "complex-roots", "polar-form", "de-moivre", "gauss-plane"], "summary": "סכום סדרה הנדסית מרוכבת, פתרון משוואה ממעלה רביעית ומשולש שווה צלעות במישור גאוס", "confidence": "high", "note": ""},
+  {"id": "35582-2019-8-q4", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "parameter", "extremum", "definite-integral", "area-integral"], "summary": "לוגריתם של פונקציה ריבועית עם פרמטר: קיצון, התאמת גרפים וביטוי אינטגרל בעזרת שטח", "confidence": "high", "note": ""},
+  {"id": "35582-2019-8-q5", "topics": ["exponential-functions"], "contents": ["derivative-graph", "optimization", "antiderivative", "extremum"], "summary": "זיהוי הגרפים של פונקציה ושתי נגזרותיה, אורך קטע מרבי ומזערי ומציאת הפונקציה", "confidence": "high", "note": ""}
+] }

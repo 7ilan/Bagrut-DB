@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35007-2008-1", "questions": [
+  {"id": "35007-2008-1-q1", "topics": ["analytic-geometry"], "contents": ["parabola", "circle", "tangent-to-conic"], "summary": "מיתר משותף לפרבולה ולמעגל, והזווית בין משיקים לשני מעגלים נחתכים", "confidence": "high", "note": ""},
+  {"id": "35007-2008-1-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "linear-dependence", "pyramid"], "summary": "פירמידה שבסיסה מקבילית: יחס חלוקת מקצוע וארבע נקודות במישור אחד", "confidence": "high", "note": ""},
+  {"id": "35007-2008-1-q3", "topics": ["vectors"], "contents": ["plane-equation", "line-in-space", "distance-in-space", "mutual-position"], "summary": "ישר במרחקים נתונים משני מישורים נחתכים, ושטח מלבן ההיטל", "confidence": "high", "note": ""},
+  {"id": "35007-2008-1-q4", "topics": ["complex-numbers", "trigonometric-functions"], "contents": ["complex-equation", "polar-form", "gauss-plane", "area-integral", "tangent-line"], "summary": "משוואה ריבועית מרוכבת עם זווית כפרמטר, ושטח בין גרף עם טנגנס למשיק", "confidence": "high", "note": ""},
+  {"id": "35007-2008-1-q5", "topics": ["logarithmic-functions"], "contents": ["tangent-line", "parameter", "inequality"], "summary": "פרמטר בפונקציה לוגריתמית לפי משיק, ואי־שוויון עם לוגריתם במעריך", "confidence": "high", "note": ""}
+] }

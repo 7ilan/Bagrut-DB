@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35582-2019-6", "questions": [
+  {"id": "35582-2019-6-q1", "topics": ["analytic-geometry"], "contents": ["locus", "circle", "ellipse", "parameter"], "summary": "קטע באורך קבוע שקצותיו על הצירים: אמצעו על מעגל ונקודת חלוקה ביחס t על אליפסה", "confidence": "high", "note": ""},
+  {"id": "35582-2019-6-q2", "topics": ["vectors"], "contents": ["algebraic-vectors", "box", "angle-in-space", "plane-equation", "line-in-space", "mutual-position", "proof"], "summary": "קובייה במערכת צירים: זווית בין אלכסונים, אלכסון מאונך למישור ויחס חלוקה", "confidence": "high", "note": ""},
+  {"id": "35582-2019-6-q3", "topics": ["complex-numbers", "sequences"], "contents": ["conjugate", "gauss-plane", "polar-form", "de-moivre", "geometric-sequence", "proof"], "summary": "תכונות של מספרים על מעגל היחידה וסדרה הנדסית מרוכבת שסכום חמישה מאיבריה אפס", "confidence": "high", "note": ""},
+  {"id": "35582-2019-6-q4", "topics": ["logarithmic-functions", "exponential-functions"], "contents": ["function-investigation", "asymptote", "solid-of-revolution", "parameter", "proof"], "summary": "חקירת לוגריתם של מנה מעריכית ושימוש בנגזרתה להוכחת נוסחה לנפח גוף סיבוב", "confidence": "high", "note": ""},
+  {"id": "35582-2019-6-q5", "topics": ["exponential-functions"], "contents": ["function-investigation", "parameter", "extremum", "number-of-solutions", "graph-transformation"], "summary": "משפחת פונקציות מעריכיות חלקי פולינום: מספר נקודות האפס של הנגזרת לפי הפרמטר והתאמת גרפים", "confidence": "high", "note": ""}
+] }

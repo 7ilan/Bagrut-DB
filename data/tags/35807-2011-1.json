@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35807-2011-1", "questions": [
+  {"id": "35807-2011-1-q1", "topics": ["analytic-geometry"], "contents": ["parabola", "locus", "tangent-to-conic"], "summary": "חיתוך משיק לפרבולה עם מקביל לציר x: המקום הוא פרבולה, וזווית המשיק", "confidence": "high", "note": ""},
+  {"id": "35807-2011-1-q2", "topics": ["vectors"], "contents": ["prism", "geometric-vectors", "linear-dependence", "plane-equation", "line-in-space", "distance-in-space"], "summary": "מקבילון נחתך במישור המאונך למקצוע: יחס חלוקה ומרחק קדקוד מהמישור", "confidence": "high", "note": ""},
+  {"id": "35807-2011-1-q3", "topics": ["complex-numbers"], "contents": ["polar-form", "gauss-plane", "conjugate"], "summary": "שלושה מספרים מרוכבים על ישר דרך הראשית, מנת הפרשים, ערך מוחלט ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35807-2011-1-q4", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "asymptote", "area-integral"], "summary": "ישר, ln x וסכומם: אסימפטוטות, מיקום נקודת אפס ושטח בין גרפים", "confidence": "high", "note": ""},
+  {"id": "35807-2011-1-q5", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "definite-integral", "area-integral", "inequality", "proof"], "summary": "חקירת מכפלה של פולינום ומעריכית, שטח והוכחת חסמים לאינטגרל עם גבול משתנה", "confidence": "high", "note": ""}
+] }

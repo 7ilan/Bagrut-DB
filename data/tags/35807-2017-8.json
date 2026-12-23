@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35807-2017-8", "questions": [
+  {"id": "35807-2017-8-q1", "topics": ["analytic-geometry"], "contents": ["locus", "parabola", "foci", "directrix", "proof"], "summary": "מקום גאומטרי של חיתוך ישרים שהוא פרבולה, ומשולש שווה שוקיים עם המוקד", "confidence": "high", "note": ""},
+  {"id": "35807-2017-8-q2", "topics": ["vectors"], "contents": ["box", "geometric-vectors", "dot-product", "angle-in-space", "mutual-position"], "summary": "קובייה: ישר המקביל לפאה, זווית בין ישר למישור ומצב הדדי של ישרים", "confidence": "high", "note": ""},
+  {"id": "35807-2017-8-q3", "topics": ["complex-numbers"], "contents": ["polar-form", "de-moivre", "regular-polygon", "gauss-plane", "parameter"], "summary": "משולש שווה צלעות החסום במעגל במישור גאוס, וחזקות של קודקוד", "confidence": "high", "note": ""},
+  {"id": "35807-2017-8-q4", "topics": ["exponential-functions"], "contents": ["composite-function", "derivative-graph", "even-odd", "parameter", "area-integral", "proof"], "summary": "נגזרות של ריבועית ושל e בחזקתה: חיתוך, אי־זוגיות וחלוקת שטח מלבן", "confidence": "high", "note": ""},
+  {"id": "35807-2017-8-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "parameter", "definite-integral"], "summary": "פונקציה עם ln ופרמטר: תנאי לקיצון, נקודה שאינה תלויה בפרמטר ואינטגרל", "confidence": "high", "note": ""}
+] }

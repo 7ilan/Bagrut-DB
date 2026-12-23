@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35582-2026-1", "questions": [
+  {"id": "35582-2026-1-q1", "topics": ["analytic-geometry"], "contents": ["ellipse", "foci", "locus", "line", "circle", "tangent-to-conic"], "summary": "אליפסה לפי מוקד ונקודה, מקום גאומטרי של אמצעי קטעים (ישר) ומעגל משיק", "confidence": "high", "note": ""},
+  {"id": "35582-2026-1-q2", "topics": ["vectors"], "contents": ["box", "algebraic-vectors", "line-in-space", "plane-equation", "distance-in-space", "angle-in-space", "volume", "parameter"], "summary": "תיבה לפי משוואת פאה וישר: אורכי מקצועות, מישור, זווית ונפח", "confidence": "high", "note": ""},
+  {"id": "35582-2026-1-q3", "topics": ["complex-numbers"], "contents": ["complex-locus", "parabola", "conjugate", "polar-form", "complex-roots", "gauss-plane"], "summary": "מקום גאומטרי שהוא פרבולה, מצולעים של שורשים ומעוין, יחס שטחים", "confidence": "high", "note": ""},
+  {"id": "35582-2026-1-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "composite-function", "asymptote", "extremum", "area-integral", "parameter"], "summary": "חקירת פונקציה מהצורה e בחזקת f כפול הנגזרת, ומציאת פרמטר לפי שטח", "confidence": "high", "note": ""},
+  {"id": "35582-2026-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "antiderivative", "extremum", "inflection", "asymptote", "composite-function", "absolute-value", "parameter"], "summary": "פונקציה עם לוגריתם בריבוע במכנה, הקדומה שלה וזיהוי גרף של לוגריתם של ערך מוחלט", "confidence": "high", "note": ""}
+] }

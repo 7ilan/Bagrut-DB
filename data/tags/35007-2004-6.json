@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35007-2004-6", "questions": [
+  {"id": "35007-2004-6-q1", "topics": ["analytic-geometry"], "contents": ["line", "proof"], "summary": "משולש שווה־צלעות במערכת צירים: סכום המרחקים מנקודה פנימית לצלעות קבוע", "confidence": "high", "note": ""},
+  {"id": "35007-2004-6-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "pyramid"], "summary": "פירמידה ישרה שבסיסה ריבוע: נקודה על מקצוע צדדי, ניצבות ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35007-2004-6-q3", "topics": ["vectors"], "contents": ["algebraic-vectors", "pyramid", "plane-equation", "line-in-space", "angle-in-space"], "summary": "פירמידה שבסיסה מקבילית לפי קדקודים: משוואת מישור והזווית בינו לבין מקצוע", "confidence": "high", "note": ""},
+  {"id": "35007-2004-6-q4", "topics": ["complex-numbers", "sequences"], "contents": ["conjugate", "proof", "geometric-sequence", "de-moivre", "polar-form"], "summary": "הוכחה ששני מרוכבים צמודים זה לזה, ואיבר תשיעי בסדרה הנדסית מרוכבת", "confidence": "high", "note": ""},
+  {"id": "35007-2004-6-q5", "topics": ["exponential-functions"], "contents": ["area-integral", "parameter", "exponential-equation"], "summary": "שני גרפים מעריכיים וישר אנכי: מציאת פרמטר מתוך שוויון שטחים", "confidence": "high", "note": ""},
+  {"id": "35007-2004-6-q6", "topics": ["logarithmic-functions"], "contents": ["logarithmic-equation", "inequality"], "summary": "תחום הגדרה של לוגריתם בתוך לוגריתם, ומשוואה לוגריתמית בבסיסים שונים", "confidence": "high", "note": ""}
+] }

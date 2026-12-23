@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35807-2012-8", "questions": [
+  {"id": "35807-2012-8-q1", "topics": ["analytic-geometry"], "contents": ["line"], "summary": "משולש ישר זווית לפי קדקוד ומשוואת היתר: קדקודים בשני מצבים בעלי יתר שווה", "confidence": "high", "note": ""},
+  {"id": "35807-2012-8-q2", "topics": ["vectors"], "contents": ["pyramid", "geometric-vectors", "dot-product", "algebraic-vectors", "plane-equation", "angle-in-space"], "summary": "פירמידה ישרה: הוכחת גובה במכפלות סקלריות, ומישור בזווית 30 מעלות לבסיס", "confidence": "high", "note": ""},
+  {"id": "35807-2012-8-q3", "topics": ["complex-numbers", "solid-trigonometry"], "contents": ["gauss-plane", "polar-form", "proof", "pyramid", "angle-in-space"], "summary": "הוכחת ניצבות כשמנת מרוכבים מדומה טהורה; פירמידה ישרה הנחתכת במישור דרך מקצוע הבסיס", "confidence": "high", "note": ""},
+  {"id": "35807-2012-8-q4", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "solid-of-revolution", "parameter"], "summary": "ln חלקי שורש x עם פרמטר שלילי: חקירה ומציאתו לפי נפח גוף סיבוב", "confidence": "high", "note": ""},
+  {"id": "35807-2012-8-q5", "topics": ["exponential-functions"], "contents": ["even-odd", "derivative-graph", "extremum", "parameter", "tangent-line", "inflection"], "summary": "זוגיות של פונקציה ונגזרתה, גרף הנגזרת, ושיפוע משיק מרבי ומזערי", "confidence": "high", "note": ""}
+] }

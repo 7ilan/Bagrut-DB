@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35572-2025-8", "questions": [
+  {"id": "35572-2025-8-q1", "topics": ["analytic-geometry"], "contents": ["ellipse", "circle", "foci", "tangent-to-conic", "parameter"], "summary": "אליפסה עם פרמטר, מעגל שמרכזו במוקד, משיק למעגל וריבוע הבנוי עליו", "confidence": "high", "note": ""},
+  {"id": "35572-2025-8-q2", "topics": ["vectors"], "contents": ["prism", "pyramid", "geometric-vectors", "algebraic-vectors", "plane-equation", "distance-in-space", "volume", "proof"], "summary": "מנסרה ישרה: נקודות על ישר אחד, משוואת מישור, מרחק ונפח פירמידה", "confidence": "high", "note": ""},
+  {"id": "35572-2025-8-q3", "topics": ["complex-numbers"], "contents": ["complex-equation", "complex-roots", "polar-form", "de-moivre", "gauss-plane"], "summary": "שורשים ממעלה שלישית ושטח מצולע במישור גאוס לפני כפל במספר מרוכב ואחריו", "confidence": "high", "note": ""},
+  {"id": "35572-2025-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "asymptote", "extremum", "inflection", "derivative-graph", "definite-integral", "parameter"], "summary": "חקירת מנה של ביטויים מעריכיים עם פרמטר, גרף הנגזרת והערכת אינטגרל", "confidence": "high", "note": ""},
+  {"id": "35572-2025-8-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "asymptote", "definite-integral", "area-integral", "parameter"], "summary": "חקירת מנה עם לוגריתם ושל ההופכית שלה, אינטגרל עם פרמטר ושטח", "confidence": "high", "note": ""}
+] }

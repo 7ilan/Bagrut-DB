@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35807-2017-6", "questions": [
+  {"id": "35807-2017-6-q1", "topics": ["analytic-geometry"], "contents": ["ellipse", "parabola", "foci", "directrix", "proof"], "summary": "מעוין שקודקודיו מוקדי אליפסה, פרבולה עם מוקד משותף ויחס מרחקים מהמדריך", "confidence": "high", "note": ""},
+  {"id": "35807-2017-6-q2", "topics": ["vectors"], "contents": ["pyramid", "geometric-vectors", "algebraic-vectors", "dot-product", "plane-equation", "volume", "proof"], "summary": "פירמידה ישרה שבסיסה ריבוע: הוכחת הגובה, קודקוד לפי נפח ומשוואת מישור", "confidence": "high", "note": ""},
+  {"id": "35807-2017-6-q3", "topics": ["complex-numbers"], "contents": ["complex-equation", "complex-roots", "geometric-sequence", "polar-form", "gauss-plane"], "summary": "שורשים ממעלה שלישית כאיברי סדרה הנדסית, שטח משולש וחפיפה", "confidence": "high", "note": ""},
+  {"id": "35807-2017-6-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "asymptote"], "summary": "חקירת מנה עם e בחזקת x², וחקירת 1 חלקי הפונקציה לפי תוצאותיה", "confidence": "high", "note": ""},
+  {"id": "35807-2017-6-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "antiderivative", "asymptote", "composite-function"], "summary": "מציאת פונקציה לוגריתמית לפי נגזרת מהצורה h' חלקי h, וחקירתה", "confidence": "high", "note": ""}
+] }

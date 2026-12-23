@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35572-2026-6", "questions": [
+  {"id": "35572-2026-6-q1", "topics": ["analytic-geometry"], "contents": ["parabola", "circle", "tangent-to-conic", "locus"], "summary": "משיק משותף לפרבולה ולמעגל, ומקום גאומטרי של נקודות על משיקים למעגל", "confidence": "high", "note": ""},
+  {"id": "35572-2026-6-q2", "topics": ["vectors"], "contents": ["box", "geometric-vectors", "linear-dependence", "dot-product", "distance-in-space"], "summary": "תיבה: נקודה במישור לפי צירוף וקטורים, ניצבות למישור ומרחק ממנו", "confidence": "high", "note": ""},
+  {"id": "35572-2026-6-q3", "topics": ["complex-numbers"], "contents": ["complex-equation", "complex-roots", "polar-form", "gauss-plane", "conjugate"], "summary": "שורשים של מספר שלילי, נקודות על ישר דרך הראשית, שטח מרובע ומשוואה עם צמוד", "confidence": "high", "note": ""},
+  {"id": "35572-2026-6-q4", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "tangent-line", "extremum", "asymptote", "area-integral", "parameter"], "summary": "חקירת מכפלת חזקה בלוגריתם, הפונקציה ההופכית לה (1 חלקי f) ופרמטר לפי שטח", "confidence": "high", "note": ""},
+  {"id": "35572-2026-6-q5", "topics": ["logarithmic-functions", "exponential-functions"], "contents": ["function-investigation", "asymptote", "tangent-line", "inflection", "derivative-graph", "extremum", "parameter"], "summary": "חקירת פונקציה עם e^x ו־ln, גרף הנגזרת, ומספר נקודות קיצון לפי פרמטר", "confidence": "low", "note": "The function mixes e^x and ln(4-e^x); the main topic could be either"}
+] }

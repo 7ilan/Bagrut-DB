@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35007-2006-1", "questions": [
+  {"id": "35007-2006-1-q1", "topics": ["analytic-geometry"], "contents": ["locus", "ellipse", "circle", "canonical-transformation"], "summary": "נקודה הנבנית מרדיוס של מעגל ביחס חלוקה נתון נעה על אליפסה", "confidence": "high", "note": ""},
+  {"id": "35007-2006-1-q2", "topics": ["vectors"], "contents": ["line-in-space", "plane-equation", "mutual-position", "distance-in-space", "parameter"], "summary": "ישר מקביל למישור לפי פרמטר, ישר המוכל במישור והמרחק ביניהם", "confidence": "high", "note": ""},
+  {"id": "35007-2006-1-q3", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "box", "angle-in-space", "volume"], "summary": "תיבה בנפח נתון: הבעת וקטור למרכז פאה וזוויתו עם הבסיס", "confidence": "high", "note": ""},
+  {"id": "35007-2006-1-q4", "topics": ["complex-numbers"], "contents": ["complex-equation", "complex-roots", "de-moivre", "polar-form", "gauss-plane"], "summary": "פתרונות משוואה ממעלה חמישית והזווית בין שני ישרים דרך הראשית", "confidence": "high", "note": ""},
+  {"id": "35007-2006-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "inflection", "parameter"], "summary": "מכפלת x ב־ln עם פרמטר: שיפוע בפיתול, תחום, קעירות ועלייה", "confidence": "high", "note": ""}
+] }

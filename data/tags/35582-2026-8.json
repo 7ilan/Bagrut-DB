@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35582-2026-8", "questions": [
+  {"id": "35582-2026-8-q1", "topics": ["analytic-geometry"], "contents": ["circle", "ellipse", "foci", "tangent-to-conic", "parameter"], "summary": "מעגל ואליפסה עם פרמטר משותף: מציאתו לפי יחס שטחים, ומשיקים למעגל מקודקוד האליפסה", "confidence": "high", "note": ""},
+  {"id": "35582-2026-8-q2", "topics": ["vectors"], "contents": ["pyramid", "geometric-vectors", "algebraic-vectors", "dot-product", "plane-equation", "volume", "parameter"], "summary": "פירמידה שבסיסה ריבוע: פרמטר לפי אורך וקטור, משוואת מישור והשוואת נפחים", "confidence": "high", "note": ""},
+  {"id": "35582-2026-8-q3", "topics": ["complex-numbers"], "contents": ["polar-form", "complex-equation", "complex-roots", "de-moivre", "gauss-plane", "complex-locus"], "summary": "מציאת זווית ורדיוס בהצגה קוטבית, משוואה ממעלה רביעית ושטח מרובע", "confidence": "high", "note": ""},
+  {"id": "35582-2026-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "asymptote", "area-integral", "parameter", "proof"], "summary": "חקירת סכום שברים עם e^x ופרמטר, הוכחת ירידה וחישוב שטח", "confidence": "high", "note": ""},
+  {"id": "35582-2026-8-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "inflection", "asymptote", "composite-function"], "summary": "חקירת ln של ביטוי ריבועי פחות ישר, וחקירת לוגריתם של הפונקציה", "confidence": "high", "note": ""}
+] }

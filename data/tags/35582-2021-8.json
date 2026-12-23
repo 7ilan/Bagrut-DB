@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35582-2021-8", "questions": [
+  {"id": "35582-2021-8-q1", "topics": ["analytic-geometry"], "contents": ["parabola", "circle", "locus", "line", "tangent-to-conic", "parameter"], "summary": "חיתוך פרבולה ומעגל עם פרמטר, ונקודות שאורך המשיק מהן שווה למרחק מישר: פרבולה", "confidence": "high", "note": ""},
+  {"id": "35582-2021-8-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "algebraic-vectors", "plane-equation", "pyramid", "volume"], "summary": "יחסי חלוקה של קטעים במשולש בעזרת וקטורים, מישור החותך את הצירים ונפח פירמידה", "confidence": "high", "note": ""},
+  {"id": "35582-2021-8-q3", "topics": ["complex-numbers"], "contents": ["complex-equation", "complex-roots", "gauss-plane", "polar-form"], "summary": "משוואה דו־ריבועית במרוכבים, שטח המצולע שיוצרים פתרונותיה ומשוואה עם פתרונות מדומים", "confidence": "high", "note": ""},
+  {"id": "35582-2021-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "parameter", "extremum", "graph-transformation", "even-odd", "area-integral"], "summary": "מעריכית שבמעריך שלה ביטוי ריבועי עם פרמטר: הזזה לפונקציה זוגית, קיצון הנגזרת ושטח", "confidence": "high", "note": ""},
+  {"id": "35582-2021-8-q5", "topics": ["logarithmic-functions", "polynomial-functions"], "contents": ["function-investigation", "parameter", "asymptote", "extremum", "composite-function", "number-of-solutions"], "summary": "פולינום ממעלה שלישית עם פרמטר והלוגריתם שלו: גרפים ותנאי לחיתוך יחיד עם הציר", "confidence": "high", "note": ""}
+] }

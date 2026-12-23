@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35007-2010-1", "questions": [
+  {"id": "35007-2010-1-q1", "topics": ["analytic-geometry"], "contents": ["circle", "locus", "line", "tangent-to-conic"], "summary": "מרכזי מעגלים המשיקים לישר: שני ישרים מקבילים, ושטח מרובע חיתוך עם מעגל", "confidence": "high", "note": ""},
+  {"id": "35007-2010-1-q2", "topics": ["analytic-geometry"], "contents": ["ellipse", "hyperbola", "foci", "asymptote"], "summary": "משוואת אליפסה לפי משולש חסום, והיפרבולה לפי מוקד וקטע בין האסימפטוטות", "confidence": "high", "note": ""},
+  {"id": "35007-2010-1-q3", "topics": ["vectors"], "contents": ["pyramid", "geometric-vectors", "algebraic-vectors", "volume", "plane-equation"], "summary": "פירמידה משולשת: יחס על הגובה לפי נפח, והצגה פרמטרית של מישור מקביל לבסיס", "confidence": "high", "note": ""},
+  {"id": "35007-2010-1-q4", "topics": ["complex-numbers"], "contents": ["complex-locus", "circle", "conjugate", "complex-roots"], "summary": "שני מעגלים בעלי מרכז משותף במישור גאוס, ושורשים רביעיים של מספר ממשי", "confidence": "high", "note": ""},
+  {"id": "35007-2010-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "area-integral", "parameter"], "summary": "ln(ax)/x ו־ln בריבוע חלקי x: קיצון, חיתוך ושטח בין הגרפים", "confidence": "high", "note": ""}
+] }
