@@ -87,6 +87,8 @@
   {"id": "composite-function", "he": "פונקציה מורכבת", "group": "calculus"},
   {"id": "number-of-solutions", "he": "מספר פתרונות של משוואה", "group": "calculus"},
   {"id": "differential-equation", "he": "משוואה דיפרנציאלית", "group": "calculus"},
+  {"id": "reciprocal-function", "he": "הפונקציה 1/f(x)", "group": "calculus"},
+  {"id": "graph-matching", "he": "התאמת גרף לפונקציה", "group": "calculus"},
   {"id": "exponential-equation", "he": "משוואה מעריכית", "group": "algebra"},
   {"id": "logarithmic-equation", "he": "משוואה לוגריתמית", "group": "algebra"},
   {"id": "inequality", "he": "אי־שוויון", "group": "algebra"},
