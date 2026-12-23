@@ -308,3 +308,8 @@ UI icons: `design/icons`, own drawings, 20 px grid, 1.6 stroke, `currentColor`.
 - **Soft shadows**: pre-render each of the three as a nine-slice per theme and scale factor, rather than blurring every frame.
 - **Flying label**: needs a layer above everything; drop it if it costs much.
 - **Tabular digits**: if the toolkit cannot enable `tnum`, centre numbers in fixed-width boxes.
+
+## Corrections after review (these win over the mockup)
+
+- Filtered table: an exam without matches must not say "אין", which reads as if the exam did not exist. Keep its normal label
+  ("5 שאלות"), faded, and still clickable. Only sittings where the paper did not exist are empty.
