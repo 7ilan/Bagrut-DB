@@ -1,0 +1,7 @@
+/target/
+# Ministry of Education exam material: fetched locally, never committed
+/data/pdf/
+/data/cuts/
+/data/cache/
+*.pdf
+__pycache__/
