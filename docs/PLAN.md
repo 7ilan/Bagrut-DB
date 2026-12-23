@@ -10,6 +10,8 @@ Change a contract only through the coordinator, and update this file in the same
 | `spikes/<toolkit>/`, `docs/gui-spike.md` | 1 GUI spike | report and small sources |
 | `tools/fetch.py`, `data/manifest.json` | 2 fetcher | yes |
 | `data/pdf/{exam_id}.pdf` | 2 fetcher | NO |
+| `tools/fetch_solutions.py`, `data/solutions.json` | 2b solutions | yes |
+| `data/solutions/{exam_id}.pdf` | 2b solutions | NO |
 | `tools/cut/`, `data/questions/{exam_id}.json` | 3 cutting | yes |
 | `data/cuts/{exam_id}-q{n}.png` (review previews) | 3 cutting | NO |
 | `data/taxonomy.json` | coordinator | yes |
@@ -87,10 +89,10 @@ contains). Ids are stable ASCII slugs; `he` is the label.
 ## Runtime data
 
 - Metadata (manifest, questions, tags, taxonomy) is embedded in the exe at build time.
-- PDFs: first existing of `$BAGRUCHIVE_DATA/pdf`, `data/pdf` beside the exe or in any parent folder of it,
-  `%LOCALAPPDATA%\Bagruchive\pdf`. The app can download missing PDFs from the manifest URL into that folder
+- PDFs: first existing of `$BAGRUT_DB_DATA/pdf`, `data/pdf` beside the exe or in any parent folder of it,
+  `%LOCALAPPDATA%\Bagrut DB\pdf`. The app can download missing PDFs from the manifest URL into that folder
   and must check the sha256.
-- User state (tag edits, saved sheets, theme) is JSON in `%APPDATA%\Bagruchive\`, override with `$BAGRUCHIVE_STATE`.
+- User state (tag edits, saved sheets, theme) is JSON in `%APPDATA%\Bagrut DB\`, override with `$BAGRUT_DB_STATE`.
   Tag edits are an overlay; the shipped tags are never modified.
 
 ## Order

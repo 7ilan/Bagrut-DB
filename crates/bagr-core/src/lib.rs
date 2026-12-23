@@ -1,4 +1,4 @@
-//! Everything in Bagruchive that is neither a window nor a PDF.
+//! Everything in Bagrut DB that is neither a window nor a PDF.
 //!
 //! A UI normally holds three things: a [`library::Library`] (catalog, tags and search), a
 //! [`editor::SheetEditor`] (the open sheet) and a [`state::Store`] (what is saved on disk).

@@ -92,10 +92,10 @@ pub struct Store {
 }
 
 impl Store {
-    /// `$BAGRUCHIVE_STATE`, else `%APPDATA%\Bagruchive`. `None` when neither variable is set.
+    /// `$BAGRUT_DB_STATE`, else `%APPDATA%\Bagrut DB`. `None` when neither variable is set.
     pub fn from_env() -> Option<Store> {
         let var = |n| std::env::var_os(n).filter(|v| !v.is_empty()).map(PathBuf::from);
-        var("BAGRUCHIVE_STATE").or_else(|| Some(var("APPDATA")?.join("Bagruchive"))).map(Store::at)
+        var("BAGRUT_DB_STATE").or_else(|| Some(var("APPDATA")?.join("Bagrut DB"))).map(Store::at)
     }
     /// Nothing is created until something is saved.
     pub fn at(dir: impl Into<PathBuf>) -> Store {

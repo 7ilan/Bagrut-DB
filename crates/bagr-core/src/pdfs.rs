@@ -10,15 +10,15 @@ pub struct PdfFolders {
 }
 
 impl PdfFolders {
-    /// `$BAGRUCHIVE_DATA/pdf`, then `data/pdf` beside the program or in any folder above it, then
-    /// `%LOCALAPPDATA%\Bagruchive\pdf`, which is also where downloads go.
+    /// `$BAGRUT_DB_DATA/pdf`, then `data/pdf` beside the program or in any folder above it, then
+    /// `%LOCALAPPDATA%\Bagrut DB\pdf`, which is also where downloads go.
     pub fn from_env() -> PdfFolders {
         let var = |n| std::env::var_os(n).filter(|v| !v.is_empty()).map(PathBuf::from);
-        PdfFolders::new(var("BAGRUCHIVE_DATA"), std::env::current_exe().ok().as_deref(), var("LOCALAPPDATA"))
+        PdfFolders::new(var("BAGRUT_DB_DATA"), std::env::current_exe().ok().as_deref(), var("LOCALAPPDATA"))
     }
 
     pub fn new(data: Option<PathBuf>, exe: Option<&Path>, local_app_data: Option<PathBuf>) -> PdfFolders {
-        let download_to = local_app_data.map(|d| d.join("Bagruchive").join("pdf"));
+        let download_to = local_app_data.map(|d| d.join("Bagrut DB").join("pdf"));
         let mut folders: Vec<PathBuf> = data.map(|d| d.join("pdf")).into_iter().collect();
         folders.extend(exe.into_iter().flat_map(|e| e.ancestors().skip(1)).map(|d| d.join("data").join("pdf")));
         folders.retain(|f| f.is_dir());
@@ -53,17 +53,17 @@ mod tests {
         put("env/pdf", "a");
         put("app/data/pdf", "a");
         put("app/data/pdf", "b");
-        put("local/Bagruchive/pdf", "b");
-        put("local/Bagruchive/pdf", "c");
-        let exe = t.path().join("app/target/release/bagruchive.exe");
+        put("local/Bagrut DB/pdf", "b");
+        put("local/Bagrut DB/pdf", "c");
+        let exe = t.path().join("app/target/release/bagrut-db.exe");
         let local = t.path().join("local");
         let f = PdfFolders::new(Some(t.path().join("env")), Some(&exe), Some(local.clone()));
         let found = |id: &str| f.find(id).map(|p| fs::read_to_string(p).unwrap());
         assert_eq!(found("a").as_deref(), Some("env/pdf"));
         assert_eq!(found("b").as_deref(), Some("app/data/pdf"));
-        assert_eq!(found("c").as_deref(), Some("local/Bagruchive/pdf"));
+        assert_eq!(found("c").as_deref(), Some("local/Bagrut DB/pdf"));
         assert_eq!(found("d"), None);
-        assert_eq!(f.download_dir(), Some(local.join("Bagruchive/pdf").as_path()));
+        assert_eq!(f.download_dir(), Some(local.join("Bagrut DB/pdf").as_path()));
     }
 
     #[test]
