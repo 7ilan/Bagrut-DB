@@ -1,0 +1,389 @@
+//! Filters, results and the index behind them. Use through [`crate::library::Library::search`].
+
+use std::collections::{BTreeSet, HashMap};
+
+use serde::{Deserialize, Serialize};
+
+use crate::catalog::{Catalog, ExamIx, QuestionIx};
+use crate::labels::{Sitting, exam_label, units_label};
+use crate::text::{Query, haystack};
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum YearFilter {
+    #[default]
+    All,
+    /// Both ends included; `None` = open.
+    Range {
+        from: Option<u16>,
+        to: Option<u16>,
+    },
+    Set(BTreeSet<u16>),
+}
+
+impl YearFilter {
+    /// Whether it narrows anything down.
+    pub fn is_active(&self) -> bool {
+        match self {
+            YearFilter::All => false,
+            YearFilter::Range { from, to } => from.is_some() || to.is_some(),
+            YearFilter::Set(s) => !s.is_empty(),
+        }
+    }
+    fn accepts(&self, year: u16) -> bool {
+        match self {
+            YearFilter::Range { from, to } => from.is_none_or(|f| year >= f) && to.is_none_or(|t| year <= t),
+            YearFilter::Set(s) if !s.is_empty() => s.contains(&year),
+            _ => true,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Match {
+    #[default]
+    Any,
+    All,
+}
+
+/// An empty set does not filter. Values within a group are alternatives; groups all have to agree.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Filter {
+    pub units: BTreeSet<u8>,
+    pub codes: BTreeSet<String>,
+    pub years: YearFilter,
+    pub sittings: BTreeSet<Sitting>,
+    pub topics: BTreeSet<String>,
+    pub contents: BTreeSet<String>,
+    /// Whether a question needs one of `contents` or all of them.
+    pub contents_match: Match,
+    pub text: String,
+    /// Only questions whose cut or tags a person should look at.
+    pub needs_review: bool,
+    /// Show one of several identical questions. On by default.
+    pub hide_duplicates: bool,
+}
+
+impl Default for Filter {
+    fn default() -> Self {
+        Filter {
+            units: BTreeSet::new(),
+            codes: BTreeSet::new(),
+            years: YearFilter::All,
+            sittings: BTreeSet::new(),
+            topics: BTreeSet::new(),
+            contents: BTreeSet::new(),
+            contents_match: Match::Any,
+            text: String::new(),
+            needs_review: false,
+            hide_duplicates: true,
+        }
+    }
+}
+
+impl Filter {
+    /// Whether anything is narrowed down (hiding duplicates does not count).
+    pub fn is_active(&self) -> bool {
+        Filter { hide_duplicates: true, text: self.text.trim().to_owned(), ..self.clone() } != Filter::default()
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ExamHit {
+    pub exam: ExamIx,
+    /// Questions that match, identical ones in other papers included.
+    pub matched: u32,
+    pub total: u32,
+}
+
+/// How many results choosing this value would give, with the other filter groups as they are.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Facet<T> {
+    pub value: T,
+    pub questions: u32,
+    pub exams: u32,
+}
+
+/// Every value that exists, those with no results included.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Facets {
+    pub units: Vec<Facet<u8>>,
+    pub codes: Vec<Facet<String>>,
+    /// Newest first.
+    pub years: Vec<Facet<u16>>,
+    pub sittings: Vec<Facet<Sitting>>,
+    /// Taxonomy order, as are `contents`.
+    pub topics: Vec<Facet<String>>,
+    pub contents: Vec<Facet<String>>,
+    pub needs_review: u32,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct SearchResults {
+    /// Newest first. Includes exams without question data when no question filter is active.
+    pub exams: Vec<ExamHit>,
+    pub questions: Vec<QuestionIx>,
+    pub facets: Facets,
+}
+
+/// Filter groups 0-3 belong to the exam (units, code, year, sitting), 4 is topics, 5 is contents.
+const CONTENTS: usize = 5;
+const TEXT: u8 = 1 << 6;
+const REVIEW: u8 = 1 << 7;
+
+/// What the index needs to know about a question's current tags.
+pub(crate) struct Tagged<'a> {
+    pub topics: &'a [String],
+    pub contents: &'a [String],
+    pub summary: &'a str,
+    pub needs_review: bool,
+}
+
+#[derive(Debug, Clone, Default)]
+struct ExamRow {
+    /// Value number in each of the four exam groups: units, code, year, sitting.
+    values: [u16; 4],
+    text: String,
+    hidden: bool,
+}
+
+#[derive(Debug, Clone, Default)]
+struct QuestionRow {
+    topics: Vec<u16>,
+    contents: Vec<u16>,
+    text: String,
+    needs_review: bool,
+}
+
+#[derive(Debug, Clone, Default)]
+pub(crate) struct Index {
+    units: Vec<u8>,
+    codes: Vec<String>,
+    years: Vec<u16>,
+    topics: HashMap<String, u16>,
+    contents: HashMap<String, u16>,
+    exams: Vec<ExamRow>,
+    questions: Vec<QuestionRow>,
+}
+
+fn position<T: PartialEq>(list: &[T], v: &T) -> u16 {
+    list.iter().position(|x| x == v).unwrap_or_default() as u16
+}
+
+fn sorted<T: Ord>(values: impl Iterator<Item = T>) -> Vec<T> {
+    values.collect::<BTreeSet<_>>().into_iter().collect()
+}
+
+impl Index {
+    pub fn new<'a>(c: &'a Catalog, tagged: impl Fn(QuestionIx) -> Tagged<'a>) -> Index {
+        let numbered = |ids: Vec<&String>| ids.into_iter().enumerate().map(|(i, s)| (s.clone(), i as u16)).collect();
+        let mut years = sorted(c.exams().iter().map(|e| e.year));
+        years.reverse();
+        let mut index = Index {
+            units: sorted(c.exams().iter().map(|e| e.units)),
+            codes: sorted(c.exams().iter().map(|e| e.code.clone())),
+            years,
+            topics: numbered(c.taxonomy().topics.iter().map(|t| &t.id).collect()),
+            contents: numbered(c.taxonomy().contents.iter().map(|t| &t.id).collect()),
+            exams: Vec::new(),
+            questions: vec![QuestionRow::default(); c.questions().len()],
+        };
+        for (i, e) in c.exams().iter().enumerate() {
+            let sitting = Sitting::of(e);
+            let moed = if sitting == Sitting::SummerA { "מועד א" } else { "" };
+            index.exams.push(ExamRow {
+                values: [
+                    position(&index.units, &e.units),
+                    position(&index.codes, &e.code),
+                    position(&index.years, &e.year),
+                    position(&Sitting::ALL, &sitting),
+                ],
+                // "0" + code: the ministry prints codes with a leading zero.
+                text: haystack(&[
+                    &exam_label(e),
+                    moed,
+                    &units_label(e.units),
+                    "יחידות",
+                    "שאלון",
+                    &format!("0{}", e.code),
+                    &e.id,
+                ]),
+                hidden: e.problem.is_some() && c.questions_of(ExamIx(i as u32)).len() == 0,
+            });
+        }
+        for i in 0..c.questions().len() {
+            let ix = QuestionIx(i as u32);
+            index.update(c, ix, tagged(ix));
+        }
+        index
+    }
+
+    pub fn update(&mut self, c: &Catalog, ix: QuestionIx, t: Tagged<'_>) {
+        let slugs = |list: &[String], map: &HashMap<String, u16>| {
+            let mut v: Vec<u16> = list.iter().filter_map(|s| map.get(s).copied()).collect();
+            v.sort_unstable();
+            v.dedup();
+            v
+        };
+        let mut parts = vec![t.summary];
+        parts.extend(t.topics.iter().map(|s| c.topic_label(s)));
+        parts.extend(t.contents.iter().map(|s| c.content_label(s)));
+        self.questions[ix.0 as usize] = QuestionRow {
+            topics: slugs(t.topics, &self.topics),
+            contents: slugs(t.contents, &self.contents),
+            text: haystack(&parts),
+            needs_review: t.needs_review,
+        };
+    }
+
+    fn values<'a>(&'a self, exam: usize, q: &'a QuestionRow, group: usize) -> &'a [u16] {
+        match group {
+            0..4 => &self.exams[exam].values[group..=group],
+            4 => &q.topics,
+            _ => &q.contents,
+        }
+    }
+
+    pub fn search(&self, c: &Catalog, f: &Filter) -> SearchResults {
+        let query = Query::parse(&f.text);
+        // Slugs that are not in the taxonomy can match nothing, but still count as a filter.
+        let pick = |set: &BTreeSet<String>, map: &HashMap<String, u16>| -> Vec<u16> {
+            set.iter().map(|s| map.get(s).copied().unwrap_or(u16::MAX)).collect()
+        };
+        let topics = pick(&f.topics, &self.topics);
+        let contents = pick(&f.contents, &self.contents);
+
+        // For each question, one bit per filter group that rejects it.
+        let mut fail = vec![0u8; self.questions.len()];
+        let mut bare = Vec::new();
+        let mut in_exam = vec![false; query.terms().len()];
+        for (e, row) in self.exams.iter().enumerate() {
+            let ix = ExamIx(e as u32);
+            let exam = c.exam(ix);
+            let exam_fail = u8::from(!f.units.is_empty() && !f.units.contains(&exam.units))
+                | u8::from(!f.codes.is_empty() && !f.codes.contains(&exam.code)) << 1
+                | u8::from(!f.years.accepts(exam.year)) << 2
+                | u8::from(!f.sittings.is_empty() && !f.sittings.contains(&Sitting::ALL[row.values[3] as usize])) << 3;
+            for (found, term) in in_exam.iter_mut().zip(query.terms()) {
+                *found = term.find(row.text.as_bytes()).is_some();
+            }
+            let questions = c.questions_of(ix);
+            if questions.len() == 0 && !row.hidden {
+                let mut bits = exam_fail;
+                bits |= u8::from(!topics.is_empty()) << 4 | u8::from(!contents.is_empty()) << 5;
+                if !in_exam.iter().all(|&x| x) {
+                    bits |= TEXT;
+                }
+                if f.needs_review {
+                    bits |= REVIEW;
+                }
+                bare.push((e, bits));
+            }
+            for q in questions {
+                let row = &self.questions[q.0 as usize];
+                let mut bits = exam_fail;
+                if !topics.is_empty() && !topics.iter().any(|t| row.topics.contains(t)) {
+                    bits |= 1 << 4;
+                }
+                let has = |t: &u16| row.contents.contains(t);
+                let ok = match f.contents_match {
+                    _ if contents.is_empty() => true,
+                    Match::Any => contents.iter().any(has),
+                    Match::All => contents.iter().all(has),
+                };
+                if !ok {
+                    bits |= 1 << CONTENTS;
+                }
+                if !query.is_empty() {
+                    let text = row.text.as_bytes();
+                    if !query.terms().iter().zip(&in_exam).all(|(t, &e)| e || t.find(text).is_some()) {
+                        bits |= TEXT;
+                    }
+                }
+                if f.needs_review && !row.needs_review {
+                    bits |= REVIEW;
+                }
+                fail[q.0 as usize] = bits;
+            }
+        }
+
+        // Of several identical questions, the first one that matches stands for the rest.
+        let shadowed = |q: QuestionIx, matches: &dyn Fn(usize) -> bool| {
+            f.hide_duplicates
+                && c.question(q).canonical != q
+                && c.twins(q).iter().take_while(|&&t| t != q).any(|t| matches(t.0 as usize))
+        };
+
+        let mut results = SearchResults::default();
+        let mut matched = vec![0u32; self.exams.len()];
+        for (i, q) in c.questions().iter().enumerate() {
+            if fail[i] == 0 {
+                matched[q.exam.0 as usize] += 1;
+                if !shadowed(QuestionIx(i as u32), &|t| fail[t] == 0) {
+                    results.questions.push(QuestionIx(i as u32));
+                }
+            }
+            if fail[i] & !REVIEW == 0 && self.questions[i].needs_review {
+                let matches = |t: usize| fail[t] & !REVIEW == 0 && self.questions[t].needs_review;
+                results.facets.needs_review += u32::from(!shadowed(QuestionIx(i as u32), &matches));
+            }
+        }
+        let mut listed: Vec<bool> = matched.iter().map(|&m| m > 0).collect();
+        for &(e, bits) in &bare {
+            listed[e] = bits == 0;
+        }
+        for (e, _) in listed.iter().enumerate().filter(|(_, l)| **l) {
+            let exam = ExamIx(e as u32);
+            results.exams.push(ExamHit { exam, matched: matched[e], total: c.questions_of(exam).len() as u32 });
+        }
+
+        let count = |group: usize, len: usize| -> Vec<(u32, u32)> {
+            // Under "all of", adding a content narrows the current selection instead of widening it.
+            let ignore = if group == CONTENTS && f.contents_match == Match::All { 0 } else { 1u8 << group };
+            let mut counts = vec![(0u32, 0u32); len];
+            let mut last_exam = vec![usize::MAX; len];
+            for (i, q) in c.questions().iter().enumerate() {
+                if fail[i] & !ignore != 0 {
+                    continue;
+                }
+                let exam = q.exam.0 as usize;
+                for &v in self.values(exam, &self.questions[i], group) {
+                    let slot = v as usize;
+                    if last_exam[slot] != exam {
+                        last_exam[slot] = exam;
+                        counts[slot].1 += 1;
+                    }
+                    let matches = |t: usize| {
+                        let e = c.questions()[t].exam.0 as usize;
+                        fail[t] & !ignore == 0 && self.values(e, &self.questions[t], group).contains(&v)
+                    };
+                    if !shadowed(QuestionIx(i as u32), &matches) {
+                        counts[slot].0 += 1;
+                    }
+                }
+            }
+            if group < 4 {
+                for &(e, bits) in &bare {
+                    if bits & !ignore == 0 {
+                        counts[self.exams[e].values[group] as usize].1 += 1;
+                    }
+                }
+            }
+            counts
+        };
+        fn facets<T>(values: impl Iterator<Item = T>, counts: Vec<(u32, u32)>) -> Vec<Facet<T>> {
+            values.zip(counts).map(|(value, (questions, exams))| Facet { value, questions, exams }).collect()
+        }
+        let tax = c.taxonomy();
+        let r = &mut results.facets;
+        r.units = facets(self.units.iter().copied(), count(0, self.units.len()));
+        r.codes = facets(self.codes.iter().cloned(), count(1, self.codes.len()));
+        r.years = facets(self.years.iter().copied(), count(2, self.years.len()));
+        r.sittings = facets(Sitting::ALL.into_iter(), count(3, Sitting::ALL.len()));
+        r.topics = facets(tax.topics.iter().map(|t| t.id.clone()), count(4, tax.topics.len()));
+        r.contents = facets(tax.contents.iter().map(|t| t.id.clone()), count(CONTENTS, tax.contents.len()));
+        results
+    }
+}

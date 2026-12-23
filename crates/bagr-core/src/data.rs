@@ -1,0 +1,213 @@
+//! The files under `data/`, exactly as `docs/PLAN.md` describes them. Also compiled into `build.rs`.
+
+use std::path::{Path, PathBuf};
+
+use serde::{Deserialize, Serialize, de::DeserializeOwned};
+
+use crate::geom::Segment;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Season {
+    Winter,
+    Summer,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Moed {
+    A,
+    B,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum TextLayer {
+    Full,
+    Partial,
+    #[default]
+    None,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Exam {
+    pub id: String,
+    pub code: String,
+    pub units: u8,
+    pub paper: u8,
+    pub year: u16,
+    pub month: u8,
+    pub season: Season,
+    pub moed: Moed,
+    pub url: String,
+    pub bytes: u64,
+    pub sha256: String,
+    pub pages: u32,
+    #[serde(default)]
+    pub text_layer: TextLayer,
+    /// Set when the PDF is not what its URL says.
+    #[serde(default)]
+    pub problem: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct Manifest {
+    pub schema: u32,
+    pub exams: Vec<Exam>,
+    /// Sittings that were looked for and not found.
+    #[serde(default)]
+    pub missing: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct QuestionFile {
+    pub schema: u32,
+    pub exam_id: String,
+    #[serde(default)]
+    pub instructions: String,
+    pub questions: Vec<QuestionEntry>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct QuestionEntry {
+    pub id: String,
+    pub number: u32,
+    #[serde(default)]
+    pub chapter: Option<u32>,
+    #[serde(default)]
+    pub chapter_title: Option<String>,
+    #[serde(default)]
+    pub points: Option<String>,
+    pub segments: Vec<Segment>,
+    /// Why a person should look at the cut. Empty = confident.
+    #[serde(default)]
+    pub review: Vec<String>,
+    /// The canonical question, when this one is identical to it.
+    #[serde(default)]
+    pub same_as: Option<String>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Confidence {
+    High,
+    Low,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct TagFile {
+    pub schema: u32,
+    pub exam_id: String,
+    pub questions: Vec<TagEntry>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct TagEntry {
+    pub id: String,
+    /// The first is the primary topic.
+    pub topics: Vec<String>,
+    #[serde(default)]
+    pub contents: Vec<String>,
+    #[serde(default)]
+    pub summary: String,
+    pub confidence: Confidence,
+    #[serde(default)]
+    pub note: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Label {
+    pub id: String,
+    pub he: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ContentLabel {
+    pub id: String,
+    pub he: String,
+    pub group: String,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct Taxonomy {
+    pub schema: u32,
+    pub topics: Vec<Label>,
+    #[serde(default)]
+    pub groups: Vec<Label>,
+    pub contents: Vec<ContentLabel>,
+}
+
+/// Everything under `data/` that the app needs.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct Bundle {
+    pub manifest: Manifest,
+    pub taxonomy: Taxonomy,
+    pub questions: Vec<QuestionFile>,
+    pub tags: Vec<TagFile>,
+}
+
+/// One line per bad file, each naming the file.
+#[derive(Debug)]
+pub struct LoadError(pub Vec<String>);
+
+impl std::fmt::Display for LoadError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.0.join("\n"))
+    }
+}
+impl std::error::Error for LoadError {}
+
+/// Reads a `data/` directory. Missing files and folders are fine; unreadable or malformed ones are errors.
+pub fn load_dir(dir: &Path) -> Result<Bundle, LoadError> {
+    let mut errors = Vec::new();
+    let bundle = Bundle {
+        manifest: read(&dir.join("manifest.json"), &mut errors).unwrap_or_default(),
+        taxonomy: read(&dir.join("taxonomy.json"), &mut errors).unwrap_or_default(),
+        questions: read_all(&dir.join("questions"), &mut errors),
+        tags: read_all(&dir.join("tags"), &mut errors),
+    };
+    if errors.is_empty() { Ok(bundle) } else { Err(LoadError(errors)) }
+}
+
+fn read<T: DeserializeOwned>(path: &Path, errors: &mut Vec<String>) -> Option<T> {
+    #[derive(Deserialize)]
+    struct Head {
+        schema: u32,
+    }
+    let text = match std::fs::read_to_string(path) {
+        Ok(t) => t,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return None,
+        Err(e) => {
+            errors.push(format!("{}: {e}", path.display()));
+            return None;
+        }
+    };
+    let text = text.trim_start_matches('\u{feff}');
+    let parsed = serde_json::from_str::<Head>(text).and_then(|h| Ok((h.schema, serde_json::from_str(text)?)));
+    match parsed {
+        Ok((1, value)) => Some(value),
+        Ok((n, _)) => {
+            errors.push(format!("{}: unsupported schema {n}", path.display()));
+            None
+        }
+        Err(e) => {
+            errors.push(format!("{}: {e}", path.display()));
+            None
+        }
+    }
+}
+
+fn read_all<T: DeserializeOwned>(dir: &Path, errors: &mut Vec<String>) -> Vec<T> {
+    let entries = match std::fs::read_dir(dir) {
+        Ok(e) => e,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Vec::new(),
+        Err(e) => {
+            errors.push(format!("{}: {e}", dir.display()));
+            return Vec::new();
+        }
+    };
+    let mut paths: Vec<PathBuf> =
+        entries.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "json")).collect();
+    paths.sort();
+    paths.iter().filter_map(|p| read(p, errors)).collect()
+}

@@ -106,3 +106,12 @@ question files. 5c follows 1, 5a and 5b. 6 and 7 come last.
   (PDF path, segments, source label). It knows nothing about manifests or folders.
   The live preview is the real export rendered back, so preview and PDF cannot disagree.
 - `bagr-app`: UI only; logic worth testing belongs in the other two.
+
+## Notes from bagr-core for the UI author
+
+- Save `SheetDoc`, not `Sheet` (it adds a name and the skipped numbers). Save string ids, not `ExamIx`/`QuestionIx`.
+- `Placement::Auto` files a question under the same-numbered chapter with number max+1; offer `renumber()` when `needs_renumbering()`.
+- `set_number` on commit, not per key; `end_typing()` on blur. `suggested_instructions()` only suggests.
+- `fields` include their colon (`שם:`); bagr-pdf must not add one.
+- Tag edits also apply to identical twins; a twin is hidden only when its counterpart also matches.
+- `download` blocks: run it on a thread. If a `load_*` returns `Err`, do not save over that file.
