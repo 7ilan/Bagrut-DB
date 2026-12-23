@@ -1,0 +1,99 @@
+# Plan and contracts, version 1
+
+`BRIEF.md` says what is wanted. This file says how it is split and what formats the pieces share.
+Change a contract only through the coordinator, and update this file in the same commit.
+
+## Folder layout and ownership
+
+| Path | Owner piece | In git |
+|---|---|---|
+| `spikes/<toolkit>/`, `docs/gui-spike.md` | 1 GUI spike | report and small sources |
+| `tools/fetch.py`, `data/manifest.json` | 2 fetcher | yes |
+| `data/pdf/{exam_id}.pdf` | 2 fetcher | NO |
+| `tools/cut/`, `data/questions/{exam_id}.json` | 3 cutting | yes |
+| `data/cuts/{exam_id}-q{n}.png` (review previews) | 3 cutting | NO |
+| `data/taxonomy.json` | coordinator | yes |
+| `data/tags/{exam_id}.json`, `tools/tags/` | 4 tagging | yes |
+| `crates/bagr-core/` model, loading, filtering, sheet model, user state | 5a | yes |
+| `crates/bagr-pdf/` page/region rendering, sheet layout, PDF export | 5b | yes |
+| `crates/bagr-app/` the window | 5c, 6 | yes |
+
+`exam_id` = `{code}-{year}-{month}`, e.g. `35007-2006-1`. Code has five digits. Month is 1, 6 or 8.
+
+## Coordinates
+
+All rectangles are `[x0, y0, x1, y1]` in PDF points, origin at the TOP LEFT of the page as displayed
+(CropBox and page rotation applied: the space of pypdfium2 `page.get_size()`), y growing down.
+Pages count from 0.
+
+## data/manifest.json
+
+```json
+{ "schema": 1, "exams": [ {
+  "id": "35007-2006-1", "code": "35007", "units": 5, "paper": 2,
+  "year": 2006, "month": 1, "season": "winter", "moed": "a",
+  "url": "https://...", "bytes": 123456, "sha256": "...", "pages": 8,
+  "text_layer": "full"
+} ] }
+```
+
+- `season`: `winter` | `summer`. `moed`: `a` | `b` (month 8 = summer, moed b).
+- `text_layer`: `full` | `partial` | `none` (some pages / no page has text).
+- A PDF whose content is not the sitting its URL says, or not a maths exam, gets `"problem": "..."`.
+- A sitting that was probed and not found is listed in a top-level `"missing": ["35807-2018-6", ...]`.
+
+## data/questions/{exam_id}.json
+
+```json
+{ "schema": 1, "exam_id": "35007-2006-1",
+  "instructions": "ענו על שלוש...",
+  "questions": [ {
+    "id": "35007-2006-1-q1", "number": 1, "chapter": 1, "chapter_title": "פרק ראשון ...", "points": "33⅓",
+    "segments": [ { "page": 1, "column": [70.9, 524.4], "rect": [60.0, 120.5, 535.0, 610.0],
+                    "masks": [[508.0, 121.0, 524.4, 136.0]] } ],
+    "review": [], "same_as": null
+  } ] }
+```
+
+- A question is an ordered list of segments, stacked vertically when shown. One segment per page part.
+- `column` = left and right edge of the body text column, shared by the whole page (normally the whole exam).
+  Consumers scale EVERY segment by `target_width / (x1 - x0)` of its column. Never by the question's own ink.
+  This is what keeps type size uniform.
+- `rect` = the area to show. It may reach outside the column if a figure does. Its top and bottom are tight to the
+  content (about 3 pt of air).
+- `masks` = areas inside `rect` not to be drawn: the original question number, a stray footer, a crop mark.
+  Exporters exclude them with a clip path, so they must not touch content that should stay.
+- `review` = list of short reasons why a person should look at this cut. Empty = confident.
+- `same_as` = id of the canonical question when the content is identical to one in another paper of the same
+  sitting (canonical = the lowest code), else null.
+
+## data/taxonomy.json and data/tags/{exam_id}.json
+
+The taxonomy has `topics` (broad; a question has one primary and maybe more) and `contents` (specific things it
+contains). Ids are stable ASCII slugs; `he` is the label.
+
+```json
+{ "schema": 1, "exam_id": "35007-2006-1", "questions": [ {
+  "id": "35007-2006-1-q1", "topics": ["analytic-geometry"], "contents": ["locus", "ellipse"],
+  "summary": "מקום גאומטרי של אמצעי קטעים, המתקבל הוא אליפסה",
+  "confidence": "high", "note": "" } ] }
+```
+
+- `topics[0]` is the primary topic; it also makes the default question title in a sheet.
+- `summary` is one short Hebrew line in OUR words (search text), not copied from the exam.
+- `confidence`: `high` | `low`. Low ones are listed as doubtful, with the reason in `note`.
+- Tag what the solution needs, including things never named in the text.
+
+## Runtime data
+
+- Metadata (manifest, questions, tags, taxonomy) is embedded in the exe at build time.
+- PDFs: first existing of `$BAGRUCHIVE_DATA/pdf`, `data/pdf` beside the exe or in any parent folder of it,
+  `%LOCALAPPDATA%\Bagruchive\pdf`. The app can download missing PDFs from the manifest URL into that folder
+  and must check the sha256.
+- User state (tag edits, saved sheets, theme) is JSON in `%APPDATA%\Bagruchive\`, override with `$BAGRUCHIVE_STATE`.
+  Tag edits are an overlay; the shipped tags are never modified.
+
+## Order
+
+1 and 2 run together. 3 follows 2. 4 follows 3, in batches. 5a and 5b can start as soon as a few exams have
+question files. 5c follows 1, 5a and 5b. 6 and 7 come last.
