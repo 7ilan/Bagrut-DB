@@ -269,10 +269,28 @@ mod tests {
         assert_eq!(l.search(&Filter::default()).facets.needs_review, 2);
     }
 
+    #[test]
+    fn has_solution() {
+        let l = lib();
+        let f = Filter { has_solution: true, ..Default::default() };
+        assert_eq!(ids(&l, &f), ["35572-2023-8-q1", "35582-2023-8-q4"]);
+        assert!(f.is_active());
+        assert!(!l.search(&f).exams.iter().any(|e| l.catalog().exam(e.exam).id == "35007-2005-1"));
+        // Saved filters from before the option existed still load.
+        assert_eq!(serde_json::from_str::<Filter>("{}").unwrap(), Filter::default());
+    }
+
     /// Every count must equal what a search with that value chosen really returns.
     #[test]
     fn facets_agree_with_searches() {
-        let l = Library::new(Catalog::new(big_bundle(24, 5)), TagOverlay::default());
+        let mut bundle = big_bundle(24, 5);
+        for i in [0, 3, 8] {
+            let mut s = small_bundle().solutions.solutions.remove(0);
+            s.exam_id = bundle.manifest.exams[i].id.clone();
+            bundle.solutions.solutions.push(s);
+        }
+        let l = Library::new(Catalog::new(bundle), TagOverlay::default());
+        assert!(l.search(&Filter::default()).facets.has_solution > 3);
         let bases = [
             Filter::default(),
             Filter { hide_duplicates: false, text: "חורף".into(), ..Default::default() },
@@ -311,6 +329,8 @@ mod tests {
             }
             let r = l.search(&Filter { needs_review: true, ..base.clone() });
             assert_eq!(facets.needs_review, r.questions.len() as u32);
+            let r = l.search(&Filter { has_solution: true, ..base.clone() });
+            assert_eq!(facets.has_solution, r.questions.len() as u32);
         }
     }
 

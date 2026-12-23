@@ -1,6 +1,6 @@
-//! Fetching missing exam PDFs, one at a time.
+//! Fetching missing PDFs of exams and solutions, one at a time.
 //!
-//! [`download`] blocks, so run it on a thread of its own. Requests can only be made from catalog exams, so no
+//! [`download`] blocks, so run it on a thread of its own. Requests can only be made from the catalog, so no
 //! other address is ever contacted; redirects are not followed.
 
 use std::fs;
@@ -11,11 +11,14 @@ use std::time::Duration;
 
 use sha2::{Digest, Sha256};
 
+use crate::catalog::Solution;
 use crate::data::Exam;
+use crate::pdfs::PdfKind;
 
 /// What to fetch and what has to arrive.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Request {
+    kind: PdfKind,
     exam_id: String,
     url: String,
     sha256: String,
@@ -23,6 +26,9 @@ pub struct Request {
 }
 
 impl Request {
+    pub fn kind(&self) -> PdfKind {
+        self.kind
+    }
     pub fn exam_id(&self) -> &str {
         &self.exam_id
     }
@@ -33,7 +39,26 @@ impl Request {
 
 impl From<&Exam> for Request {
     fn from(e: &Exam) -> Self {
-        Request { exam_id: e.id.clone(), url: e.url.clone(), sha256: e.sha256.clone(), bytes: e.bytes }
+        Request {
+            kind: PdfKind::Exam,
+            exam_id: e.id.clone(),
+            url: e.url.clone(),
+            sha256: e.sha256.clone(),
+            bytes: e.bytes,
+        }
+    }
+}
+
+impl From<&Solution> for Request {
+    fn from(s: &Solution) -> Self {
+        let e = s.entry();
+        Request {
+            kind: PdfKind::Solution,
+            exam_id: e.exam_id.clone(),
+            url: e.url.clone(),
+            sha256: e.sha256.clone(),
+            bytes: e.bytes,
+        }
     }
 }
 
@@ -86,13 +111,14 @@ pub enum Progress<'a> {
     },
 }
 
+/// Positions in the list of requests.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Report {
     /// Now on disk and verified, including those that already were.
-    pub done: Vec<String>,
-    pub failed: Vec<(String, DownloadError)>,
+    pub done: Vec<usize>,
+    pub failed: Vec<(usize, DownloadError)>,
     /// Not attempted: cancelled, or given up after repeated network errors.
-    pub not_tried: Vec<String>,
+    pub not_tried: Vec<usize>,
 }
 
 /// Receives a piece of the body; an error stops the transfer.
@@ -109,11 +135,12 @@ pub const POLITE_DELAY: Duration = Duration::from_millis(1500);
 /// After this many network errors in a row the rest is not tried.
 const GIVE_UP_AFTER: u32 = 3;
 
-/// Downloads into `dir` as `{exam_id}.pdf`. A file appears there only once it is complete and its hash is right.
+/// Downloads to `pdf/{exam_id}.pdf` and `solutions/{exam_id}.pdf` under `root`, normally
+/// [`crate::pdfs::PdfFolders::download_root`]; one list may mix both kinds. A file appears there only once it is complete and its hash is right.
 pub fn download(
     transport: &dyn Transport,
     requests: &[Request],
-    dir: &Path,
+    root: &Path,
     delay: Duration,
     cancel: &AtomicBool,
     progress: &mut dyn FnMut(Progress<'_>),
@@ -122,12 +149,13 @@ pub fn download(
     let mut contacted = false;
     let mut network_errors = 0;
     for (index, r) in requests.iter().enumerate() {
+        let dir = &root.join(r.kind.folder());
         let present = matches_hash(&dir.join(format!("{}.pdf", r.exam_id)), &r.sha256);
         if !present && contacted {
             pause(delay, cancel);
         }
         if cancel.load(Ordering::Relaxed) || network_errors >= GIVE_UP_AFTER {
-            report.not_tried.extend(requests[index..].iter().map(|r| r.exam_id.clone()));
+            report.not_tried.extend(index..requests.len());
             break;
         }
         progress(Progress::Started { index, count: requests.len(), exam_id: &r.exam_id });
@@ -141,15 +169,15 @@ pub fn download(
         match result {
             Ok(()) => {
                 progress(Progress::Finished { index, exam_id: &r.exam_id });
-                report.done.push(r.exam_id.clone());
+                report.done.push(index);
             }
             Err(DownloadError::Cancelled) => {
-                report.not_tried.extend(requests[index..].iter().map(|r| r.exam_id.clone()));
+                report.not_tried.extend(index..requests.len());
                 break;
             }
             Err(error) => {
                 progress(Progress::Failed { index, exam_id: &r.exam_id, error: &error });
-                report.failed.push((r.exam_id.clone(), error));
+                report.failed.push((index, error));
             }
         }
     }
@@ -389,13 +417,14 @@ mod tests {
     #[test]
     fn downloads_verifies_and_skips_present() {
         let t = TempDir::new();
-        let dir = t.path().join("pdf");
+        let root = t.path().join("root");
+        let dir = root.join("pdf");
         let m = mock(vec![Ok(b"hello"), Ok(b"wrong"), Ok(b"far too long"), Err(DownloadError::Status(404))]);
         let r = [request(2001, b"hello"), request(2002, b"right"), request(2003, b"abc"), request(2004, b"x")];
         let mut log = Vec::new();
         let report =
-            download(&m, &r, &dir, Duration::ZERO, &AtomicBool::new(false), &mut |p| log.push(format!("{p:?}")));
-        assert_eq!(report.done, ["35007-2001-1"]);
+            download(&m, &r, &root, Duration::ZERO, &AtomicBool::new(false), &mut |p| log.push(format!("{p:?}")));
+        assert_eq!(report.done, [0]);
         let errors: Vec<_> = report.failed.iter().map(|f| f.1.clone()).collect();
         assert_eq!(errors, [DownloadError::Mismatch, DownloadError::Mismatch, DownloadError::Status(404)]);
         assert_eq!(fs::read(dir.join("35007-2001-1.pdf")).unwrap(), b"hello");
@@ -404,8 +433,24 @@ mod tests {
             log[0].starts_with("Started") && log[1].contains("bytes: 2") && log[4].starts_with("Finished"),
             "{log:?}"
         );
-        assert_eq!(run(&m, &r[..1], &dir).done.len(), 1);
+        assert_eq!(run(&m, &r[..1], &root).done.len(), 1);
         assert_eq!(m.1.borrow().len(), 4, "a verified file is not fetched again");
+    }
+
+    #[test]
+    fn solutions_go_to_their_own_folder() {
+        let t = TempDir::new();
+        let mut b = crate::testutil::small_bundle();
+        let hash = |b: &[u8]| hex(&Sha256::digest(b));
+        b.solutions.solutions[0].sha256 = hash(b"sol");
+        b.manifest.exams[3].sha256 = hash(b"exm");
+        let c = crate::catalog::Catalog::new(b);
+        let ix = c.exam_by_id("35582-2023-8").unwrap();
+        let r = [c.exam(ix).into(), c.exam_solution(ix).unwrap().into()];
+        assert_eq!(run(&mock(vec![Ok(b"exm"), Ok(b"sol")]), &r, t.path()).done, [0, 1]);
+        let folders = crate::pdfs::PdfFolders::new(Some(t.path().into()), None, None);
+        let read = |kind| fs::read(folders.find(kind, "35582-2023-8").unwrap()).unwrap();
+        assert_eq!((read(PdfKind::Exam), read(PdfKind::Solution)), (b"exm".to_vec(), b"sol".to_vec()));
     }
 
     #[test]
@@ -440,7 +485,7 @@ mod tests {
             }
         });
         assert_eq!((report.done.len(), report.not_tried.len(), report.failed.len()), (1, 2, 0));
-        assert_eq!(files(t.path()), 1);
+        assert_eq!(files(&t.path().join("pdf")), 1);
         // During the pause, which must not be waited out.
         let m = mock(vec![Ok(b"hello")]);
         cancel.store(false, Ordering::Relaxed);

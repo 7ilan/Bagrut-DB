@@ -13,7 +13,7 @@ fn main() {
     println!("cargo::rerun-if-changed=src/data.rs");
     println!("cargo::rerun-if-changed=src/geom.rs");
     // A path that does not exist yet makes cargo run this script on every build, which picks it up when it appears.
-    for p in ["manifest.json", "taxonomy.json", "questions", "tags"] {
+    for p in ["manifest.json", "taxonomy.json", "solutions.json", "questions", "tags"] {
         println!("cargo::rerun-if-changed={}", root.join(p).display());
     }
     let bundle = match data::load_dir(&root) {

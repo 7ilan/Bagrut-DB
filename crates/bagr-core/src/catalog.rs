@@ -1,10 +1,10 @@
 //! The shipped metadata, joined up: exams, their questions, their tags. Never modified at run time.
 
-use std::collections::HashMap;
-use std::ops::Range;
+use std::collections::{BTreeMap, HashMap};
+use std::ops::{Range, RangeInclusive};
 
-pub use crate::data::{Bundle, Confidence, Exam, Moed, Season, Taxonomy, TextLayer};
-use crate::data::{QuestionEntry, TagEntry};
+pub use crate::data::{Bundle, Confidence, Exam, Moed, Season, SolutionKind, Taxonomy, TextLayer};
+use crate::data::{QuestionEntry, SolutionEntry, TagEntry};
 use crate::geom::Segment;
 
 static EMBEDDED: &str = include_str!(concat!(env!("OUT_DIR"), "/bundle.json"));
@@ -48,6 +48,56 @@ impl From<TagEntry> for Tags {
     }
 }
 
+/// The official solution of an exam. Only the pages that may be shown can be reached through it.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Solution {
+    entry: SolutionEntry,
+}
+
+impl Solution {
+    fn new(mut entry: SolutionEntry) -> Option<Solution> {
+        let [first, last] = entry.show_pages;
+        let last = last.min(entry.pages.checked_sub(1)?);
+        entry.show_pages[1] = last;
+        entry.questions.retain(|_, page| (first..=last).contains(page));
+        (first <= last).then_some(Solution { entry })
+    }
+    pub fn exam_id(&self) -> &str {
+        &self.entry.exam_id
+    }
+    pub fn kind(&self) -> SolutionKind {
+        self.entry.kind
+    }
+    /// The pages to show, counted from 0 in the PDF. The PDF may have others, which must stay hidden.
+    pub fn show_pages(&self) -> RangeInclusive<u32> {
+        self.entry.show_pages[0]..=self.entry.show_pages[1]
+    }
+    /// Where to cut the last shown page, in points from its top. `None` = show all of it.
+    pub fn show_bottom(&self) -> Option<f32> {
+        self.entry.show_bottom
+    }
+    /// Page on which each question's solution starts, by question number.
+    pub fn start_pages(&self) -> &BTreeMap<u32, u32> {
+        &self.entry.questions
+    }
+    pub(crate) fn entry(&self) -> &SolutionEntry {
+        &self.entry
+    }
+}
+
+/// Where to find the solution of one question.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct QuestionSolution<'a> {
+    /// The exam whose solution this is.
+    pub exam: ExamIx,
+    /// The question's number in that exam.
+    pub number: u32,
+    /// The solution comes from an identical question in another paper; `exam` and `number` are that question's.
+    pub from_twin: bool,
+    pub start_page: u32,
+    pub solution: &'a Solution,
+}
+
 #[derive(Debug, Clone, Default)]
 pub struct Catalog {
     exams: Vec<Exam>,
@@ -59,6 +109,8 @@ pub struct Catalog {
     exam_ids: HashMap<String, ExamIx>,
     question_ids: HashMap<String, QuestionIx>,
     taxonomy: Taxonomy,
+    /// By exam.
+    solutions: Vec<Option<Solution>>,
 }
 
 impl Catalog {
@@ -130,7 +182,23 @@ impl Catalog {
                 questions[i].tags = questions[canon.0 as usize].tags.clone();
             }
         }
-        Catalog { exams, instructions, ranges, questions, twins, exam_ids, question_ids, taxonomy: bundle.taxonomy }
+        let mut solutions = vec![None; exams.len()];
+        for entry in bundle.solutions.solutions {
+            if let Some(ix) = exam_ids.get(&entry.exam_id) {
+                solutions[ix.0 as usize] = Solution::new(entry);
+            }
+        }
+        Catalog {
+            solutions,
+            exams,
+            instructions,
+            ranges,
+            questions,
+            twins,
+            exam_ids,
+            question_ids,
+            taxonomy: bundle.taxonomy,
+        }
     }
 
     /// Newest first.
@@ -158,6 +226,23 @@ impl Catalog {
     }
     pub fn questions_of(&self, exam: ExamIx) -> impl ExactSizeIterator<Item = QuestionIx> + use<> {
         self.ranges[exam.0 as usize].clone().map(QuestionIx)
+    }
+    /// The exam's own official solution.
+    pub fn exam_solution(&self, exam: ExamIx) -> Option<&Solution> {
+        self.solutions[exam.0 as usize].as_ref()
+    }
+    /// The question's solution in its own exam's file, else in that of an identical question.
+    pub fn question_solution(&self, ix: QuestionIx) -> Option<QuestionSolution<'_>> {
+        std::iter::once(&ix).chain(self.twins(ix)).find_map(|&t| {
+            let Question { exam, number, .. } = *self.question(t);
+            let solution = self.exam_solution(exam)?;
+            let start_page = *solution.start_pages().get(&number)?;
+            Some(QuestionSolution { exam, number, from_twin: t != ix, start_page, solution })
+        })
+    }
+    /// False for a PDF that turned out to be something else and has no questions; it is kept out of the lists.
+    pub fn is_listed(&self, exam: ExamIx) -> bool {
+        self.exam(exam).problem.is_none() || !self.ranges[exam.0 as usize].is_empty()
     }
     /// The instruction text printed on the exam itself.
     pub fn exam_instructions(&self, exam: ExamIx) -> &str {
@@ -204,6 +289,45 @@ mod tests {
         assert_eq!(c.twins(twin), [canon, twin]);
         assert_eq!(c.question(twin).tags, c.question(canon).tags);
         assert!(c.twins(c.question_by_id("35007-2006-1-q1").unwrap()).is_empty());
+    }
+
+    #[test]
+    fn solutions() {
+        let c = Catalog::new(small_bundle());
+        let exam = |id| c.exam_by_id(id).unwrap();
+        let of = |id| c.question_solution(c.question_by_id(id).unwrap());
+        let s = c.exam_solution(exam("35582-2023-8")).unwrap();
+        assert_eq!((s.kind(), s.show_pages(), s.show_bottom()), (SolutionKind::Full, 0..=3, Some(400.0)));
+        assert_eq!(s.start_pages().len(), 2, "the one on a hidden page is dropped");
+        let own = of("35582-2023-8-q1").unwrap();
+        assert_eq!((own.exam, own.number, own.start_page, own.from_twin), (exam("35582-2023-8"), 1, 1, false));
+        let twin = of("35572-2023-8-q1").unwrap();
+        assert_eq!((twin.exam, twin.number, twin.start_page, twin.from_twin), (exam("35582-2023-8"), 1, 1, true));
+        assert!(c.exam_solution(exam("35572-2023-8")).is_none());
+        assert!(of("35007-2006-1-q1").is_none());
+    }
+
+    #[test]
+    fn a_twin_with_another_number() {
+        let mut b = small_bundle();
+        // 35582 question 4 is question 1 of 35572, whose own solution is the only one there is.
+        b.questions[2].questions[0].same_as = None;
+        b.questions[2].questions[1].same_as = Some("35572-2023-8-q1".into());
+        b.solutions.solutions[0].exam_id = "35572-2023-8".into();
+        let c = Catalog::new(b);
+        let s = c.question_solution(c.question_by_id("35582-2023-8-q4").unwrap()).unwrap();
+        assert_eq!((c.exam(s.exam).code.as_str(), s.number, s.from_twin), ("35572", 1, true));
+    }
+
+    #[test]
+    fn solution_pages_never_exceed_the_shown_range() {
+        let entry = |pages, show_pages| {
+            let mut e = small_bundle().solutions.solutions.remove(0);
+            (e.pages, e.show_pages) = (pages, show_pages);
+            Solution::new(e)
+        };
+        assert_eq!(entry(2, [0, 9]).unwrap().show_pages(), 0..=1);
+        assert_eq!((entry(0, [0, 0]), entry(5, [3, 2]), entry(2, [4, 6])), (None, None, None));
     }
 
     #[test]

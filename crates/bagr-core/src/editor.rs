@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use crate::catalog::QuestionIx;
 use crate::labels::chapter_label;
 use crate::library::Library;
-use crate::sheet::{Item, Options, Sheet};
+use crate::sheet::{Item, Options, Scaling, Sheet};
 
 /// A sheet as it is saved: the printed content plus what only the editor needs.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -40,7 +40,13 @@ impl SheetDoc {
                     Item::Chapter { uid: 2, text: chapter_label(2) },
                 ],
                 closing: "בהצלחה!".into(),
-                options: Options { show_source: false, page_numbers: false, question_per_page: false, margin_mm: 20.0, scaling: Default::default() },
+                options: Options {
+                    show_source: false,
+                    page_numbers: false,
+                    question_per_page: false,
+                    margin_mm: 20.0,
+                    scaling: Default::default(),
+                },
             },
             name: String::new(),
             skipped: BTreeSet::new(),
@@ -113,7 +119,7 @@ enum Typing {
     Fields,
     Instructions,
     Closing,
-    Options,
+    Margin,
     ItemText(u64),
     Number(u64),
 }
@@ -225,8 +231,15 @@ impl SheetEditor {
     pub fn set_closing(&mut self, v: impl Into<String>) {
         self.change(Some(Typing::Closing), |d| d.sheet.closing = v.into());
     }
+    /// Dragging the margin makes one undo step; any other option makes one per change.
     pub fn set_options(&mut self, v: Options) {
-        self.change(Some(Typing::Options), |d| d.sheet.options = v);
+        let old = &self.doc.sheet.options;
+        let only_margin = Options { margin_mm: old.margin_mm, ..v.clone() } == *old;
+        self.change(only_margin.then_some(Typing::Margin), |d| d.sheet.options = v);
+    }
+    /// Whether questions fill the width or share one type size.
+    pub fn set_scaling(&mut self, v: Scaling) {
+        self.change(None, |d| d.sheet.options.scaling = v);
     }
     /// The text of a chapter heading, or the title of a question.
     pub fn set_item_text(&mut self, uid: u64, v: impl Into<String>) {
@@ -562,6 +575,30 @@ mod tests {
         assert!(e.revision() > r && nums(&e) == [1, 2]);
         while e.undo() {}
         assert!(!e.can_undo() && e.sheet().items.is_empty());
+    }
+
+    #[test]
+    fn options_undo() {
+        let mut e = plain();
+        let start = e.sheet().options.clone();
+        assert_eq!(start.scaling, Scaling::FillWidth);
+        e.set_scaling(Scaling::SameType);
+        e.set_scaling(Scaling::SameType);
+        for margin_mm in [18.0, 16.0, 15.0] {
+            e.set_options(Options { margin_mm, ..e.sheet().options.clone() });
+        }
+        e.set_options(Options { show_source: true, ..e.sheet().options.clone() });
+        e.undo();
+        assert_eq!(e.sheet().options, Options { margin_mm: 15.0, scaling: Scaling::SameType, ..start.clone() });
+        e.undo();
+        assert_eq!(e.sheet().options, Options { scaling: Scaling::SameType, ..start.clone() });
+        e.undo();
+        assert_eq!(e.sheet().options, start);
+        assert!(!e.can_undo() && e.redo() && e.sheet().options.scaling == Scaling::SameType);
+        // Older files have no scaling.
+        let mut json = serde_json::to_value(e.doc()).unwrap();
+        json["options"].as_object_mut().unwrap().remove("scaling");
+        assert_eq!(serde_json::from_value::<SheetDoc>(json).unwrap().sheet.options, start);
     }
 
     #[test]

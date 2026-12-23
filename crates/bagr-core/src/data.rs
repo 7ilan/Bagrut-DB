@@ -1,5 +1,6 @@
 //! The files under `data/`, exactly as `docs/PLAN.md` describes them. Also compiled into `build.rs`.
 
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
@@ -137,6 +138,40 @@ pub struct Taxonomy {
     pub contents: Vec<ContentLabel>,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum SolutionKind {
+    /// Only the results.
+    FinalAnswers,
+    /// Worked out in full.
+    Full,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct SolutionEntry {
+    pub exam_id: String,
+    pub url: String,
+    pub bytes: u64,
+    pub sha256: String,
+    pub pages: u32,
+    pub kind: SolutionKind,
+    /// Question number to the page its solution starts on, counted from 0.
+    pub questions: BTreeMap<u32, u32>,
+    /// First and last page that may be shown; the others answer other versions of the exam.
+    pub show_pages: [u32; 2],
+    /// Where to cut the last shown page, in points from its top.
+    #[serde(default)]
+    pub show_bottom: Option<f32>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct SolutionFile {
+    pub schema: u32,
+    pub solutions: Vec<SolutionEntry>,
+    #[serde(default)]
+    pub missing: Vec<String>,
+}
+
 /// Everything under `data/` that the app needs.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct Bundle {
@@ -144,6 +179,8 @@ pub struct Bundle {
     pub taxonomy: Taxonomy,
     pub questions: Vec<QuestionFile>,
     pub tags: Vec<TagFile>,
+    #[serde(default)]
+    pub solutions: SolutionFile,
 }
 
 /// One line per bad file, each naming the file.
@@ -165,6 +202,7 @@ pub fn load_dir(dir: &Path) -> Result<Bundle, LoadError> {
         taxonomy: read(&dir.join("taxonomy.json"), &mut errors).unwrap_or_default(),
         questions: read_all(&dir.join("questions"), &mut errors),
         tags: read_all(&dir.join("tags"), &mut errors),
+        solutions: read(&dir.join("solutions.json"), &mut errors).unwrap_or_default(),
     };
     if errors.is_empty() { Ok(bundle) } else { Err(LoadError(errors)) }
 }

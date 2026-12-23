@@ -14,6 +14,7 @@ pub mod pdfs;
 pub mod search;
 pub mod sheet;
 pub mod state;
+pub mod table;
 pub mod text;
 pub mod validate;
 

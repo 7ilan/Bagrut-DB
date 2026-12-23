@@ -111,7 +111,19 @@ pub fn small_bundle() -> Bundle {
     let mut twin = question("35582-2023-8", 1);
     twin.same_as = Some("35572-2023-8-q1".into());
     let tag = |exam: &str, t: Vec<TagEntry>| TagFile { schema: 1, exam_id: exam.into(), questions: t };
+    let solution = SolutionEntry {
+        exam_id: "35582-2023-8".into(),
+        url: "https://example.test/pitron.pdf".into(),
+        bytes: 3,
+        sha256: "0".repeat(64),
+        pages: 6,
+        kind: SolutionKind::Full,
+        questions: [(1, 1), (4, 3), (5, 5)].into(),
+        show_pages: [0, 3],
+        show_bottom: Some(400.0),
+    };
     Bundle {
+        solutions: SolutionFile { schema: 1, solutions: vec![solution], missing: vec![] },
         manifest: Manifest {
             schema: 1,
             exams: vec![

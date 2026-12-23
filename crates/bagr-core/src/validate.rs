@@ -37,7 +37,7 @@ pub fn validate(b: &Bundle) -> Findings {
         if !e.url.starts_with("https://") {
             err(format!("manifest: {}: url is not https", e.id));
         }
-        if e.sha256.len() != 64 || !e.sha256.bytes().all(|c| c.is_ascii_hexdigit()) {
+        if !is_sha256(&e.sha256) {
             err(format!("manifest: {}: bad sha256", e.id));
         }
     }
@@ -125,6 +125,48 @@ pub fn validate(b: &Bundle) -> Findings {
         }
     }
 
+    let mut solved = HashSet::new();
+    for s in &b.solutions.solutions {
+        let at = format!("solutions: {}", s.exam_id);
+        if !solved.insert(s.exam_id.as_str()) {
+            err(format!("{at}: listed twice"));
+        }
+        if !exams.contains_key(s.exam_id.as_str()) {
+            err(format!("{at}: exam is not in the manifest"));
+        }
+        if !s.url.starts_with("https://") {
+            err(format!("{at}: url is not https"));
+        }
+        if !is_sha256(&s.sha256) {
+            err(format!("{at}: bad sha256"));
+        }
+        let [first, last] = s.show_pages;
+        if first > last || last >= s.pages {
+            err(format!("{at}: show_pages {:?} of {} pages", s.show_pages, s.pages));
+        }
+        if s.show_bottom.is_some_and(|y| !y.is_finite() || y <= 0.0) {
+            err(format!("{at}: impossible show_bottom"));
+        }
+        for (n, page) in &s.questions {
+            if !(first..=last).contains(page) {
+                err(format!("{at}: question {n} starts on page {page}, which is not shown"));
+            }
+            if with_questions.contains(s.exam_id.as_str())
+                && !questions.contains_key(format!("{}-q{n}", s.exam_id).as_str())
+            {
+                err(format!("{at}: the exam has no question {n}"));
+            }
+        }
+        for q in b.questions.iter().filter(|f| f.exam_id == s.exam_id).flat_map(|f| &f.questions) {
+            if !s.questions.contains_key(&q.number) {
+                f.warnings.push(format!("{at}: no page for question {}", q.number));
+            }
+        }
+    }
+    for id in b.solutions.missing.iter().filter(|id| solved.contains(id.as_str())) {
+        err(format!("solutions: {id} is both listed and missing"));
+    }
+
     for e in &b.manifest.exams {
         if e.problem.is_none() && !with_questions.contains(e.id.as_str()) {
             f.warnings.push(format!("{}: no questions yet", e.id));
@@ -138,6 +180,10 @@ pub fn validate(b: &Bundle) -> Findings {
     }
     f.errors.sort();
     f
+}
+
+fn is_sha256(s: &str) -> bool {
+    s.len() == 64 && s.bytes().all(|c| c.is_ascii_hexdigit())
 }
 
 fn is_area(r: &Rect) -> bool {
@@ -158,7 +204,9 @@ mod tests {
 
     #[test]
     fn good_data() {
-        let f = validate(&small_bundle());
+        let mut b = small_bundle();
+        b.solutions.solutions[0].questions.remove(&5);
+        let f = validate(&b);
         assert_eq!(f.errors, Vec::<String>::new());
         assert_eq!(f.warnings, ["35007-2005-1: no questions yet", "35582-2023-6-q1: no tags yet"]);
         assert_eq!(validate(&big_bundle(24, 5)).errors, Vec::<String>::new());
@@ -173,6 +221,7 @@ mod tests {
         b.questions[1].exam_id = "35582-1999-6".into();
         b.tags[0].questions[0].contents.push("elipse".into());
         b.tags[0].questions[1].id = "35007-2006-1-q9".into();
+        b.solutions.missing.push("35582-2023-8".into());
         let all = validate(&b).errors.join("\n");
         for part in [
             "id 35007-2005-1 does not match",
@@ -182,6 +231,9 @@ mod tests {
             "questions/35582-1999-6: exam is not in the manifest",
             "unknown content elipse",
             "question 35007-2006-1-q9 does not exist",
+            "35582-2023-8: question 5 starts on page 5, which is not shown",
+            "35582-2023-8: the exam has no question 5",
+            "35582-2023-8 is both listed and missing",
         ] {
             assert!(all.contains(part), "{part} missing from\n{all}");
         }

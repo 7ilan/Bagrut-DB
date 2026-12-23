@@ -62,6 +62,8 @@ pub struct Filter {
     pub text: String,
     /// Only questions whose cut or tags a person should look at.
     pub needs_review: bool,
+    /// Only questions with an official solution, their own exam's or that of an identical question.
+    pub has_solution: bool,
     /// Show one of several identical questions. On by default.
     pub hide_duplicates: bool,
 }
@@ -78,6 +80,7 @@ impl Default for Filter {
             contents_match: Match::Any,
             text: String::new(),
             needs_review: false,
+            has_solution: false,
             hide_duplicates: true,
         }
     }
@@ -118,6 +121,7 @@ pub struct Facets {
     pub topics: Vec<Facet<String>>,
     pub contents: Vec<Facet<String>>,
     pub needs_review: u32,
+    pub has_solution: u32,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -130,8 +134,9 @@ pub struct SearchResults {
 
 /// Filter groups 0-3 belong to the exam (units, code, year, sitting), 4 is topics, 5 is contents.
 const CONTENTS: usize = 5;
-const TEXT: u8 = 1 << 6;
-const REVIEW: u8 = 1 << 7;
+const TEXT: u16 = 1 << 6;
+const REVIEW: u16 = 1 << 7;
+const SOLUTION: u16 = 1 << 8;
 
 /// What the index needs to know about a question's current tags.
 pub(crate) struct Tagged<'a> {
@@ -155,6 +160,7 @@ struct QuestionRow {
     contents: Vec<u16>,
     text: String,
     needs_review: bool,
+    has_solution: bool,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -210,7 +216,7 @@ impl Index {
                     &format!("0{}", e.code),
                     &e.id,
                 ]),
-                hidden: e.problem.is_some() && c.questions_of(ExamIx(i as u32)).len() == 0,
+                hidden: !c.is_listed(ExamIx(i as u32)),
             });
         }
         for i in 0..c.questions().len() {
@@ -235,6 +241,7 @@ impl Index {
             contents: slugs(t.contents, &self.contents),
             text: haystack(&parts),
             needs_review: t.needs_review,
+            has_solution: c.question_solution(ix).is_some(),
         };
     }
 
@@ -256,28 +263,31 @@ impl Index {
         let contents = pick(&f.contents, &self.contents);
 
         // For each question, one bit per filter group that rejects it.
-        let mut fail = vec![0u8; self.questions.len()];
+        let mut fail = vec![0u16; self.questions.len()];
         let mut bare = Vec::new();
         let mut in_exam = vec![false; query.terms().len()];
         for (e, row) in self.exams.iter().enumerate() {
             let ix = ExamIx(e as u32);
             let exam = c.exam(ix);
-            let exam_fail = u8::from(!f.units.is_empty() && !f.units.contains(&exam.units))
-                | u8::from(!f.codes.is_empty() && !f.codes.contains(&exam.code)) << 1
-                | u8::from(!f.years.accepts(exam.year)) << 2
-                | u8::from(!f.sittings.is_empty() && !f.sittings.contains(&Sitting::ALL[row.values[3] as usize])) << 3;
+            let exam_fail = u16::from(!f.units.is_empty() && !f.units.contains(&exam.units))
+                | u16::from(!f.codes.is_empty() && !f.codes.contains(&exam.code)) << 1
+                | u16::from(!f.years.accepts(exam.year)) << 2
+                | u16::from(!f.sittings.is_empty() && !f.sittings.contains(&Sitting::ALL[row.values[3] as usize])) << 3;
             for (found, term) in in_exam.iter_mut().zip(query.terms()) {
                 *found = term.find(row.text.as_bytes()).is_some();
             }
             let questions = c.questions_of(ix);
             if questions.len() == 0 && !row.hidden {
                 let mut bits = exam_fail;
-                bits |= u8::from(!topics.is_empty()) << 4 | u8::from(!contents.is_empty()) << 5;
+                bits |= u16::from(!topics.is_empty()) << 4 | u16::from(!contents.is_empty()) << 5;
                 if !in_exam.iter().all(|&x| x) {
                     bits |= TEXT;
                 }
                 if f.needs_review {
                     bits |= REVIEW;
+                }
+                if f.has_solution && c.exam_solution(ix).is_none() {
+                    bits |= SOLUTION;
                 }
                 bare.push((e, bits));
             }
@@ -305,6 +315,9 @@ impl Index {
                 if f.needs_review && !row.needs_review {
                     bits |= REVIEW;
                 }
+                if f.has_solution && !row.has_solution {
+                    bits |= SOLUTION;
+                }
                 fail[q.0 as usize] = bits;
             }
         }
@@ -325,9 +338,12 @@ impl Index {
                     results.questions.push(QuestionIx(i as u32));
                 }
             }
-            if fail[i] & !REVIEW == 0 && self.questions[i].needs_review {
-                let matches = |t: usize| fail[t] & !REVIEW == 0 && self.questions[t].needs_review;
-                results.facets.needs_review += u32::from(!shadowed(QuestionIx(i as u32), &matches));
+            for (bit, has, total) in [
+                (REVIEW, (|r| r.needs_review) as fn(&QuestionRow) -> bool, &mut results.facets.needs_review),
+                (SOLUTION, |r| r.has_solution, &mut results.facets.has_solution),
+            ] {
+                let matches = |t: usize| fail[t] & !bit == 0 && has(&self.questions[t]);
+                *total += u32::from(matches(i) && !shadowed(QuestionIx(i as u32), &matches));
             }
         }
         let mut listed: Vec<bool> = matched.iter().map(|&m| m > 0).collect();
@@ -341,7 +357,7 @@ impl Index {
 
         let count = |group: usize, len: usize| -> Vec<(u32, u32)> {
             // Under "all of", adding a content narrows the current selection instead of widening it.
-            let ignore = if group == CONTENTS && f.contents_match == Match::All { 0 } else { 1u8 << group };
+            let ignore = if group == CONTENTS && f.contents_match == Match::All { 0 } else { 1u16 << group };
             let mut counts = vec![(0u32, 0u32); len];
             let mut last_exam = vec![usize::MAX; len];
             for (i, q) in c.questions().iter().enumerate() {

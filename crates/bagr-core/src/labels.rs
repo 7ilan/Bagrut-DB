@@ -35,12 +35,21 @@ impl Sitting {
 
 /// `חורף 2006`, `קיץ 2023`, `קיץ 2023, מועד ב`
 pub fn exam_label(exam: &Exam) -> String {
-    let year = exam.year;
-    match Sitting::of(exam) {
+    sitting_label(exam.year, Sitting::of(exam))
+}
+
+/// As [`exam_label`], for a table row.
+pub fn sitting_label(year: u16, sitting: Sitting) -> String {
+    match sitting {
         Sitting::Winter => format!("חורף {year}"),
         Sitting::SummerA => format!("קיץ {year}"),
         Sitting::SummerB => format!("קיץ {year}, מועד ב"),
     }
+}
+
+/// `572` for 35572: the form everyone uses.
+pub fn short_code(code: &str) -> &str {
+    code.strip_prefix("35").filter(|c| c.len() == 3).unwrap_or(code)
 }
 
 /// `5 יח״ל`
@@ -81,6 +90,7 @@ mod tests {
         assert_eq!(paper_label("35582", 5), "שאלון 35582, 5 יח״ל");
         assert_eq!(source_label(&exam("35582", 2023, 8), 3), "קיץ 2023, מועד ב, שאלון 35582, שאלה 3");
         assert_eq!(chapter_label(2), "פרק שני");
+        assert_eq!((short_code("35007"), short_code("35")), ("007", "35"));
         assert_eq!(chapter_label(11), "פרק 11");
     }
 }
