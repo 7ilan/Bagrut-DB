@@ -2,7 +2,7 @@
 //! user's mouse, keyboard, clipboard and other windows are never involved.
 
 use std::collections::VecDeque;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use bagr_core::state::Theme as Choice;
 use i_slint_backend_testing::{ElementHandle, ElementQuery};
@@ -16,8 +16,25 @@ use crate::{clipboard, frame, theme};
 const HELP: &str = "wait MS | theme light|dark | size W H | open EXAM_ID | bg EXAM_ID | tab N | settings | close-tab | \
 search TEXT | click ID | middle-click ID | double-click ID | hover ID | click-at X Y | drag X1 Y1 X2 Y2 | scroll ID DY | \
 type TEXT | key ctrl+shift+Left | clip TEXT | expect ID TEXT | expect-clip TEXT | gone ID | hit X Y CODE | nc-click CODE | \
-place | ids [PART] | stats | shot FILE.png | press X Y | move X Y | release X Y | add QUESTION_ID | export FILE.pdf | \
-latency | dialog ok|cancel | quit";
+frame-time COMMAND | panic N | panic-export N | place | ids [PART] | stats | shot FILE.png | press X Y | move X Y | release X Y | add QUESTION_ID | \
+export FILE.pdf | latency | dialog ok|cancel | quit";
+
+thread_local!(static ASKED: std::cell::Cell<Option<Instant>> = const { std::cell::Cell::new(None) });
+
+/// Prints how long it took from the input to the end of the next frame, for `frame-time`.
+fn watch_frames(app: &App) {
+    let notifier = |state: slint::RenderingState, _: &slint::GraphicsAPI| {
+        if !matches!(state, slint::RenderingState::AfterRendering) {
+            return;
+        }
+        if let Some(asked) = ASKED.take() {
+            println!("drawn after {:.1} ms", asked.elapsed().as_secs_f64() * 1000.0);
+        }
+    };
+    if let Err(e) = app.ui().window().set_rendering_notifier(notifier) {
+        println!("frame-time cannot see frames: {e}");
+    }
+}
 
 pub fn start(app: &App) {
     let Ok(file) = std::env::var("BAGRUT_DB_SCRIPT") else { return };
@@ -26,6 +43,7 @@ pub fn start(app: &App) {
         std::process::exit(2);
     }
     clipboard::use_fake();
+    watch_frames(app);
     frame::probe::send_to_back();
     let text = std::fs::read_to_string(&file).unwrap_or_else(|e| {
         eprintln!("{file}: {e}");
@@ -328,6 +346,27 @@ fn run(app: &App, command: &str, rest: &str) -> Result<u64, String> {
         "nc-click" => {
             frame::probe::nc_click(rest.parse().map_err(|_| "code expected")?);
             400
+        }
+        // The time from an input to the frame that shows it.
+        "frame-time" => {
+            let asked = Instant::now();
+            let wait = run(app, first, tail)?;
+            println!("handled in {:.1} ms", asked.elapsed().as_secs_f64() * 1000.0);
+            ASKED.set(Some(asked));
+            app.ui().window().request_redraw();
+            wait.max(100)
+        }
+        // The next pictures that are drawn fail with a panic.
+        "panic" => {
+            let n = rest.parse().map_err(|_| "how many expected")?;
+            crate::pictures::PANICS.store(n, std::sync::atomic::Ordering::Relaxed);
+            0
+        }
+        // The next exports, of the preview or to a file, fail with a panic.
+        "panic-export" => {
+            let n = rest.parse().map_err(|_| "how many expected")?;
+            crate::screens::my_test::PANICS.store(n, std::sync::atomic::Ordering::Relaxed);
+            0
         }
         "place" => {
             println!("{:?}", frame::place());

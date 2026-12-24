@@ -40,6 +40,16 @@ pub struct Preview {
 pub fn last_update() -> Option<Duration> {
     STATE.with_borrow(|s| s.preview.took)
 }
+/// So many of the next exports panic.
+#[cfg(feature = "harness")]
+pub static PANICS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+#[cfg(feature = "harness")]
+pub fn maybe_panic() {
+    use std::sync::atomic::Ordering::Relaxed;
+    if PANICS.try_update(Relaxed, Relaxed, |n| n.checked_sub(1)).is_ok() {
+        panic!("asked for by the script");
+    }
+}
 #[cfg(feature = "harness")]
 pub fn pages() -> usize {
     STATE.with_borrow(|s| s.preview.exported.as_ref().map_or(0, |e| e.page_count()))
@@ -107,12 +117,13 @@ fn run(app: &App) {
     }
     let (sources, sheet, files) = (app.test_sources(), app.test().sheet().clone(), app.pdf_files());
     let work = move || {
-        let export = || bagr_pdf::export(&sheet, &sources, &files).map_err(|e| e.to_string());
-        std::panic::catch_unwind(std::panic::AssertUnwindSafe(export)).unwrap_or_else(|_| Err("panic".into()))
+        #[cfg(feature = "harness")]
+        maybe_panic();
+        bagr_pdf::export(&sheet, &sources, &files).map_err(|e| e.to_string())
     };
     app.spawn(work, |app, result| {
         with(|s| s.preview.running = false);
-        match result {
+        match result.unwrap_or_else(|p| Err(p.into())) {
             Ok(e) => show(app, Arc::new(e)),
             Err(e) => output::cannot_show(app, &e),
         }

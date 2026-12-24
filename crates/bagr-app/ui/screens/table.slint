@@ -1,54 +1,115 @@
-// The table of all exams and its filters. STUB: a plain list, to have something to open.
-import { Theme, Txt, Btn, ScrollArea, HebrewField, Spinner, AppState } from "../components/all.slint";
+// The main screen: every exam in one table, and the filters beside it.
+import { Theme, Txt, Btn, TextBtn, Spinner, EmptyState, AppState } from "../components/all.slint";
+import { TableView } from "table-view.slint";
+import { Filters } from "table-filters.slint";
+import { Grid } from "table-grid.slint";
 
-export struct StubRow { exam: string, title: string, matched: int, total: int }
-
-export global TableView {
-    in property <[StubRow]> rows;
-    in property <string> answer;
-    in property <string> search-text;
-    in-out property <length> offset;
-    callback open(exam: string, background: bool);
-    callback search(text: string);
-}
+export { TableView }
 
 export component TableScreen inherits Rectangle {
-    public function focus-search() { search.focus(); }
-    title := Txt { x: 20px; y: 16px; width: parent.width - 40px; text: TableView.answer; font-size: Theme.text-title; font-weight: 700; }
-    search := HebrewField {
-        x: parent.width - self.width - 20px;
-        y: 56px;
-        width: 260px;
-        label: "חיפוש";
-        element-id: "search";
-        placeholder: "אליפסה, וקטורים…";
-        icon: @image-url("../../../../design/icons/search.svg");
-        clearable: true;
-        text: TableView.search-text;
-        edited(t) => { TableView.search(t); }
+    public function focus-search() { filters.focus-search(); }
+    property <length> panel: self.width < 1170px ? 232px : 256px;
+
+    filters := Filters {
+        x: parent.width - self.width;
+        width: root.panel;
     }
-    ScrollArea {
-        x: 1px;
-        y: 108px;
-        width: parent.width - 2px;
-        height: parent.height - self.y;
-        content-height: TableView.rows.length * 44px + 12px;
-        offset <=> TableView.offset;
-        for row[i] in TableView.rows: Rectangle {
-            property <length> top: i * 44px;
-            y: top;
-            height: 44px;
-            // Only what is in view is made.
-            if self.top + self.height > TableView.offset && self.top < TableView.offset + 1600px: Btn {
-                x: parent.width - self.width - 20px;
-                y: 4px;
-                width: 320px;
-                text: row.title;
-                element-id: "exam-" + row.exam;
-                clicked => { TableView.open(row.exam, false); }
-                middle-clicked => { TableView.open(row.exam, true); }
+    Rectangle { x: filters.x - 1px; width: 1px; background: Theme.line; }
+
+    Rectangle {
+        x: 0px;
+        width: filters.x - 1px;
+
+        // The answer in words.
+        Rectangle {
+            y: 0px;
+            height: 64px;
+            title := Txt {
+                x: TableView.hint != "" ? parent.width - 20px - self.width : clear.width + 32px;
+                width: TableView.hint != "" ? self.preferred-width : parent.width - clear.width - 52px;
+                text: TableView.title;
+                font-size: Theme.text-title;
+                font-weight: 700;
+                overflow: elide;
+                accessible-id: "answer";
+                accessible-live-region: polite;
+            }
+            Txt {
+                x: 20px;
+                width: title.x - 28px;
+                text: TableView.hint;
+                color: Theme.ink3;
+                overflow: elide;
+            }
+            clear := Btn {
+                x: 20px;
+                width: self.preferred-width;
+                visible: TableView.filtered;
+                enabled: TableView.filtered;
+                text: "ניקוי החיפוש";
+                icon: @image-url("../../../../design/icons/close.svg");
+                element-id: "clear-search";
+                clicked => { TableView.clear(); }
+            }
+            Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+        }
+        if AppState.ready && !TableView.empty: Grid {
+            y: 64px;
+            height: parent.height - self.y - footer.height;
+        }
+        if TableView.empty: EmptyState {
+            y: 64px;
+            height: parent.height - self.y - footer.height;
+            icon: @image-url("../../../../design/icons/search.svg");
+            title: "לא נמצאו שאלות";
+            body: "אפשר להוריד חלק מהסינון, או לחפש במילה אחרת.";
+            Btn {
+                text: "ניקוי החיפוש";
+                kind: primary;
+                element-id: "clear-search-empty";
+                clicked => { TableView.clear(); }
+            }
+        }
+        if !AppState.ready: Spinner { }
+
+        footer := Rectangle {
+            y: parent.height - self.height;
+            height: AppState.downloading ? 46px : 0px;
+            clip: true;
+            if AppState.downloading: Rectangle {
+                Rectangle { y: 0px; height: 1px; background: Theme.line; }
+                words := Txt {
+                    x: parent.width - 20px - self.width;
+                    width: self.preferred-width;
+                    text: AppState.download-text;
+                    font-size: Theme.text-small;
+                    color: Theme.ink2;
+                    accessible-id: "download-text";
+                }
+                Rectangle {
+                    x: words.x - 12px - self.width;
+                    width: 160px;
+                    height: 5px;
+                    border-radius: 2.5px;
+                    background: Theme.line;
+                    accessible-role: progress-indicator;
+                    accessible-label: AppState.download-text;
+                    accessible-value: round(AppState.download-part * 100);
+                    Rectangle {
+                        x: parent.width - self.width;
+                        width: parent.width * AppState.download-part;
+                        border-radius: 2.5px;
+                        background: Theme.accent;
+                    }
+                }
+                TextBtn {
+                    x: 20px;
+                    width: self.preferred-width;
+                    text: "עצירה";
+                    element-id: "stop-downloads";
+                    clicked => { AppState.stop-downloads(); }
+                }
             }
         }
     }
-    if !AppState.ready: Spinner { }
 }

@@ -30,7 +30,7 @@ use crate::{ItemKind, NoticeKind, PageEdit, TestItem, TestPage, TestView};
 #[cfg(feature = "harness")]
 pub use output::save_to;
 #[cfg(feature = "harness")]
-pub use preview::{last_update, pages};
+pub use preview::{PANICS, last_update, pages};
 
 /// A text being changed on the page.
 struct Editing {

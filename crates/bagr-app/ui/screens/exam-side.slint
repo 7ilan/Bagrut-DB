@@ -1,0 +1,69 @@
+// "המבחן שלי" beside an exam: only a list, so that adding has a visible result.
+import { Theme, Motion, Txt, Btn, ButtonKind, ScrollArea } from "exam-imports.slint";
+import { ExamView, ExamSideItem } from "exam-state.slint";
+
+component SideRow inherits Rectangle {
+    in property <ExamSideItem> item;
+    property <bool> settled: !item.fresh;
+    init => { settled = true; }
+    height: 50px;
+    opacity: settled ? 1 : 0;
+    accessible-role: list-item;
+    accessible-label: item.number + ", " + item.title + ", " + item.source;
+    accessible-id: "side-" + item.uid;
+    animate opacity { duration: Theme.d-arrive; easing: Motion.ease; }
+    Rectangle {
+        y: root.settled ? 0px : -6px;
+        height: 50px;
+        animate y { duration: Theme.d-arrive; easing: Motion.ease; }
+        tile := Rectangle {
+            x: parent.width - 16px - self.width;
+            width: max(28px, digits.preferred-width + 10px);
+            height: 28px;
+            border-radius: Theme.r-icon;
+            background: Theme.soft;
+            digits := Text { text: root.item.number; font-size: Theme.text-body; font-weight: 700; color: Theme.accentink; }
+        }
+        Txt { x: 16px; y: 6px; width: tile.x - 24px; height: 20px; text: root.item.title; overflow: elide; accessible-role: none; }
+        Txt { x: 16px; y: 26px; width: tile.x - 24px; height: 16px; text: root.item.source; font-size: Theme.text-tiny; color: Theme.ink3; overflow: elide; accessible-role: none; }
+    }
+}
+
+export component SideList inherits Rectangle {
+    property <bool> empty: ExamView.side.length == 0;
+    background: Theme.side;
+    Txt { x: 16px; y: 16px; width: parent.width - 32px; height: 24px; text: "המבחן שלי"; font-size: Theme.text-heading; font-weight: 700; }
+    Txt { x: 16px; y: 40px; width: parent.width - 32px; height: 20px; text: ExamView.side-count; font-size: Theme.text-small; color: Theme.ink3; accessible-id: "side-count"; }
+    if root.empty: Txt {
+        x: 16px;
+        y: 72px;
+        width: parent.width - 32px;
+        height: self.preferred-height;
+        text: "לוחצים על „הוספה למבחן” ליד שאלה, והיא תופיע כאן.";
+        font-size: Theme.text-small;
+        color: Theme.ink2;
+        wrap: word-wrap;
+    }
+    if !root.empty: list := ScrollArea {
+        y: 72px;
+        height: parent.height - self.y - 61px;
+        content-height: ExamView.side.length * 50px;
+        // The newest is at the end, and that is what the user wants to see.
+        changed content-height => { self.offset = self.bottom; }
+        for item[i] in ExamView.side: SideRow { y: i * 50px; item: item; }
+    }
+    if !root.empty: Rectangle {
+        y: parent.height - self.height;
+        height: 61px;
+        Rectangle { y: 0px; height: 1px; background: Theme.line; }
+        Btn {
+            x: 12px;
+            y: 13px;
+            width: parent.width - 24px;
+            kind: ButtonKind.primary;
+            text: "מעבר למבחן שלי";
+            element-id: "to-test";
+            clicked => { ExamView.to-test(); }
+        }
+    }
+}

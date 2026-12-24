@@ -1,0 +1,137 @@
+import { Theme } from "../theme.slint";
+import { Txt, FocusRing } from "basics.slint";
+
+component Thumb inherits Rectangle {
+    in property <string> label;
+    in property <string> element-id;
+    in property <int> value;
+    in property <int> lowest;
+    in property <int> highest;
+    in property <bool> hot;
+    // By so many steps, or to one of the ends with a large number.
+    callback step(by: int);
+    public function take-focus() { by-mouse = true; keys.focus(); by-mouse = false; }
+    property <bool> by-mouse;
+    property <bool> ring;
+    width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    border-width: 2px;
+    border-color: hot ? Theme.accent2 : Theme.accent;
+    background: hot ? Theme.soft : Theme.surface;
+    animate background { duration: Theme.d-hover; }
+    forward-focus: keys;
+    accessible-role: slider;
+    accessible-id: element-id;
+    accessible-label: label;
+    accessible-value: value;
+    accessible-value-minimum: lowest;
+    accessible-value-maximum: highest;
+    accessible-value-step: 1;
+    accessible-action-increment => { step(1); }
+    accessible-action-decrement => { step(-1); }
+    keys := FocusScope {
+        focus-on-click: false;
+        focus-gained(reason) => { root.ring = !root.by-mouse && reason != FocusReason.window-activation; }
+        key-pressed(e) => {
+            if (e.modifiers.control || e.modifiers.alt) { return reject; }
+            // Time runs from right to left.
+            if (e.text == Key.LeftArrow || e.text == Key.UpArrow) { root.step(1); return accept; }
+            if (e.text == Key.RightArrow || e.text == Key.DownArrow) { root.step(-1); return accept; }
+            if (e.text == Key.Home) { root.step(-10000); return accept; }
+            if (e.text == Key.End) { root.step(10000); return accept; }
+            reject
+        }
+    }
+    if keys.has-focus && root.ring: FocusRing { shown: true; radius: 9px; }
+}
+
+// From one whole number to another, the lowest at the right. `from` and `to` are changed by the user only while
+// `picked` is called with them, so bind them with `<=>` and store what `picked` says.
+export component RangeSlider inherits Rectangle {
+    in property <int> lowest;
+    in property <int> highest;
+    in-out property <int> from;
+    in-out property <int> to;
+    in property <string> from-label;
+    in property <string> to-label;
+    in property <string> element-id;
+    callback picked(from: int, to: int);
+
+    property <length> track: max(1px, self.width - 18px);
+    property <int> span: max(1, highest - lowest);
+    property <bool> upper;
+    height: 48px;
+
+    pure function middle(value: int) -> length { return self.width - 9px - (value - lowest) / span * track; }
+    pure function value-at(x: length) -> int { return lowest + round(((self.width - 9px - x) / track).clamp(0, 1) * span); }
+    function choose(is-upper: bool, value: int) {
+        let new-from = is-upper ? from : value.clamp(lowest, to);
+        let new-to = is-upper ? value.clamp(from, highest) : to;
+        if (new-from != from || new-to != to) {
+            from = new-from;
+            to = new-to;
+            picked(new-from, new-to);
+        }
+    }
+
+    Rectangle {
+        x: 9px;
+        y: 9px;
+        width: root.track;
+        height: 4px;
+        border-radius: 2px;
+        background: Theme.line2;
+    }
+    Rectangle {
+        x: high.x + 9px;
+        y: 9px;
+        width: max(0px, low.x - high.x);
+        height: 4px;
+        background: Theme.accent;
+    }
+    ta := TouchArea {
+        y: 0px;
+        height: 24px;
+        mouse-cursor: pointer;
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
+                let to-low = abs((self.mouse-x - root.middle(root.from)) / 1px);
+                let to-high = abs((self.mouse-x - root.middle(root.to)) / 1px);
+                // When both are in one place, the side of the click decides, and at an end the only way that is left.
+                root.upper = to-low == to-high
+                    ? (root.from == root.lowest && root.to == root.lowest) || (root.to != root.highest && self.mouse-x < root.middle(root.to))
+                    : to-high < to-low;
+                if (root.upper) { high.take-focus(); } else { low.take-focus(); }
+                root.choose(root.upper, root.value-at(self.mouse-x));
+            }
+        }
+        moved => { if (self.pressed) { root.choose(root.upper, root.value-at(self.mouse-x)); } }
+    }
+    low := Thumb {
+        x: root.middle(root.from) - 9px;
+        y: 2px;
+        label: root.from-label;
+        element-id: root.element-id + "-from";
+        value: root.from;
+        lowest: root.lowest;
+        highest: root.to;
+        hot: ta.pressed && !root.upper;
+        step(by) => { root.choose(false, root.from + by); }
+        animate x { duration: Theme.d-hover; }
+    }
+    high := Thumb {
+        x: root.middle(root.to) - 9px;
+        y: 2px;
+        label: root.to-label;
+        element-id: root.element-id + "-to";
+        value: root.to;
+        lowest: root.from;
+        highest: root.highest;
+        hot: ta.pressed && root.upper;
+        step(by) => { root.choose(true, root.to + by); }
+        animate x { duration: Theme.d-hover; }
+    }
+    Text { x: parent.width - self.width; y: 28px; text: root.from; font-size: Theme.text-small; color: Theme.ink2; }
+    Text { x: 0px; y: 28px; text: root.to; font-size: Theme.text-small; color: Theme.ink2; }
+}

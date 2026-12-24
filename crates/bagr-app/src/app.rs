@@ -37,6 +37,8 @@ pub enum Event {
     /// This tab is now the one on screen; also sent when the user clicks the tab that already is.
     TabActivated(TabId),
     TabClosed(TabId),
+    /// This exam tab was opened, or asked for again, from outside the tab strip. `TabActivated` follows.
+    ExamOpened(TabId),
     /// The search changed, or its results did.
     FilterChanged,
     /// Any change of the test being built, undo included.
@@ -118,6 +120,18 @@ struct Start {
     note: Option<String>,
 }
 
+/// `BAGRUT_DB_BUNDLE` is an archive to test with instead of the real one, in the format of bagr-core's build.rs.
+#[cfg(feature = "harness")]
+fn catalog() -> Catalog {
+    let Some(file) = std::env::var_os("BAGRUT_DB_BUNDLE") else { return Catalog::embedded() };
+    let text = std::fs::read_to_string(file).expect("BAGRUT_DB_BUNDLE");
+    Catalog::new(serde_json::from_str(&text).expect("BAGRUT_DB_BUNDLE"))
+}
+#[cfg(not(feature = "harness"))]
+fn catalog() -> Catalog {
+    Catalog::embedded()
+}
+
 fn start(store: Option<&Store>, last_test: Option<&str>) -> Start {
     let mut notes = Vec::new();
     let mut may_save_tags = true;
@@ -150,11 +164,25 @@ fn start(store: Option<&Store>, last_test: Option<&str>) -> Start {
         _ => None,
     };
     Start {
-        library: Library::new(Catalog::embedded(), overlay),
+        library: Library::new(catalog(), overlay),
         test: test.unwrap_or_else(|| SheetDoc::new(5, DEFAULT_CODE)),
         may_save_tags,
         note: (!notes.is_empty()).then(|| notes.join(" ")),
     }
+}
+
+/// The work on another thread broke off; the text is for the user.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Panicked;
+
+impl From<Panicked> for String {
+    fn from(_: Panicked) -> String {
+        "משהו השתבש בתוכנה. אפשר לנסות שוב.".into()
+    }
+}
+
+fn caught<T>(work: impl FnOnce() -> T) -> Result<T, Panicked> {
+    std::panic::catch_unwind(std::panic::AssertUnwindSafe(work)).map_err(|_| Panicked)
 }
 
 impl App {
@@ -210,6 +238,9 @@ impl App {
         self.spawn(
             move || start(store.as_ref(), last.as_deref()),
             |app, s| {
+                let Ok(s) = s else {
+                    return app.toast("לא הצלחנו לטעון את המאגר. סגרו את התוכנה ופתחו אותה שוב.");
+                };
                 app.0.library.replace(s.library);
                 app.0.test.replace(SheetEditor::new(s.test));
                 app.0.may_save_tags.set(s.may_save_tags);
@@ -393,6 +424,9 @@ impl App {
         let id = self.0.tabs.borrow_mut().show(content, background);
         self.sync_tabs();
         if !background {
+            if matches!(content, Content::Exam(_)) {
+                self.emit(Event::ExamOpened(id));
+            }
             self.emit(Event::TabActivated(id));
         }
     }
@@ -541,15 +575,16 @@ impl App {
         (length * self.ui().window().scale_factor()).round().max(1.0) as u32
     }
 
-    /// Runs `work` on a thread of its own and hands the result to `done` on this one.
+    /// Runs `work` on a thread of its own and hands the result to `done` on this one. `done` always comes: after a panic
+    /// with [`Panicked`].
     pub fn spawn<T: Send + 'static>(
         &self,
         work: impl FnOnce() -> T + Send + 'static,
-        done: impl FnOnce(&App, T) + 'static,
+        done: impl FnOnce(&App, Result<T, Panicked>) + 'static,
     ) {
         let id = self.job(done);
         std::thread::spawn(move || {
-            let out = work();
+            let out = caught(work);
             on_ui(move |app| app.finish_job(id, out));
         });
     }

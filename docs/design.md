@@ -145,7 +145,7 @@ Right to left. A 52 high bar, then one rounded surface with 12 around it. The ac
 
 - Opening an exam that is already open goes to its tab. Closing the active tab goes to the one after it, else the one before.
 - Every tab keeps its own scroll place, filters included. Opening an exam from the table again starts it at the first match.
-- Exam tabs are 190 wide and shrink to 88, then the strip scrolls. Only the exam tabs shrink, never the two fixed ones.
+- Exam tabs are 190 wide and shrink to 150 (13 px type), where `582 • קיץ 2018 ב׳` still fits in full; then the strip scrolls. Only the exam tabs shrink, never the two fixed ones.
 - Restore open tabs on the next start.
 - Window buttons sit at the far left, close outermost, after the theme button. If the toolkit cannot draw its own title bar well (snap layouts, resize edges, caption hit-testing), keep the system title bar and put the tab bar under it.
 - Minimum window 1024 x 700, default 1440 x 900. Below 1200 the app name is dropped and only the mark stays. Nothing else hides: there are no drawers.

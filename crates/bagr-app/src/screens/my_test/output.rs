@@ -187,10 +187,9 @@ pub fn notice_closed(app: &App) {
 fn maker(app: &App) -> impl FnOnce() -> Result<Exported, String> + Send + use<> {
     let (sources, sheet, store) = (app.test_sources(), app.test().sheet().clone(), app.pdf_files());
     move || {
-        let export = || bagr_pdf::export(&sheet, &sources, &store).map_err(|e| e.to_string());
-        let result =
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(export)).unwrap_or_else(|_| Err("panic".into()));
-        let out = result.map_err(|e| format!("לא הצלחנו להכין את הקובץ: {e}"))?;
+        #[cfg(feature = "harness")]
+        super::preview::maybe_panic();
+        let out = bagr_pdf::export(&sheet, &sources, &store).map_err(|e| format!("לא הצלחנו להכין את הקובץ: {e}"))?;
         // Never a page with "not available" on it, even if a file went away or is damaged.
         let gone: Vec<String> = (sheet.items.iter())
             .filter_map(|i| match i {
@@ -219,7 +218,7 @@ pub fn save(app: &App) {
         move || files::ask_where(owner, dir.as_deref(), &name),
         |app, answer| {
             with(|s| s.output.dialog = false);
-            match answer {
+            match answer.unwrap_or_else(|p| Err(p.into())) {
                 Ok(Some(path)) => save_to(app, path),
                 Ok(None) => {}
                 Err(e) => fail(app, &e, Asked::Nothing),
@@ -242,7 +241,7 @@ pub fn save_to(app: &App, path: PathBuf) {
     let target = path.clone();
     app.spawn(
         move || make().map_err(|e| (e, false)).and_then(|e| files::write(&target, e.pdf()).map_err(|e| (e, true))),
-        move |app, result| match result {
+        move |app, result| match result.unwrap_or_else(|p| Err((p.into(), false))) {
             Ok(()) => {
                 let name = path.file_name().unwrap_or_default().to_string_lossy().into_owned();
                 app.edit_settings(|s| s.export_dir = path.parent().map(Path::to_owned));
@@ -284,7 +283,7 @@ pub fn print(app: &App) {
     };
     app.spawn(work, |app, result| {
         with(|s| s.output.dialog = false);
-        match result {
+        match result.unwrap_or_else(|p| Err(p.into())) {
             Ok(Some(n)) => {
                 let text = if n == 1 {
                     "עמוד אחד נשלח למדפסת.".into()

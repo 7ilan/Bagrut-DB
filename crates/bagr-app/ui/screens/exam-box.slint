@@ -1,0 +1,231 @@
+// One question in its box: head with the button, the question on white, tag editing, the solution, and the foot.
+import { Theme, Txt, Btn, ButtonKind, TextBtn, Tag } from "exam-imports.slint";
+import { ExamView, ExamBox } from "exam-state.slint";
+import { Nearness, Snapped, Skeleton, Broken, SolutionPanel } from "exam-parts.slint";
+import { TagEditor } from "exam-tags.slint";
+
+export component QuestionCard inherits Rectangle {
+    in property <int> nr;
+    in property <ExamBox> box;
+    // Scroll so that this part of the box is in view, or that the box starts at the top.
+    callback show(y: length, h: length);
+    callback top();
+    callback flown(x: length, y: length);
+
+    property <length> chapter-h: box.chapter != "" ? 34px : 0px;
+    property <bool> placed;
+    property <bool> wanted: placed && ExamView.wanted == nr;
+    changed wanted => {
+        if (wanted) {
+            ExamView.wanted = -1;
+            root.top();
+            if (ExamView.wanted-focus) { add.focus(); }
+        }
+    }
+    property <length> under: ExamView.offset + 40px;
+    property <bool> at-top: self.y <= under && self.y + self.height + 18px > under;
+    changed at-top => { if (at-top) { ExamView.top = nr; } }
+    changed placed => { if (at-top) { ExamView.top = nr; } }
+    Timer { interval: 1ms; running: !root.placed; triggered => { root.placed = true; } }
+
+    height: chapter-h + card.height;
+
+    if root.box.chapter != "": HorizontalLayout {
+        x: 4px;
+        y: 0px;
+        width: parent.width - 8px;
+        height: 24px;
+        spacing: 8px;
+        Txt { horizontal-stretch: 1; text: root.box.chapter-about; font-size: Theme.text-body; color: Theme.ink2; overflow: elide; }
+        Txt { horizontal-stretch: 0; text: root.box.chapter; font-size: Theme.text-body; font-weight: 700; color: Theme.ink2; accessible-id: "chapter-" + root.nr; }
+    }
+
+    // The marker around a match.
+    if root.box.match: Rectangle {
+        x: -3px;
+        y: card.y - 3px;
+        width: parent.width + 6px;
+        height: card.height + 6px;
+        border-radius: Theme.r-box + 3px;
+        background: Theme.mark;
+        accessible-role: AccessibleRole.text;
+        accessible-label: "מתאימה לחיפוש";
+        accessible-id: "match-" + root.nr;
+    }
+    // The small shadow of the design. A blurred one would keep a texture as large as every box.
+    if !root.box.match: Rectangle {
+        y: card.y + 1.5px;
+        height: card.height;
+        border-radius: Theme.r-box;
+        background: Theme.sh1;
+    }
+
+    card := Rectangle {
+        y: root.chapter-h;
+        height: body.preferred-height + 2px;
+        border-radius: Theme.r-box;
+        border-width: 1px;
+        border-color: root.box.match ? Theme.markline : Theme.line2;
+        background: Theme.surface;
+
+        body := VerticalLayout {
+            x: 1px;
+            y: 1px;
+            width: parent.width - 2px;
+            height: self.preferred-height;
+
+            head := Rectangle {
+                height: max(90px, tags.y + tags.preferred-height + 14px);
+                number := Txt {
+                    x: parent.width - 16px - self.width;
+                    y: 14px;
+                    height: 36px;
+                    width: self.preferred-width;
+                    text: root.box.number;
+                    font-size: Theme.text-heading;
+                    font-weight: 700;
+                    accessible-id: "question-" + root.nr;
+                }
+                Rectangle {
+                    x: number.x - 14px - self.width + (root.box.topic-match ? 6px : 0px);
+                    y: 20px;
+                    width: min(topic.preferred-width + (root.box.topic-match ? 12px : 0px), number.x - 14px - tags.x);
+                    height: 24px;
+                    border-radius: Theme.r-tag;
+                    background: root.box.topic-match ? Theme.mark : transparent;
+                    topic := Txt {
+                        x: root.box.topic-match ? 6px : 0px;
+                        width: parent.width - 2 * self.x;
+                        text: root.box.topic;
+                        font-size: Theme.text-heading;
+                        color: root.box.topic-match ? Theme.onmark : Theme.ink;
+                        overflow: elide;
+                        accessible-id: "topic-" + root.nr;
+                    }
+                }
+                tags := FlexboxLayout {
+                    x: 182px;
+                    y: 50px;
+                    width: number.x - 14px - self.x;
+                    height: self.preferred-height;
+                    flex-direction: row-reverse;
+                    alignment: start;
+                    spacing: 5px;
+                    for tag[i] in root.box.tags: Tag { text: tag.text; match: tag.match; accessible-id: "tag-" + root.nr + "-" + i; }
+                    if root.box.hidden-tags > 0: TextBtn {
+                        height: 24px;
+                        text: root.box.hidden-tags == 1 ? "ועוד אחת" : "ועוד \u{2066}" + root.box.hidden-tags + "\u{2069}";
+                        element-id: "more-tags-" + root.nr;
+                        clicked => { ExamView.more-tags(root.nr); }
+                    }
+                }
+                add := Btn {
+                    x: 16px;
+                    y: 14px;
+                    width: 150px;
+                    text: root.box.added ? "נוסף ✓" : "הוספה למבחן";
+                    kind: root.box.added ? ButtonKind.soft : ButtonKind.primary;
+                    element-id: "add-" + root.nr;
+                    clicked => {
+                        if (!root.box.added) {
+                            root.flown(self.absolute-position.x, self.absolute-position.y);
+                            ExamView.add(root.nr);
+                        }
+                    }
+                    changed keyboard-focus => { if (self.keyboard-focus) { root.show(card.y, head.height); } }
+                }
+                if root.box.added: TextBtn {
+                    x: 16px + (150px - self.width) / 2;
+                    width: self.preferred-width;
+                    y: 54px;
+                    text: "ביטול";
+                    label: "ביטול ההוספה";
+                    element-id: "undo-" + root.nr;
+                    clicked => { ExamView.remove(root.nr); }
+                }
+            }
+
+            paper := Rectangle {
+                height: 2px + root.box.height * 1phx;
+                background: Theme.paper;
+                Rectangle { y: 0px; height: 1px; background: Theme.line; }
+                Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+                Nearness {
+                    came => { ExamView.near(root.nr, -1, true); }
+                    went => { ExamView.near(root.nr, -1, false); }
+                }
+                if root.box.loaded: place := Snapped {
+                    // 1 unless the window has just changed and the new picture is on its way.
+                    property <float> stretch: ExamView.column-w / max(1, root.box.column);
+                    Image {
+                        x: place.dx + (ExamView.column-x - root.box.pic-x * place.stretch) * 1phx;
+                        y: place.dy + round(17px / 1phx) * 1phx;
+                        width: root.box.pic-w * place.stretch * 1phx;
+                        height: root.box.pic-h * place.stretch * 1phx;
+                        source: root.box.picture;
+                        image-fit: fill;
+                        accessible-role: image;
+                        accessible-label: root.box.number;
+                        accessible-id: "picture-" + root.nr;
+                    }
+                }
+                if !root.box.loaded && root.box.problem == "": Skeleton { }
+                if root.box.problem != "": Broken {
+                    text: root.box.problem;
+                    element-id: "picture-" + root.nr;
+                    retry => { ExamView.retry(root.nr, -1); }
+                }
+            }
+
+            if root.box.editing: editor := TagEditor {
+                nr: root.nr;
+                topics: root.box.topics;
+                contents: root.box.contents;
+                summary: root.box.summary;
+                doubtful: root.box.doubtful;
+                edited: root.box.edited;
+                note: root.box.note;
+                opened => { root.show(card.y + editor.y, editor.height); }
+            }
+            if root.box.solution.shown: solution := SolutionPanel {
+                nr: root.nr;
+                solution: root.box.solution;
+                opened => { root.show(card.y + solution.y, solution.height); }
+            }
+
+            Rectangle {
+                // Nothing is left in it while the tags of a question without a solution are edited.
+                height: root.box.editing && root.box.solution-label == "" ? 14px : 44px;
+                if root.box.editing || root.box.solution.shown: Rectangle { y: 0px; height: 1px; background: Theme.line; }
+                FlexboxLayout {
+                    x: 10px;
+                    y: 8px;
+                    width: parent.width - 20px;
+                    height: 28px;
+                    flex-direction: row-reverse;
+                    alignment: start;
+                    spacing: 6px;
+                    if root.box.solution-label != "": TextBtn {
+                        text: root.box.solution-label;
+                        element-id: "solution-" + root.nr;
+                        clicked => { ExamView.solution(root.nr); }
+                    }
+                    if !root.box.editing: TextBtn {
+                        text: "עריכת תגיות";
+                        element-id: "edit-" + root.nr;
+                        clicked => { ExamView.edit(root.nr, true); }
+                    }
+                }
+                if root.box.doubtful && !root.box.editing: TextBtn {
+                    x: 10px;
+                    y: 8px;
+                    width: self.preferred-width;
+                    pen: true;
+                    text: "תיוג לא ודאי, כדאי לבדוק";
+                    element-id: "doubt-" + root.nr;
+                    clicked => { ExamView.edit(root.nr, true); }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,203 @@
+// Pieces of the exam tab: white paper, solutions, and the line about a download.
+import { Theme, Motion, Txt, Btn, TextBtn } from "exam-imports.slint";
+import { ExamView, ExamSolution, ExamNotice, ExamFile, ExamPage } from "exam-state.slint";
+
+// Tells when it comes near the visible part and when it is far from it. In between nothing changes, so that scrolling
+// back and forth does not draw the same picture again and again.
+export component Nearness inherits Rectangle {
+    callback came();
+    callback went();
+    property <length> from: self.absolute-position.y - 130px;
+    property <length> page: max(400px, ExamView.page);
+    // The place is known after the first layout. This timer runs once.
+    property <bool> placed;
+    property <bool> near: placed && from < 1.8 * page && from + self.height > -0.8 * page;
+    property <bool> far: placed && (from > 3 * page || from + self.height < -2 * page);
+    changed near => { if (near) { root.came(); } }
+    changed far => { if (far) { root.went(); } }
+    Timer { interval: 1ms; running: !root.placed; triggered => { root.placed = true; } }
+}
+
+// Moves its content to whole pixels of the screen, so that a picture is as sharp as it was drawn.
+export component Snapped inherits Rectangle {
+    property <length> sx: round(self.absolute-position.x / 1phx) * 1phx - self.absolute-position.x;
+    property <length> sy: round(self.absolute-position.y / 1phx) * 1phx - self.absolute-position.y;
+    out property <length> dx: sx;
+    out property <length> dy: sy;
+}
+
+// Lines where the text will be.
+export component Skeleton inherits Rectangle {
+    clip: true;
+    for i in floor(min(40, (root.height - 32px) / 19px)): Rectangle {
+        property <float> part: mod(i, 4) == 3 ? 0.38 + mod(i * 7, 5) * 0.06 : 0.86 + mod(i * 3, 7) * 0.02;
+        x: parent.width - 20px - self.width;
+        y: 20px + i * 19px;
+        width: (parent.width - 40px) * self.part;
+        height: 7px;
+        border-radius: 4px;
+        background: #d8dedb;
+    }
+}
+
+// In the place of a picture that could not be drawn.
+export component Broken inherits Rectangle {
+    in property <string> text;
+    in property <string> element-id;
+    callback retry();
+    VerticalLayout {
+        alignment: center;
+        spacing: 10px;
+        padding: 12px;
+        Text {
+            text: root.text;
+            color: Theme.paperink;
+            font-size: Theme.text-body;
+            horizontal-alignment: center;
+            wrap: word-wrap;
+            accessible-role: AccessibleRole.text;
+            accessible-label: self.text;
+            accessible-id: root.element-id + "-problem";
+        }
+        HorizontalLayout {
+            alignment: center;
+            Btn { text: "ניסיון נוסף"; kind: soft; element-id: root.element-id + "-retry"; clicked => { root.retry(); } }
+        }
+    }
+}
+
+// A download: on its way, failed, or not started. One line with a button at the left.
+export component FileLine inherits Rectangle {
+    in property <ExamNotice> notice;
+    in property <string> element-id;
+    callback action();
+    property <bool> coming: notice.file == ExamFile.coming;
+    property <bool> failed: notice.file == ExamFile.failed;
+    height: 52px;
+    Rectangle {
+        x: parent.width - 20px - self.width;
+        width: 8px;
+        height: 8px;
+        border-radius: 4px;
+        background: root.failed ? Theme.danger : root.coming ? Theme.accent : Theme.ctl;
+    }
+    Txt {
+        x: button.x + button.width + (root.coming ? 184px : 12px);
+        width: parent.width - 40px - self.x;
+        text: root.notice.text;
+        font-size: Theme.text-small;
+        color: root.failed ? Theme.danger : Theme.ink;
+        wrap: word-wrap;
+        accessible-id: root.element-id;
+    }
+    if root.coming: Rectangle {
+        x: button.x + button.width + 12px;
+        width: 160px;
+        height: 5px;
+        border-radius: 3px;
+        background: Theme.line;
+        accessible-role: progress-indicator;
+        accessible-value: round(root.notice.part * 100);
+        Rectangle {
+            x: parent.width - self.width;
+            width: parent.width * root.notice.part.clamp(0, 1);
+            border-radius: 3px;
+            background: Theme.accent;
+        }
+    }
+    button := Btn {
+        x: 16px;
+        width: self.preferred-width;
+        text: root.coming ? "עצירה" : root.failed ? "ניסיון נוסף" : "הורדה";
+        element-id: root.element-id + "-action";
+        clicked => { root.action(); }
+    }
+}
+
+component SolutionPage inherits Rectangle {
+    in property <int> nr;
+    in property <int> index;
+    in property <ExamPage> page;
+    property <length> inner: self.width - 2px;
+    height: 2px + (page.problem != "" ? 160px : round(inner * page.ratio / 1phx) * 1phx);
+    background: Theme.paper;
+    border-width: 1px;
+    border-color: Theme.line;
+    Nearness {
+        came => { ExamView.near(root.nr, root.index, true); }
+        went => { ExamView.near(root.nr, root.index, false); }
+    }
+    if root.page.loaded: place := Snapped {
+        Image {
+            x: 1px + place.dx;
+            y: 1px + place.dy;
+            width: root.inner;
+            height: root.height - 2px;
+            source: root.page.picture;
+            image-fit: fill;
+        }
+    }
+    if !root.page.loaded && root.page.problem == "": Skeleton { }
+    if root.page.problem != "": Broken {
+        text: root.page.problem;
+        element-id: "page-" + root.nr + "-" + root.index;
+        retry => { ExamView.retry(root.nr, root.index); }
+    }
+}
+
+// The official solution, page under page.
+export component SolutionPanel inherits Rectangle {
+    in property <int> nr;
+    in property <ExamSolution> solution;
+    // Came up because the user asked for it.
+    callback opened();
+    background: Theme.side;
+    border-radius: nr < 0 ? Theme.r-box - 1px : 0px;
+    height: list.preferred-height;
+    property <bool> placed;
+    Timer {
+        interval: 1ms;
+        running: !root.placed;
+        triggered => {
+            root.placed = true;
+            if (ExamView.reveal) { ExamView.reveal = false; root.opened(); }
+        }
+    }
+    if root.nr >= 0: Rectangle { y: 0px; height: 1px; background: Theme.line; }
+    list := VerticalLayout {
+        y: 0px;
+        height: self.preferred-height;
+        padding: 16px;
+        padding-top: 14px;
+        spacing: 10px;
+        Txt { text: root.solution.heading; font-size: Theme.text-small; font-weight: 700; accessible-id: "solution-heading-" + root.nr; }
+        if root.solution.twin != "": Txt {
+            text: root.solution.twin;
+            font-size: Theme.text-small;
+            color: Theme.ink2;
+            wrap: word-wrap;
+            accessible-id: "solution-twin-" + root.nr;
+        }
+        if root.solution.notice.file != ExamFile.here: Rectangle {
+            height: 52px;
+            background: Theme.surface;
+            border-width: 1px;
+            border-color: Theme.line;
+            border-radius: Theme.r-button;
+            FileLine {
+                notice: root.solution.notice;
+                element-id: "solution-file-" + root.nr;
+                action => { ExamView.file-action(root.nr); }
+            }
+        }
+        for p[i] in root.solution.notice.file == ExamFile.here ? root.solution.pages : []: SolutionPage {
+            nr: root.nr;
+            index: i;
+            page: p;
+        }
+        if root.solution.more && root.solution.notice.file == ExamFile.here: HorizontalLayout {
+            alignment: end;
+            TextBtn { text: "לעמוד הבא של הפתרון"; element-id: "more-pages-" + root.nr; clicked => { ExamView.more-pages(root.nr); } }
+        }
+    }
+}
