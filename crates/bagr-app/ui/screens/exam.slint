@@ -1,68 +1,175 @@
-// One exam: a box per question. STUB: pictures of the questions with a button.
-import { Theme, Txt, Btn, ButtonKind, ScrollArea, Card, Spinner } from "../components/all.slint";
+// One exam: a box per question on a squared desk, and beside it the test being built.
+import { Theme, Motion, Txt, Btn, ButtonKind, ScrollArea } from "exam-imports.slint";
+import { ExamView, ExamFile } from "exam-state.slint";
+import { QuestionCard } from "exam-box.slint";
+import { FileLine, SolutionPanel } from "exam-parts.slint";
+import { SideList } from "exam-side.slint";
 
-export struct QuestionBox {
-    id: string,
-    title: string,
-    // How high the picture is for its width; 0 until it is known.
-    ratio: float,
-    picture: image,
-    problem: string,
-    added: bool,
-}
-
-export global ExamView {
-    in property <string> title;
-    in property <[QuestionBox]> boxes;
-    in-out property <length> offset;
-    // The width of a picture in the pixels of the screen, so that it is drawn sharp.
-    callback resized(width: length);
-    callback toggle(id: string);
-}
+export { ExamView }
 
 export component ExamScreen inherits Rectangle {
-    property <length> box-width: min(860px, self.width - 60px);
+    property <length> side-width: self.width < 1174px ? 224px : 280px;
+    property <length> box-width: min(860px, desk.width - 52px);
+    property <float> pixels: 1px / 1phx;
     changed box-width => { ExamView.resized(box-width); }
+    changed pixels => { ExamView.resized(box-width); }
     init => { ExamView.resized(box-width); }
-    Txt { x: 20px; y: 16px; width: parent.width - 40px; text: ExamView.title; font-size: Theme.text-title; font-weight: 700; accessible-id: "exam-title"; }
-    ScrollArea {
-        x: 1px;
-        y: 56px;
-        width: parent.width - 2px;
+
+    // Header.
+    header := Rectangle {
+        x: root.side-width + 1px;
+        y: 0px;
+        width: parent.width - self.x;
+        height: 76px;
+        Txt {
+            x: actions.x + actions.width + 16px;
+            y: 14px;
+            width: parent.width - self.x - 20px;
+            height: 28px;
+            text: ExamView.title;
+            font-size: Theme.text-title;
+            font-weight: 700;
+            overflow: elide;
+            accessible-id: "exam-title";
+        }
+        Txt {
+            x: actions.x + actions.width + 16px;
+            y: 42px;
+            width: parent.width - self.x - 20px;
+            height: 20px;
+            text: ExamView.subtitle;
+            font-size: Theme.text-small;
+            color: Theme.ink3;
+            overflow: elide;
+            accessible-id: "exam-subtitle";
+        }
+        actions := HorizontalLayout {
+            x: 20px;
+            y: 20px;
+            width: self.preferred-width;
+            height: 36px;
+            spacing: 10px;
+            alignment: start;
+            if ExamView.found != "": Rectangle {
+                border-radius: Theme.r-button;
+                background: Theme.mark;
+                width: found.preferred-width + 24px;
+                found := Text {
+                    text: ExamView.found;
+                    font-size: Theme.text-small;
+                    color: Theme.onmark;
+                    accessible-role: AccessibleRole.text;
+                    accessible-label: self.text;
+                    accessible-id: "found";
+                }
+            }
+            if ExamView.whole-label != "": Btn {
+                text: ExamView.whole-label;
+                element-id: "whole-solution";
+                clicked => { ExamView.solution(-1); }
+            }
+        }
+        Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+    }
+    if ExamView.notice.file != ExamFile.here: Rectangle {
+        x: header.x;
+        y: header.height;
+        width: header.width;
+        height: 52px;
+        FileLine { notice: ExamView.notice; element-id: "exam-file"; action => { ExamView.file-action(-2); } }
+        Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+    }
+
+    desk := ScrollArea {
+        x: header.x;
+        y: header.height + (ExamView.notice.file != ExamFile.here ? 52px : 0px);
+        width: header.width;
         height: parent.height - self.y;
+        background: Theme.desk;
         content-height: list.preferred-height;
         offset <=> ExamView.offset;
+        scrolled => { ExamView.scrolled(); }
+        changed height => { ExamView.page = self.height; }
+        changed bottom => { ExamView.bottom = self.bottom; }
+        init => { ExamView.page = self.height; ExamView.bottom = self.bottom; }
+
+        function show(y: length, h: length) {
+            if (h + 32px > desk.height) { desk.offset = min(desk.bottom, y - 48px); }
+            else { desk.reveal(y - 16px, h + 32px); }
+        }
+
+        Image {
+            y: 0px;
+            width: parent.width;
+            height: max(desk.height, list.preferred-height);
+            source: @image-url("exam-grid.svg");
+            horizontal-tiling: repeat;
+            vertical-tiling: repeat;
+            horizontal-alignment: right;
+            vertical-alignment: top;
+            colorize: Theme.grid;
+        }
         list := VerticalLayout {
-            x: (parent.width - root.box-width) / 2;
+            x: round((parent.width - root.box-width) / 2 / 1phx) * 1phx;
             y: 0px;
             width: root.box-width;
             height: self.preferred-height;
-            padding-top: 12px;
-            padding-bottom: 24px;
+            padding-top: 20px;
+            padding-bottom: 40px;
             spacing: 18px;
-            for q[i] in ExamView.boxes: Card {
-                height: 60px + (q.ratio > 0 ? root.box-width * q.ratio : 200px);
-                Txt { x: 170px; y: 0px; width: parent.width - 190px; height: 60px; text: q.title; font-size: Theme.text-heading; font-weight: 700; }
-                Btn {
-                    x: 16px;
-                    y: 12px;
-                    width: 150px;
-                    text: q.added ? "נוסף ✓" : "הוספה למבחן";
-                    kind: q.added ? ButtonKind.soft : ButtonKind.primary;
-                    element-id: "add-" + i;
-                    clicked => { ExamView.toggle(q.id); }
-                }
-                Rectangle {
+            if ExamView.whole.shown: whole := Rectangle {
+                height: panel.height + 2px;
+                border-radius: Theme.r-box;
+                border-width: 1px;
+                border-color: Theme.line2;
+                background: Theme.side;
+                panel := SolutionPanel {
                     x: 1px;
-                    y: 59px;
+                    y: 1px;
                     width: parent.width - 2px;
-                    height: parent.height - 60px;
-                    background: Theme.paper;
-                    if q.ratio > 0: Image { width: 100%; height: 100%; source: q.picture; image-fit: fill; }
-                    if q.ratio == 0 && q.problem == "": Spinner { }
-                    if q.problem != "": Text { text: q.problem; color: Theme.paperink; }
+                    nr: -1;
+                    solution: ExamView.whole;
+                    opened => { desk.offset = 0px; }
                 }
             }
+            for q[i] in ExamView.boxes: card := QuestionCard {
+                nr: i;
+                box: q;
+                show(y, h) => { desk.show(card.y + y, h); }
+                top => { desk.offset = max(0px, min(desk.bottom, card.y - 20px)); }
+                flown(x, y) => { root.fly(x - root.absolute-position.x, y - root.absolute-position.y, q.number); }
+            }
         }
+    }
+
+    SideList { x: 0px; width: root.side-width; }
+    Rectangle { x: root.side-width; width: 1px; background: Theme.line; }
+
+    // "שאלה 1" flies from the button to the list.
+    property <length> from-x;
+    property <length> from-y;
+    property <string> flying;
+    property <float> way: 1;
+    property <duration> flight;
+    animate way { duration: root.flight; easing: Motion.ease; }
+    function fly(x: length, y: length, text: string) {
+        flight = 0ms;
+        way = 0;
+        from-x = x;
+        from-y = y;
+        flying = text;
+        flight = 320ms;
+        way = 1;
+    }
+    if root.way < 1: Rectangle {
+        property <length> to-y: min(root.height - 110px, 72px + ExamView.side.length * 50px);
+        x: root.from-x + (root.side-width / 2 - 60px - root.from-x) * root.way;
+        y: root.from-y + (self.to-y - root.from-y) * root.way;
+        width: 120px;
+        height: 32px;
+        border-radius: Theme.r-button;
+        background: Theme.accent;
+        opacity: 1 - root.way * root.way;
+        Text { text: root.flying; color: Theme.on; font-weight: 700; font-size: Theme.text-body; }
     }
 }

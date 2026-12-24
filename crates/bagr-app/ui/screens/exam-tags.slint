@@ -1,0 +1,197 @@
+// Editing the tags of a question, inside its box.
+import { Theme, Txt, Icon, Pressable, Btn, TextBtn, HebrewField } from "exam-imports.slint";
+import { ExamView, ExamTag } from "exam-state.slint";
+
+component EditTag inherits Rectangle {
+    in property <string> text;
+    in property <string> element-id;
+    in property <bool> strong;
+    in property <bool> removable: true;
+    // Clicking the tag itself does something.
+    in property <string> tip;
+    callback chosen();
+    callback removed();
+    height: 28px;
+    min-width: name.preferred-width + (removable ? 38px : 20px);
+    preferred-width: self.min-width;
+    horizontal-stretch: 0;
+    border-radius: Theme.r-tag;
+    background: Theme.well;
+    if root.tip != "": Pressable {
+        border-radius: Theme.r-tag;
+        label: root.text + ", " + root.tip;
+        tip: root.tip;
+        element-id: root.element-id + "-choose";
+        background: self.hover ? Theme.line : transparent;
+        clicked => { root.chosen(); }
+    }
+    name := Text {
+        x: parent.width - self.width - 10px;
+        width: self.preferred-width;
+        text: root.text;
+        font-size: Theme.text-small;
+        font-weight: root.strong ? 700 : 400;
+        color: Theme.ink;
+        accessible-role: AccessibleRole.text;
+        accessible-label: self.text;
+        accessible-id: root.element-id;
+    }
+    if root.removable: Pressable {
+        x: 4px;
+        width: 20px;
+        height: 20px;
+        border-radius: 5px;
+        label: "הסרת " + root.text;
+        element-id: root.element-id + "-remove";
+        background: self.hover ? Theme.line2 : transparent;
+        clicked => { root.removed(); }
+        Icon { source: @image-url("../../../../design/icons/close.svg"); size: 14px; }
+    }
+}
+
+component Label inherits Txt {
+    y: 0px;
+    width: 96px;
+    height: 28px;
+    font-size: Theme.text-small;
+    font-weight: 700;
+}
+
+component TagRow inherits Rectangle {
+    in property <int> nr;
+    in property <bool> topic;
+    in property <string> label;
+    in property <string> placeholder;
+    in property <[ExamTag]> tags;
+    property <string> kind: topic ? "topic" : "content";
+    property <length> field-y: tags.length > 0 ? chips.preferred-height + 8px : 0px;
+    height: field-y + max(40px, found.preferred-height);
+    Label { x: parent.width - 96px; text: root.label; }
+    chips := FlexboxLayout {
+        x: 0px;
+        y: 0px;
+        width: parent.width - 108px;
+        height: self.preferred-height;
+        flex-direction: row-reverse;
+        alignment: start;
+        spacing: 6px;
+        for tag[i] in root.tags: EditTag {
+            text: tag.text;
+            strong: root.topic && i == 0 && root.tags.length > 1;
+            // A question always has a topic: it is also its title in the test.
+            removable: !root.topic || root.tags.length > 1;
+            tip: root.topic && i > 0 ? "הפיכה לנושא הראשי" : "";
+            element-id: root.kind + "-" + root.nr + "-" + tag.id;
+            chosen => { ExamView.main-topic(root.nr, tag.id); }
+            removed => { ExamView.remove-tag(root.nr, root.topic, tag.id); }
+        }
+    }
+    field := HebrewField {
+        property <[ExamTag]> list: ExamView.suggest(root.nr, root.topic, self.text, root.tags);
+        x: parent.width - 108px - self.width;
+        y: root.field-y;
+        width: 220px;
+        label: root.placeholder;
+        placeholder: root.placeholder;
+        element-id: "add-" + root.kind + "-" + root.nr;
+        accepted => { if (self.list.length > 0) { root.take(self.list[0].id); } }
+        cancelled => { ExamView.leave-field(); }
+        key(e) => { return e.text == Key.Escape ? accept : reject; }
+    }
+    function take(id: string) {
+        field.text = "";
+        ExamView.add-tag(root.nr, root.topic, id);
+    }
+    found := FlexboxLayout {
+        x: 0px;
+        y: root.field-y;
+        width: parent.width - 108px - field.width - 10px;
+        height: self.preferred-height;
+        padding-top: 6px;
+        flex-direction: row-reverse;
+        alignment: start;
+        spacing: 4px;
+        for tag[i] in field.list: TextBtn {
+            text: tag.text;
+            element-id: "suggest-" + root.kind + "-" + root.nr + "-" + i;
+            clicked => { root.take(tag.id); field.focus(); }
+        }
+        if field.text != "" && field.list.length == 0: Txt { height: 28px; text: "אין תגית כזאת ברשימה"; font-size: Theme.text-small; color: Theme.ink3; }
+    }
+}
+
+export component TagEditor inherits Rectangle {
+    in property <int> nr;
+    in property <[ExamTag]> topics;
+    in property <[ExamTag]> contents;
+    in property <string> summary;
+    in property <bool> doubtful;
+    in property <bool> edited;
+    in property <string> note;
+    callback opened();
+    // Typing ends the binding of the field, so a change from outside (back to the original) is passed on here.
+    changed summary => { if (about.text != summary) { about.text = summary; } }
+    background: Theme.side;
+    height: list.preferred-height;
+    property <bool> placed;
+    Timer {
+        interval: 1ms;
+        running: !root.placed;
+        triggered => {
+            root.placed = true;
+            if (ExamView.reveal) { ExamView.reveal = false; root.opened(); }
+        }
+    }
+    Rectangle { y: 0px; height: 1px; background: Theme.line; }
+    list := VerticalLayout {
+        y: 0px;
+        height: self.preferred-height;
+        padding: 16px;
+        spacing: 14px;
+        if root.doubtful: Rectangle {
+            height: max(56px, why.preferred-height + 20px);
+            border-radius: Theme.r-button;
+            border-width: 1px;
+            border-color: Theme.penline;
+            background: Theme.pensoft;
+            why := Txt {
+                x: ok.width + 24px;
+                width: parent.width - self.x - 12px;
+                text: root.note;
+                font-size: Theme.text-small;
+                wrap: word-wrap;
+                accessible-id: "note-" + root.nr;
+            }
+            ok := Btn { x: 10px; width: self.preferred-width; text: "התיוג נכון"; element-id: "confirm-" + root.nr; clicked => { ExamView.confirm(root.nr); } }
+        }
+        TagRow { nr: root.nr; topic: true; label: "נושא"; placeholder: "הוספת נושא…"; tags: root.topics; }
+        TagRow { nr: root.nr; topic: false; label: "מה יש בשאלה"; placeholder: "הוספת תגית…"; tags: root.contents; }
+        Rectangle {
+            height: 40px;
+            Label { x: parent.width - 96px; height: 40px; text: "תקציר"; }
+            about := HebrewField {
+                x: 0px;
+                width: parent.width - 108px;
+                label: "תקציר, גם בו מחפשים";
+                placeholder: "במילים שלך, גם בהן מחפשים";
+                element-id: "summary-" + root.nr;
+                text: root.summary;
+                edited(t) => { ExamView.set-summary(root.nr, t); }
+                cancelled => { ExamView.leave-field(); }
+                key(e) => { return e.text == Key.Escape ? accept : reject; }
+            }
+        }
+        Rectangle {
+            height: 36px;
+            if root.edited: TextBtn {
+                x: parent.width - self.width;
+                width: self.preferred-width;
+                icon: @image-url("../../../../design/icons/undo.svg");
+                text: "חזרה לתגיות המקוריות";
+                element-id: "revert-" + root.nr;
+                clicked => { ExamView.revert(root.nr); }
+            }
+            Btn { x: 0px; width: self.preferred-width; text: "סיום"; element-id: "done-" + root.nr; clicked => { ExamView.edit(root.nr, false); } }
+        }
+    }
+}

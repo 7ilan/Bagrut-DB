@@ -5,6 +5,7 @@
 
 use std::cell::RefCell;
 use std::collections::HashMap;
+use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Condvar, Mutex};
@@ -174,6 +175,10 @@ pub struct Pictures {
     next: std::cell::Cell<u64>,
 }
 
+/// How many of the next drawings should panic, for tests.
+#[cfg(any(test, feature = "harness"))]
+pub static PANICS: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
+
 const CACHE_BYTES: usize = 72 << 20;
 const TEST_BYTES: usize = 24 << 20;
 
@@ -262,7 +267,7 @@ impl Shared {
                     }
                 }
             };
-            let result = self.draw(&job);
+            let result = self.draw_safely(&job);
             let id = job.id;
             // Fails only while the program is closing.
             let _ = slint::invoke_from_event_loop(move || {
@@ -271,6 +276,18 @@ impl Shared {
                 }
             });
         }
+    }
+
+    /// The PDF reader may panic on an odd file. Then this picture fails, and the thread goes on with the next.
+    fn draw_safely(&self, job: &Job) -> Result<Pixels, NoPicture> {
+        let drawn = catch_unwind(AssertUnwindSafe(|| {
+            #[cfg(any(test, feature = "harness"))]
+            if PANICS.try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_sub(1)).is_ok() {
+                panic!("asked for by a test");
+            }
+            self.draw(job)
+        }));
+        drawn.unwrap_or_else(|_| Err(NoPicture::Broken("the renderer panicked".into())))
     }
 
     fn draw(&self, job: &Job) -> Result<Pixels, NoPicture> {
@@ -333,6 +350,28 @@ mod tests {
         assert_eq!(c.bytes, 450);
         c.put(key(4), pixels(100, 100));
         assert!(c.get(&key(4)).is_none() && c.bytes == 450, "too large to keep");
+    }
+
+    #[test]
+    fn a_panic_costs_one_picture() {
+        let shared = Shared {
+            folders: PdfFolders::new(None, None, None),
+            files: Arc::new(PdfStore::new(1)),
+            cache: Mutex::new(Cache {
+                limit: 700,
+                bytes: 0,
+                clock: 0,
+                entries: HashMap::from([(key(1), (0, pixels(2, 2)))]),
+            }),
+            test_pages: BitmapCache::new(1),
+            queue: Mutex::default(),
+            wake: Condvar::new(),
+        };
+        let what = What::Question(Vec::new());
+        let job = Job { id: 0, cancelled: Arc::default(), key: Some(key(1)), pdf: None, what, width: 10 };
+        PANICS.store(1, Ordering::Relaxed);
+        assert!(matches!(shared.draw_safely(&job), Err(NoPicture::Broken(_))));
+        assert!(shared.draw_safely(&job).is_ok(), "the next one is drawn, and no lock is poisoned");
     }
 
     #[test]

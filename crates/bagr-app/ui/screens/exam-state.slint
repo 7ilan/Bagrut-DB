@@ -1,0 +1,118 @@
+// What the exam tab shows and what can be done in it. src/screens/exam.rs fills it.
+
+export struct ExamTag { id: string, text: string, match: bool }
+
+// Where a PDF is.
+export enum ExamFile { here, coming, failed, absent }
+export struct ExamNotice { file: ExamFile, part: float, text: string }
+
+export struct ExamPage {
+    picture: image,
+    loaded: bool,
+    // Height for a width of 1.
+    ratio: float,
+    problem: string,
+}
+
+export struct ExamSolution {
+    shown: bool,
+    heading: string,
+    // Said when the solution comes from the twin paper.
+    twin: string,
+    notice: ExamNotice,
+    pages: [ExamPage],
+    // There is another page that may be shown.
+    more: bool,
+}
+
+export struct ExamBox {
+    number: string,
+    topic: string,
+    topic-match: bool,
+    // Set on the first question of a chapter.
+    chapter: string,
+    chapter-about: string,
+    tags: [ExamTag],
+    hidden-tags: int,
+    match: bool,
+    added: bool,
+
+    // Pixels of the screen: the height of the question is known before it is drawn. `column` is the width that the
+    // picture was made for, and `pic-x` where the text column starts in it.
+    height: int,
+    picture: image,
+    loaded: bool,
+    pic-x: int,
+    pic-w: int,
+    pic-h: int,
+    column: int,
+    problem: string,
+
+    solution-label: string,
+    solution: ExamSolution,
+
+    editing: bool,
+    edited: bool,
+    doubtful: bool,
+    note: string,
+    topics: [ExamTag],
+    contents: [ExamTag],
+    summary: string,
+}
+
+export struct ExamSideItem { uid: string, number: string, title: string, source: string, fresh: bool }
+
+export global ExamView {
+    in property <string> title;
+    in property <string> subtitle;
+    in property <string> found;
+    in property <[ExamBox]> boxes;
+    in property <ExamNotice> notice;
+    // The text column of every question in this exam, in pixels of the screen.
+    in property <int> column-x;
+    in property <int> column-w;
+    // The solution of the whole exam; no button without a label.
+    in property <string> whole-label;
+    in property <ExamSolution> whole;
+
+    in property <[ExamSideItem]> side;
+    in property <string> side-count;
+
+    in-out property <length> offset;
+    // Of the desk, for scrolling by keyboard.
+    in-out property <length> page;
+    in-out property <length> bottom;
+    // The box to scroll to; -1 = none. It gets the keyboard too if `wanted-focus`.
+    in-out property <int> wanted: -1;
+    in property <bool> wanted-focus;
+    // The box at the top of the desk.
+    in-out property <int> top: -1;
+    // Something was opened by the user and should come into view.
+    in-out property <bool> reveal;
+
+    callback resized(box: length);
+    // The question (page = -1) or the solution page came near the visible part, or went far away. row = -1 is the
+    // solution of the whole exam.
+    callback near(row: int, page: int, near: bool);
+    callback scrolled();
+
+    callback add(row: int);
+    callback remove(row: int);
+    callback more-tags(row: int);
+    callback solution(row: int);
+    callback more-pages(row: int);
+    callback retry(row: int, page: int);
+    // Download, again, or stop. row = -2 is the exam itself.
+    callback file-action(row: int);
+    callback to-test();
+
+    callback edit(row: int, on: bool);
+    callback confirm(row: int);
+    callback revert(row: int);
+    callback add-tag(row: int, topic: bool, id: string);
+    callback remove-tag(row: int, topic: bool, id: string);
+    callback main-topic(row: int, id: string);
+    callback set-summary(row: int, text: string);
+    pure callback suggest(row: int, topic: bool, text: string, now: [ExamTag]) -> [ExamTag];
+    callback leave-field();
+}

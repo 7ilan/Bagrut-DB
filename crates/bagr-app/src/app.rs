@@ -37,6 +37,8 @@ pub enum Event {
     /// This tab is now the one on screen; also sent when the user clicks the tab that already is.
     TabActivated(TabId),
     TabClosed(TabId),
+    /// This exam tab was opened, or asked for again, from outside the tab strip. `TabActivated` follows.
+    ExamOpened(TabId),
     /// The search changed, or its results did.
     FilterChanged,
     /// Any change of the test being built, undo included.
@@ -362,6 +364,9 @@ impl App {
         let id = self.0.tabs.borrow_mut().show(content, background);
         self.sync_tabs();
         if !background {
+            if matches!(content, Content::Exam(_)) {
+                self.emit(Event::ExamOpened(id));
+            }
             self.emit(Event::TabActivated(id));
         }
     }

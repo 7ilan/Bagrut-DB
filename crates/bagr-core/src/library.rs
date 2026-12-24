@@ -18,6 +18,9 @@ pub struct TagEdit {
     pub contents: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub summary: Option<String>,
+    /// The user looked at doubtful tags and found them right.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub confirmed: bool,
 }
 
 /// All tag edits, by question id. Edits to questions this build does not know are kept.
@@ -129,6 +132,10 @@ impl Library {
     }
     pub fn set_summary(&mut self, q: QuestionIx, summary: String) {
         self.edit(q, |e| e.summary = Some(summary));
+    }
+    /// The tags are right as they are: they are no longer doubtful.
+    pub fn confirm_tags(&mut self, q: QuestionIx) {
+        self.edit(q, |e| e.confirmed = true);
     }
     /// Back to the shipped tags.
     pub fn revert_tags(&mut self, q: QuestionIx) {
@@ -267,6 +274,25 @@ mod tests {
         let q = l.catalog().question_by_id("35582-2023-6-q1").unwrap();
         assert_eq!(l.review_reasons(q), [ReviewReason::Untagged]);
         assert_eq!(l.search(&Filter::default()).facets.needs_review, 2);
+    }
+
+    #[test]
+    fn doubtful_tags_can_be_confirmed() {
+        let mut bundle = small_bundle();
+        let tags = bundle.tags.iter_mut().flat_map(|f| &mut f.questions).find(|q| q.id == "35007-2006-1-q1").unwrap();
+        tags.confidence = Confidence::Low;
+        let mut l = Library::new(Catalog::new(bundle), TagOverlay::default());
+        let doubtful = l.search(&Filter::default()).facets.needs_review;
+        let q = l.catalog().question_by_id("35007-2006-1-q1").unwrap();
+        let shipped = l.tags(q).topics.to_vec();
+        assert!(!l.review_reasons(q).is_empty());
+        l.confirm_tags(q);
+        assert!(l.review_reasons(q).is_empty() && l.tags(q).topics == shipped);
+        assert_eq!(l.search(&Filter::default()).facets.needs_review, doubtful - 1);
+        let saved = serde_json::to_string(l.overlay()).unwrap();
+        assert_eq!(serde_json::from_str::<TagOverlay>(&saved).unwrap(), *l.overlay());
+        l.revert_tags(q);
+        assert!(!l.review_reasons(q).is_empty() && l.overlay().edits.is_empty());
     }
 
     #[test]
