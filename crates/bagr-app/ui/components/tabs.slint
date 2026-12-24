@@ -12,6 +12,8 @@ component Tab inherits Pressable {
     in property <int> badge: -1;
     out property <length> natural: words.preferred-width + (icon.width > 0 ? 24px : 0px) + (badge >= 0 ? 30px : 0px) + 28px;
     callback closed();
+    // Smaller type, so that a title such as "582 • קיץ 2018 ב׳" fits in the least width.
+    in property <bool> tight;
     property <bool> shown;
     init => { shown = true; }
     label: text;
@@ -60,11 +62,12 @@ component Tab inherits Pressable {
         tint: words.color;
     }
     words := Txt {
-        x: (root.closable ? 32px : 14px) + (root.badge >= 0 ? 30px : 0px);
+        x: (root.tight ? 30px : root.closable ? 32px : 14px) + (root.badge >= 0 ? 30px : 0px);
         y: 0px;
-        width: parent.width - self.x - 14px - (root.icon.width > 0 ? 24px : 0px);
+        width: parent.width - self.x - (root.tight ? 9px : 14px) - (root.icon.width > 0 ? 24px : 0px);
         height: 40px;
         text: root.text;
+        font-size: root.tight ? Theme.text-small : Theme.text-body;
         font-weight: root.active ? 700 : 400;
         color: root.active || root.hover ? Theme.ink : Theme.ink2;
         overflow: elide;
@@ -132,7 +135,7 @@ export component TitleBar inherits Rectangle {
     property <length> room-to: table.x - 2px;
     property <length> room: max(0px, room-to - room-from - 48px);
     property <int> count: Tabs.open.length;
-    property <length> tab-width: (room / max(1, count) - 2px).clamp(88px, 190px);
+    property <length> tab-width: (room / max(1, count) - 2px).clamp(150px, 190px);
     property <length> total: count * (tab-width + 2px);
     property <bool> overflow: total > room + 1px;
     property <length> window: overflow ? room - 32px : total;
@@ -201,6 +204,7 @@ export component TitleBar inherits Rectangle {
             tip: tab.tip;
             element-id: "tab-" + tab.id;
             closable: true;
+            tight: root.tab-width < 165px;
             active: current;
             clicked => { Tabs.activate(tab.id); }
             closed => { Tabs.close(tab.id); }

@@ -1,0 +1,97 @@
+// What the table screen shows and asks for. Filled by src/screens/table.rs.
+
+export struct Paper { code: string, short: string, years: string, tip: string }
+// Neighbouring columns with the same number of units.
+export struct UnitBand { text: string, from: int, count: int }
+
+export enum CellLook { plain, match, faded }
+
+export struct ExamCell {
+    exam: string,
+    // Counted from the right.
+    column: int,
+    text: string,
+    // For screen readers.
+    name: string,
+    solution: bool,
+    look: CellLook,
+    // Began to match just now: the marker is drawn, not simply there.
+    fresh: bool,
+    downloading: bool,
+    part: float,
+}
+
+export struct Sitting {
+    // Only in the first row of a year.
+    year: string,
+    season: string,
+    second: string,
+    y: length,
+    // False when the search leaves the row out.
+    shown: bool,
+    cells: [ExamCell],
+}
+
+export struct Pill { id: string, text: string, on: bool, dim: bool, tip: string }
+export struct PillGroup { title: string, pills: [Pill] }
+export struct Choice { id: string, text: string, count: string, on: bool, dim: bool }
+
+export global TableView {
+    in property <[Paper]> papers;
+    in property <[UnitBand]> bands;
+    in property <[Sitting]> sittings;
+    in property <length> body-height;
+    in property <string> title;
+    in property <string> hint;
+    in property <bool> filtered;
+    // Nothing matches.
+    in property <bool> empty;
+    in-out property <length> offset;
+    // Counted up when there are fresh cells.
+    in property <int> sweeps;
+    callback open(exam: string, background: bool);
+    callback clear();
+
+    // The cell with the keyboard. Counting `moves` up takes the focus there and scrolls to it.
+    in property <string> current;
+    in property <int> current-column;
+    in property <length> current-y;
+    in property <int> moves;
+    // Rows in one page.
+    in-out property <int> page: 10;
+    // `what`: left, right, up, down, home, end, page-up, page-down, first, last, here, match.
+    callback move(what: string);
+
+    in-out property <string> search-text;
+    callback search(text: string);
+    callback leave-search();
+    in property <[string]> units;
+    in-out property <int> unit;
+    callback pick-unit(index: int);
+    in property <[PillGroup]> contents;
+    in property <bool> all-contents;
+    callback toggle-content(id: string);
+    callback show-all-contents(all: bool);
+    in property <[Choice]> topics;
+    in property <bool> more-topics;
+    in property <bool> all-topics;
+    callback toggle-topic(id: string);
+    callback show-all-topics(all: bool);
+    in property <int> first-year;
+    in property <int> last-year;
+    in-out property <int> from-year;
+    in-out property <int> to-year;
+    callback pick-years(from: int, to: int);
+    in property <[string]> seasons;
+    in-out property <int> season;
+    callback pick-season(index: int);
+    in property <[string]> codes;
+    in-out property <int> code;
+    callback pick-code(index: int);
+    in-out property <bool> with-solution;
+    in property <string> solution-count;
+    callback toggle-solution(on: bool);
+    in-out property <bool> doubtful;
+    in property <string> doubtful-count;
+    callback toggle-doubtful(on: bool);
+}

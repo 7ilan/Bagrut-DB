@@ -53,7 +53,7 @@ app.edit_settings(|s| s.export_dir = Some(dir));  // saved
 ## Components (`ui/components/all.slint`)
 
 `Txt Icon Pressable Card Spinner EmptyState` · `Btn TextBtn IconBtn` · `Chip Tag CheckRow Segmented Dropdown Popover` ·
-`ScrollArea` · `HebrewField`.
+`ScrollArea` · `HebrewField` · `RangeSlider` (in `range-slider.slint`).
 
 - `HebrewField` is the only text field; never use Slint's `TextInput` or `LineEdit`. `edited` fires on every change,
   `finished` when the focus leaves. Set `text` from outside at any time; it keeps the caret if the text is the same.
@@ -94,13 +94,14 @@ shot table.png
 ```
 
 The exit code is 1 if a line failed. `ids` lists what can be clicked; an unknown command prints all of them, and
-`src/harness.rs` explains them. `expect` compares the value, or the label if there is none, with a part of the text;
+`src/harness.rs` explains them. `frame-time COMMAND` prints how long an input takes to reach the screen. `expect` compares the value, or the label if there is none, with a part of the text;
 `exact` the whole value. The window opens behind the others.
 
 | Variable | |
 |---|---|
 | `BAGRUT_DB_STATE` | folder for the user's work instead of the real one |
 | `BAGRUT_DB_DATA` | folder with the PDFs; needed when the exe is outside the project |
+| `BAGRUT_DB_BUNDLE` | harness only: a JSON archive instead of the built-in one, like the `bundle.json` that bagr-core's build writes |
 | `BAGRUT_DB_RENDERER` | `software` or `femtovg`; also `"renderer"` in settings.json |
 | `BAGRUT_DB_FRAME` | `system` = the title bar of Windows |
 

@@ -5,6 +5,8 @@ import { Pressable, Icon, Txt, Card } from "basics.slint";
 export component Chip inherits Pressable {
     in property <string> text;
     in property <bool> selected;
+    // Nothing would match: quieter, but still clickable.
+    in property <bool> dim;
     label: text;
     accessible-role: checkbox;
     accessible-checkable: true;
@@ -26,7 +28,7 @@ export component Chip inherits Pressable {
             text: root.text;
             font-size: Theme.text-small;
             font-weight: root.selected ? 700 : 400;
-            color: root.selected ? Theme.onmark : Theme.ink;
+            color: root.selected ? Theme.onmark : root.dim ? Theme.ink3 : root.hover ? Theme.ink : Theme.ink2;
             vertical-alignment: center;
         }
     }
@@ -195,6 +197,10 @@ export component Dropdown inherits Pressable {
     in property <string> placeholder;
     callback selected(index: int);
     property <int> marked;
+    // Opened with the mouse: no focus ring when the list gives the focus back.
+    property <bool> by-mouse;
+    ring: !by-mouse;
+    changed keyboard-focus => { if (!self.keyboard-focus) { by-mouse = false; } }
     property <string> shown: current >= 0 && current < options.length ? options[current] : placeholder;
     height: 36px;
     min-width: 120px;
@@ -212,8 +218,9 @@ export component Dropdown inherits Pressable {
         }
         root.focus();
     }
-    clicked => { root.marked = root.current; menu.show(); }
+    clicked => { root.by-mouse = !self.keyboard-focus; root.marked = root.current; menu.show(); }
     key(e) => {
+        root.by-mouse = false;
         if (e.text == Key.DownArrow && root.current < root.options.length - 1) { root.choose(root.current + 1); return accept; }
         if (e.text == Key.UpArrow && root.current > 0) { root.choose(root.current - 1); return accept; }
         reject
