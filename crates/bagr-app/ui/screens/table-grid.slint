@@ -1,0 +1,274 @@
+// The table itself: papers as columns from the right, sittings as rows. The header and the labels at the right stay in
+// place. Only rows near the visible part exist, and one FocusScope serves all cells, so that the arrow keys can go to
+// cells that are not made yet.
+import { Theme, Motion } from "../theme.slint";
+import { Txt, FocusRing, ScrollArea, Overlay } from "../components/all.slint";
+import { TableView, ExamCell, CellLook, Sitting } from "table-view.slint";
+
+component Cell inherits Rectangle {
+    in property <ExamCell> cell;
+    in property <bool> focused;
+    in property <float> sweep: 1;
+    property <bool> hot: ta.has-hover || focused;
+    property <bool> hit: cell.look == CellLook.match;
+    property <bool> stacked: self.width < 136px;
+    // Both texts, in one line or in two.
+    property <bool> two-lines: stacked && cell.solution;
+    property <length> marker-pad: hit ? ((self.width - 10px - count.preferred-width) / 2).clamp(2px, 10px) : 0px;
+    property <length> text-width: count.preferred-width + 2 * marker-pad;
+    property <length> line-width: text-width + (cell.solution ? solution.preferred-width + 8px : 0px);
+    property <length> count-right: two-lines ? (self.width + text-width) / 2 : (self.width + line-width) / 2;
+    property <bool> with-ctrl;
+
+    border-radius: Theme.r-button;
+    border-width: 1px;
+    border-color: hot ? Theme.accent : hit ? Theme.markline : cell.look == CellLook.faded ? Theme.line : Theme.line2;
+    background: hot ? Theme.accent : Theme.surface;
+    transform-scale: ta.pressed ? 0.98 : 1;
+    animate background, border-color, transform-scale { duration: Theme.d-hover; }
+    accessible-role: button;
+    accessible-label: cell.name;
+    accessible-id: "exam-" + cell.exam;
+    accessible-action-default => { TableView.open(cell.exam, false); }
+
+    ta := TouchArea {
+        mouse-cursor: pointer;
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down) { root.with-ctrl = e.modifiers.control; }
+            if (e.kind == PointerEventKind.up && e.button == PointerEventButton.middle && self.has-hover) {
+                TableView.open(root.cell.exam, true);
+            }
+        }
+        clicked => { TableView.open(root.cell.exam, root.with-ctrl); }
+    }
+    if root.hit && !root.hot: Rectangle {
+        property <length> full: root.text-width;
+        x: root.count-right - self.width;
+        y: count.y + (count.height - self.height) / 2;
+        width: self.full * (root.cell.fresh ? root.sweep : 1);
+        height: root.two-lines ? 24px : 26px;
+        clip: true;
+        Rectangle {
+            x: parent.width - self.width;
+            width: parent.full;
+            border-radius: Theme.r-tag;
+            background: Theme.mark;
+        }
+    }
+    count := Text {
+        visible: !root.hot;
+        x: root.count-right - self.width - root.marker-pad;
+        y: root.two-lines ? 3px : (parent.height - self.height) / 2;
+        width: self.preferred-width;
+        height: 22px;
+        text: root.cell.text;
+        font-size: Theme.text-body;
+        font-weight: root.hit ? 700 : 400;
+        color: root.hit ? Theme.onmark : root.cell.look == CellLook.faded ? Theme.ink3 : Theme.ink;
+        vertical-alignment: center;
+    }
+    solution := Text {
+        visible: !root.hot && root.cell.solution;
+        x: root.two-lines ? (parent.width - self.width) / 2 : (parent.width - root.line-width) / 2;
+        y: root.two-lines ? 26px : (parent.height - self.height) / 2 + 1px;
+        width: self.preferred-width;
+        height: 15px;
+        text: "יש פתרון";
+        font-size: Theme.text-tiny;
+        color: Theme.ink3;
+        vertical-alignment: center;
+    }
+    if root.hot: Text {
+        text: "פתיחה";
+        font-size: Theme.text-body;
+        font-weight: 700;
+        color: Theme.on;
+    }
+    if root.cell.downloading: Rectangle {
+        x: 1px;
+        y: 1px;
+        width: parent.width - 2px;
+        height: parent.height - 2px;
+        border-radius: Theme.r-button - 1px;
+        clip: true;
+        Rectangle { y: parent.height - 3px; height: 3px; background: Theme.line; }
+        Rectangle {
+            x: parent.width - self.width;
+            y: parent.height - 3px;
+            width: parent.width * root.cell.part;
+            height: 3px;
+            background: root.hot ? Theme.on : Theme.accent;
+        }
+    }
+    if root.focused: FocusRing { shown: true; radius: root.border-radius; }
+}
+
+export component Grid inherits Rectangle {
+    property <length> labels: 172px;
+    property <length> left-edge: 12px;
+    property <int> count: max(1, TableView.papers.length);
+    property <length> column: ((self.width - labels - left-edge) / count).clamp(96px, 360px);
+    property <length> content-width: max(self.width, count * column + labels + left-edge);
+    property <bool> banded: TableView.bands.length > 1;
+    property <length> header: banded ? 92px : 62px;
+    // The right end is where the table begins, and it stays there when the width changes.
+    property <length> from-right;
+    property <length> hidden-width: content-width - self.width;
+    changed hidden-width => { area.offset-x = max(0px, hidden-width - from-right); from-right = hidden-width - area.offset-x; }
+    init => { area.offset-x = hidden-width; }
+
+    // An answer is read from its beginning.
+    property <bool> filtered: TableView.filtered;
+    changed filtered => { area.offset-x = hidden-width; from-right = 0px; }
+
+    // One animation for all fresh markers. It ends in 1, so cells that scroll into view later are complete.
+    property <bool> sweep-runs: true;
+    property <float> sweep: sweep-runs ? 1 : 0;
+    animate sweep { duration: root.sweep-runs ? Theme.d-marker : 0ms; easing: Motion.ease; }
+    property <int> sweeps: TableView.sweeps;
+    changed sweeps => { sweep-runs = false; again.running = true; }
+    again := Timer { running: false; interval: 1ms; triggered => { self.running = false; root.sweep-runs = true; } }
+
+    pure function right-of(index: int) -> length { return content-width - labels - index * column; }
+
+    property <int> moves: TableView.moves;
+    changed moves => {
+        area.reveal(TableView.current-y, hidden-width > 0px ? 64px : 52px);
+        let left = right-of(TableView.current-column + 1) - 6px;
+        if (left - left-edge < area.offset-x) { area.offset-x = max(0px, left - left-edge); }
+        let right = right-of(TableView.current-column) + labels + 6px;
+        if (right > area.offset-x + area.width) { area.offset-x = min(hidden-width, right - area.width); }
+        from-right = hidden-width - area.offset-x;
+        grid.focus();
+    }
+
+    // Header.
+    Rectangle {
+        y: 0px;
+        height: root.header;
+        clip: true;
+        Rectangle {
+            x: -area.offset-x;
+            width: root.content-width;
+            for band in root.banded ? TableView.bands : []: Rectangle {
+                x: root.right-of(band.from + band.count) + 6px;
+                y: 0px;
+                width: band.count * root.column - 12px;
+                height: 30px;
+                Text { y: 8px; height: 16px; text: band.text; font-size: Theme.text-tiny; color: Theme.ink2; vertical-alignment: center; }
+                Rectangle { y: 28px; height: 2px; background: Theme.line2; }
+            }
+            for paper[i] in TableView.papers: Rectangle {
+                x: root.right-of(i + 1);
+                y: root.header - 62px;
+                width: root.column;
+                height: 62px;
+                accessible-role: AccessibleRole.text;
+                accessible-label: paper.tip;
+                accessible-id: "paper-" + paper.code;
+                Text { y: 9px; height: 24px; text: paper.short; font-size: Theme.text-title; font-weight: 700; color: Theme.ink; vertical-alignment: center; }
+                Text { y: 35px; height: 16px; text: paper.years; font-size: Theme.text-tiny; color: Theme.ink3; vertical-alignment: center; }
+                TouchArea {
+                    changed has-hover => {
+                        if (self.has-hover) {
+                            Overlay.tip-for(paper.tip, self.absolute-position.x, self.absolute-position.y, self.width, self.height);
+                        } else {
+                            Overlay.tip-text = "";
+                        }
+                    }
+                }
+            }
+        }
+        // Columns disappear under the corner and before the scroll bar.
+        Rectangle { x: 0px; width: root.left-edge; background: Theme.surface; }
+        Rectangle { x: parent.width - self.width; width: root.labels; background: Theme.surface; }
+        Rectangle { x: root.left-edge; y: parent.height - 1px; width: parent.width - self.x; height: 1px; background: Theme.line2; }
+    }
+
+    grid := FocusScope {
+        y: root.header;
+        height: parent.height - self.y;
+        focus-on-click: false;
+        accessible-role: table;
+        accessible-label: "כל הבגרויות";
+        accessible-id: "grid";
+        focus-gained => { if (TableView.current == "") { TableView.move("here"); } }
+        key-pressed(e) => {
+            if (e.modifiers.alt || e.modifiers.shift) { return reject; }
+            if (e.text == Key.Return) { TableView.open(TableView.current, e.modifiers.control); return accept; }
+            if (e.modifiers.control) {
+                if (e.text == Key.Home) { TableView.move("first"); return accept; }
+                if (e.text == Key.End) { TableView.move("last"); return accept; }
+                return reject;
+            }
+            if (e.text == Key.Space) { TableView.open(TableView.current, false); return accept; }
+            if (e.text == Key.LeftArrow) { TableView.move("left"); return accept; }
+            if (e.text == Key.RightArrow) { TableView.move("right"); return accept; }
+            if (e.text == Key.UpArrow) { TableView.move("up"); return accept; }
+            if (e.text == Key.DownArrow) { TableView.move("down"); return accept; }
+            if (e.text == Key.Home) { TableView.move("home"); return accept; }
+            if (e.text == Key.End) { TableView.move("end"); return accept; }
+            if (e.text == Key.PageUp) { TableView.move("page-up"); return accept; }
+            if (e.text == Key.PageDown) { TableView.move("page-down"); return accept; }
+            reject
+        }
+        area := ScrollArea {
+            content-height: TableView.body-height + 12px;
+            content-width: root.content-width;
+            offset <=> TableView.offset;
+            scrolled => { root.from-right = root.hidden-width - self.offset-x; }
+            changed height => { TableView.page = max(1, floor(self.height / 52px) - 1); }
+            for row in TableView.sittings: Rectangle {
+                y: row.y;
+                height: 52px;
+                if row.shown && row.y + 104px > area.offset && row.y - 52px < area.offset + area.height: Rectangle {
+                    // From the cells, too, because they are inside.
+                    over := TouchArea {
+                        Rectangle {
+                            x: area.offset-x + root.left-edge;
+                            width: area.width - 86px - root.left-edge;
+                            background: Theme.hover;
+                            opacity: over.has-hover ? 1 : 0;
+                            animate opacity { duration: Theme.d-hover; }
+                        }
+                        for cell in row.cells: Cell {
+                            x: root.right-of(cell.column + 1) + 5px;
+                            y: 4px;
+                            width: root.column - 10px;
+                            height: 44px;
+                            cell: cell;
+                            focused: grid.has-focus && cell.exam == TableView.current;
+                            sweep: root.sweep;
+                        }
+                        // The labels, and the place of the scroll bar, lie over cells that are scrolled sideways.
+                        Rectangle { x: area.offset-x; width: root.left-edge; background: Theme.surface; }
+                        Rectangle {
+                            x: area.offset-x + area.width - self.width;
+                            width: root.labels;
+                            background: Theme.surface;
+                            Rectangle {
+                                x: 0px;
+                                width: 86px;
+                                border-top-right-radius: Theme.r-button;
+                                border-bottom-right-radius: Theme.r-button;
+                                background: Theme.hover;
+                                opacity: over.has-hover ? 1 : 0;
+                                animate opacity { duration: Theme.d-hover; }
+                            }
+                            Txt { x: 86px; y: 14px; width: 66px; height: 24px; text: row.year; font-size: Theme.text-title; font-weight: 700; }
+                            Txt { x: 0px; y: row.second == "" ? 17px : 9px; width: 86px; height: 18px; text: row.season; }
+                            if row.second != "": Txt { x: 0px; y: 27px; width: 86px; height: 14px; text: row.second; font-size: Theme.text-tiny; color: Theme.ink3; }
+                        }
+                        if row.year != "" && row.y > 0px: Rectangle {
+                            x: area.offset-x + root.left-edge;
+                            y: 0px;
+                            width: area.width - root.left-edge;
+                            height: 1px;
+                            background: Theme.line2;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,170 @@
+// The panel at the right of the table: what are we looking for?
+import { Theme, Txt, TextBtn, ScrollArea, HebrewField, Chip, CheckRow, Segmented, Dropdown } from "../components/all.slint";
+import { RangeSlider } from "../components/range-slider.slint";
+import { TableView } from "table-view.slint";
+
+component Section inherits VerticalLayout {
+    in property <string> title;
+    spacing: 8px;
+    Txt { text: root.title; font-size: Theme.text-small; font-weight: 700; height: 18px; }
+    @children
+}
+
+component More inherits Rectangle {
+    in property <bool> open;
+    in property <string> element-id;
+    callback toggled(open: bool);
+    height: 28px;
+    TextBtn {
+        // The words, not the button, stand in line with the rest.
+        x: parent.width - self.width + 6px;
+        width: self.preferred-width;
+        text: root.open ? "פחות" : "עוד…";
+        element-id: root.element-id;
+        clicked => { root.toggled(!root.open); }
+    }
+}
+
+export component Filters inherits Rectangle {
+    public function focus-search() { search.focus(); search.select-all(); }
+    background: Theme.side;
+    area := ScrollArea {
+        content-height: list.preferred-height;
+        list := VerticalLayout {
+            x: 0px;
+            y: 0px;
+            width: parent.width;
+            height: self.preferred-height;
+            padding: 16px;
+            padding-top: 18px;
+            padding-bottom: 20px;
+            spacing: 22px;
+
+            VerticalLayout {
+                spacing: 10px;
+                Txt { text: "מה מחפשים?"; font-size: Theme.text-heading; font-weight: 700; height: 24px; }
+                search := HebrewField {
+                    label: "חיפוש";
+                    element-id: "search";
+                    placeholder: "אליפסה, וקטורים…";
+                    icon: @image-url("../../../../design/icons/search.svg");
+                    clearable: true;
+                    text <=> TableView.search-text;
+                    edited(t) => { TableView.search(t); }
+                    accepted => { TableView.move("match"); }
+                    cancelled => { TableView.leave-search(); }
+                    key(e) => {
+                        if (e.text == Key.DownArrow) { TableView.move("match"); return accept; }
+                        reject
+                    }
+                }
+            }
+            if TableView.units.length > 2: Section {
+                title: "יחידות לימוד";
+                Segmented {
+                    label: "יחידות לימוד";
+                    element-id: "units";
+                    min-width: 0px;
+                    options: TableView.units;
+                    current <=> TableView.unit;
+                    selected(i) => { TableView.pick-unit(i); }
+                }
+            }
+            Section {
+                title: "מה יש בשאלה";
+                for group in TableView.contents: VerticalLayout {
+                    spacing: 6px;
+                    if group.title != "": Txt { text: group.title; font-size: Theme.text-tiny; color: Theme.ink2; height: 22px; vertical-alignment: bottom; }
+                    FlexboxLayout {
+                        flex-direction: row-reverse;
+                        spacing: 6px;
+                        for pill in group.pills: Chip {
+                            text: pill.text;
+                            selected: pill.on;
+                            dim: pill.dim;
+                            tip: pill.tip;
+                            element-id: "content-" + pill.id;
+                            clicked => { TableView.toggle-content(pill.id); }
+                        }
+                    }
+                }
+                More {
+                    open: TableView.all-contents;
+                    element-id: "more-contents";
+                    toggled(open) => { TableView.show-all-contents(open); }
+                }
+            }
+            Section {
+                title: "נושא";
+                VerticalLayout {
+                    for topic in TableView.topics: CheckRow {
+                        text: topic.text;
+                        count: topic.count;
+                        dim: topic.dim;
+                        filter: true;
+                        checked <=> topic.on;
+                        element-id: "topic-" + topic.id;
+                        toggled => { TableView.toggle-topic(topic.id); }
+                    }
+                    if TableView.more-topics: More {
+                        open: TableView.all-topics;
+                        element-id: "more-topics";
+                        toggled(open) => { TableView.show-all-topics(open); }
+                    }
+                }
+            }
+            Section {
+                title: "שנים";
+                RangeSlider {
+                    lowest: TableView.first-year;
+                    highest: TableView.last-year;
+                    from <=> TableView.from-year;
+                    to <=> TableView.to-year;
+                    from-label: "משנת";
+                    to-label: "עד שנת";
+                    element-id: "years";
+                    picked(from, to) => { TableView.pick-years(from, to); }
+                }
+            }
+            Section {
+                title: "מועד";
+                Segmented {
+                    label: "מועד";
+                    element-id: "season";
+                    min-width: 0px;
+                    options: TableView.seasons;
+                    current <=> TableView.season;
+                    selected(i) => { TableView.pick-season(i); }
+                }
+            }
+            Section {
+                title: "שאלון";
+                Dropdown {
+                    label: "שאלון";
+                    element-id: "paper";
+                    options: TableView.codes;
+                    current <=> TableView.code;
+                    selected(i) => { TableView.pick-code(i); }
+                }
+            }
+            VerticalLayout {
+                CheckRow {
+                    text: "רק עם פתרון רשמי";
+                    count: TableView.solution-count;
+                    filter: true;
+                    checked <=> TableView.with-solution;
+                    element-id: "with-solution";
+                    toggled(on) => { TableView.toggle-solution(on); }
+                }
+                CheckRow {
+                    text: "רק עם תיוג לא ודאי";
+                    count: TableView.doubtful-count;
+                    filter: true;
+                    checked <=> TableView.doubtful;
+                    element-id: "doubtful";
+                    toggled(on) => { TableView.toggle-doubtful(on); }
+                }
+            }
+        }
+    }
+}

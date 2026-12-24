@@ -118,6 +118,18 @@ struct Start {
     note: Option<String>,
 }
 
+/// `BAGRUT_DB_BUNDLE` is an archive to test with instead of the real one, in the format of bagr-core's build.rs.
+#[cfg(feature = "harness")]
+fn catalog() -> Catalog {
+    let Some(file) = std::env::var_os("BAGRUT_DB_BUNDLE") else { return Catalog::embedded() };
+    let text = std::fs::read_to_string(file).expect("BAGRUT_DB_BUNDLE");
+    Catalog::new(serde_json::from_str(&text).expect("BAGRUT_DB_BUNDLE"))
+}
+#[cfg(not(feature = "harness"))]
+fn catalog() -> Catalog {
+    Catalog::embedded()
+}
+
 fn start(store: Option<&Store>, last_test: Option<&str>) -> Start {
     let mut notes = Vec::new();
     let mut may_save_tags = true;
@@ -150,7 +162,7 @@ fn start(store: Option<&Store>, last_test: Option<&str>) -> Start {
         _ => None,
     };
     Start {
-        library: Library::new(Catalog::embedded(), overlay),
+        library: Library::new(catalog(), overlay),
         test: test.unwrap_or_else(|| SheetDoc::new(5, DEFAULT_CODE)),
         may_save_tags,
         note: (!notes.is_empty()).then(|| notes.join(" ")),
