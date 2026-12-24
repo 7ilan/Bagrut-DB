@@ -1,0 +1,160 @@
+//! Start, the connections of the shell, and the end.
+
+use std::cell::RefCell;
+use std::rc::Rc;
+
+use bagr_core::state::{Store, Theme as Choice};
+use slint::winit_030::WinitWindowAccessor;
+use slint::{ComponentHandle, PlatformError, SharedString};
+
+use crate::app::App;
+use crate::tabs::{Content, TABLE, TEST};
+use crate::{AppState, Frame, MainWindow, Overlay, Tabs, Theme, fields, frame, screens, shortcuts, theme};
+
+fn env(name: &str) -> Option<String> {
+    std::env::var(name).ok().filter(|v| !v.is_empty())
+}
+
+/// The window comes up hidden, gets its frame and place, is drawn once, and only then appears.
+fn select_backend(renderer: Option<&str>) -> Result<(), PlatformError> {
+    let quiet = cfg!(feature = "harness") && env("BAGRUT_DB_SCRIPT").is_some();
+    let mut selector = slint::BackendSelector::new().backend_name("winit".into());
+    if let Some(r) = renderer {
+        selector = selector.renderer_name(r.into());
+    }
+    selector.with_winit_window_attributes_hook(move |a| a.with_active(!quiet)).select()
+}
+
+pub fn run() -> Result<(), PlatformError> {
+    let store = Store::from_env();
+    let settings = match store.as_ref().map(Store::load_settings) {
+        Some(Ok(loaded)) => Some(loaded.value),
+        // Unreadable: start with the defaults and leave the file alone.
+        Some(Err(_)) => None,
+        None => Some(Default::default()),
+    };
+    let extra = |name: &str| settings.as_ref().and_then(|s| s.extra.get(name)).cloned();
+
+    // `"renderer": "software"` in settings.json, or the environment, is the way out for a broken graphics driver.
+    let renderer = env("BAGRUT_DB_RENDERER").or_else(|| extra("renderer")?.as_str().map(str::to_owned));
+    select_backend(renderer.as_deref())?;
+    let ui = MainWindow::new()?;
+
+    let place = extra("window").and_then(|v| serde_json::from_value(v).ok());
+    let custom = env("BAGRUT_DB_FRAME").as_deref() != Some("system");
+
+    let app = App::new(&ui, store, settings);
+    wire(&app, &ui);
+    fields::wire(&ui);
+    screens::wire(&app);
+    theme::apply(&app);
+
+    let failure = Rc::new(RefCell::new(None));
+    let (start, failed, weak) = (app.clone(), failure.clone(), ui.as_weak());
+    let ready = slint::spawn_local(async move {
+        let Some(ui) = weak.upgrade() else { return };
+        let shown = match ui.window().winit_window().await {
+            Ok(_) => {
+                frame::install(&ui, place, custom);
+                theme::apply(&start);
+                let shown = ui.show();
+                ui.global::<Theme>().set_fades(true);
+                shown
+            }
+            Err(e) => Err(e),
+        };
+        if let Err(e) = shown {
+            failed.replace(Some(e));
+            let _ = slint::quit_event_loop();
+            return;
+        }
+        #[cfg(feature = "harness")]
+        crate::harness::start(&start);
+        start.load();
+    });
+    ready.map_err(|e| PlatformError::Other(e.to_string()))?;
+
+    slint::run_event_loop()?;
+    app.finish();
+    match failure.take() {
+        Some(e) => Err(e),
+        None => Ok(()),
+    }
+}
+
+fn wire(app: &App, ui: &MainWindow) {
+    let tabs = ui.global::<Tabs>();
+    let a = app.clone();
+    tabs.on_activate(move |id| a.activate(id));
+    let a = app.clone();
+    tabs.on_close(move |id| a.close_tab(id));
+    let a = app.clone();
+    tabs.on_open_settings(move || a.show(Content::Settings, false));
+
+    let state = ui.global::<AppState>();
+    state.set_version(format!("גרסה {}", crate::words::num(env!("CARGO_PKG_VERSION"))).into());
+    let a = app.clone();
+    state.on_choose_theme(move |i| {
+        theme::choose(
+            &a,
+            match i {
+                1 => Choice::Light,
+                2 => Choice::Dark,
+                _ => Choice::System,
+            },
+        )
+    });
+    let a = app.clone();
+    state.on_toggle_theme(move || theme::toggle(&a));
+    let a = app.clone();
+    state.on_stop_downloads(move || a.stop_downloads());
+    state.on_open_link(|url| open_link(&url));
+    let a = app.clone();
+    state.on_shortcut(move |text, ctrl, shift, alt| shortcut(&a, &text, ctrl, shift, alt));
+
+    let overlay = ui.global::<Overlay>();
+    let a = app.clone();
+    overlay.on_toast_clicked(move || a.end_toast(true));
+    let a = app.clone();
+    overlay.on_toast_done(move || a.end_toast(false));
+
+    ui.global::<Frame>().on_drag_area(frame::set_drag_area);
+}
+
+/// Shortcuts of the whole window. The rest is offered to the screen on show, see `screens::on_key`.
+fn shortcut(app: &App, text: &SharedString, ctrl: bool, shift: bool, alt: bool) -> bool {
+    use slint::platform::Key;
+    let is = |k: Key| *text == SharedString::from(k);
+    if !app.is_ready() {
+        return false;
+    }
+    if ctrl && !alt {
+        // Shift+Tab arrives as a key of its own.
+        if is(Key::Tab) || is(Key::Backtab) {
+            app.next_tab(!shift && is(Key::Tab));
+            return true;
+        }
+        match (shortcuts::latin(text), shift) {
+            (Some('f' | 'k'), false) => {
+                app.activate(TABLE);
+                app.ui().invoke_focus_search();
+            }
+            (Some('w'), false) => app.close_tab(app.tabs().active().id),
+            (Some('t'), true) => app.reopen_tab(),
+            (Some('1'), false) => app.activate(TABLE),
+            (Some('9'), false) => app.activate(TEST),
+            (Some('z'), false) => drop(app.undo()),
+            (Some('y'), false) | (Some('z'), true) => drop(app.redo()),
+            _ => return screens::on_key(app, text, ctrl, shift, alt),
+        }
+        return true;
+    }
+    screens::on_key(app, text, ctrl, shift, alt)
+}
+
+/// Only addresses that are written in this program get here.
+fn open_link(url: &str) {
+    if url.starts_with("https://") {
+        let _ = std::process::Command::new("rundll32").args(["url.dll,FileProtocolHandler", url]).spawn();
+    }
+}

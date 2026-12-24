@@ -1,0 +1,54 @@
+// The table of all exams and its filters. STUB: a plain list, to have something to open.
+import { Theme, Txt, Btn, ScrollArea, HebrewField, Spinner, AppState } from "../components/all.slint";
+
+export struct StubRow { exam: string, title: string, matched: int, total: int }
+
+export global TableView {
+    in property <[StubRow]> rows;
+    in property <string> answer;
+    in property <string> search-text;
+    in-out property <length> offset;
+    callback open(exam: string, background: bool);
+    callback search(text: string);
+}
+
+export component TableScreen inherits Rectangle {
+    public function focus-search() { search.focus(); }
+    title := Txt { x: 20px; y: 16px; width: parent.width - 40px; text: TableView.answer; font-size: Theme.text-title; font-weight: 700; }
+    search := HebrewField {
+        x: parent.width - self.width - 20px;
+        y: 56px;
+        width: 260px;
+        label: "חיפוש";
+        element-id: "search";
+        placeholder: "אליפסה, וקטורים…";
+        icon: @image-url("../../../../design/icons/search.svg");
+        clearable: true;
+        text: TableView.search-text;
+        edited(t) => { TableView.search(t); }
+    }
+    ScrollArea {
+        x: 1px;
+        y: 108px;
+        width: parent.width - 2px;
+        height: parent.height - self.y;
+        content-height: TableView.rows.length * 44px + 12px;
+        offset <=> TableView.offset;
+        for row[i] in TableView.rows: Rectangle {
+            property <length> top: i * 44px;
+            y: top;
+            height: 44px;
+            // Only what is in view is made.
+            if self.top + self.height > TableView.offset && self.top < TableView.offset + 1600px: Btn {
+                x: parent.width - self.width - 20px;
+                y: 4px;
+                width: 320px;
+                text: row.title;
+                element-id: "exam-" + row.exam;
+                clicked => { TableView.open(row.exam, false); }
+                middle-clicked => { TableView.open(row.exam, true); }
+            }
+        }
+    }
+    if !AppState.ready: Spinner { }
+}

@@ -1,0 +1,99 @@
+import { Theme } from "../theme.slint";
+
+// A thin bar over the content. `position` and `content` in px of the content, `page` is what is visible.
+component Bar inherits Rectangle {
+    in property <length> content;
+    in property <length> page;
+    in property <length> position;
+    in property <bool> vertical: true;
+    callback move-to(length);
+    property <length> track: vertical ? self.height : self.width;
+    property <length> thumb: max(32px, track * (page / max(1px, content)));
+    property <length> room: max(1px, content - page);
+    property <length> start: (track - thumb) * (position / room).clamp(0, 1);
+    property <bool> wide: ta.has-hover || ta.pressed;
+    property <length> grabbed;
+    visible: content > page + 1px;
+    accessible-role: none;
+    Rectangle {
+        property <length> thickness: root.wide ? 8px : 6px;
+        x: root.vertical ? 3px : root.start;
+        y: root.vertical ? root.start : root.height - 3px - self.height;
+        width: root.vertical ? self.thickness : root.thumb;
+        height: root.vertical ? root.thumb : self.thickness;
+        border-radius: self.thickness / 2;
+        background: root.wide ? Theme.ctl : Theme.line2;
+        animate background { duration: Theme.d-hover; }
+    }
+    ta := TouchArea {
+        property <length> at: root.vertical ? self.mouse-y : self.mouse-x;
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down) {
+                if (self.at >= root.start && self.at <= root.start + root.thumb) {
+                    root.grabbed = self.at - root.start;
+                } else {
+                    // A click beside the thumb brings it there.
+                    root.grabbed = root.thumb / 2;
+                    root.drag(self.at);
+                }
+            }
+        }
+        moved => { if (self.pressed) { root.drag(self.at); } }
+    }
+    function drag(at: length) {
+        root.move-to(((at - root.grabbed) / max(1px, root.track - root.thumb)).clamp(0, 1) * root.room);
+    }
+}
+
+// Scrolling content with the bar at the left, where it belongs in a right-to-left window.
+// Set `content-height`; `offset` is how far it is scrolled and can be read, set and bound.
+export component ScrollArea inherits Rectangle {
+    in property <length> content-height;
+    in property <length> content-width: self.width;
+    in-out property <length> offset;
+    in-out property <length> offset-x;
+    out property <length> bottom: max(0px, content-height - self.height);
+    // The wheel or the bar moved it, not the program.
+    callback scrolled();
+    clip: true;
+    changed bottom => { if (offset > bottom) { offset = bottom; } }
+    public function reveal(y: length, h: length) {
+        if (y < offset) { offset = max(0px, y); }
+        else if (y + h > offset + self.height) { offset = min(bottom, y + h - self.height); }
+    }
+    public function page(direction: int) {
+        offset = (offset + direction * (self.height - 48px)).clamp(0px, bottom);
+        scrolled();
+    }
+    flick := Flickable {
+        mouse-drag-pan-enabled: false;
+        content-width: root.content-width;
+        content-height: max(root.content-height, root.height);
+        flicked => {
+            root.offset = -self.content-y;
+            root.offset-x = -self.content-x;
+            root.scrolled();
+        }
+        @children
+    }
+    changed offset => { if (flick.content-y != -offset) { flick.content-y = -offset; } }
+    changed offset-x => { if (flick.content-x != -offset-x) { flick.content-x = -offset-x; } }
+    Bar {
+        x: 0px;
+        width: 14px;
+        height: parent.height;
+        content: root.content-height;
+        page: root.height;
+        position: root.offset;
+        move-to(p) => { root.offset = p; root.scrolled(); }
+    }
+    Bar {
+        vertical: false;
+        y: parent.height - 14px;
+        height: 14px;
+        content: root.content-width;
+        page: root.width;
+        position: root.offset-x;
+        move-to(p) => { root.offset-x = p; root.scrolled(); }
+    }
+}

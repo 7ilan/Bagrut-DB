@@ -1,0 +1,68 @@
+// One exam: a box per question. STUB: pictures of the questions with a button.
+import { Theme, Txt, Btn, ButtonKind, ScrollArea, Card, Spinner } from "../components/all.slint";
+
+export struct QuestionBox {
+    id: string,
+    title: string,
+    // How high the picture is for its width; 0 until it is known.
+    ratio: float,
+    picture: image,
+    problem: string,
+    added: bool,
+}
+
+export global ExamView {
+    in property <string> title;
+    in property <[QuestionBox]> boxes;
+    in-out property <length> offset;
+    // The width of a picture in the pixels of the screen, so that it is drawn sharp.
+    callback resized(width: length);
+    callback toggle(id: string);
+}
+
+export component ExamScreen inherits Rectangle {
+    property <length> box-width: min(860px, self.width - 60px);
+    changed box-width => { ExamView.resized(box-width); }
+    init => { ExamView.resized(box-width); }
+    Txt { x: 20px; y: 16px; width: parent.width - 40px; text: ExamView.title; font-size: Theme.text-title; font-weight: 700; accessible-id: "exam-title"; }
+    ScrollArea {
+        x: 1px;
+        y: 56px;
+        width: parent.width - 2px;
+        height: parent.height - self.y;
+        content-height: list.preferred-height;
+        offset <=> ExamView.offset;
+        list := VerticalLayout {
+            x: (parent.width - root.box-width) / 2;
+            y: 0px;
+            width: root.box-width;
+            height: self.preferred-height;
+            padding-top: 12px;
+            padding-bottom: 24px;
+            spacing: 18px;
+            for q[i] in ExamView.boxes: Card {
+                height: 60px + (q.ratio > 0 ? root.box-width * q.ratio : 200px);
+                Txt { x: 170px; y: 0px; width: parent.width - 190px; height: 60px; text: q.title; font-size: Theme.text-heading; font-weight: 700; }
+                Btn {
+                    x: 16px;
+                    y: 12px;
+                    width: 150px;
+                    text: q.added ? "נוסף ✓" : "הוספה למבחן";
+                    kind: q.added ? ButtonKind.soft : ButtonKind.primary;
+                    element-id: "add-" + i;
+                    clicked => { ExamView.toggle(q.id); }
+                }
+                Rectangle {
+                    x: 1px;
+                    y: 59px;
+                    width: parent.width - 2px;
+                    height: parent.height - 60px;
+                    background: Theme.paper;
+                    if q.ratio > 0: Image { width: 100%; height: 100%; source: q.picture; image-fit: fill; }
+                    if q.ratio == 0 && q.problem == "": Spinner { }
+                    if q.problem != "": Text { text: q.problem; color: Theme.paperink; }
+                }
+            }
+        }
+    }
+}

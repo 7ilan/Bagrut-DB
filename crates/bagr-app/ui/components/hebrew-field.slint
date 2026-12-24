@@ -1,0 +1,237 @@
+import { Theme } from "../theme.slint";
+import { Editing, FieldAction, FieldEdit } from "../state.slint";
+import { Icon, Pressable } from "basics.slint";
+
+// The only text field of the app. Slint's own fields get Hebrew wrong: arrows and Home/End are reversed and a title that
+// starts with a digit or Latin letter turns the line around. Here Rust (src/fields.rs) does the editing, and an
+// invisible mark in front of every paragraph keeps it right to left. `text` never contains the marks.
+export component HebrewField inherits Rectangle {
+    in-out property <string> text;
+    in property <string> label;
+    in property <string> element-id;
+    in property <string> placeholder;
+    in property <bool> enabled: true;
+    // Several lines: Enter starts a new one and Ctrl+Enter accepts. The field grows with its text up to `max-lines`.
+    in property <bool> multi-line;
+    in property <int> max-lines: 6;
+    in property <image> icon;
+    in property <bool> clearable;
+    // No frame, fill or halo, for editing in place on a page.
+    in property <bool> bare;
+    in property <TextHorizontalAlignment> align: TextHorizontalAlignment.right;
+    in property <length> font-size: Theme.text-body;
+    in property <int> font-weight: 400;
+    in property <string> font-family: Theme.ui-font;
+    in property <color> ink: Theme.ink;
+    out property <bool> has-focus: input.has-focus;
+    out property <length> natural-height: input.preferred-height + (bare ? 0px : 18px);
+
+    // By the user, on every change.
+    callback edited(text: string);
+    // Enter, or Ctrl+Enter when there are several lines.
+    callback accepted(text: string);
+    // Esc.
+    callback cancelled();
+    // The focus left: the place to end an undo step (`SheetEditor::end_typing`).
+    callback finished(text: string);
+    // Keys the field has no use for, such as Up and Down in a single line.
+    callback key(event: KeyEvent) -> EventResult;
+    key(e) => { reject }
+
+    public function select-all() { do("select-all"); }
+
+    private property <int> id;
+    private property <length> pad: bare ? 0px : 12px;
+    private property <length> right-pad: icon.width > 0 ? 40px : pad;
+    private property <length> left-pad: clearable && !multi-line ? 34px : pad;
+    // Single line: how far the text is pushed right to show the caret at its left end.
+    private property <length> shift;
+    private property <length> caret-y;
+    private property <bool> probing;
+    private property <int> low;
+    private property <int> high;
+
+    height: multi-line ? min(natural-height, max-lines * font-size * 1.45 + (bare ? 0px : 18px)) : (bare ? input.preferred-height : 40px);
+    vertical-stretch: 0;
+    border-radius: bare ? 3px : Theme.r-field;
+    border-width: bare ? 0px : 1px;
+    border-color: input.has-focus ? Theme.accent : hover.has-hover ? Theme.ctl : Theme.line2;
+    background: bare ? transparent : Theme.surface;
+    opacity: enabled ? 1 : 0.55;
+    forward-focus: input;
+
+    accessible-role: text-input;
+    accessible-id: element-id;
+    accessible-label: label;
+    accessible-value: text;
+    accessible-placeholder-text: placeholder;
+    accessible-enabled: enabled;
+    accessible-action-set-value(v) => { text = v; edited(v); }
+
+    init => { id = Editing.new-id(); input.text = Editing.mark(text); }
+    changed text => {
+        if (Editing.strip(input.text) != text) {
+            Editing.reset(id);
+            input.text = Editing.mark(text);
+        }
+    }
+
+    function apply(e: FieldEdit) {
+        if (e.changed) { input.text = e.text; }
+        input.set-selection-offsets(e.anchor, e.cursor);
+        if (e.changed) {
+            root.text = Editing.strip(e.text);
+            root.edited(root.text);
+        }
+    }
+    function do(what: string) {
+        apply(Editing.command(id, input.text, input.anchor-position-byte-offset, input.cursor-position-byte-offset, what, multi-line));
+    }
+
+    // Home and End in a wrapped paragraph: ask the layout where the visual line begins and ends, by halving.
+    function height-at(offset: int) -> length {
+        input.set-selection-offsets(offset, offset);
+        return caret-y;
+    }
+    function narrow(y: length, to-end: bool) {
+        if (low < high) {
+            if (to-end) {
+                let mid = ceil((low + high) / 2);
+                if (abs((height-at(mid) - y) / 1px) < 1) { low = mid; } else { high = mid - 1; }
+            } else {
+                let mid = floor((low + high) / 2);
+                if (abs((height-at(mid) - y) / 1px) < 1) { high = mid; } else { low = mid + 1; }
+            }
+        }
+    }
+    function narrow4(y: length, to-end: bool) { narrow(y, to-end); narrow(y, to-end); narrow(y, to-end); narrow(y, to-end); }
+    function line-edge(to-end: bool, extend: bool) {
+        let anchor = input.anchor-position-byte-offset;
+        let from = input.cursor-position-byte-offset;
+        probing = true;
+        let y = height-at(from);
+        low = to-end ? from : Editing.paragraph-start(input.text, from);
+        high = to-end ? Editing.paragraph-end(input.text, from) : from;
+        narrow4(y, to-end); narrow4(y, to-end); narrow4(y, to-end); narrow4(y, to-end);
+        probing = false;
+        input.set-selection-offsets(extend ? anchor : low, low);
+    }
+
+    if !root.bare && input.has-focus: Rectangle {
+        x: -3px;
+        y: -3px;
+        width: parent.width + 6px;
+        height: parent.height + 6px;
+        border-radius: root.border-radius + 3px;
+        border-width: 3px;
+        border-color: Theme.soft;
+    }
+
+    // The I-beam and a click also beside the text.
+    hover := TouchArea {
+        mouse-cursor: MouseCursor.text;
+        enabled: root.enabled;
+        clicked => { input.focus(); }
+    }
+
+    if root.icon.width > 0: Icon { x: parent.width - 30px; source: root.icon; size: 18px; }
+
+    if root.text == "" && input.preedit-text == "": Text {
+        x: root.left-pad;
+        width: parent.width - root.left-pad - root.right-pad;
+        y: root.multi-line && !root.bare ? 9px : 0px;
+        height: root.multi-line ? self.preferred-height : parent.height;
+        text: root.placeholder;
+        color: Theme.ink3;
+        font-size: root.font-size;
+        font-family: root.font-family;
+        horizontal-alignment: root.align;
+        vertical-alignment: center;
+        overflow: elide;
+        accessible-role: none;
+    }
+
+    ContextMenuArea {
+        enabled: root.enabled;
+        Menu {
+            MenuItem { title: "גזירה"; activated => { root.do("cut"); } }
+            MenuItem { title: "העתקה"; activated => { root.do("copy"); } }
+            MenuItem { title: "הדבקה"; activated => { root.do("paste"); } }
+            MenuSeparator { }
+            MenuItem { title: "ביטול הפעולה"; activated => { root.do("undo"); } }
+            MenuItem { title: "בחירת הכול"; activated => { root.do("select-all"); } }
+        }
+
+        clip-area := Flickable {
+            x: root.left-pad;
+            y: root.multi-line && !root.bare ? 9px : 0px;
+            width: parent.width - root.left-pad - root.right-pad;
+            height: parent.height - 2 * self.y;
+            interactive: root.multi-line;
+            mouse-drag-pan-enabled: false;
+            content-width: self.width;
+            content-height: root.multi-line ? max(self.height, input.preferred-height) : self.height;
+            input := TextInput {
+                property <length> free: clip-area.width - self.width;
+                x: root.multi-line ? 0px : self.free + root.shift.clamp(0px, -self.free);
+                width: root.multi-line ? clip-area.width : max(clip-area.width, self.preferred-width + 2px);
+                height: root.multi-line ? max(clip-area.height, self.preferred-height) : clip-area.height;
+                single-line: !root.multi-line;
+                wrap: root.multi-line ? word-wrap : no-wrap;
+                enabled: root.enabled;
+                horizontal-alignment: root.align;
+                vertical-alignment: root.multi-line ? top : center;
+                font-size: root.font-size;
+                font-weight: root.font-weight;
+                font-family: root.font-family;
+                color: root.ink;
+                text-cursor-width: 1.5px;
+                selection-background-color: Theme.accent;
+                selection-foreground-color: Theme.on;
+                // The outer element speaks for the field, without the marks.
+                accessible-role: none;
+
+                cursor-position-changed(p) => {
+                    root.caret-y = p.y;
+                    if (!root.multi-line && !root.probing) {
+                        if (self.x + p.x < 2px) { root.shift = root.shift + 2px - (self.x + p.x); }
+                        else if (self.x + p.x > clip-area.width - 2px) { root.shift = max(0px, root.shift - (self.x + p.x - clip-area.width + 2px)); }
+                    }
+                }
+                edited => {
+                    // Only an input method gets here; keys go through key-pressed.
+                    root.apply(Editing.adopt(root.id, self.text, self.anchor-position-byte-offset, self.cursor-position-byte-offset, root.multi-line));
+                }
+                key-pressed(e) => {
+                    let r = Editing.key(root.id, self.text, self.anchor-position-byte-offset, self.cursor-position-byte-offset, e.text, e.modifiers.control, e.modifiers.shift, e.modifiers.alt, root.multi-line);
+                    if (r.action == FieldAction.none) { return root.key(e); }
+                    if (r.action == FieldAction.native) { return reject; }
+                    if (r.action == FieldAction.accept) { root.accepted(root.text); return accept; }
+                    if (r.action == FieldAction.cancel) { root.cancelled(); return root.key(e); }
+                    if (r.action == FieldAction.line-start) { root.line-edge(false, e.modifiers.shift); return accept; }
+                    if (r.action == FieldAction.line-end) { root.line-edge(true, e.modifiers.shift); return accept; }
+                    root.apply(r);
+                    accept
+                }
+                changed has-focus => { if (!self.has-focus) { root.finished(root.text); } }
+            }
+        }
+    }
+
+    if root.clearable && root.text != "" && !root.multi-line: Pressable {
+        x: 6px;
+        width: 26px;
+        height: 26px;
+        border-radius: Theme.r-icon;
+        background: self.hover ? Theme.line : transparent;
+        label: "ניקוי";
+        element-id: root.element-id + "-clear";
+        tab-stop: false;
+        clicked => {
+            root.do("select-all");
+            root.do("cut-silent");
+            input.focus();
+        }
+        Icon { source: @image-url("../../../../design/icons/close.svg"); size: 14px; }
+    }
+}

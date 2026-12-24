@@ -1,0 +1,88 @@
+// Every design token of docs/design.md. Screens never write a colour, radius or duration of their own.
+
+export global Theme {
+    // Set from Rust (src/theme.rs), which follows the user's choice or Windows.
+    in property <bool> dark;
+    // False while starting, when the theme is set and not switched.
+    in property <bool> fades;
+    // 0 = light, 1 = dark, and in between while switching. Every colour runs through it, so switching is one short
+    // fade. MainWindow animates it, because a global cannot.
+    in-out property <float> t: 0;
+
+    out property <color> bg: #0F1714.mix(#EDF2EF, t); // window and tab bar
+    out property <color> side: #151E1A.mix(#F7FAF8, t); // filters, side lists, opened parts of a box
+    out property <color> surface: #18221E.mix(#FFFFFF, t); // main surface, table, boxes
+    out property <color> raised: #212E29.mix(#FFFFFF, t); // dragged row
+    out property <color> well: #0B120F.mix(#E2EAE6, t); // segmented control, tags, exam tabs
+    out property <color> hover: #212D28.mix(#F0F5F2, t); // hover fill
+    out property <color> desk: #111A16.mix(#E4EBE7, t); // behind pages
+    out property <color> grid: #18231F.mix(#D8E2DD, t); // squares on the desk
+    out property <color> line: #2A3832.mix(#DBE4DF, t); // dividing rules
+    out property <color> line2: #42534C.mix(#BFCDC6, t); // button and cell outlines, year rules
+    out property <color> hair: #222E29.mix(#EAF0ED, t); // reserve: very light rule
+    out property <color> ctl: #74867E.mix(#7F9189, t); // checkbox outline, switch off, grips
+    out property <color> ink: #E9F0EC.mix(#17231E, t); // text
+    out property <color> ink2: #B4C2BB.mix(#465650, t); // secondary text, icons
+    out property <color> ink3: #8FA098.mix(#5F6F68, t); // counts, hints, no match
+    out property <color> accent: #6CC7AE.mix(#14695A, t); // primary buttons, hovered exam
+    out property <color> accent2: #86D6C0.mix(#0E5548, t); // primary hover
+    out property <color> accentink: #7FD3BC.mix(#14695A, t); // green text and links
+    out property <color> on: #06201A.mix(#FFFFFF, t); // text on accent
+    out property <color> soft: #1D3D34.mix(#DCEEE8, t); // selected fill, input halo
+    out property <color> mark: #F3DA55.mix(#FFE24A, t); // search match
+    out property <color> onmark: #2A2300.mix(#332B00, t); // text on a match
+    out property <color> markline: #D6BC3A.mix(#D9B400, t); // outline of a match
+    out property <color> bars: #3F7365.mix(#8FB8AC, t); // reserve: quiet green
+    out property <color> pen: #8DB4F0.mix(#2B5CA8, t); // doubtful, focus ring
+    out property <color> pensoft: #1A2738.mix(#EDF3FC, t); // doubtful note fill
+    out property <color> penline: #35507A.mix(#BCD0EE, t); // doubtful note border
+    out property <color> danger: #F08A8C.mix(#B3363B, t); // errors, close hover
+    out property <color> ondanger: #2B0A0B.mix(#FFFFFF, t); // text on danger
+    out property <color> skel: #33433C.mix(#DDE5E1, t); // placeholder lines
+    out property <color> tbg: #E9F0EC.mix(#17231E, t); // toast fill
+    out property <color> tink: #17231E.mix(#F2F7F4, t); // toast text
+    out property <color> tact: #14695A.mix(#8FDCC6, t); // toast action
+
+    // Exam and test pages are white paper in both themes.
+    out property <color> paper: #ffffff;
+    out property <color> paperink: #16201c;
+
+    // Type: sizes in px, weights 400 and 700 only.
+    out property <string> ui-font: "Rubik";
+    out property <string> page-font: "David Libre";
+    out property <length> text-title: 20px;
+    out property <length> text-empty: 18px;
+    out property <length> text-heading: 16px;
+    out property <length> text-body: 14px;
+    out property <length> text-small: 13px;
+    out property <length> text-tiny: 12px;
+
+    out property <length> r-surface: 16px;
+    out property <length> r-box: 14px;
+    out property <length> r-tab: 12px;
+    out property <length> r-field: 11px;
+    out property <length> r-button: 10px;
+    out property <length> r-icon: 8px;
+    out property <length> r-tag: 7px;
+    out property <length> r-check: 5px;
+    out property <length> r-paper: 3px;
+
+    // Shadow colours by level; Card and the overlays use them with the blur and offset of the design.
+    out property <color> sh0: #00000000.mix(#1730280f, t);
+    out property <color> sh1: #00000087.mix(#1730282e, t);
+    out property <color> sh2: #00000078.mix(#17302824, t);
+    out property <color> sh3: #000000ab.mix(#17302838, t);
+
+    // Motion. Slint itself makes every duration 0 when Windows' animation effects are off.
+    out property <duration> d-hover: 90ms;
+    out property <duration> d-switch: 140ms;
+    out property <duration> d-view: 180ms;
+    out property <duration> d-toast: 200ms;
+    out property <duration> d-arrive: 240ms;
+    out property <duration> d-marker: 260ms;
+}
+
+// A global of its own because Rust cannot have easings.
+export global Motion {
+    out property <easing> ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

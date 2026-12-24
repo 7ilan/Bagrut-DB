@@ -1,0 +1,57 @@
+// The test being built. STUB: its texts and the names of its questions.
+import { Theme, Txt, Btn, ScrollArea, HebrewField, EmptyState, IconBtn } from "../components/all.slint";
+
+export struct TestItem { uid: string, text: string }
+
+export global TestView {
+    in property <string> title;
+    in property <string> instructions;
+    in property <[TestItem]> items;
+    callback set-title(text: string);
+    callback set-instructions(text: string);
+    callback end-typing();
+    callback remove(uid: string);
+    callback to-table();
+}
+
+export component TestScreen inherits Rectangle {
+    ScrollArea {
+        content-height: list.preferred-height;
+        list := VerticalLayout {
+            x: (parent.width - self.width) / 2;
+            y: 0px;
+            width: min(640px, parent.width - 60px);
+            height: self.preferred-height;
+            padding-top: 24px;
+            padding-bottom: 24px;
+            spacing: 12px;
+            HebrewField {
+                label: "כותרת המבחן";
+                element-id: "test-title";
+                text: TestView.title;
+                edited(t) => { TestView.set-title(t); }
+                finished => { TestView.end-typing(); }
+            }
+            HebrewField {
+                label: "הוראות";
+                element-id: "test-instructions";
+                multi-line: true;
+                text: TestView.instructions;
+                edited(t) => { TestView.set-instructions(t); }
+                finished => { TestView.end-typing(); }
+            }
+            for item in TestView.items: Rectangle {
+                height: 36px;
+                Txt { x: 40px; width: parent.width - 40px; text: item.text; }
+                IconBtn { x: 0px; icon: @image-url("../../../../design/icons/trash.svg"); label: "הסרה"; element-id: "remove-" + item.uid; clicked => { TestView.remove(item.uid); } }
+            }
+            if TestView.items.length == 0: EmptyState {
+                height: 240px;
+                icon: @image-url("../../../../design/icons/sheet.svg");
+                title: "עדיין אין שאלות במבחן";
+                body: "פותחים בגרות מהטבלה, ולוחצים על הוספה למבחן ליד השאלה.";
+                Btn { text: "לכל הבגרויות"; element-id: "empty-to-table"; clicked => { TestView.to-table(); } }
+            }
+        }
+    }
+}

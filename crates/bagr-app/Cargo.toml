@@ -1,0 +1,53 @@
+[package]
+name = "bagr-app"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "bagrut-db"
+path = "src/main.rs"
+
+[features]
+# Scripted runs of the real app, see README.md. Never part of a build for users.
+harness = ["dep:i-slint-backend-testing", "dep:png"]
+
+[dependencies]
+bagr-core = { path = "../bagr-core" }
+bagr-pdf = { path = "../bagr-pdf" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+unicode-segmentation = "1"
+# "~" because the winit access is an unstable feature.
+slint = { version = "~1.19.1", default-features = false, features = [
+    "std",
+    "compat-1-2",
+    "backend-winit",
+    "renderer-femtovg",
+    "renderer-software",
+    "accessibility",
+    "unstable-winit-030",
+    "raw-window-handle-06",
+] }
+i-slint-backend-testing = { version = "=1.19.1", optional = true }
+png = { version = "0.18", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_System_DataExchange",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Registry",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+slint-build = "~1.19.1"
+winresource = "0.1"

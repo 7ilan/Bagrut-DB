@@ -1,0 +1,96 @@
+// What the shell shares with every screen. A screen keeps its own data in a global in its own file.
+
+export enum TabKind { table, exam, test, settings }
+
+// A closable tab: an exam, or the settings.
+export struct TabInfo { id: int, kind: TabKind, title: string, tip: string }
+
+export global Tabs {
+    // The closable tabs in order. The table (id 0) and my test (id 1) are always there and not in this list.
+    in property <[TabInfo]> open;
+    in property <int> active;
+    in property <TabKind> active-kind;
+    // Questions in my test.
+    in property <int> test-count;
+    callback activate(id: int);
+    callback close(id: int);
+    callback open-settings();
+}
+
+export global AppState {
+    // False until the archive and the saved work are loaded, a moment after the window appears.
+    in property <bool> ready;
+    in property <string> version;
+    // Exam and solution downloads.
+    in property <bool> downloading;
+    in property <string> download-text;
+    in property <float> download-part;
+    callback stop-downloads();
+    // 0 = as in Windows, 1 = light, 2 = dark.
+    in property <int> theme-choice;
+    callback choose-theme(choice: int);
+    callback toggle-theme();
+    callback open-link(url: string);
+    // Every key press no field or button wanted. Rust matches shortcuts, see src/shortcuts.rs.
+    callback shortcut(text: string, ctrl: bool, shift: bool, alt: bool) -> bool;
+}
+
+// Things above everything else.
+export global Overlay {
+    in property <string> toast-text;
+    in property <string> toast-action;
+    in property <bool> toast-shown;
+    callback toast-clicked();
+    callback toast-done();
+
+    in-out property <string> tip-text;
+    out property <length> tip-x;
+    out property <length> tip-y;
+    out property <length> tip-w;
+    out property <length> tip-h;
+    public function tip-for(text: string, x: length, y: length, w: length, h: length) {
+        tip-x = x; tip-y = y; tip-w = w; tip-h = h;
+        tip-text = text;
+    }
+}
+
+// The window's own title bar, see src/frame.rs.
+export global Frame {
+    // False when the system draws the title bar.
+    in property <bool> custom: true;
+    in property <bool> maximized;
+    // Windows handles the mouse over the maximise button (for the snap menu) and reports it here.
+    in property <bool> max-hover;
+    in property <bool> max-down;
+    // The empty parts of the bar, by which the window is dragged: between the tabs, and from the logo to the edge.
+    callback drag-area(from: length, to: length, logo-from: length);
+    callback minimize();
+    callback maximize();
+    callback close();
+}
+
+export enum FieldAction { none, native, apply, accept, cancel, line-start, line-end }
+
+export struct FieldEdit {
+    action: FieldAction,
+    changed: bool,
+    // The marked text and offsets in it.
+    text: string,
+    anchor: int,
+    cursor: int,
+}
+
+// The editing model behind HebrewField, see src/fields.rs.
+export global Editing {
+    callback new-id() -> int;
+    pure callback mark(string) -> string;
+    pure callback strip(string) -> string;
+    callback reset(id: int);
+    callback key(id: int, text: string, anchor: int, cursor: int, key: string, ctrl: bool, shift: bool, alt: bool, multi: bool) -> FieldEdit;
+    // `what`: cut, copy, paste, undo, redo, select-all.
+    callback command(id: int, text: string, anchor: int, cursor: int, what: string, multi: bool) -> FieldEdit;
+    // The input changed by itself (an input method): put the marks back and remember it for undo.
+    callback adopt(id: int, text: string, anchor: int, cursor: int, multi: bool) -> FieldEdit;
+    pure callback paragraph-start(text: string, at: int) -> int;
+    pure callback paragraph-end(text: string, at: int) -> int;
+}

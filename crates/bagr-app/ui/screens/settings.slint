@@ -1,0 +1,97 @@
+import { AboutSlint } from "std-widgets.slint";
+import { Theme, Txt, Btn, TextBtn, ScrollArea, Segmented, AppState } from "../components/all.slint";
+
+export global SettingsView {
+    // Exams and solutions that are not on this computer.
+    in property <int> missing;
+    in property <string> missing-text;
+    in property <string> font-licence;
+    callback download-all();
+}
+
+component Section inherits VerticalLayout {
+    in property <string> title;
+    spacing: 8px;
+    Txt { text: root.title; font-size: Theme.text-heading; font-weight: 700; }
+    @children
+}
+
+component Line inherits Rectangle { height: 1px; background: Theme.line; }
+
+component Para inherits Txt { wrap: word-wrap; color: Theme.ink2; }
+
+export component SettingsScreen inherits Rectangle {
+    property <bool> licence-open;
+    ScrollArea {
+        content-height: list.preferred-height;
+        list := VerticalLayout {
+            x: (parent.width - self.width) / 2;
+            y: 0px;
+            width: min(640px, parent.width - 60px);
+            height: self.preferred-height;
+            padding-top: 28px;
+            padding-bottom: 28px;
+            spacing: 20px;
+
+            Txt { text: "הגדרות ואודות"; font-size: Theme.text-title; font-weight: 700; }
+            Section {
+                title: "מראה";
+                Segmented {
+                    label: "מראה";
+                    element-id: "theme";
+                    options: ["כמו ב־Windows", "בהיר", "כהה"];
+                    current: AppState.theme-choice;
+                    selected(i) => { AppState.choose-theme(i); }
+                }
+            }
+            Line { }
+            Section {
+                title: "קובצי הבגרויות";
+                Para { text: SettingsView.missing-text; }
+                if SettingsView.missing > 0 && !AppState.downloading: HorizontalLayout {
+                    alignment: end;
+                    Btn {
+                        text: "הורדת כל החסרים";
+                        icon: @image-url("../../../../design/icons/download.svg");
+                        element-id: "download-all";
+                        clicked => { SettingsView.download-all(); }
+                    }
+                }
+            }
+            Line { }
+            Section {
+                title: "אודות";
+                HorizontalLayout {
+                    alignment: end;
+                    spacing: 12px;
+                    VerticalLayout {
+                        alignment: center;
+                        Text { text: "Bagrut DB"; font-size: Theme.text-empty; font-weight: 700; color: Theme.ink; }
+                        Text { text: AppState.version; font-size: Theme.text-tiny; color: Theme.ink3; }
+                    }
+                    Image { source: @image-url("../../../../design/logo/bagrut-db.svg"); width: 56px; height: 56px; accessible-role: none; }
+                }
+                Para { text: "הבגרויות והפתרונות הרשמיים הם חומר של משרד החינוך, וכל הזכויות עליהם שמורות לו. התוכנה אינה מטעם המשרד."; }
+                HorizontalLayout {
+                    alignment: end;
+                    TextBtn { text: "אתר משרד החינוך"; element-id: "link-ministry"; clicked => { AppState.open-link("https://edu.gov.il"); } }
+                }
+            }
+            Section {
+                title: "רכיבים ורישיונות";
+                Para { text: "הממשק נבנה ב־Slint, ברישיון ללא תמלוגים (Royalty-free 2.0)."; }
+                HorizontalLayout { alignment: end; AboutSlint { width: 280px; height: 110px; } }
+                Para { text: "הגופנים Rubik ו־David Libre: רישיון SIL Open Font License 1.1. הסמלים והלוגו צוירו עבור Bagrut DB."; }
+                HorizontalLayout {
+                    alignment: end;
+                    TextBtn {
+                        text: root.licence-open ? "הסתרת רישיון הגופנים" : "הצגת רישיון הגופנים";
+                        element-id: "font-licence";
+                        clicked => { root.licence-open = !root.licence-open; }
+                    }
+                }
+                if root.licence-open: Text { text: SettingsView.font-licence; font-size: Theme.text-tiny; color: Theme.ink2; wrap: word-wrap; }
+            }
+        }
+    }
+}

@@ -1,0 +1,316 @@
+import { Theme, Motion } from "../theme.slint";
+import { Tabs, TabInfo, TabKind, Frame, AppState } from "../state.slint";
+import { Pressable, Icon, Txt } from "basics.slint";
+import { IconBtn } from "buttons.slint";
+import { Popover } from "choices.slint";
+
+component Tab inherits Pressable {
+    in property <string> text;
+    in property <image> icon;
+    in property <bool> active;
+    in property <bool> closable;
+    in property <int> badge: -1;
+    out property <length> natural: words.preferred-width + (icon.width > 0 ? 24px : 0px) + (badge >= 0 ? 30px : 0px) + 28px;
+    callback closed();
+    property <bool> shown;
+    init => { shown = true; }
+    label: text;
+    accessible-role: tab;
+    accessible-item-selectable: true;
+    accessible-item-selected: active;
+    accessible-action-expand => { root.closed(); }
+    y: shown ? 12px : 18px;
+    height: 41px;
+    opacity: shown ? 1 : 0;
+    ring: false;
+    animate y, opacity { duration: Theme.d-view; easing: Motion.ease; }
+    middle-clicked => { if (closable) { closed(); } }
+    key(e) => {
+        if (e.text == Key.Delete && root.closable) { root.closed(); return accept; }
+        reject
+    }
+    Rectangle {
+        height: parent.height - (root.active ? 0px : 1px);
+        clip: true;
+        Rectangle {
+            y: 0px;
+            height: parent.height + 4px;
+            border-top-left-radius: Theme.r-tab;
+            border-top-right-radius: Theme.r-tab;
+            border-width: root.active ? 1px : 0px;
+            border-color: Theme.line;
+            background: root.active ? Theme.surface : root.closable || root.hover ? Theme.well : transparent;
+            animate background { duration: Theme.d-hover; }
+        }
+    }
+    if root.keyboard-focus: Rectangle {
+        x: 3px;
+        y: 3px;
+        width: parent.width - 6px;
+        height: parent.height - 8px;
+        border-radius: Theme.r-tab - 3px;
+        border-width: 2px;
+        border-color: Theme.pen;
+    }
+    if root.icon.width > 0: Icon {
+        x: parent.width - 14px - 16px;
+        y: 12px;
+        size: 16px;
+        source: root.icon;
+        tint: words.color;
+    }
+    words := Txt {
+        x: (root.closable ? 32px : 14px) + (root.badge >= 0 ? 30px : 0px);
+        y: 0px;
+        width: parent.width - self.x - 14px - (root.icon.width > 0 ? 24px : 0px);
+        height: 40px;
+        text: root.text;
+        font-weight: root.active ? 700 : 400;
+        color: root.active || root.hover ? Theme.ink : Theme.ink2;
+        overflow: elide;
+        accessible-role: none;
+    }
+    if root.badge >= 0: Rectangle {
+        x: 14px;
+        y: 9px;
+        width: 22px;
+        height: 22px;
+        border-radius: 11px;
+        background: root.badge > 0 ? Theme.accent : Theme.line;
+        Text {
+            text: root.badge;
+            font-size: Theme.text-small;
+            font-weight: 700;
+            color: root.badge > 0 ? Theme.on : Theme.ink2;
+        }
+    }
+    if root.closable: Pressable {
+        x: 6px;
+        y: 8px;
+        width: 24px;
+        height: 24px;
+        border-radius: Theme.r-tag;
+        tab-stop: false;
+        label: "סגירת " + root.text;
+        element-id: root.element-id + "-close";
+        background: self.hover ? Theme.line : transparent;
+        clicked => { root.closed(); }
+        Icon { source: @image-url("../../../../design/icons/close.svg"); size: 14px; tint: parent.hover ? Theme.ink : Theme.ink3; }
+    }
+}
+
+component WindowButton inherits Rectangle {
+    in property <image> icon;
+    in property <string> label;
+    in property <string> element-id;
+    in property <bool> danger;
+    in property <bool> outside-hover;
+    in property <bool> outside-down;
+    property <bool> lit: ta.has-hover || outside-hover;
+    callback clicked();
+    width: 40px;
+    height: 40px;
+    background: lit ? (danger ? Theme.danger : outside-down || ta.pressed ? Theme.line : Theme.well) : transparent;
+    animate background { duration: Theme.d-hover; }
+    accessible-role: button;
+    accessible-label: label;
+    accessible-id: element-id;
+    accessible-action-default => { root.clicked(); }
+    ta := TouchArea { clicked => { root.clicked(); } }
+    Icon { source: root.icon; tint: root.lit ? (root.danger ? Theme.ondanger : Theme.ink) : Theme.ink2; size: 20px; }
+}
+
+// The 52 px bar: name, tabs, window buttons. Declared from right to left, which is also the order of the Tab key.
+export component TitleBar inherits Rectangle {
+    height: 53px;
+    property <bool> compact: self.width < 1200px;
+    property <length> brand-width: compact ? 26px : 36px + name.preferred-width;
+    property <length> buttons-end: Frame.custom ? 120px : 8px;
+
+    // The room for exam tabs, between the two fixed ones.
+    property <length> room-from: mine.x + mine.width + 2px;
+    property <length> room-to: table.x - 2px;
+    property <length> room: max(0px, room-to - room-from - 48px);
+    property <int> count: Tabs.open.length;
+    property <length> tab-width: (room / max(1, count) - 2px).clamp(88px, 190px);
+    property <length> total: count * (tab-width + 2px);
+    property <bool> overflow: total > room + 1px;
+    property <length> window: overflow ? room - 32px : total;
+    property <length> scroll;
+    property <length> max-scroll: max(0px, total - window);
+
+    property <length> drag-from: room-from;
+    property <length> drag-to: room-to - (overflow ? window + 32px : total);
+    property <length> logo-from: table.x + table.width;
+    changed drag-from => { report(); }
+    changed drag-to => { report(); }
+    changed logo-from => { report(); }
+    init => { report(); }
+    function report() { Frame.drag-area(drag-from, drag-to, logo-from); }
+
+    // Called by each tab when it becomes the active one.
+    function reveal(i: int) {
+        let start = i * (tab-width + 2px);
+        if (start < scroll) { scroll = start; }
+        else if (start + tab-width > scroll + window) { scroll = start + tab-width - window; }
+    }
+
+    accessible-role: tab-list;
+    accessible-label: "כרטיסיות";
+
+    Image {
+        x: parent.width - 16px - 26px;
+        y: 17px;
+        width: 26px;
+        height: 26px;
+        source: @image-url("../../../../design/logo/bagrut-db.svg");
+        accessible-role: none;
+    }
+    name := HorizontalLayout {
+        visible: !root.compact;
+        x: parent.width - 16px - 36px - self.preferred-width;
+        y: 17px;
+        width: self.preferred-width;
+        height: 26px;
+        spacing: 4px;
+        Text { text: "Bagrut"; color: Theme.ink; font-size: 16px; font-weight: 700; vertical-alignment: center; }
+        Text { text: "DB"; color: Theme.accentink; font-size: 16px; font-weight: 700; vertical-alignment: center; }
+    }
+
+    table := Tab {
+        x: parent.width - 16px - root.brand-width - 20px - self.width;
+        width: self.natural;
+        text: "כל הבגרויות";
+        element-id: "tab-table";
+        icon: @image-url("../../../../design/icons/archive.svg");
+        active: Tabs.active == 0;
+        clicked => { Tabs.activate(0); }
+    }
+
+    Rectangle {
+        x: root.room-to - root.window;
+        y: 0px;
+        width: root.window;
+        height: parent.height;
+        clip: root.overflow;
+        for tab[i] in Tabs.open: Tab {
+            property <bool> current: tab.id == Tabs.active;
+            x: parent.width - (i + 1) * (root.tab-width + 2px) + 2px + root.scroll.clamp(0px, root.max-scroll);
+            width: root.tab-width;
+            text: tab.title;
+            tip: tab.tip;
+            element-id: "tab-" + tab.id;
+            closable: true;
+            active: current;
+            clicked => { Tabs.activate(tab.id); }
+            closed => { Tabs.close(tab.id); }
+            init => { if (self.current) { root.reveal(i); } }
+            changed current => { if (self.current) { root.reveal(i); } }
+            // Also when the window or the number of tabs changed.
+            property <length> room: root.window;
+            changed room => { if (self.current) { root.reveal(i); } }
+            animate x, width { duration: Theme.d-view; easing: Motion.ease; }
+        }
+        if root.overflow: TouchArea {
+            scroll-event(e) => {
+                root.scroll = (root.scroll - e.delta-y - e.delta-x).clamp(0px, root.max-scroll);
+                accept
+            }
+            // Only the wheel is for this area.
+            pointer-event => { }
+        }
+    }
+    IconBtn {
+        visible: root.overflow;
+        tab-stop: root.overflow;
+        x: root.room-to - root.window - 30px;
+        y: 18px;
+        icon: @image-url("../../../../design/icons/chevron-down.svg");
+        icon-size: 16px;
+        label: "כל הבגרויות הפתוחות";
+        element-id: "tabs-all";
+        clicked => { all.show(); }
+        all := Popover {
+            x: -24px;
+            y: 26px;
+            width: 288px;
+            height: min(10, root.count) * 34px + 64px;
+            Flickable {
+                content-height: root.count * 34px;
+                for tab[i] in Tabs.open: Pressable {
+                    y: i * 34px;
+                    height: 34px;
+                    border-radius: Theme.r-icon;
+                    label: tab.title;
+                    element-id: "tabs-all-" + tab.id;
+                    background: self.hover ? Theme.hover : transparent;
+                    clicked => { all.close(); Tabs.activate(tab.id); }
+                    Txt {
+                        x: 10px;
+                        width: parent.width - 20px;
+                        text: tab.title;
+                        font-weight: tab.id == Tabs.active ? 700 : 400;
+                        overflow: elide;
+                        accessible-role: none;
+                    }
+                }
+            }
+        }
+    }
+
+    mine := Tab {
+        x: root.buttons-end + 68px + 8px;
+        width: self.natural;
+        text: "המבחן שלי";
+        element-id: "tab-test";
+        icon: @image-url("../../../../design/icons/sheet.svg");
+        badge: Tabs.test-count;
+        active: Tabs.active == 1;
+        clicked => { Tabs.activate(1); }
+    }
+
+    IconBtn {
+        x: root.buttons-end + 36px;
+        y: 6px;
+        icon: @image-url("../../../../design/icons/settings.svg");
+        label: "הגדרות ואודות";
+        element-id: "open-settings";
+        clicked => { Tabs.open-settings(); }
+    }
+    IconBtn {
+        x: root.buttons-end + 4px;
+        y: 6px;
+        icon: Theme.dark ? @image-url("../../../../design/icons/sun.svg") : @image-url("../../../../design/icons/moon.svg");
+        label: Theme.dark ? "מצב בהיר" : "מצב כהה";
+        element-id: "toggle-theme";
+        clicked => { AppState.toggle-theme(); }
+    }
+
+    if Frame.custom: WindowButton {
+        x: 80px;
+        y: 0px;
+        icon: @image-url("../../../../design/icons/minimize.svg");
+        label: "מזעור";
+        element-id: "window-minimize";
+        clicked => { Frame.minimize(); }
+    }
+    if Frame.custom: WindowButton {
+        x: 40px;
+        y: 0px;
+        icon: Frame.maximized ? @image-url("../../../../design/icons/restore.svg") : @image-url("../../../../design/icons/maximize.svg");
+        label: Frame.maximized ? "שחזור" : "הגדלה";
+        element-id: "window-maximize";
+        outside-hover: Frame.max-hover;
+        outside-down: Frame.max-down;
+        clicked => { Frame.maximize(); }
+    }
+    if Frame.custom: WindowButton {
+        x: 0px;
+        y: 0px;
+        icon: @image-url("../../../../design/icons/close.svg");
+        label: "סגירה";
+        element-id: "window-close";
+        danger: true;
+        clicked => { Frame.close(); }
+    }
+}

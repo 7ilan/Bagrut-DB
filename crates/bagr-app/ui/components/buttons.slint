@@ -1,0 +1,90 @@
+import { Theme } from "../theme.slint";
+import { Pressable, Icon } from "basics.slint";
+
+// Shared by the three text buttons: icon (at the right) and text.
+component Face inherits HorizontalLayout {
+    in property <string> text;
+    in property <image> icon;
+    in property <color> ink;
+    in property <bool> bold;
+    in property <length> size: Theme.text-body;
+    alignment: center;
+    spacing: 8px;
+    Text {
+        text: root.text;
+        color: root.ink;
+        font-size: root.size;
+        font-weight: root.bold ? 700 : 400;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+    if root.icon.width > 0: VerticalLayout { alignment: center; Icon { source: root.icon; size: 16px; tint: root.ink; } }
+}
+
+// Primary, secondary and "already added" (soft) button, 36 high.
+export enum ButtonKind { primary, secondary, soft, danger }
+
+export component Btn inherits Pressable {
+    in property <string> text;
+    in property <image> icon;
+    in property <ButtonKind> kind: secondary;
+    label: text;
+    height: 36px;
+    min-width: face.min-width + 28px;
+    preferred-width: face.preferred-width + 28px;
+    horizontal-stretch: 0;
+    border-radius: Theme.r-button;
+    opacity: self.enabled ? 1 : 0.55;
+    transform-scale: self.down ? 0.98 : 1;
+    border-width: kind == ButtonKind.secondary ? 1px : 0px;
+    border-color: Theme.line2;
+    background: kind == ButtonKind.primary ? (self.hover ? Theme.accent2 : Theme.accent)
+        : kind == ButtonKind.soft ? Theme.soft
+        : kind == ButtonKind.danger ? Theme.danger
+        : self.hover ? Theme.hover : Theme.surface;
+    animate background, transform-scale { duration: Theme.d-hover; }
+    face := Face {
+        text: root.text;
+        icon: root.icon;
+        ink: kind == ButtonKind.primary ? Theme.on
+            : kind == ButtonKind.soft ? Theme.accentink
+            : kind == ButtonKind.danger ? Theme.ondanger : Theme.ink;
+        bold: kind != ButtonKind.secondary;
+    }
+}
+
+// A small button without a frame.
+export component TextBtn inherits Pressable {
+    in property <string> text;
+    in property <image> icon;
+    // Blue, for "someone should check this".
+    in property <bool> pen;
+    label: text;
+    height: 28px;
+    min-width: face.min-width + 12px;
+    preferred-width: face.preferred-width + 12px;
+    horizontal-stretch: 0;
+    border-radius: Theme.r-tag;
+    background: self.down || self.hover ? (pen ? Theme.pensoft : Theme.soft) : transparent;
+    animate background { duration: Theme.d-hover; }
+    face := Face {
+        text: root.text;
+        icon: root.icon;
+        ink: root.pen ? Theme.pen : Theme.accentink;
+        size: Theme.text-small;
+    }
+}
+
+// Icon only: `label` is required, and doubles as the tooltip.
+export component IconBtn inherits Pressable {
+    in property <image> icon;
+    in property <length> icon-size: 20px;
+    in property <bool> selected;
+    tip: self.label;
+    width: 28px;
+    height: 28px;
+    border-radius: Theme.r-icon;
+    background: self.down || selected ? Theme.soft : self.hover ? Theme.line : transparent;
+    animate background { duration: Theme.d-hover; }
+    Icon { source: root.icon; size: root.icon-size; tint: root.selected ? Theme.accentink : root.hover ? Theme.ink : Theme.ink2; }
+}

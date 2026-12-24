@@ -1,0 +1,339 @@
+//! Drives the running app from a text file, see "Testing" in README.md. Everything is sent inside this process, so the
+//! user's mouse, keyboard, clipboard and other windows are never involved.
+
+use std::collections::VecDeque;
+use std::time::Duration;
+
+use bagr_core::state::Theme as Choice;
+use i_slint_backend_testing::{ElementHandle, ElementQuery};
+use slint::platform::{Key, PointerEventButton, WindowEvent};
+use slint::{ComponentHandle, LogicalPosition, LogicalSize, SharedString, Timer};
+
+use crate::app::App;
+use crate::tabs::Content;
+use crate::{clipboard, frame, theme};
+
+const HELP: &str = "wait MS | theme light|dark | size W H | open EXAM_ID | bg EXAM_ID | tab N | settings | close-tab | \
+search TEXT | click ID | middle-click ID | double-click ID | hover ID | click-at X Y | drag X1 Y1 X2 Y2 | scroll ID DY | \
+type TEXT | key ctrl+shift+Left | clip TEXT | expect ID TEXT | expect-clip TEXT | gone ID | hit X Y CODE | nc-click CODE | \
+place | ids [PART] | stats | shot FILE.png | quit";
+
+pub fn start(app: &App) {
+    let Ok(file) = std::env::var("BAGRUT_DB_SCRIPT") else { return };
+    if std::env::var_os("BAGRUT_DB_STATE").is_none() {
+        eprintln!("a script needs BAGRUT_DB_STATE, so that it never changes the user's own work");
+        std::process::exit(2);
+    }
+    clipboard::use_fake();
+    frame::probe::send_to_back();
+    let text = std::fs::read_to_string(&file).unwrap_or_else(|e| {
+        eprintln!("{file}: {e}");
+        std::process::exit(2);
+    });
+    let lines = text.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')).map(Into::into).collect();
+    app.ui().window().dispatch_event(WindowEvent::WindowActiveChanged(true));
+    next(app.clone(), lines, 0);
+}
+
+fn next(app: App, mut lines: VecDeque<String>, failed: u32) {
+    if !app.is_ready() {
+        Timer::single_shot(Duration::from_millis(10), move || next(app, lines, failed));
+        return;
+    }
+    let Some(line) = lines.pop_front() else { return finish(app, failed) };
+    if line == "quit" {
+        return finish(app, failed);
+    }
+    let (command, rest) = line.split_once(' ').unwrap_or((&line, ""));
+    let (wait, failed) = match run(&app, command, rest.trim()) {
+        Ok(wait) => (wait, failed),
+        Err(e) => {
+            println!("FAILED {line}\n       {e}");
+            (30, failed + 1)
+        }
+    };
+    Timer::single_shot(Duration::from_millis(wait), move || next(app, lines, failed));
+}
+
+fn finish(app: App, failed: u32) {
+    println!("{}", if failed == 0 { "ok".into() } else { format!("{failed} failed") });
+    if failed == 0 {
+        let _ = app.ui().hide();
+    } else {
+        app.finish();
+        std::process::exit(1);
+    }
+}
+
+fn visible(app: &App) -> Vec<ElementHandle> {
+    let has_id = |e: &ElementHandle| e.accessible_id().is_some_and(|id| !id.is_empty());
+    let shown = |e: &ElementHandle| e.size().width > 0.0 && e.computed_opacity() > 0.0;
+    let mut seen = std::collections::HashSet::new();
+    let all = ElementQuery::from_root(&app.ui()).match_descendants().match_predicate(has_id).find_all();
+    // An element comes once for each component that it is the root of.
+    all.into_iter().filter(shown).filter(|e| seen.insert(describe(e))).collect()
+}
+
+fn find(app: &App, id: &str) -> Result<ElementHandle, String> {
+    let e = visible(app).into_iter().find(|e| e.accessible_id().as_deref() == Some(id));
+    e.ok_or_else(|| "no such element on screen".into())
+}
+
+/// Without the invisible direction marks.
+fn plain(s: &str) -> String {
+    s.chars().filter(|c| !matches!(c, '\u{200e}' | '\u{200f}' | '\u{2066}'..='\u{2069}')).collect()
+}
+
+fn describe(e: &ElementHandle) -> String {
+    let (at, size) = (e.absolute_position(), e.size());
+    let mut s = format!(
+        "{}  [{:.0} {:.0} {:.0}x{:.0}]  {}",
+        e.accessible_id().unwrap_or_default(),
+        at.x,
+        at.y,
+        size.width,
+        size.height,
+        plain(&e.accessible_label().unwrap_or_default())
+    );
+    if let Some(v) = e.accessible_value().filter(|v| !v.is_empty()) {
+        s += &format!(" = {}", plain(&v));
+    }
+    if e.accessible_checked() == Some(true) {
+        s += " (checked)";
+    }
+    s
+}
+
+fn numbers<const N: usize>(s: &str) -> Result<[f32; N], String> {
+    let v: Vec<f32> = s.split_whitespace().filter_map(|w| w.parse().ok()).collect();
+    v.try_into().map_err(|_| format!("{N} numbers expected"))
+}
+
+fn send(app: &App, event: WindowEvent) {
+    app.ui().window().dispatch_event(event);
+}
+
+fn mouse(app: &App, at: LogicalPosition, button: PointerEventButton, times: u32) {
+    send(app, WindowEvent::PointerMoved { position: at });
+    for _ in 0..times {
+        send(app, WindowEvent::PointerPressed { position: at, button });
+        send(app, WindowEvent::PointerReleased { position: at, button });
+    }
+}
+
+fn centre(e: &ElementHandle) -> LogicalPosition {
+    let (at, size) = (e.absolute_position(), e.size());
+    LogicalPosition::new(at.x + size.width / 2.0, at.y + size.height / 2.0)
+}
+
+fn press(app: &App, text: impl Into<SharedString>) {
+    let text = text.into();
+    send(app, WindowEvent::KeyPressed { text: text.clone() });
+    send(app, WindowEvent::KeyReleased { text });
+}
+
+fn key(app: &App, chord: &str) -> Result<(), String> {
+    let (mods, name) = chord.rsplit_once('+').map_or(("", chord), |(m, n)| (m, n));
+    let mut held = Vec::new();
+    for m in mods.split('+').filter(|m| !m.is_empty()) {
+        held.push(SharedString::from(match m {
+            "ctrl" => Key::Control,
+            "shift" => Key::Shift,
+            "alt" => Key::Alt,
+            _ => return Err("ctrl, shift or alt expected".into()),
+        }));
+    }
+    let shift = mods.contains("shift");
+    let text: SharedString = match name {
+        "Left" => Key::LeftArrow.into(),
+        "Right" => Key::RightArrow.into(),
+        "Up" => Key::UpArrow.into(),
+        "Down" => Key::DownArrow.into(),
+        "Home" => Key::Home.into(),
+        "End" => Key::End.into(),
+        "PageUp" => Key::PageUp.into(),
+        "PageDown" => Key::PageDown.into(),
+        "Enter" => Key::Return.into(),
+        "Escape" => Key::Escape.into(),
+        "Tab" if shift => Key::Backtab.into(),
+        "Tab" => Key::Tab.into(),
+        "Space" => " ".into(),
+        "Backspace" => Key::Backspace.into(),
+        "Delete" => Key::Delete.into(),
+        one if one.chars().count() == 1 => one.into(),
+        _ => return Err("unknown key".into()),
+    };
+    for m in &held {
+        send(app, WindowEvent::KeyPressed { text: m.clone() });
+    }
+    press(app, text);
+    for m in held.into_iter().rev() {
+        send(app, WindowEvent::KeyReleased { text: m });
+    }
+    Ok(())
+}
+
+/// Returns how long to wait before the next command, in milliseconds.
+fn run(app: &App, command: &str, rest: &str) -> Result<u64, String> {
+    let (first, tail) = rest.split_once(' ').unwrap_or((rest, ""));
+    let exam = || app.library().catalog().exam_by_id(rest).ok_or("no such exam");
+    let compare = |found: &str, wanted: &str| {
+        if plain(found) == wanted || (!wanted.is_empty() && plain(found).contains(wanted)) {
+            Ok(30)
+        } else {
+            Err(format!("found: {}", plain(found)))
+        }
+    };
+    Ok(match command {
+        "wait" => rest.parse().map_err(|_| "milliseconds expected")?,
+        "theme" => {
+            theme::choose(app, if rest == "dark" { Choice::Dark } else { Choice::Light });
+            250
+        }
+        "size" => {
+            let [w, h] = numbers(rest)?;
+            app.ui().window().set_size(LogicalSize::new(w, h));
+            200
+        }
+        "open" | "bg" => {
+            let exam = exam()?;
+            app.open_exam(exam, command == "bg");
+            250
+        }
+        "tab" => {
+            app.activate(rest.parse().map_err(|_| "tab id expected")?);
+            250
+        }
+        "settings" => {
+            app.show(Content::Settings, false);
+            250
+        }
+        "close-tab" => {
+            let id = app.tabs().active().id;
+            app.close_tab(id);
+            250
+        }
+        "search" => {
+            app.edit_filter(|f| f.text = rest.into());
+            60
+        }
+        "click" | "middle-click" | "double-click" => {
+            let at = centre(&find(app, rest)?);
+            let button = if command == "middle-click" { PointerEventButton::Middle } else { PointerEventButton::Left };
+            mouse(app, at, button, if command == "double-click" { 2 } else { 1 });
+            120
+        }
+        "hover" => {
+            send(app, WindowEvent::PointerMoved { position: centre(&find(app, rest)?) });
+            150
+        }
+        "click-at" => {
+            let [x, y] = numbers(rest)?;
+            mouse(app, LogicalPosition::new(x, y), PointerEventButton::Left, 1);
+            120
+        }
+        "drag" => {
+            let [x1, y1, x2, y2] = numbers(rest)?;
+            let button = PointerEventButton::Left;
+            let at = |t: f32| LogicalPosition::new(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t);
+            send(app, WindowEvent::PointerMoved { position: at(0.0) });
+            send(app, WindowEvent::PointerPressed { position: at(0.0), button });
+            for step in 1..=8 {
+                send(app, WindowEvent::PointerMoved { position: at(step as f32 / 8.0) });
+            }
+            send(app, WindowEvent::PointerReleased { position: at(1.0), button });
+            120
+        }
+        "scroll" => {
+            let position = centre(&find(app, first)?);
+            let delta_y = tail.parse().map_err(|_| "a distance expected")?;
+            send(app, WindowEvent::PointerScrolled { position, delta_x: 0.0, delta_y });
+            250
+        }
+        "type" => {
+            for c in rest.replace("\\n", "\n").replace("\\s", " ").chars() {
+                press(app, c);
+            }
+            60
+        }
+        "key" => {
+            key(app, rest)?;
+            60
+        }
+        "clip" => {
+            clipboard::set(&rest.replace("\\n", "\n"));
+            0
+        }
+        "expect-clip" => compare(&clipboard::get().unwrap_or_default().replace('\n', "\\n"), rest)?,
+        "expect" => {
+            let e = find(app, first)?;
+            let value = e.accessible_value().filter(|v| !v.is_empty());
+            let text = value.or_else(|| e.accessible_label()).unwrap_or_default();
+            let checked = if e.accessible_checked() == Some(true) { " (checked)" } else { "" };
+            compare(&format!("{}{checked}", text.replace('\n', "\\n")), tail)?
+        }
+        // The value to the letter: an empty field, or no more than this.
+        "exact" => {
+            let found = plain(&find(app, first)?.accessible_value().unwrap_or_default()).replace('\n', "\\n");
+            if found != tail {
+                return Err(format!("found: {found}"));
+            }
+            30
+        }
+        "gone" => match find(app, rest) {
+            Ok(e) => return Err(format!("still there: {}", describe(&e))),
+            Err(_) => 0,
+        },
+        // 1 client, 2 caption, 9 maximise button, 12 top edge.
+        "hit" => {
+            let [x, y, code] = numbers(rest)?;
+            let found = frame::probe::hit_test(x, y);
+            if found != code as isize {
+                return Err(format!("found: {found}"));
+            }
+            0
+        }
+        "nc-click" => {
+            frame::probe::nc_click(rest.parse().map_err(|_| "code expected")?);
+            400
+        }
+        "place" => {
+            println!("{:?}", frame::place());
+            0
+        }
+        "ids" => {
+            for e in visible(app) {
+                let line = describe(&e);
+                if line.contains(rest) {
+                    println!("{line}");
+                }
+            }
+            0
+        }
+        "stats" => {
+            println!(
+                "tabs {}, pictures waiting {}, cached {} KB, test {} items",
+                app.tabs().open().len(),
+                app.pictures().waiting(),
+                app.pictures().cached_bytes() / 1024,
+                app.test().sheet().items.len()
+            );
+            0
+        }
+        "shot" => {
+            shot(app, rest)?;
+            0
+        }
+        _ => return Err(HELP.into()),
+    })
+}
+
+fn shot(app: &App, file: &str) -> Result<(), String> {
+    let picture = app.ui().window().take_snapshot().map_err(|e| e.to_string())?;
+    let out = std::fs::File::create(file).map_err(|e| e.to_string())?;
+    let mut png = png::Encoder::new(std::io::BufWriter::new(out), picture.width(), picture.height());
+    png.set_color(png::ColorType::Rgba);
+    png.set_compression(png::Compression::Fast);
+    let mut writer = png.write_header().map_err(|e| e.to_string())?;
+    writer.write_image_data(picture.as_bytes()).map_err(|e| e.to_string())
+}

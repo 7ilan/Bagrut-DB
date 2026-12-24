@@ -1,0 +1,34 @@
+//! Theme, downloads, and what the licences ask us to say.
+
+use slint::ComponentHandle;
+
+use crate::SettingsView;
+use crate::app::{App, Event};
+use crate::tabs::Content;
+use crate::words::num;
+
+pub fn wire(app: &App) {
+    let ui = app.ui();
+    let view = ui.global::<SettingsView>();
+    view.set_font_licence(include_str!("../../../../design/fonts/OFL.txt").replace("\r\n", "\n").into());
+    let a = app.clone();
+    view.on_download_all(move || a.fetch_missing());
+}
+
+pub fn on_event(app: &App, event: &Event) {
+    let relevant = matches!(event, Event::TabActivated(_) | Event::PdfArrived(..));
+    // Looking for the files takes a moment, so only while somebody looks.
+    if !relevant || app.tabs().active().content != Content::Settings {
+        return;
+    }
+    let missing = app.missing();
+    let megabytes = missing.iter().map(|r| r.bytes()).sum::<u64>() as f64 / 1e6;
+    let ui = app.ui();
+    let view = ui.global::<SettingsView>();
+    view.set_missing(missing.len() as i32);
+    view.set_missing_text(match missing.len() {
+        0 => "כל הבגרויות והפתרונות נמצאים במחשב.".into(),
+        n => format!("{} קבצים עוד לא הורדו ({} מגה־בייט). בגרות שפותחים יורדת לבד.", num(n), num(megabytes.ceil()))
+            .into(),
+    });
+}

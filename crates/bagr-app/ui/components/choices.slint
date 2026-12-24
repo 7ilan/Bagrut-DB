@@ -1,0 +1,269 @@
+import { Theme, Motion } from "../theme.slint";
+import { Pressable, Icon, Txt, Card } from "basics.slint";
+
+// A filter pill. Selected = marker yellow with a small x.
+export component Chip inherits Pressable {
+    in property <string> text;
+    in property <bool> selected;
+    label: text;
+    accessible-role: checkbox;
+    accessible-checkable: true;
+    accessible-checked: selected;
+    height: 30px;
+    min-width: row.min-width + 24px;
+    preferred-width: row.preferred-width + 24px;
+    horizontal-stretch: 0;
+    border-radius: 15px;
+    border-width: selected ? 0px : 1px;
+    border-color: Theme.line2;
+    background: selected ? Theme.mark : self.hover ? Theme.hover : Theme.surface;
+    animate background { duration: Theme.d-hover; }
+    row := HorizontalLayout {
+        alignment: center;
+        spacing: 6px;
+        if root.selected: VerticalLayout { alignment: center; Icon { source: @image-url("../../../../design/icons/close.svg"); size: 14px; tint: Theme.onmark; } }
+        Text {
+            text: root.text;
+            font-size: Theme.text-small;
+            font-weight: root.selected ? 700 : 400;
+            color: root.selected ? Theme.onmark : Theme.ink;
+            vertical-alignment: center;
+        }
+    }
+}
+
+// A label in the exam: not clickable. `match` = it is what the user searched for.
+export component Tag inherits Rectangle {
+    in property <string> text;
+    in property <bool> match;
+    height: 24px;
+    min-width: t.preferred-width + 16px;
+    preferred-width: self.min-width;
+    horizontal-stretch: 0;
+    border-radius: Theme.r-tag;
+    background: match ? Theme.mark : Theme.well;
+    accessible-role: AccessibleRole.text;
+    accessible-label: text;
+    t := Text {
+        text: root.text;
+        font-size: Theme.text-tiny;
+        font-weight: root.match ? 700 : 400;
+        color: root.match ? Theme.onmark : Theme.ink2;
+    }
+}
+
+// A checkbox row: box at the right, text, and an optional count at the left.
+export component CheckRow inherits Pressable {
+    in property <string> text;
+    in property <string> count;
+    in-out property <bool> checked;
+    // Yellow when it filters, green when it is an option.
+    in property <bool> filter;
+    // Nothing would match: quieter, but still clickable.
+    in property <bool> dim;
+    callback toggled(checked: bool);
+    label: text;
+    accessible-role: checkbox;
+    accessible-checkable: true;
+    accessible-checked: checked;
+    height: 32px;
+    border-radius: Theme.r-icon;
+    background: self.hover ? Theme.hover : transparent;
+    animate background { duration: Theme.d-hover; }
+    clicked => {
+        root.checked = !root.checked;
+        root.toggled(root.checked);
+    }
+    box := Rectangle {
+        x: parent.width - self.width - 6px;
+        width: 16px;
+        height: 16px;
+        border-radius: Theme.r-check;
+        border-width: root.checked ? 0px : 1.5px;
+        border-color: Theme.ctl;
+        background: root.checked ? (root.filter ? Theme.mark : Theme.accent) : Theme.surface;
+        if root.checked: Icon {
+            source: @image-url("../../../../design/icons/check.svg");
+            size: 14px;
+            tint: root.filter ? Theme.onmark : Theme.on;
+        }
+    }
+    Txt {
+        x: number.width + 12px;
+        width: box.x - self.x - 8px;
+        text: root.text;
+        font-size: Theme.text-small;
+        color: root.dim && !root.checked ? Theme.ink3 : Theme.ink;
+        overflow: elide;
+        accessible-role: none;
+    }
+    number := Text {
+        x: 6px;
+        text: root.count;
+        font-size: Theme.text-tiny;
+        color: Theme.ink3;
+    }
+}
+
+// One of a few choices; the first is at the right and the white thumb slides.
+export component Segmented inherits Rectangle {
+    in property <[string]> options;
+    in-out property <int> current;
+    in property <string> label;
+    in property <string> element-id;
+    in property <bool> enabled: true;
+    callback selected(index: int);
+    property <int> n: options.length;
+    property <length> cell: (self.width - 6px) / max(1, n);
+    height: 36px;
+    min-width: n * 56px;
+    border-radius: Theme.r-field;
+    background: Theme.well;
+    opacity: enabled ? 1 : 0.55;
+    accessible-role: tab-list;
+    accessible-label: label;
+    function pick(i: int) {
+        if (i >= 0 && i < n && i != current) { current = i; selected(i); }
+    }
+    Rectangle {
+        x: 3px + (root.n - 1 - root.current) * root.cell;
+        y: 3px;
+        width: root.cell;
+        height: parent.height - 6px;
+        border-radius: Theme.r-icon;
+        background: Theme.surface;
+        drop-shadow-offset-y: 1px;
+        drop-shadow-blur: 3px;
+        drop-shadow-color: Theme.sh1;
+        animate x { duration: Theme.d-switch; easing: Motion.ease; }
+    }
+    for text[i] in root.options: Pressable {
+        x: 3px + (root.n - 1 - i) * root.cell;
+        y: 3px;
+        width: root.cell;
+        height: parent.height - 6px;
+        border-radius: Theme.r-icon;
+        enabled: root.enabled;
+        label: text;
+        element-id: root.element-id + "-" + i;
+        tab-stop: i == root.current;
+        accessible-role: tab;
+        accessible-item-selected: i == root.current;
+        accessible-item-selectable: true;
+        clicked => { root.pick(i); }
+        key(e) => {
+            if (e.text == Key.LeftArrow) { root.pick(root.current + 1); return accept; }
+            if (e.text == Key.RightArrow) { root.pick(root.current - 1); return accept; }
+            reject
+        }
+        Text {
+            text: text;
+            font-size: Theme.text-small;
+            font-weight: i == root.current ? 700 : 400;
+            color: i == root.current || parent.hover ? Theme.ink : Theme.ink2;
+        }
+    }
+}
+
+// A card under (or above) the element it belongs to. Closes on a click outside and on Esc. Put it inside its button
+// and call `show()`; children go into the card.
+export component Popover inherits PopupWindow {
+    close-policy: close-on-click-outside;
+    in property <length> pad: 8px;
+    property <bool> up;
+    init => { up = true; }
+    // Room for the shadow.
+    Rectangle {
+        Card {
+            level: 3;
+            x: 24px;
+            y: root.up ? 8px : 14px;
+            width: parent.width - 48px;
+            height: parent.height - 48px;
+            background: Theme.raised;
+            opacity: root.up ? 1 : 0;
+            animate opacity, y { duration: Theme.d-switch; easing: Motion.ease; }
+            VerticalLayout { padding: root.pad; @children }
+        }
+    }
+}
+
+// One of many choices.
+export component Dropdown inherits Pressable {
+    in property <[string]> options;
+    in-out property <int> current: -1;
+    in property <string> placeholder;
+    callback selected(index: int);
+    property <int> marked;
+    property <string> shown: current >= 0 && current < options.length ? options[current] : placeholder;
+    height: 36px;
+    min-width: 120px;
+    border-radius: Theme.r-field;
+    border-width: 1px;
+    border-color: self.hover ? Theme.ctl : Theme.line2;
+    background: Theme.surface;
+    accessible-role: combobox;
+    accessible-value: shown;
+    function choose(i: int) {
+        menu.close();
+        if (i >= 0 && i < options.length) {
+            root.current = i;
+            root.selected(i);
+        }
+        root.focus();
+    }
+    clicked => { root.marked = root.current; menu.show(); }
+    key(e) => {
+        if (e.text == Key.DownArrow && root.current < root.options.length - 1) { root.choose(root.current + 1); return accept; }
+        if (e.text == Key.UpArrow && root.current > 0) { root.choose(root.current - 1); return accept; }
+        reject
+    }
+    Txt {
+        x: 34px;
+        width: parent.width - 46px;
+        text: root.shown;
+        color: root.current >= 0 ? Theme.ink : Theme.ink3;
+        overflow: elide;
+        accessible-role: none;
+    }
+    Icon { x: 10px; source: @image-url("../../../../design/icons/chevron-down.svg"); size: 16px; }
+    menu := Popover {
+        x: -24px;
+        y: root.height - 4px;
+        width: root.width + 48px;
+        height: min(8, root.options.length) * 34px + 64px;
+        keys := FocusScope {
+            init => { self.focus(); }
+            key-pressed(e) => {
+                if (e.text == Key.DownArrow) { root.marked = min(root.marked + 1, root.options.length - 1); return accept; }
+                if (e.text == Key.UpArrow) { root.marked = max(root.marked - 1, 0); return accept; }
+                if (e.text == Key.Return || e.text == Key.Space) { root.choose(root.marked); return accept; }
+                reject
+            }
+            Flickable {
+                content-height: root.options.length * 34px;
+                for text[i] in root.options: Pressable {
+                    y: i * 34px;
+                    height: 34px;
+                    border-radius: Theme.r-icon;
+                    tab-stop: false;
+                    label: text;
+                    element-id: root.element-id + "-" + i;
+                    accessible-role: list-item;
+                    accessible-item-selected: i == root.current;
+                    background: self.hover || i == root.marked ? Theme.hover : transparent;
+                    clicked => { root.choose(i); }
+                    Txt {
+                        x: 10px;
+                        width: parent.width - 20px;
+                        text: text;
+                        font-weight: i == root.current ? 700 : 400;
+                        color: i == root.current ? Theme.accentink : Theme.ink;
+                        overflow: elide;
+                        accessible-role: none;
+                    }
+                }
+            }
+        }
+    }
+}

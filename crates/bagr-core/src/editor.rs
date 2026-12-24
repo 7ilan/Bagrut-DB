@@ -45,7 +45,7 @@ impl SheetDoc {
                     page_numbers: false,
                     question_per_page: false,
                     margin_mm: 20.0,
-                    scaling: Default::default(),
+                    scaling: Scaling::SameType,
                 },
             },
             name: String::new(),
@@ -581,24 +581,24 @@ mod tests {
     fn options_undo() {
         let mut e = plain();
         let start = e.sheet().options.clone();
-        assert_eq!(start.scaling, Scaling::FillWidth);
-        e.set_scaling(Scaling::SameType);
-        e.set_scaling(Scaling::SameType);
+        assert_eq!(start.scaling, Scaling::SameType);
+        e.set_scaling(Scaling::FillWidth);
+        e.set_scaling(Scaling::FillWidth);
         for margin_mm in [18.0, 16.0, 15.0] {
             e.set_options(Options { margin_mm, ..e.sheet().options.clone() });
         }
         e.set_options(Options { show_source: true, ..e.sheet().options.clone() });
         e.undo();
-        assert_eq!(e.sheet().options, Options { margin_mm: 15.0, scaling: Scaling::SameType, ..start.clone() });
+        assert_eq!(e.sheet().options, Options { margin_mm: 15.0, scaling: Scaling::FillWidth, ..start.clone() });
         e.undo();
-        assert_eq!(e.sheet().options, Options { scaling: Scaling::SameType, ..start.clone() });
+        assert_eq!(e.sheet().options, Options { scaling: Scaling::FillWidth, ..start.clone() });
         e.undo();
         assert_eq!(e.sheet().options, start);
-        assert!(!e.can_undo() && e.redo() && e.sheet().options.scaling == Scaling::SameType);
-        // Older files have no scaling.
+        assert!(!e.can_undo() && e.redo() && e.sheet().options.scaling == Scaling::FillWidth);
+        // Files without the field were made when every question filled the width: they keep that look.
         let mut json = serde_json::to_value(e.doc()).unwrap();
         json["options"].as_object_mut().unwrap().remove("scaling");
-        assert_eq!(serde_json::from_value::<SheetDoc>(json).unwrap().sheet.options, start);
+        assert_eq!(serde_json::from_value::<SheetDoc>(json).unwrap().sheet.options, Options { scaling: Scaling::FillWidth, ..start });
     }
 
     #[test]
