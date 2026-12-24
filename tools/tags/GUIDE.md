@@ -21,3 +21,17 @@ Only questions whose `same_as` is null are tagged by hand; `fill.py` copies the 
 8. Conventions: nth-root questions get both `polar-form` and `de-moivre`; any question with a plane equation or a line
    equation in space gets `algebraic-vectors`; hyperbola asymptotes get `asymptote`; tangents to circles and parabolas
    get `tangent-to-conic`; triangular pyramids are `pyramid`; a parallelepiped is `prism`.
+9. For the 3 and 4 unit papers and paper 1 of 5 units:
+   - `topics` by what the question is, not by the chapter heading. Main topic for a function to investigate: the family
+     (`polynomial-functions`, `rational-functions`, `root-functions`, `trigonometric-functions`, ...). Sine and cosine laws or
+     right triangles in a plane figure: `plane-trigonometry`; proofs with similarity or circles: `plane-geometry`; a box or
+     pyramid: `solid-trigonometry` + the solid. Points, lines and circles with coordinates: `analytic-geometry`.
+   - Parabola and line as graphs of functions (3 units): `quadratic-functions` with `parabola-graph` (and `linear-function-graph`).
+     The slug `parabola` is only for the conic section of 5 units.
+   - `word-problems` for motion, work, buying and selling, percentages in a story; it is a second topic beside `probability`,
+     `sequences` or `growth-decay` only if a real part is a word problem. Growth by a fixed percentage is `growth-decay` + `percentages`.
+   - Loans, mortgages, salaries, taxes, currency, comparing price offers: `financial-mathematics`.
+     Reading a given graph, table or chart: `graph-reading` + `reading-graph` or `chart`. Mean, deviation, normal curve: `statistics`.
+   - Always tag when they take part: `optimization`, `area-integral`, `tangent-line`, `asymptote`, `extremum`,
+     `conditional-probability`, `binomial`, `normal-distribution`, `arithmetic-sequence`, `geometric-sequence`, `infinite-series`,
+     `sequence-sum`, `similarity`, `sine-law`, `cosine-law`, `area-perimeter`, `derivative-graph`, `parameter`.

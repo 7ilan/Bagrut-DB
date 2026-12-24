@@ -118,7 +118,7 @@ class Finder:
                 cs = sorted(l.chars, key=lambda c: c.x0)
                 run = [cs[0]]
                 for c in cs[1:]:
-                    if c.x0 - run[-1].x1 > 14 or c.x0 - run[-1].x1 > 1.5 and "המשךבעמוד" in Line(l.base, run).squeezed: break
+                    if c.x0 - run[-1].x1 > 14 or c.x0 - run[-1].x1 > 1.5 and c.text != "/" and "המשךבעמוד" in Line(l.base, run).squeezed: break
                     run.append(c)
                 x0, x1 = run[0].x0, max(c.x1 for c in run)
                 y0, y1 = min(c.y0 for c in run), max(c.y1 for c in run)
