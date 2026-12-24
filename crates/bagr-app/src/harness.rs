@@ -16,7 +16,7 @@ use crate::{clipboard, frame, theme};
 const HELP: &str = "wait MS | theme light|dark | size W H | open EXAM_ID | bg EXAM_ID | tab N | settings | close-tab | \
 search TEXT | click ID | middle-click ID | double-click ID | hover ID | click-at X Y | drag X1 Y1 X2 Y2 | scroll ID DY | \
 type TEXT | key ctrl+shift+Left | clip TEXT | expect ID TEXT | expect-clip TEXT | gone ID | hit X Y CODE | nc-click CODE | \
-frame-time COMMAND | place | ids [PART] | stats | shot FILE.png | quit";
+frame-time COMMAND | panic N | place | ids [PART] | stats | shot FILE.png | quit";
 
 thread_local!(static ASKED: std::cell::Cell<Option<Instant>> = const { std::cell::Cell::new(None) });
 
@@ -323,6 +323,12 @@ fn run(app: &App, command: &str, rest: &str) -> Result<u64, String> {
             ASKED.set(Some(asked));
             app.ui().window().request_redraw();
             wait.max(100)
+        }
+        // The next pictures that are drawn fail with a panic.
+        "panic" => {
+            let n = rest.parse().map_err(|_| "how many expected")?;
+            crate::pictures::PANICS.store(n, std::sync::atomic::Ordering::Relaxed);
+            0
         }
         "place" => {
             println!("{:?}", frame::place());
