@@ -383,19 +383,27 @@ impl SheetEditor {
 
     // Numbers
 
-    /// Sets a question's number by hand. A gap this opens before the question counts as skipped on purpose.
+    /// Sets a question's number by hand. A gap this opens before the question counts as skipped on purpose, and the
+    /// questions right after it make room: 2 becomes 3 in 1, 2, 3, 4 and the sheet has 1, 3, 4, 5.
     /// Call it when the user finishes typing, not on every key.
     pub fn set_number(&mut self, uid: u64, number: u32) {
         self.change(Some(Typing::Number(uid)), |d| {
             let mut before = 0;
             let mut old = None;
+            let mut taken = number;
             for item in &mut d.sheet.items {
                 if let Item::Question { uid: u, number: n, .. } = item {
-                    if *u == uid {
+                    if old.is_some() {
+                        if *n != taken || old == Some(number) {
+                            break;
+                        }
+                        *n = n.saturating_add(1);
+                        taken = *n;
+                    } else if *u == uid {
                         old = Some(std::mem::replace(n, number));
-                        break;
+                    } else {
+                        before = *n;
                     }
-                    before = *n;
                 }
             }
             let Some(old) = old.filter(|&o| o != number) else { return };
@@ -578,6 +586,18 @@ mod tests {
     }
 
     #[test]
+    fn a_skipped_number_moves_the_ones_after_it() {
+        let (mut e, u) = filled(4);
+        e.set_number(u[1], 3);
+        assert_eq!(nums(&e), [1, 3, 4, 5]);
+        assert!(!e.needs_renumbering() && e.undo() && nums(&e) == [1, 2, 3, 4], "one step");
+        e.set_number(u[0], 9);
+        assert_eq!(nums(&e), [9, 2, 3, 4], "only those that are in the way");
+        e.set_number(u[1], 2);
+        assert_eq!(nums(&e), [9, 2, 3, 4], "no change");
+    }
+
+    #[test]
     fn renumbering_keeps_deliberate_gaps() {
         let l = lib();
         let (mut e, u) = filled(2);
@@ -651,7 +671,10 @@ mod tests {
         // Files without the field were made when every question filled the width: they keep that look.
         let mut json = serde_json::to_value(e.doc()).unwrap();
         json["options"].as_object_mut().unwrap().remove("scaling");
-        assert_eq!(serde_json::from_value::<SheetDoc>(json).unwrap().sheet.options, Options { scaling: Scaling::FillWidth, ..start });
+        assert_eq!(
+            serde_json::from_value::<SheetDoc>(json).unwrap().sheet.options,
+            Options { scaling: Scaling::FillWidth, ..start }
+        );
     }
 
     #[test]

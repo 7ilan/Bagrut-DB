@@ -1,5 +1,5 @@
 // "המבחן שלי" beside an exam: only a list, so that adding has a visible result.
-import { Theme, Motion, Txt, Btn, ButtonKind, ScrollArea } from "exam-imports.slint";
+import { Theme, Motion, Txt, FitTxt, Btn, ButtonKind, ScrollArea } from "exam-imports.slint";
 import { ExamView, ExamSideItem } from "exam-state.slint";
 
 component SideRow inherits Rectangle {
@@ -24,7 +24,7 @@ component SideRow inherits Rectangle {
             background: Theme.soft;
             digits := Text { text: root.item.number; font-size: Theme.text-body; font-weight: 700; color: Theme.accentink; }
         }
-        Txt { x: 16px; y: 6px; width: tile.x - 24px; height: 20px; text: root.item.title; overflow: elide; accessible-role: none; }
+        FitTxt { x: 16px; y: 6px; width: tile.x - 24px; height: 20px; text: root.item.title; accessible-role: none; }
         Txt { x: 16px; y: 26px; width: tile.x - 24px; height: 16px; text: root.item.source; font-size: Theme.text-tiny; color: Theme.ink3; overflow: elide; accessible-role: none; }
     }
 }

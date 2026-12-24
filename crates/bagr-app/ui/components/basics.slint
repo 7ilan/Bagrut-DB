@@ -1,5 +1,5 @@
 import { Theme } from "../theme.slint";
-import { Overlay } from "../state.slint";
+import { Overlay, Editing } from "../state.slint";
 
 // Hebrew text: aligned right, body size.
 export component Txt inherits Text {
@@ -9,6 +9,56 @@ export component Txt inherits Text {
     vertical-alignment: center;
     accessible-role: AccessibleRole.text;
     accessible-label: self.text;
+}
+
+// One line of the user's own text. Slint shortens at the left end of the line, which in mixed Hebrew and Latin can be the
+// middle of the text; this leaves out its last letters. It is right to left even if it starts with a digit or in Latin.
+export component FitTxt inherits Rectangle {
+    in property <string> text;
+    in property <length> font-size: Theme.text-body;
+    in property <int> font-weight: 400;
+    in property <color> ink: Theme.ink;
+    property <string> shown: Editing.cut(text, 1000);
+    property <int> low;
+    property <int> high;
+    accessible-role: AccessibleRole.text;
+    accessible-label: root.text;
+
+    init => { fit(); }
+    changed text => { fit(); }
+    changed width => { fit(); }
+    changed font-weight => { fit(); }
+
+    // Halving, like `narrow` in hebrew-field.slint.
+    function narrow() {
+        if (low < high) {
+            let mid = ceil((low + high) / 2);
+            probe.text = Editing.cut(text, mid);
+            if (probe.preferred-width <= root.width) { low = mid; } else { high = mid - 1; }
+        }
+    }
+    function fit() {
+        low = 0;
+        high = min(Editing.letters(text), 255);
+        probe.text = Editing.cut(text, high);
+        if (probe.preferred-width <= root.width) { low = high; }
+        narrow(); narrow(); narrow(); narrow(); narrow(); narrow(); narrow(); narrow();
+        shown = Editing.cut(text, low);
+    }
+
+    probe := Text { visible: false; font-size: root.font-size; font-weight: root.font-weight; }
+    Text {
+        width: parent.width;
+        height: parent.height;
+        text: root.shown;
+        color: root.ink;
+        font-size: root.font-size;
+        font-weight: root.font-weight;
+        horizontal-alignment: right;
+        vertical-alignment: center;
+        overflow: elide;
+        accessible-role: none;
+    }
 }
 
 // A one-colour icon from design/icons.

@@ -1,4 +1,4 @@
-//! Pictures of exam pages, questions, solutions and test pages, drawn on background threads.
+//! Pictures of questions, solutions and test pages, drawn on background threads.
 //!
 //! Ask with [`crate::app::App::picture`] and keep the [`Ticket`]. Dropping it cancels, so a row that scrolls away
 //! drops its ticket and the work is skipped. The newest request is served first.
@@ -20,9 +20,7 @@ use slint::{Image, Rgb8Pixel, SharedPixelBuffer};
 pub enum Subject {
     /// The cut question. `width` is that of its text column.
     Question(QuestionIx),
-    /// A whole page of an exam, counted from 0.
-    ExamPage(ExamIx, u32),
-    /// A page of the official solution. Pages that must stay hidden give [`NoPicture::Hidden`]; the last page is cut
+    /// A page of the official solution, counted from 0. Pages that must stay hidden give [`NoPicture::Hidden`]; the last page is cut
     /// off where it has to be.
     SolutionPage(ExamIx, u32),
     /// A page of the test as it will be printed.
@@ -222,7 +220,6 @@ impl Pictures {
                 let question = catalog.question(q);
                 (key(0, q.0, 0), exam_pdf(PdfKind::Exam, question.exam), What::Question(question.segments.clone()))
             }
-            Subject::ExamPage(e, page) => (key(1, e.0, page), exam_pdf(PdfKind::Exam, e), What::Page(page, None)),
             Subject::SolutionPage(e, page) => {
                 let Some(s) = catalog.exam_solution(e).filter(|s| s.show_pages().contains(&page)) else {
                     done(Err(NoPicture::Hidden));

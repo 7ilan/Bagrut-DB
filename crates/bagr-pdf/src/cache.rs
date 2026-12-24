@@ -30,7 +30,10 @@ pub struct BitmapCache {
 
 impl BitmapCache {
     pub fn new(max_bytes: usize) -> Self {
-        BitmapCache { limit: max_bytes, state: Mutex::default() }
+        BitmapCache {
+            limit: max_bytes,
+            state: Mutex::default(),
+        }
     }
 
     /// Bytes in use now.
@@ -43,25 +46,49 @@ impl BitmapCache {
     }
 
     /// A page of an exported sheet.
-    pub fn sheet_page(&self, sheet: &Exported, page: usize, width: u32) -> Option<Arc<QuestionBitmap>> {
+    pub fn sheet_page(
+        &self,
+        sheet: &Exported,
+        page: usize,
+        width: u32,
+    ) -> Option<Arc<QuestionBitmap>> {
         let key = hash(&(0u8, sheet.fingerprints.get(page)?, width));
-        Some(self.get(key, || whole(sheet.render_page(page, width).unwrap_or(EMPTY))))
+        Some(self.get(key, || {
+            whole(sheet.render_page(page, width).unwrap_or(EMPTY))
+        }))
     }
 
     /// A page of an exam.
-    pub fn exam_page(&self, file: &PdfFile, page: usize, width: u32) -> Option<Arc<QuestionBitmap>> {
+    pub fn exam_page(
+        &self,
+        file: &PdfFile,
+        page: usize,
+        width: u32,
+    ) -> Option<Arc<QuestionBitmap>> {
         file.page_size(page)?;
         let key = hash(&(1u8, file.id(), page, width));
-        Some(self.get(key, || whole(file.render_page(page, width).unwrap_or(EMPTY))))
+        Some(self.get(key, || {
+            whole(file.render_page(page, width).unwrap_or(EMPTY))
+        }))
     }
 
     /// A question, see [`render_question`].
-    pub fn question(&self, file: &PdfFile, segments: &[Segment], column_width: u32) -> Arc<QuestionBitmap> {
+    pub fn question(
+        &self,
+        file: &PdfFile,
+        segments: &[Segment],
+        column_width: u32,
+    ) -> Arc<QuestionBitmap> {
         let shape: Vec<_> = segments
             .iter()
             .map(|s| {
                 let masks: Vec<_> = s.masks.iter().map(|m| m.map(f32::to_bits)).collect();
-                (s.page, s.column.map(f32::to_bits), s.rect.map(f32::to_bits), masks)
+                (
+                    s.page,
+                    s.column.map(f32::to_bits),
+                    s.rect.map(f32::to_bits),
+                    masks,
+                )
             })
             .collect();
         let key = hash(&(2u8, file.id(), shape, column_width));
@@ -87,11 +114,24 @@ impl BitmapCache {
         s.clock += 1;
         let used = s.clock;
         s.bytes += size(&image);
-        if let Some(old) = s.entries.insert(key, Entry { image: image.clone(), used }) {
+        if let Some(old) = s.entries.insert(
+            key,
+            Entry {
+                image: image.clone(),
+                used,
+            },
+        ) {
             s.bytes -= size(&old.image);
         }
         while s.bytes > self.limit {
-            let Some(oldest) = s.entries.iter().min_by_key(|(_, e)| e.used).map(|(k, _)| *k) else { break };
+            let Some(oldest) = s
+                .entries
+                .iter()
+                .min_by_key(|(_, e)| e.used)
+                .map(|(k, _)| *k)
+            else {
+                break;
+            };
             if let Some(e) = s.entries.remove(&oldest) {
                 s.bytes -= size(&e.image);
             }
@@ -100,10 +140,18 @@ impl BitmapCache {
     }
 }
 
-const EMPTY: Bitmap = Bitmap { width: 0, height: 0, rgba: Vec::new() };
+const EMPTY: Bitmap = Bitmap {
+    width: 0,
+    height: 0,
+    rgba: Vec::new(),
+};
 
 fn whole(bitmap: Bitmap) -> QuestionBitmap {
-    QuestionBitmap { column_x: 0, column_width: bitmap.width, bitmap }
+    QuestionBitmap {
+        column_x: 0,
+        column_width: bitmap.width,
+        bitmap,
+    }
 }
 
 fn hash(key: &impl Hash) -> u64 {
@@ -119,7 +167,13 @@ mod tests {
     #[test]
     fn stays_within_its_limit_and_drops_the_oldest() {
         let cache = BitmapCache::new(1000);
-        let image = || whole(Bitmap { width: 10, height: 10, rgba: vec![0; 400] });
+        let image = || {
+            whole(Bitmap {
+                width: 10,
+                height: 10,
+                rgba: vec![0; 400],
+            })
+        };
         let first = cache.get(1, image);
         cache.get(2, image);
         assert!(Arc::ptr_eq(&first, &cache.get(1, || unreachable!())));
@@ -133,7 +187,13 @@ mod tests {
         });
         assert!(again);
         // Something larger than the whole cache is returned but not kept.
-        cache.get(9, || whole(Bitmap { width: 1, height: 1, rgba: vec![0; 2000] }));
+        cache.get(9, || {
+            whole(Bitmap {
+                width: 1,
+                height: 1,
+                rgba: vec![0; 2000],
+            })
+        });
         assert!(cache.bytes() <= 1000);
     }
 }

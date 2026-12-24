@@ -1,9 +1,6 @@
 #![windows_subsystem = "windows"]
 //! Bagrut DB, the window. README.md says how the parts fit together and where a screen's author works.
 
-// The seams for the screens are wider than the stubs that use them. Remove this once all screens are written.
-#![allow(dead_code)]
-
 mod app;
 mod clipboard;
 mod downloads;

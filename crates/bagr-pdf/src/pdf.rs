@@ -23,11 +23,18 @@ pub struct Bitmap {
 
 impl Bitmap {
     fn white(width: u32, height: u32) -> Self {
-        Bitmap { width, height, rgba: vec![255; width as usize * height as usize * 4] }
+        Bitmap {
+            width,
+            height,
+            rgba: vec![255; width as usize * height as usize * 4],
+        }
     }
 
     fn fill_white(&mut self, x: std::ops::Range<u32>, y: std::ops::Range<u32>) {
-        let (x0, x1) = (x.start.min(self.width) as usize, x.end.min(self.width) as usize);
+        let (x0, x1) = (
+            x.start.min(self.width) as usize,
+            x.end.min(self.width) as usize,
+        );
         for row in y.start..y.end.min(self.height) {
             let start = row as usize * self.width as usize;
             self.rgba[(start + x0) * 4..(start + x1.max(x0)) * 4].fill(255);
@@ -56,7 +63,12 @@ impl PdfFile {
         data.hash(&mut h);
         let data = Arc::new(data);
         let pdf = Pdf::new(data.clone()).map_err(|e| Error::InvalidPdf(e.to_string()))?;
-        Ok(PdfFile(Arc::new(Inner { data, pdf, id: h.finish(), embed: OnceLock::new() })))
+        Ok(PdfFile(Arc::new(Inner {
+            data,
+            pdf,
+            id: h.finish(),
+            embed: OnceLock::new(),
+        })))
     }
 
     pub fn bytes(&self) -> &[u8] {
@@ -81,8 +93,18 @@ impl PdfFile {
 
     /// `width` x `height` pixels of a page, with `origin` (points) at the top left.
     /// Lets a caller render a very large image in bands.
-    pub(crate) fn render_area(&self, page: usize, origin: (f32, f32), scale: f32, width: u32, height: u32) -> Bitmap {
-        let (w, h) = (width.clamp(1, u16::MAX as u32) as u16, height.clamp(1, u16::MAX as u32) as u16);
+    pub(crate) fn render_area(
+        &self,
+        page: usize,
+        origin: (f32, f32),
+        scale: f32,
+        width: u32,
+        height: u32,
+    ) -> Bitmap {
+        let (w, h) = (
+            width.clamp(1, u16::MAX as u32) as u16,
+            height.clamp(1, u16::MAX as u32) as u16,
+        );
         let Some(page) = self.0.pdf.pages().get(page) else {
             return Bitmap::white(w as u32, h as u32);
         };
@@ -103,16 +125,24 @@ impl PdfFile {
         ctx.render_with(
             &mut pixmap,
             &mut Resources::default(),
-            RasterizerSettings { target_init: TargetInit::Clear(WHITE), ..Default::default() },
+            RasterizerSettings {
+                target_init: TargetInit::Clear(WHITE),
+                ..Default::default()
+            },
         );
-        Bitmap { width: w as u32, height: h as u32, rgba: pixmap.data_as_u8_slice().to_vec() }
+        Bitmap {
+            width: w as u32,
+            height: h as u32,
+            rgba: pixmap.data_as_u8_slice().to_vec(),
+        }
     }
 
     /// A segment at `scale` pixels per point, masks blanked.
     pub(crate) fn render_segment(&self, seg: &Segment, scale: f32) -> Bitmap {
         let [x0, y0, x1, y1] = seg.rect;
         let px = |v: f32| (v * scale).round().max(1.0) as u32;
-        let mut bmp = self.render_area(seg.page as usize, (x0, y0), scale, px(x1 - x0), px(y1 - y0));
+        let mut bmp =
+            self.render_area(seg.page as usize, (x0, y0), scale, px(x1 - x0), px(y1 - y0));
         for m in &seg.masks {
             let at = |v: f32| ((v) * scale).round().max(0.0) as u32;
             bmp.fill_white(at(m[0] - x0)..at(m[2] - x0), at(m[1] - y0)..at(m[3] - y0));
@@ -140,7 +170,14 @@ impl PdfFile {
         if let Some(s) = start {
             gaps.push((s, bmp.height as usize));
         }
-        gaps.into_iter().map(|(a, b)| (seg.rect[1] + a as f32 / SCALE, seg.rect[1] + b as f32 / SCALE)).collect()
+        gaps.into_iter()
+            .map(|(a, b)| {
+                (
+                    seg.rect[1] + a as f32 / SCALE,
+                    seg.rect[1] + b as f32 / SCALE,
+                )
+            })
+            .collect()
     }
 
     /// Identifies the content, for cache keys.
@@ -168,7 +205,10 @@ pub struct PdfStore {
 impl PdfStore {
     /// `limit` = how many files stay open. An exam takes 0.1 to 2 MB.
     pub fn new(limit: usize) -> Self {
-        PdfStore { limit: limit.max(1), files: Mutex::new(Vec::new()) }
+        PdfStore {
+            limit: limit.max(1),
+            files: Mutex::new(Vec::new()),
+        }
     }
 
     pub fn open(&self, path: &Path) -> Result<PdfFile, Error> {
@@ -216,7 +256,11 @@ pub fn render_question(file: &PdfFile, segments: &[Segment], column_width: u32) 
     let column_width = column_width.clamp(16, 16_000);
     let segs: Vec<_> = segments.iter().filter(|s| is_usable(s, file)).collect();
     let scale = |s: &Segment| column_width as f32 / (s.column[1] - s.column[0]);
-    let over = |f: &dyn Fn(&Segment) -> f32| segs.iter().map(|s| f(s).max(0.0).round()).fold(0.0, f32::max) as u32;
+    let over = |f: &dyn Fn(&Segment) -> f32| {
+        segs.iter()
+            .map(|s| f(s).max(0.0).round())
+            .fold(0.0, f32::max) as u32
+    };
     let left = over(&|s| (s.column[0] - s.rect[0]) * scale(s));
     let right = over(&|s| (s.rect[2] - s.column[1]) * scale(s));
     let gap = (column_width as f32 * SEGMENT_GAP).round() as u32;
@@ -227,13 +271,20 @@ pub fn render_question(file: &PdfFile, segments: &[Segment], column_width: u32) 
         let part = file.render_segment(s, scale(s));
         let top = out.height + if i > 0 { gap } else { 0 };
         out.height = top + part.height;
-        out.rgba.resize(out.height as usize * width as usize * 4, 255);
-        let x = (left as f32 + (s.rect[0] - s.column[0]) * scale(s)).round().max(0.0) as usize;
+        out.rgba
+            .resize(out.height as usize * width as usize * 4, 255);
+        let x = (left as f32 + (s.rect[0] - s.column[0]) * scale(s))
+            .round()
+            .max(0.0) as usize;
         let n = (part.width as usize).min((width as usize).saturating_sub(x));
         for (row, src) in part.rgba.chunks_exact(part.width as usize * 4).enumerate() {
             let at = ((top as usize + row) * width as usize + x) * 4;
             out.rgba[at..at + n * 4].copy_from_slice(&src[..n * 4]);
         }
     }
-    QuestionBitmap { bitmap: out, column_x: left, column_width }
+    QuestionBitmap {
+        bitmap: out,
+        column_x: left,
+        column_width,
+    }
 }

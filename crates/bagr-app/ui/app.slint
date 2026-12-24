@@ -31,7 +31,8 @@ component Stage inherits Rectangle {
 export component MainWindow inherits Window {
     title: "Bagrut DB";
     min-width: 1024px;
-    min-height: 700px;
+    // What a 1920 x 1080 screen at 150% has room for above the taskbar.
+    min-height: 600px;
     preferred-width: 1440px;
     preferred-height: 900px;
     background: Theme.bg;

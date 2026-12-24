@@ -82,12 +82,18 @@ pub fn dialog(owner: isize, page_count: usize) -> Result<Option<PrintJob>, Error
         }
         let (from, to) = match d.Flags & PD_PAGENUMS {
             0 => (1, last),
-            _ => (d.nFromPage.min(d.nToPage).max(1), d.nToPage.max(d.nFromPage).min(last)),
+            _ => (
+                d.nFromPage.min(d.nToPage).max(1),
+                d.nToPage.max(d.nFromPage).min(last),
+            ),
         };
         let range: Vec<usize> = (from as usize - 1..to as usize).collect();
         // More than 1 only when the driver cannot make copies itself.
         let copies = d.nCopies.max(1) as usize;
-        Ok(Some(PrintJob { dc: d.hDC, pages: range.repeat(copies) }))
+        Ok(Some(PrintJob {
+            dc: d.hDC,
+            pages: range.repeat(copies),
+        }))
     }
 }
 
@@ -106,19 +112,47 @@ pub fn printer(name: &str, page_count: usize) -> Result<PrintJob, Error> {
         }
         let size = DocumentPropertiesW(null_mut(), handle, name.as_ptr(), null_mut(), null(), 0);
         // u64 keeps the buffer aligned for DEVMODEW.
-        let mut buffer = vec![0u64; (size.max(0) as usize).max(size_of::<DEVMODEW>()).div_ceil(8)];
+        let mut buffer = vec![
+            0u64;
+            (size.max(0) as usize)
+                .max(size_of::<DEVMODEW>())
+                .div_ceil(8)
+        ];
         let mode = buffer.as_mut_ptr() as *mut DEVMODEW;
-        let mut ok = size > 0 && DocumentPropertiesW(null_mut(), handle, name.as_ptr(), mode, null(), DM_OUT_BUFFER) >= 0;
+        let mut ok = size > 0
+            && DocumentPropertiesW(
+                null_mut(),
+                handle,
+                name.as_ptr(),
+                mode,
+                null(),
+                DM_OUT_BUFFER,
+            ) >= 0;
         if ok {
             set_a4(&mut *mode);
-            ok = DocumentPropertiesW(null_mut(), handle, name.as_ptr(), mode, mode, DM_OUT_BUFFER | DM_IN_BUFFER) >= 0;
+            ok = DocumentPropertiesW(
+                null_mut(),
+                handle,
+                name.as_ptr(),
+                mode,
+                mode,
+                DM_OUT_BUFFER | DM_IN_BUFFER,
+            ) >= 0;
         }
         ClosePrinter(handle);
-        let dc = CreateDCW(null(), name.as_ptr(), null(), if ok { mode } else { null() });
+        let dc = CreateDCW(
+            null(),
+            name.as_ptr(),
+            null(),
+            if ok { mode } else { null() },
+        );
         if dc.is_null() {
             return Err(fail("the printer could not be opened"));
         }
-        Ok(PrintJob { dc, pages: (0..page_count).collect() })
+        Ok(PrintJob {
+            dc,
+            pages: (0..page_count).collect(),
+        })
     }
 }
 
@@ -178,7 +212,9 @@ impl PrintJob {
     }
 
     fn draw(&self, file: &PdfFile, page: usize) -> bool {
-        let Some((w, h)) = file.page_size(page) else { return true };
+        let Some((w, h)) = file.page_size(page) else {
+            return true;
+        };
         let cap = |index| unsafe { GetDeviceCaps(self.dc, index as i32) } as f32;
         let dpi = (cap(LOGPIXELSX), cap(LOGPIXELSY));
         let paper = (cap(PHYSICALWIDTH), cap(PHYSICALHEIGHT));
@@ -188,7 +224,11 @@ impl PrintJob {
         }
         // True size, centred; made smaller only when the paper is smaller than the page.
         let inch = (w / 72.0, h / 72.0);
-        let have = if paper.0 > 0.0 { (paper.0 / dpi.0, paper.1 / dpi.1) } else { inch };
+        let have = if paper.0 > 0.0 {
+            (paper.0 / dpi.0, paper.1 / dpi.1)
+        } else {
+            inch
+        };
         let mut fit = (have.0 / inch.0).min(have.1 / inch.1);
         if fit > 0.98 {
             fit = 1.0;
@@ -199,7 +239,10 @@ impl PrintJob {
         let scale = dpi.0.max(dpi.1).min(MAX_DPI) / 72.0 * fit;
         let (pw, ph) = ((w * scale).round() as u32, (h * scale).round() as u32);
         // Device pixels per bitmap pixel.
-        let k = (inch.0 * fit * dpi.0 / pw as f32, inch.1 * fit * dpi.1 / ph as f32);
+        let k = (
+            inch.0 * fit * dpi.0 / pw as f32,
+            inch.1 * fit * dpi.1 / ph as f32,
+        );
         let mut y = 0;
         while y < ph {
             let rows = BAND.min(ph - y);
@@ -227,16 +270,33 @@ fn blit(dc: HDC, band: &Bitmap, x: (i32, i32), y: (i32, i32)) -> bool {
     if band.rgba.iter().all(|&b| b == 255) {
         return true;
     }
-    let gray = band.rgba.as_chunks::<4>().0.iter().all(|p| p[0] == p[1] && p[1] == p[2]);
+    let gray = band
+        .rgba
+        .as_chunks::<4>()
+        .0
+        .iter()
+        .all(|p| p[0] == p[1] && p[1] == p[2]);
     let bytes = if gray { 1 } else { 3 };
     let width = band.width as usize;
     let stride = (width * bytes).next_multiple_of(4);
     let mut bits = vec![0u8; stride * band.height as usize];
-    for (src, dst) in band.rgba.chunks_exact(width * 4).zip(bits.chunks_exact_mut(stride)) {
+    for (src, dst) in band
+        .rgba
+        .chunks_exact(width * 4)
+        .zip(bits.chunks_exact_mut(stride))
+    {
         if gray {
-            src.as_chunks::<4>().0.iter().zip(dst).for_each(|(p, d)| *d = p[0]);
+            src.as_chunks::<4>()
+                .0
+                .iter()
+                .zip(dst)
+                .for_each(|(p, d)| *d = p[0]);
         } else {
-            let pairs = src.as_chunks::<4>().0.iter().zip(dst.as_chunks_mut::<3>().0);
+            let pairs = src
+                .as_chunks::<4>()
+                .0
+                .iter()
+                .zip(dst.as_chunks_mut::<3>().0);
             pairs.for_each(|(p, d)| *d = [p[2], p[1], p[0]]);
         }
     }
@@ -253,15 +313,31 @@ fn blit(dc: HDC, band: &Bitmap, x: (i32, i32), y: (i32, i32)) -> bool {
         },
         palette: std::array::from_fn(|i| {
             let v = i as u8;
-            RGBQUAD { rgbBlue: v, rgbGreen: v, rgbRed: v, rgbReserved: 0 }
+            RGBQUAD {
+                rgbBlue: v,
+                rgbGreen: v,
+                rgbRed: v,
+                rgbReserved: 0,
+            }
         }),
     };
     unsafe {
         SetStretchBltMode(dc, HALFTONE);
         let (w, h) = (band.width as i32, band.height as i32);
         let done = StretchDIBits(
-            dc, x.0, y.0, x.1 - x.0, y.1 - y.0, 0, 0, w, h,
-            bits.as_ptr().cast(), (&raw const info).cast(), DIB_RGB_COLORS, SRCCOPY,
+            dc,
+            x.0,
+            y.0,
+            x.1 - x.0,
+            y.1 - y.0,
+            0,
+            0,
+            w,
+            h,
+            bits.as_ptr().cast(),
+            (&raw const info).cast(),
+            DIB_RGB_COLORS,
+            SRCCOPY,
         );
         // Drivers report 0 for a band entirely outside the printable area, which is not a failure.
         done != -1

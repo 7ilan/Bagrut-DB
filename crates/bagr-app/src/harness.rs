@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 use bagr_core::state::Theme as Choice;
 use i_slint_backend_testing::{ElementHandle, ElementQuery};
 use slint::platform::{Key, PointerEventButton, WindowEvent};
-use slint::{ComponentHandle, LogicalPosition, LogicalSize, SharedString, Timer};
+use slint::{ComponentHandle, LogicalPosition, SharedString, Timer};
 
 use crate::app::App;
 use crate::tabs::Content;
@@ -16,7 +16,7 @@ use crate::{clipboard, frame, theme};
 const HELP: &str = "wait MS | theme light|dark | size W H | open EXAM_ID | bg EXAM_ID | tab N | settings | close-tab | \
 search TEXT | click ID | middle-click ID | double-click ID | hover ID | click-at X Y | drag X1 Y1 X2 Y2 | scroll ID DY | \
 type TEXT | key ctrl+shift+Left | clip TEXT | expect ID TEXT | expect-clip TEXT | gone ID | hit X Y CODE | nc-click CODE | \
-frame-time COMMAND | panic N | panic-export N | place | ids [PART] | stats | shot FILE.png | press X Y | move X Y | release X Y | add QUESTION_ID | \
+frame-time COMMAND | panic N | panic-export N | place | smallest | ids [PART] | stats | shot FILE.png | press X Y | move X Y | release X Y | add QUESTION_ID | \
 export FILE.pdf | latency | dialog ok|cancel | quit";
 
 thread_local!(static ASKED: std::cell::Cell<Option<Instant>> = const { std::cell::Cell::new(None) });
@@ -211,7 +211,7 @@ fn run(app: &App, command: &str, rest: &str) -> Result<u64, String> {
         }
         "size" => {
             let [w, h] = numbers(rest)?;
-            app.ui().window().set_size(LogicalSize::new(w, h));
+            frame::probe::set_client_size(w, h);
             200
         }
         "open" | "bg" => {
@@ -366,6 +366,10 @@ fn run(app: &App, command: &str, rest: &str) -> Result<u64, String> {
         "panic-export" => {
             let n = rest.parse().map_err(|_| "how many expected")?;
             crate::screens::my_test::PANICS.store(n, std::sync::atomic::Ordering::Relaxed);
+            0
+        }
+        "smallest" => {
+            println!("{:?}", frame::probe::smallest());
             0
         }
         "place" => {

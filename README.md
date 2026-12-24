@@ -1,0 +1,57 @@
+# Bagrut DB
+
+A Windows program for browsing Israeli maths bagrut exams and building your own tests out of their questions.
+It has all the 5-unit second papers that could be found (35007, 35807, 35582, 35572): 101 exams from 2004 to 2026,
+507 questions, each tagged by topic and content.
+
+## Run it
+
+Double-click `dist/bagrut-db.exe`. There is nothing to install.
+
+1. In the table, click a bagrut, or first search for something such as `אליפסה`.
+2. Click `הוספה למבחן` beside any question you want.
+3. In the tab `המבחן שלי`, change titles by clicking them on the page, drag questions to reorder them, click a number to
+   change it, and save as PDF or print.
+
+Everything is saved by itself, and Ctrl+Z undoes.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Your tests, your tag changes, settings | `%APPDATA%\Bagrut DB`. Copy this folder to back them up. |
+| Exam and solution PDFs | `data/pdf` and `data/solutions` in this folder. The program finds them as long as it is somewhere inside this folder. |
+| PDFs it downloads by itself | `%LOCALAPPDATA%\Bagrut DB` |
+
+If you move only the exe elsewhere, it still works: it downloads each exam from the Ministry's site when you open it,
+or all of them from the settings screen.
+
+## Build it
+
+Needs Rust (MSVC) and the Visual Studio Build Tools.
+
+```sh
+cargo build --release
+mkdir -p dist && cp target/release/bagrut-db.exe dist/
+cargo test
+```
+
+## Get the PDFs again
+
+They are not in git. Either use the settings screen of the program, or, with Python 3 (`pip install pypdfium2`):
+
+```sh
+python -I tools/fetch.py
+python -I tools/fetch_solutions.py
+```
+
+## Before you share it
+
+- The exams and solutions belong to the Ministry of Education. That is why the PDFs are kept out of git. Check the
+  Ministry's terms before you give anyone the PDFs, or a program with them inside.
+- The window is made with [Slint](https://slint.dev) under its royalty-free licence, which asks for the Slint badge in the
+  settings screen. Leave it there.
+- The fonts Rubik and David Libre are under the SIL Open Font License; its text is in `design/fonts/OFL.txt` and must go
+  with the fonts.
+
+For developers: `BRIEF.md` (what was asked), `STATUS.md` (where things stand), `docs/design.md`, `crates/*/README.md`.

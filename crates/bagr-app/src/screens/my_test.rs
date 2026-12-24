@@ -276,7 +276,7 @@ fn fill(app: &App) {
         })
     };
     if another {
-        view.set_edit(PageEdit::default());
+        close_editor(&view);
         view.set_offset(0.0);
         output::notice_closed(app);
     }
@@ -594,6 +594,11 @@ fn edit(app: &App, part: Part) {
     show_editor(app);
 }
 
+/// Leaves the field where it was until it is gone: Slint would scroll after it.
+fn close_editor(view: &TestView) {
+    view.set_edit(PageEdit { open: false, ..view.get_edit() });
+}
+
 /// Puts the field where the text is now, which may have moved because of what was typed.
 fn show_editor(app: &App) {
     let ui = app.ui();
@@ -601,14 +606,14 @@ fn show_editor(app: &App) {
     let old = view.get_edit();
     let Some((part, typed)) = with(|s| s.editing.as_ref().map(|e| (e.part, e.typed.clone()))) else {
         if old.open {
-            view.set_edit(PageEdit::default());
+            close_editor(&view);
         }
         return;
     };
     let test = app.test();
     let Some(markup) = text_of(test.sheet(), part) else {
         with(|s| s.editing = None);
-        view.set_edit(PageEdit::default());
+        close_editor(&view);
         return;
     };
     let id: SharedString = id_of(part).into();
@@ -689,7 +694,7 @@ fn end_edit(app: &App) {
         }
         test.end_typing();
     });
-    app.ui().global::<TestView>().set_edit(PageEdit::default());
+    close_editor(&app.ui().global::<TestView>());
     preview::show_marks(app);
 }
 

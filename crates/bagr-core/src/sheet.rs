@@ -21,7 +21,10 @@ pub struct Sheet {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum Item {
-    Chapter { uid: u64, text: String },
+    Chapter {
+        uid: u64,
+        text: String,
+    },
     Question {
         uid: u64,
         question_id: String,
@@ -30,7 +33,9 @@ pub enum Item {
         /// Text after the number: `שאלה {number}: {title}`. Empty = `שאלה {number}`.
         title: String,
     },
-    PageBreak { uid: u64 },
+    PageBreak {
+        uid: u64,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

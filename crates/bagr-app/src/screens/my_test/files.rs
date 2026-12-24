@@ -31,7 +31,8 @@ pub fn free_name(dir: Option<&Path>, name: &str) -> String {
 pub fn ask_where(owner: isize, dir: Option<&Path>, name: &str) -> Result<Option<PathBuf>, String> {
     let filter = wide("קובץ PDF\0*.pdf\0");
     let (title, extension) = (wide("שמירת המבחן כ־PDF"), wide("pdf"));
-    let dir = dir.map(|d| wide(&d.to_string_lossy()));
+    // With slashes the dialog ignores the folder and opens the user's documents.
+    let dir = dir.map(|d| wide(&d.to_string_lossy().replace('/', "\\")));
     let mut file = wide(name);
     file.resize(2048, 0);
     // SAFETY: the structure is plain data for which zero is valid; every pointer in it outlives the call.

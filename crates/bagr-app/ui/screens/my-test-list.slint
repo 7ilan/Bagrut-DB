@@ -1,5 +1,5 @@
 // The questions of the test in order, and the settings of the page under them.
-import { Theme, Motion, Txt, Icon, Pressable, FocusRing, Btn, TextBtn, IconBtn, ScrollArea, HebrewField, Segmented } from "../components/all.slint";
+import { Theme, Motion, Txt, FitTxt, Icon, Pressable, FocusRing, Btn, TextBtn, IconBtn, ScrollArea, HebrewField, Segmented } from "../components/all.slint";
 import { TestView, TestItem, ItemKind } from "my-test-view.slint";
 import { SwitchRow, StepRow } from "my-test-parts.slint";
 
@@ -103,13 +103,12 @@ component Row inherits Rectangle {
         finished(t) => { if (root.numbering) { TestView.set-number(item.uid, t); root.number-done(); } }
         key(e) => { e.text == Key.Escape ? accept : reject }
     }
-    if item.kind == ItemKind.question: Txt {
+    if item.kind == ItemKind.question: FitTxt {
         x: 40px;
         y: 7px;
         width: parent.width - 122px;
         height: 20px;
         text: item.title;
-        overflow: elide;
         accessible-role: none;
     }
     if item.kind == ItemKind.question: Txt {
@@ -123,14 +122,13 @@ component Row inherits Rectangle {
         overflow: elide;
         accessible-role: none;
     }
-    if item.kind == ItemKind.chapter: Txt {
+    if item.kind == ItemKind.chapter: FitTxt {
         x: 40px;
         width: parent.width - 80px;
         text: item.title;
         font-size: Theme.text-small;
         font-weight: 700;
-        color: Theme.ink2;
-        overflow: elide;
+        ink: Theme.ink2;
         accessible-role: none;
     }
     if item.kind == ItemKind.page-break: Rectangle {

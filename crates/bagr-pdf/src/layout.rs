@@ -81,7 +81,12 @@ impl Layout {
     /// The part at a point of a page (in points), to react to a click.
     pub fn hit(&self, page: usize, x: f32, y: f32) -> Option<Part> {
         let inside = |r: &Rect| x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3];
-        self.pages.get(page)?.items.iter().find(|i| inside(&i.rect)).map(|i| i.part)
+        self.pages
+            .get(page)?
+            .items
+            .iter()
+            .find(|i| inside(&i.rect))
+            .map(|i| i.part)
     }
 }
 
@@ -89,15 +94,32 @@ impl Layout {
 #[derive(Clone)]
 pub(crate) enum Op {
     /// `y` is the baseline.
-    Text { line: Line, x: f32, y: f32, gray: f32 },
-    Exam { file: PdfFile, segment: Segment, x: f32, y: f32, scale: f32 },
+    Text {
+        line: Line,
+        x: f32,
+        y: f32,
+        gray: f32,
+    },
+    Exam {
+        file: PdfFile,
+        segment: Segment,
+        x: f32,
+        y: f32,
+        scale: f32,
+    },
 }
 
 impl std::fmt::Debug for Op {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Op::Text { x, y, .. } => write!(f, "Text({x}, {y})"),
-            Op::Exam { segment, x, y, scale, .. } => write!(f, "Exam({segment:?}, {x}, {y}, {scale})"),
+            Op::Exam {
+                segment,
+                x,
+                y,
+                scale,
+                ..
+            } => write!(f, "Exam({segment:?}, {x}, {y}, {scale})"),
         }
     }
 }
@@ -112,7 +134,13 @@ impl PageLayout {
                     [*x, *y, *gray].map(f32::to_bits).hash(&mut h);
                     line.hash(&mut h);
                 }
-                Op::Exam { file, segment, x, y, scale } => {
+                Op::Exam {
+                    file,
+                    segment,
+                    x,
+                    y,
+                    scale,
+                } => {
                     (file.id(), segment.page).hash(&mut h);
                     [*x, *y, *scale].map(f32::to_bits).hash(&mut h);
                     for r in std::iter::once(&segment.rect).chain(&segment.masks) {
@@ -131,14 +159,46 @@ const MM: f32 = 72.0 / 25.4;
 const EDGE: f32 = 5.0 * MM;
 
 const BLACK: f32 = 0.0;
-const TITLE: Style = Style { size: 23.0, bold: true, gray: BLACK };
-const SUBTITLE: Style = Style { size: 14.0, bold: false, gray: BLACK };
-const BODY: Style = Style { size: 12.5, bold: false, gray: BLACK };
-const CHAPTER: Style = Style { size: 17.0, bold: true, gray: BLACK };
-const QUESTION: Style = Style { size: 14.5, bold: true, gray: BLACK };
-const SOURCE: Style = Style { size: 9.5, bold: false, gray: 0.35 };
-const CLOSING: Style = Style { size: 26.0, bold: true, gray: BLACK };
-const PAGE_NUMBER: Style = Style { size: 10.5, bold: false, gray: BLACK };
+const TITLE: Style = Style {
+    size: 23.0,
+    bold: true,
+    gray: BLACK,
+};
+const SUBTITLE: Style = Style {
+    size: 14.0,
+    bold: false,
+    gray: BLACK,
+};
+const BODY: Style = Style {
+    size: 12.5,
+    bold: false,
+    gray: BLACK,
+};
+const CHAPTER: Style = Style {
+    size: 17.0,
+    bold: true,
+    gray: BLACK,
+};
+const QUESTION: Style = Style {
+    size: 14.5,
+    bold: true,
+    gray: BLACK,
+};
+const SOURCE: Style = Style {
+    size: 9.5,
+    bold: false,
+    gray: 0.35,
+};
+const CLOSING: Style = Style {
+    size: 26.0,
+    bold: true,
+    gray: BLACK,
+};
+const PAGE_NUMBER: Style = Style {
+    size: 10.5,
+    bold: false,
+    gray: BLACK,
+};
 
 const FIELD_ROW: f32 = 27.0;
 const BEFORE_CHAPTER: f32 = 24.0;
@@ -156,7 +216,11 @@ struct TextBlock {
 
 impl TextBlock {
     fn new(part: Part, text: &str, style: Style, width: f32, align: Align) -> Self {
-        TextBlock { part, lines: set(text, &style, width, align), style }
+        TextBlock {
+            part,
+            lines: set(text, &style, width, align),
+            style,
+        }
     }
 
     fn leading(&self) -> f32 {
@@ -166,12 +230,15 @@ impl TextBlock {
     /// Left and right end of the letters, with the text area at `left`.
     fn ink(&self, left: f32) -> [f32; 2] {
         let ends = self.lines.iter().filter_map(Line::extent);
-        let [a, b] = ends.reduce(|a, b| [a[0].min(b[0]), a[1].max(b[1])]).unwrap_or_default();
+        let [a, b] = ends
+            .reduce(|a, b| [a[0].min(b[0]), a[1].max(b[1])])
+            .unwrap_or_default();
         [left + a, left + b]
     }
 
     fn height(&self) -> f32 {
-        self.lines.iter().map(Line::height).sum::<f32>() + self.leading() * (self.lines.len().max(1) - 1) as f32
+        self.lines.iter().map(Line::height).sum::<f32>()
+            + self.leading() * (self.lines.len().max(1) - 1) as f32
     }
 }
 
@@ -194,7 +261,11 @@ impl Piece {
         segment.rect[1] = top;
         segment.rect[3] = bottom;
         segment.masks.retain(|m| m[3] > top && m[1] < bottom);
-        Piece { file: self.file.clone(), segment, ..*self }
+        Piece {
+            file: self.file.clone(),
+            segment,
+            ..*self
+        }
     }
 }
 
@@ -214,7 +285,14 @@ impl Group {
         self.heads
             .iter()
             .enumerate()
-            .map(|(i, (b, after))| b.height() + if i == last && self.pieces.is_empty() { 0.0 } else { *after })
+            .map(|(i, (b, after))| {
+                b.height()
+                    + if i == last && self.pieces.is_empty() {
+                        0.0
+                    } else {
+                        *after
+                    }
+            })
             .sum()
     }
 
@@ -270,18 +348,31 @@ impl Pager {
             if self.y + line.height() > self.bottom + 0.01 && !self.is_fresh() {
                 if i > 0 {
                     let rect = [left, from, left + width, self.y];
-                    self.page().items.push(PlacedItem { part: block.part, rect, ink });
+                    self.page().items.push(PlacedItem {
+                        part: block.part,
+                        rect,
+                        ink,
+                    });
                 }
                 self.next();
                 from = self.y;
             }
             let y = self.y + line.ascent;
-            self.page().ops.push(Op::Text { line: line.clone(), x: left, y, gray: block.style.gray });
+            self.page().ops.push(Op::Text {
+                line: line.clone(),
+                x: left,
+                y,
+                gray: block.style.gray,
+            });
             self.y += line.height() + block.leading();
         }
         self.y -= block.leading();
         let rect = [left, from, left + width, self.y];
-        self.page().items.push(PlacedItem { part: block.part, rect, ink });
+        self.page().items.push(PlacedItem {
+            part: block.part,
+            rect,
+            ink,
+        });
     }
 
     fn exam(&mut self, uid: u64, pieces: Vec<Piece>, gap: f32) {
@@ -296,20 +387,38 @@ impl Pager {
             x0 = x0.min(p.x);
             x1 = x1.max(p.x + (p.segment.rect[2] - p.segment.rect[0]) * p.scale);
             let y = self.y;
-            self.page().ops.push(Op::Exam { file: p.file, segment: p.segment, x: p.x, y, scale: p.scale });
+            self.page().ops.push(Op::Exam {
+                file: p.file,
+                segment: p.segment,
+                x: p.x,
+                y,
+                scale: p.scale,
+            });
             self.y += h;
         }
         let rect = [x0, from, x1, self.y];
-        self.page().items.push(PlacedItem { part: Part::Question(uid), rect, ink: [x0, x1] });
+        self.page().items.push(PlacedItem {
+            part: Part::Question(uid),
+            rect,
+            ink: [x0, x1],
+        });
     }
 }
 
 /// Lays the sheet out without producing a PDF.
 pub fn layout(sheet: &Sheet, resolver: &dyn Resolver, store: &PdfStore) -> Layout {
     let o = &sheet.options;
-    let margin = if o.margin_mm.is_finite() { o.margin_mm.clamp(5.0, 60.0) * MM } else { 20.0 * MM };
+    let margin = if o.margin_mm.is_finite() {
+        o.margin_mm.clamp(5.0, 60.0) * MM
+    } else {
+        20.0 * MM
+    };
     let width = A4.0 - 2.0 * margin;
-    let foot = if o.page_numbers { margin.max(13.0 * MM) } else { margin };
+    let foot = if o.page_numbers {
+        margin.max(13.0 * MM)
+    } else {
+        margin
+    };
     let mut p = Pager {
         pages: vec![PageLayout::default()],
         top: margin,
@@ -325,7 +434,9 @@ pub fn layout(sheet: &Sheet, resolver: &dyn Resolver, store: &PdfStore) -> Layou
     let groups = groups(sheet, resolver, store, &p, &mut missing);
     let closing = (!sheet.closing.trim().is_empty())
         .then(|| TextBlock::new(Part::Closing, &sheet.closing, CLOSING, width, Align::Center));
-    let closing_space = closing.as_ref().map_or(0.0, |c| c.height() + BEFORE_CLOSING);
+    let closing_space = closing
+        .as_ref()
+        .map_or(0.0, |c| c.height() + BEFORE_CLOSING);
 
     let count = groups.len();
     for (i, g) in groups.into_iter().enumerate() {
@@ -360,7 +471,13 @@ pub fn layout(sheet: &Sheet, resolver: &dyn Resolver, store: &PdfStore) -> Layou
     }
     if o.page_numbers {
         for (i, page) in p.pages.iter_mut().enumerate() {
-            let block = TextBlock::new(Part::PageNumber, &(i + 1).to_string(), PAGE_NUMBER, width, Align::Center);
+            let block = TextBlock::new(
+                Part::PageNumber,
+                &(i + 1).to_string(),
+                PAGE_NUMBER,
+                width,
+                Align::Center,
+            );
             let line = block.lines[0].clone();
             let top = A4.1 - foot / 2.0 - line.height() / 2.0;
             page.items.push(PlacedItem {
@@ -368,20 +485,41 @@ pub fn layout(sheet: &Sheet, resolver: &dyn Resolver, store: &PdfStore) -> Layou
                 rect: [margin, top, margin + width, top + line.height()],
                 ink: block.ink(margin),
             });
-            page.ops.push(Op::Text { x: margin, y: top + line.ascent, line, gray: PAGE_NUMBER.gray });
+            page.ops.push(Op::Text {
+                x: margin,
+                y: top + line.ascent,
+                line,
+                gray: PAGE_NUMBER.gray,
+            });
         }
     }
-    Layout { page_size: A4, pages: p.pages, missing }
+    Layout {
+        page_size: A4,
+        pages: p.pages,
+        missing,
+    }
 }
 
 fn header(sheet: &Sheet, p: &mut Pager) {
     let width = p.width;
     if !sheet.title.trim().is_empty() {
-        p.text(&TextBlock::new(Part::Title, &sheet.title, TITLE, width, Align::Center));
+        p.text(&TextBlock::new(
+            Part::Title,
+            &sheet.title,
+            TITLE,
+            width,
+            Align::Center,
+        ));
     }
     if !sheet.subtitle.trim().is_empty() {
         p.space(8.0);
-        p.text(&TextBlock::new(Part::Subtitle, &sheet.subtitle, SUBTITLE, width, Align::Center));
+        p.text(&TextBlock::new(
+            Part::Subtitle,
+            &sheet.subtitle,
+            SUBTITLE,
+            width,
+            Align::Center,
+        ));
     }
     if !sheet.fields.is_empty() {
         p.space(12.0);
@@ -389,7 +527,13 @@ fn header(sheet: &Sheet, p: &mut Pager) {
     }
     if !sheet.instructions.trim().is_empty() {
         p.space(18.0);
-        p.text(&TextBlock::new(Part::Instructions, &sheet.instructions, BODY, width, Align::Right));
+        p.text(&TextBlock::new(
+            Part::Instructions,
+            &sheet.instructions,
+            BODY,
+            width,
+            Align::Right,
+        ));
     }
 }
 
@@ -406,7 +550,13 @@ fn fields(labels: &[String], p: &mut Pager) {
         let mut take = 1;
         while n + take < labels.len() && take < 4 {
             let row = &labels[n..=n + take];
-            if row.iter().map(|l| width_of(l) + ROOM + BETWEEN).sum::<f32>() - BETWEEN > area {
+            if row
+                .iter()
+                .map(|l| width_of(l) + ROOM + BETWEEN)
+                .sum::<f32>()
+                - BETWEEN
+                > area
+            {
                 break;
             }
             take += 1;
@@ -422,16 +572,36 @@ fn fields(labels: &[String], p: &mut Pager) {
         let (top, base) = (p.y, p.y + FIELD_ROW - 6.0);
         let mut right = p.left + p.width;
         for (i, (mut line, label)) in lines.into_iter().enumerate() {
-            let blank = if i == 0 && take > 1 { 2.0 * share } else if take == 1 { p.width - used } else { share };
+            let blank = if i == 0 && take > 1 {
+                2.0 * share
+            } else if take == 1 {
+                p.width - used
+            } else {
+                share
+            };
             let left = right - label - blank;
             // The label was set flush right in a box of its own width.
             line.shift(right - width - p.left);
-            line.rules.push(Rule { x0: left - p.left, x1: left + blank - p.left, y: 1.5, thickness: 0.6 });
+            line.rules.push(Rule {
+                x0: left - p.left,
+                x1: left + blank - p.left,
+                y: 1.5,
+                thickness: 0.6,
+            });
             let x = p.left;
             let page = p.page();
-            page.ops.push(Op::Text { line, x, y: base, gray: BODY.gray });
+            page.ops.push(Op::Text {
+                line,
+                x,
+                y: base,
+                gray: BODY.gray,
+            });
             let rect = [left, top, right, top + FIELD_ROW];
-            page.items.push(PlacedItem { part: Part::Field(n + i), rect, ink: [right - label, right] });
+            page.items.push(PlacedItem {
+                part: Part::Field(n + i),
+                rect,
+                ink: [right - label, right],
+            });
             right = left - BETWEEN;
         }
         p.y += FIELD_ROW;
@@ -451,16 +621,24 @@ fn groups(
     // With one type size, the widest column on the sheet fills the width and decides the scale for all.
     let widest = match sheet.options.scaling {
         Scaling::FillWidth => 0.0,
-        Scaling::SameType => {
-            sources.values().flat_map(|s| &s.segments).map(|s| s.column[1] - s.column[0]).fold(0.0, f32::max)
-        }
+        Scaling::SameType => sources
+            .values()
+            .flat_map(|s| &s.segments)
+            .map(|s| s.column[1] - s.column[0])
+            .fold(0.0, f32::max),
     };
     let mut out: Vec<Group> = Vec::new();
     let mut heads = Vec::new();
     let mut new_page = false;
     let mut first_question = true;
     let before = |heads: &[(TextBlock, f32)]| match heads.first() {
-        Some((TextBlock { part: Part::Chapter(_), .. }, _)) => BEFORE_CHAPTER,
+        Some((
+            TextBlock {
+                part: Part::Chapter(_),
+                ..
+            },
+            _,
+        )) => BEFORE_CHAPTER,
         _ => BEFORE_QUESTION,
     };
     for item in &sheet.items {
@@ -468,15 +646,27 @@ fn groups(
             // A break between a chapter heading and its question moves before the heading.
             Item::PageBreak { .. } => new_page = true,
             Item::Chapter { uid, text } => {
-                let block = TextBlock::new(Part::Chapter(*uid), text, CHAPTER, width, Align::Center);
+                let block =
+                    TextBlock::new(Part::Chapter(*uid), text, CHAPTER, width, Align::Center);
                 heads.push((block, AFTER_CHAPTER));
             }
-            Item::Question { uid, question_id, number, title } => {
+            Item::Question {
+                uid,
+                question_id,
+                number,
+                title,
+            } => {
                 let text = match title.trim() {
                     "" => format!("שאלה {number}"),
                     t => format!("שאלה {number}: {t}"),
                 };
-                let block = TextBlock::new(Part::QuestionTitle(*uid), &text, QUESTION, width, Align::Right);
+                let block = TextBlock::new(
+                    Part::QuestionTitle(*uid),
+                    &text,
+                    QUESTION,
+                    width,
+                    Align::Right,
+                );
                 heads.push((block, AFTER_QUESTION_TITLE));
 
                 let source = sources.get(question_id.as_str());
@@ -484,7 +674,7 @@ fn groups(
                 let note = match source {
                     None => {
                         missing.push(*uid);
-                        Some((format!("[השאלה {question_id} אינה זמינה]"), BODY))
+                        Some(("[השאלה אינה זמינה כרגע]".into(), BODY))
                     }
                     Some(s) if sheet.options.show_source && !s.label.trim().is_empty() => {
                         Some((s.label.clone(), SOURCE))
@@ -494,17 +684,33 @@ fn groups(
                 if let Some((text, style)) = note {
                     heads.last_mut().unwrap().1 = 4.0;
                     let part = Part::QuestionTitle(*uid);
-                    heads.push((TextBlock::new(part, &text, style, width, Align::Right), AFTER_QUESTION_TITLE));
+                    heads.push((
+                        TextBlock::new(part, &text, style, width, Align::Right),
+                        AFTER_QUESTION_TITLE,
+                    ));
                 }
-                let new_page = std::mem::take(&mut new_page) || (sheet.options.question_per_page && !first_question);
+                let new_page = std::mem::take(&mut new_page)
+                    || (sheet.options.question_per_page && !first_question);
                 first_question = false;
                 let heads = std::mem::take(&mut heads);
-                out.push(Group { space_before: before(&heads), heads, question: Some(*uid), pieces, new_page });
+                out.push(Group {
+                    space_before: before(&heads),
+                    heads,
+                    question: Some(*uid),
+                    pieces,
+                    new_page,
+                });
             }
         }
     }
     if !heads.is_empty() {
-        out.push(Group { space_before: before(&heads), heads, question: None, pieces: Vec::new(), new_page });
+        out.push(Group {
+            space_before: before(&heads),
+            heads,
+            question: None,
+            pieces: Vec::new(),
+            new_page,
+        });
     }
     out
 }
@@ -516,18 +722,39 @@ struct Opened {
     label: String,
 }
 
-fn open_sources<'a>(sheet: &'a Sheet, resolver: &dyn Resolver, store: &PdfStore) -> HashMap<&'a str, Opened> {
+fn open_sources<'a>(
+    sheet: &'a Sheet,
+    resolver: &dyn Resolver,
+    store: &PdfStore,
+) -> HashMap<&'a str, Opened> {
     let mut out = HashMap::new();
     for item in &sheet.items {
-        let Item::Question { question_id, .. } = item else { continue };
+        let Item::Question { question_id, .. } = item else {
+            continue;
+        };
         if out.contains_key(question_id.as_str()) {
             continue;
         }
-        let Some(source) = resolver.resolve(question_id) else { continue };
-        let Ok(file) = store.open(&source.pdf) else { continue };
-        let segments: Vec<_> = source.segments.into_iter().filter(|s| is_usable(s, &file)).collect();
+        let Some(source) = resolver.resolve(question_id) else {
+            continue;
+        };
+        let Ok(file) = store.open(&source.pdf) else {
+            continue;
+        };
+        let segments: Vec<_> = source
+            .segments
+            .into_iter()
+            .filter(|s| is_usable(s, &file))
+            .collect();
         if !segments.is_empty() && file.embeddable().is_some() {
-            out.insert(question_id.as_str(), Opened { file, segments, label: source.label });
+            out.insert(
+                question_id.as_str(),
+                Opened {
+                    file,
+                    segments,
+                    label: source.label,
+                },
+            );
         }
     }
     out
@@ -543,7 +770,12 @@ fn pieces(source: &Opened, widest: f32, p: &Pager) -> Vec<Piece> {
         // The right edges of the column and of the text area meet: Hebrew starts there.
         let x = p.left + p.width - (s.column[1] - s.rect[0]) * scale;
         let x = x.min(A4.0 - EDGE - w * scale).max(EDGE);
-        Piece { file: source.file.clone(), segment: s.clone(), scale, x }
+        Piece {
+            file: source.file.clone(),
+            segment: s.clone(),
+            scale,
+            x,
+        }
     };
     source.segments.iter().map(fit).collect()
 }
@@ -565,11 +797,21 @@ fn place(p: &mut Pager, g: Group, gap: f32) {
         return;
     }
 
-    let mut parts = split(&g.pieces, p.left_over() - g.heads_height(), p.bottom - p.top, gap);
+    let mut parts = split(
+        &g.pieces,
+        p.left_over() - g.heads_height(),
+        p.bottom - p.top,
+        gap,
+    );
     if parts.first().is_some_and(Vec::is_empty) && !p.is_fresh() {
         // Not even the first lines fit under the title here.
         p.next();
-        parts = split(&g.pieces, p.left_over() - g.heads_height(), p.bottom - p.top, gap);
+        parts = split(
+            &g.pieces,
+            p.left_over() - g.heads_height(),
+            p.bottom - p.top,
+            gap,
+        );
     }
     for (b, after) in &g.heads {
         p.text(b);
@@ -601,14 +843,19 @@ fn split(pieces: &[Piece], first: f32, full: f32, gap: f32) -> Vec<Vec<Piece>> {
                 break;
             }
             // A page that is mostly full may end between two segments; otherwise look for a gap in this one.
-            let cut = if used > 0.7 * room { None } else { find_cut(&rest, free) };
+            let cut = if used > 0.7 * room {
+                None
+            } else {
+                find_cut(&rest, free)
+            };
             if let Some((end, start)) = cut {
                 part.push(rest.slice(rest.segment.rect[1], end));
                 rest = rest.slice(start, rest.segment.rect[3]);
             } else if part.is_empty() && (parts.len() > 1 || pieces.is_empty()) {
                 // A figure taller than a page: the only case where something is made smaller.
                 let k = room / rest.height();
-                rest.x += (rest.segment.rect[2] - rest.segment.rect[0]) * rest.scale * (1.0 - k) / 2.0;
+                rest.x +=
+                    (rest.segment.rect[2] - rest.segment.rect[0]) * rest.scale * (1.0 - k) / 2.0;
                 rest.scale *= k;
                 parts.last_mut().unwrap().push(rest);
                 used = room;
@@ -634,7 +881,9 @@ fn find_cut(piece: &Piece, free: f32) -> Option<(f32, f32)> {
         .file
         .white_gaps(&piece.segment)
         .into_iter()
-        .filter(|&(a, b)| a > top + 1.0 && b < bottom - 1.0 && b - a >= LINE_GAP && a + AIR <= limit)
+        .filter(|&(a, b)| {
+            a > top + 1.0 && b < bottom - 1.0 && b - a >= LINE_GAP && a + AIR <= limit
+        })
         .max_by(|p, q| {
             let score = |(a, b): (f32, f32)| {
                 // Do not leave a single short line for the next page if it can be helped.

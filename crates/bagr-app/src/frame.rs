@@ -143,6 +143,15 @@ pub fn install(ui: &MainWindow, saved: Option<Place>, custom: bool) {
     });
 }
 
+/// The height of the part above the client area that windows usually have.
+fn caption(h: HWND) -> i32 {
+    // SAFETY: plain calls with our own window.
+    unsafe {
+        let dpi = GetDpiForWindow(h);
+        [SM_CYCAPTION, SM_CYSIZEFRAME, SM_CXPADDEDBORDER].into_iter().map(|m| GetSystemMetricsForDpi(m, dpi)).sum()
+    }
+}
+
 const KEEP: u32 = SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE;
 
 /// The bar tells where it is empty.
@@ -253,6 +262,14 @@ unsafe extern "system" fn procedure(h: HWND, msg: u32, w: WPARAM, l: LPARAM, id:
                 0
             };
             p.rgrc[0].top = top + hidden;
+            result
+        }
+        WM_GETMINMAXINFO => {
+            let result = next();
+            // winit adds a caption of Windows to the smallest height, which this window does not have.
+            // SAFETY: `lparam` of this message points to MINMAXINFO.
+            let limits = unsafe { &mut *(l as *mut MINMAXINFO) };
+            limits.ptMinTrackSize.y -= caption(h);
             result
         }
         WM_NCHITTEST => {
@@ -366,6 +383,34 @@ pub fn fatal(text: &str) {
 pub mod probe {
     //! What the harness asks Windows about our own window.
     use super::*;
+
+    /// The smallest client area that the user can drag the window to, in logical pixels.
+    pub fn smallest() -> (f32, f32) {
+        let mut limits = MINMAXINFO::default();
+        // SAFETY: our own window and valid structures.
+        unsafe {
+            let (mut outer, mut inner) = (RECT::default(), RECT::default());
+            GetWindowRect(hwnd(), &mut outer);
+            GetClientRect(hwnd(), &mut inner);
+            SendMessageW(hwnd(), WM_GETMINMAXINFO, 0, &raw mut limits as LPARAM);
+            let frame = (outer.right - outer.left - inner.right, outer.bottom - outer.top - inner.bottom);
+            let min = limits.ptMinTrackSize;
+            ((min.x - frame.0) as f32 / scale(), (min.y - frame.1) as f32 / scale())
+        }
+    }
+
+    /// `Window::set_size` makes room for the caption that this window does not have.
+    pub fn set_client_size(w: f32, h: f32) {
+        // SAFETY: our own window and valid structures.
+        unsafe {
+            let (mut outer, mut inner) = (RECT::default(), RECT::default());
+            GetWindowRect(hwnd(), &mut outer);
+            GetClientRect(hwnd(), &mut inner);
+            let w = (w * scale()).round() as i32 + (outer.right - outer.left) - inner.right;
+            let h = (h * scale()).round() as i32 + (outer.bottom - outer.top) - inner.bottom;
+            SetWindowPos(hwnd(), std::ptr::null_mut(), 0, 0, w, h, SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
+        }
+    }
 
     /// The answer to WM_NCHITTEST at a logical point of the client area.
     pub fn hit_test(x: f32, y: f32) -> isize {

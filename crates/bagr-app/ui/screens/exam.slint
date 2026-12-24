@@ -94,7 +94,7 @@ export component ExamScreen inherits Rectangle {
         init => { ExamView.page = self.height; ExamView.bottom = self.bottom; }
 
         function show(y: length, h: length) {
-            if (h + 32px > desk.height) { desk.offset = min(desk.bottom, y - 48px); }
+            if (h + 32px > desk.height) { desk.jump(y - 48px); }
             else { desk.reveal(y - 16px, h + 32px); }
         }
 
@@ -136,7 +136,7 @@ export component ExamScreen inherits Rectangle {
                 nr: i;
                 box: q;
                 show(y, h) => { desk.show(card.y + y, h); }
-                top => { desk.offset = max(0px, min(desk.bottom, card.y - 20px)); }
+                top => { desk.jump(card.y - 20px); }
                 flown(x, y) => { root.fly(x - root.absolute-position.x, y - root.absolute-position.y, q.number); }
             }
         }

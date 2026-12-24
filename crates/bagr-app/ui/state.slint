@@ -95,6 +95,9 @@ export global Editing {
     // The input changed by itself (an input method): put the marks back and remember it for undo.
     callback adopt(id: int, text: string, anchor: int, cursor: int, multi: bool) -> FieldEdit;
     callback underlined(text: string) -> [UnderlinedPart];
+    // For `FitTxt`: the length in whole letters, and the first `count` of them with "…" if that is not all.
+    pure callback letters(text: string) -> int;
+    pure callback cut(text: string, count: int) -> string;
     pure callback paragraph-start(text: string, at: int) -> int;
     pure callback paragraph-end(text: string, at: int) -> int;
 }

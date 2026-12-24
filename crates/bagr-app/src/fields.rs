@@ -62,6 +62,14 @@ fn to_marked(plain: &str, at: usize) -> i32 {
     (at + MARK * (1 + plain[..at].matches('\n').count())) as i32
 }
 
+/// The beginning of a text that is too long for its place, in the order it is read, always right to left.
+fn cut(text: &str, count: usize) -> String {
+    match text.grapheme_indices(true).nth(count) {
+        Some((end, _)) => format!("{RLM}{}…{RLM}", text[..end].trim_end()),
+        None => format!("{RLM}{text}"),
+    }
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 struct State {
     text: String,
@@ -489,6 +497,8 @@ pub fn wire(ui: &MainWindow) {
             FieldEdit { changed: true, ..edit }
         })
     });
+    e.on_letters(|t| t.graphemes(true).count() as i32);
+    e.on_cut(|t, count| cut(&t, count.max(0) as usize).into());
     e.on_paragraph_start(|t, at| {
         let at = floor_boundary(&t, at as usize);
         (t[..at].rfind('\n').map_or(0, |i| i + 1) + MARK) as i32
@@ -502,6 +512,14 @@ pub fn wire(ui: &MainWindow) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn long_titles_lose_their_end() {
+        assert_eq!(cut("מרוכבים z = a+bi", 11), "\u{200f}מרוכבים z =…\u{200f}");
+        assert_eq!(cut("מרוכבים z", 8), "\u{200f}מרוכבים…\u{200f}");
+        assert_eq!(cut("units 5", 7), "\u{200f}units 5");
+        assert_eq!(cut("בּ א", 1), "\u{200f}בּ…\u{200f}");
+    }
 
     struct Field {
         s: State,

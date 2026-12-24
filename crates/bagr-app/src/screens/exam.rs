@@ -407,7 +407,7 @@ fn refresh(app: &App) {
         last_chapter = Some(here);
 
         let doubt = lib.review_reasons(q).into_iter().find_map(|r| match r {
-            ReviewReason::Tags(note) => Some(doubt_text(&note)),
+            ReviewReason::Tags(note) => Some(note),
             ReviewReason::Untagged => Some("לשאלה הזאת עוד אין תגיות.".into()),
             ReviewReason::Cut(_) => None,
         });
@@ -442,15 +442,6 @@ fn refresh(app: &App) {
     });
     let whole = solution::of_exam(c, exam).map(|p| p.button(with(|s| s.whole.is_some())));
     view.set_whole_label(whole.unwrap_or_default().into());
-}
-
-/// Some notes are written in English, for the people who made the archive.
-fn doubt_text(note: &str) -> String {
-    if note.chars().any(|c| ('א'..='ת').contains(&c)) {
-        note.into()
-    } else {
-        "אפשר לתייג את השאלה הזאת ביותר מדרך אחת. כדאי לבדוק את התגיות.".into()
-    }
 }
 
 /// `572 • קיץ 2023 ב׳`
@@ -944,8 +935,14 @@ mod tests {
 
     #[test]
     fn notes_are_in_hebrew() {
-        assert_eq!(doubt_text("שני סעיפים"), "שני סעיפים");
-        assert!(doubt_text("Two unrelated parts").contains("כדאי לבדוק"));
+        let lib = Library::new(bagr_core::catalog::Catalog::embedded(), Default::default());
+        for (i, q) in lib.catalog().questions().iter().enumerate() {
+            for r in lib.review_reasons(bagr_core::catalog::QuestionIx(i as u32)) {
+                if let ReviewReason::Tags(note) = r {
+                    assert!(note.chars().any(|c| ('א'..='ת').contains(&c)), "{}: {note}", q.id);
+                }
+            }
+        }
     }
 
     #[test]

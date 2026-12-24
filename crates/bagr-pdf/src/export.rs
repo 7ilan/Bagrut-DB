@@ -1,9 +1,9 @@
 //! Writes a laid out sheet as a vector PDF.
 
+use crate::Error;
 use crate::layout::{Layout, Op, Resolver, layout};
 use crate::pdf::{Bitmap, PdfFile, PdfStore};
 use crate::text::Line;
-use crate::Error;
 use bagr_core::geom::Segment;
 use bagr_core::sheet::Sheet;
 use krilla::color::luma;
@@ -43,15 +43,23 @@ impl Exported {
 /// Lays out the sheet and writes the PDF.
 pub fn export(sheet: &Sheet, resolver: &dyn Resolver, store: &PdfStore) -> Result<Exported, Error> {
     let layout = layout(sheet, resolver, store);
-    let bytes = write(sheet, &layout, PdfVersion::Pdf17).or_else(|_| write(sheet, &layout, PdfVersion::Pdf20))?;
+    let bytes = write(sheet, &layout, PdfVersion::Pdf17)
+        .or_else(|_| write(sheet, &layout, PdfVersion::Pdf20))?;
     let fingerprints = layout.pages.iter().map(|p| p.fingerprint()).collect();
-    Ok(Exported { layout, file: PdfFile::from_bytes(bytes)?, fingerprints })
+    Ok(Exported {
+        layout,
+        file: PdfFile::from_bytes(bytes)?,
+        fingerprints,
+    })
 }
 
 fn write(sheet: &Sheet, layout: &Layout, version: PdfVersion) -> Result<Vec<u8>, Error> {
     let fail = |e: &dyn std::fmt::Debug| Error::Export(format!("{e:?}"));
     let mut doc = Document::new_with(SerializeSettings {
-        configuration: ConfigurationBuilder::new().with_version(version).finish().map_err(|e| fail(&e))?,
+        configuration: ConfigurationBuilder::new()
+            .with_version(version)
+            .finish()
+            .map_err(|e| fail(&e))?,
         enable_tagging: false,
         ..Default::default()
     });
@@ -64,13 +72,20 @@ fn write(sheet: &Sheet, layout: &Layout, version: PdfVersion) -> Result<Vec<u8>,
     );
     let (w, h) = layout.page_size;
     for page in &layout.pages {
-        let settings = PageSettings::from_wh(w, h).ok_or_else(|| Error::Export("page size".into()))?;
+        let settings =
+            PageSettings::from_wh(w, h).ok_or_else(|| Error::Export("page size".into()))?;
         let mut out = doc.start_page_with(settings);
         let mut surface = out.surface();
         for op in &page.ops {
             match op {
                 Op::Text { line, x, y, gray } => draw_line(&mut surface, line, *x, *y, *gray),
-                Op::Exam { file, segment, x, y, scale } => draw_exam(&mut surface, file, segment, *x, *y, *scale),
+                Op::Exam {
+                    file,
+                    segment,
+                    x,
+                    y,
+                    scale,
+                } => draw_exam(&mut surface, file, segment, *x, *y, *scale),
             }
         }
         surface.finish();
@@ -85,16 +100,38 @@ fn draw_line(surface: &mut Surface, line: &Line, x: f32, y: f32, gray: f32) {
     } else {
         luma::Color::black().into()
     };
-    surface.set_fill(Some(Fill { paint: color.into(), ..Default::default() }));
+    surface.set_fill(Some(Fill {
+        paint: color.into(),
+        ..Default::default()
+    }));
     for run in &line.runs {
-        let Some(font) = run.font.data() else { continue };
+        let Some(font) = run.font.data() else {
+            continue;
+        };
         let glyphs: Vec<_> = run
             .glyphs
             .iter()
-            .map(|g| KrillaGlyph::new(GlyphId::new(g.id), g.advance, g.dx, g.dy, 0.0, g.range.clone(), None))
+            .map(|g| {
+                KrillaGlyph::new(
+                    GlyphId::new(g.id),
+                    g.advance,
+                    g.dx,
+                    g.dy,
+                    0.0,
+                    g.range.clone(),
+                    None,
+                )
+            })
             .collect();
         let start = Point::from_xy(x + run.x, y + run.y);
-        surface.draw_glyphs(start, &glyphs, font.krilla.clone(), &run.text, run.size, false);
+        surface.draw_glyphs(
+            start,
+            &glyphs,
+            font.krilla.clone(),
+            &run.text,
+            run.size,
+            false,
+        );
     }
     for r in &line.rules {
         let half = r.thickness / 2.0;
@@ -115,10 +152,21 @@ fn rects(list: &[bagr_core::geom::Rect]) -> Option<Path> {
 /// Embeds the exam page and shows only the segment, without its masks.
 fn draw_exam(surface: &mut Surface, file: &PdfFile, seg: &Segment, x: f32, y: f32, scale: f32) {
     let page = seg.page as usize;
-    let (Some(pdf), Some((w, h))) = (file.embeddable(), file.page_size(page)) else { return };
-    let Some(size) = Size::from_wh(w, h) else { return };
+    let (Some(pdf), Some((w, h))) = (file.embeddable(), file.page_size(page)) else {
+        return;
+    };
+    let Some(size) = Size::from_wh(w, h) else {
+        return;
+    };
     let r = seg.rect;
-    surface.push_transform(&Transform::from_row(scale, 0.0, 0.0, scale, x - r[0] * scale, y - r[1] * scale));
+    surface.push_transform(&Transform::from_row(
+        scale,
+        0.0,
+        0.0,
+        scale,
+        x - r[0] * scale,
+        y - r[1] * scale,
+    ));
     let mut clips = 0;
     if let Some(path) = rects(&[r]) {
         surface.push_clip_path(&path, &FillRule::NonZero);
@@ -126,7 +174,12 @@ fn draw_exam(surface: &mut Surface, file: &PdfFile, seg: &Segment, x: f32, y: f3
     }
     // One clip per mask, "everything but the mask", so overlapping masks work as well.
     for m in &seg.masks {
-        let hole = [m[0].max(r[0]), m[1].max(r[1]), m[2].min(r[2]), m[3].min(r[3])];
+        let hole = [
+            m[0].max(r[0]),
+            m[1].max(r[1]),
+            m[2].min(r[2]),
+            m[3].min(r[3]),
+        ];
         if hole[2] <= hole[0] || hole[3] <= hole[1] {
             continue;
         }

@@ -58,8 +58,14 @@ export component ScrollArea inherits Rectangle {
     clip: true;
     changed bottom => { if (offset > bottom) { offset = bottom; } }
     public function reveal(y: length, h: length) {
-        if (y < offset) { offset = max(0px, y); }
-        else if (y + h > offset + self.height) { offset = min(bottom, y + h - self.height); }
+        if (y < offset) { jump(y); }
+        else if (y + h > offset + self.height) { jump(y + h - self.height); }
+    }
+    // Like setting `offset`, but at once. Needed before something in it gets the keyboard, or else Slint sees it out of
+    // view and scrolls there in its own way.
+    public function jump(y: length) {
+        offset = max(0px, min(bottom, y));
+        flick.content-y = -offset;
     }
     public function page(direction: int) {
         offset = (offset + direction * (self.height - 48px)).clamp(0px, bottom);
@@ -77,6 +83,9 @@ export component ScrollArea inherits Rectangle {
         @children
     }
     changed offset => { if (flick.content-y != -offset) { flick.content-y = -offset; } }
+    // Slint scrolls by itself to an item that gets the keyboard, without `flicked`.
+    property <length> top: flick.content-y;
+    changed top => { if (offset != -top) { offset = -top; } }
     changed offset-x => { if (flick.content-x != -offset-x) { flick.content-x = -offset-x; } }
     Bar {
         x: 0px;
