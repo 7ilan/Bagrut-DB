@@ -55,6 +55,7 @@ app.edit_settings(|s| s.export_dir = Some(dir));  // saved
 `Txt Icon Pressable Card Spinner EmptyState` · `Btn TextBtn IconBtn` · `Chip Tag CheckRow Segmented Dropdown Popover` ·
 `ScrollArea` · `HebrewField` · `RangeSlider` (in `range-slider.slint`).
 
+- Titles that may be long and mix Hebrew with Latin: `FitTxt`. Slint's own `overflow: elide` cuts the wrong end of them.
 - `HebrewField` is the only text field; never use Slint's `TextInput` or `LineEdit`. `edited` fires on every change,
   `finished` when the focus leaves. Set `text` from outside at any time; it keeps the caret if the text is the same.
   Typing cuts a one-way binding `text: x`, as any assignment does in Slint: use `text <=> x`, or `changed x => { field.text = x; }`.
@@ -98,6 +99,9 @@ For the test tab: `add QUESTION_ID`, `press|move|release X Y` for dragging, `lat
 `export FILE.pdf` without the dialog, and `dialog ok|cancel` for an open dialog of this process. **`dialog ok` in the
 save dialog writes a real file**, to `export_dir` of settings.json or else the user's Documents: put `export_dir` in
 the state folder first. Windows 11 shows the print dialog from another process, so `dialog` cannot reach it.
+
+`click ID` presses at the middle of the element, but **inside a popup the positions are relative to the popup**, so it
+misses: use `click-at X Y` there, with the place read from a screenshot. `smallest` prints the smallest window size.
 
 The exit code is 1 if a line failed. `ids` lists what can be clicked; an unknown command prints all of them, and
 `src/harness.rs` explains them. `frame-time COMMAND` prints how long an input takes to reach the screen. `expect` compares the value, or the label if there is none, with a part of the text;

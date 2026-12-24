@@ -133,6 +133,7 @@ export component Pressable inherits Rectangle {
         pointer-event(e) => {
             if (e.kind == PointerEventKind.down) {
                 Overlay.tip-text = "";
+                root.by-keyboard = false;
                 root.by-mouse = true;
                 fs.focus();
                 root.by-mouse = false;

@@ -148,7 +148,7 @@ Right to left. A 52 high bar, then one rounded surface with 12 around it. The ac
 - Exam tabs are 190 wide and shrink to 150 (13 px type), where `582 • קיץ 2018 ב׳` still fits in full; then the strip scrolls. Only the exam tabs shrink, never the two fixed ones.
 - Restore open tabs on the next start.
 - Window buttons sit at the far left, close outermost, after the theme button. If the toolkit cannot draw its own title bar well (snap layouts, resize edges, caption hit-testing), keep the system title bar and put the tab bar under it.
-- Minimum window 1024 x 700, default 1440 x 900. Below 1200 the app name is dropped and only the mark stays. Nothing else hides: there are no drawers.
+- Minimum window 1024 x 600 (a 1080p screen at 150% has about 670 above the taskbar), default 1440 x 900. Below 1200 the app name is dropped and only the mark stays. Nothing else hides: there are no drawers.
 
 ## Screen 1: כל הבגרויות
 
@@ -209,7 +209,7 @@ Under it, a squared desk (24 px grid, `grid` on `desk`) with one column of quest
 The A4 preview at the left of centre, the list and the options beside it (320; 288 below 1200). `הדפסה` and `שמירה כ־PDF` in the header.
 
 - Titles are edited on the page. Editable text has a thin green outline at all times, so it is clear what can be changed; the outline is never printed.
-- Drag a question by its grip. The numbers stay in place while the questions move, so a deliberate gap (1, 3, 4) survives. Click a number to change it. A question dropped into another chapter joins it.
+- Drag a question by its grip. The numbers stay in place while the questions move, so a deliberate gap (1, 3, 4) survives. Click a number to change it; the questions right after it move on if their numbers would collide (3 instead of 2 in 1, 2, 3, 4 gives 1, 3, 4, 5). A question dropped into another chapter joins it.
 - A new question goes to the end of its chapter with the next number; later numbers move only when they would collide. `מספור מחדש` appears only when the numbers are not 1, 2, 3.
 - Options: how many questions to answer, name and date lines, source beside each question, `בהצלחה!`. The instruction line follows the numbers and the choice.
 - Removing shows a toast with `ביטול`.

@@ -196,32 +196,32 @@ export component TitleBar inherits Rectangle {
         width: root.window;
         height: parent.height;
         clip: root.overflow;
-        for tab[i] in Tabs.open: Tab {
-            property <bool> current: tab.id == Tabs.active;
-            x: parent.width - (i + 1) * (root.tab-width + 2px) + 2px + root.scroll.clamp(0px, root.max-scroll);
-            width: root.tab-width;
-            text: tab.title;
-            tip: tab.tip;
-            element-id: "tab-" + tab.id;
-            closable: true;
-            tight: root.tab-width < 165px;
-            active: current;
-            clicked => { Tabs.activate(tab.id); }
-            closed => { Tabs.close(tab.id); }
-            init => { if (self.current) { root.reveal(i); } }
-            changed current => { if (self.current) { root.reveal(i); } }
-            // Also when the window or the number of tabs changed.
-            property <length> room: root.window;
-            changed room => { if (self.current) { root.reveal(i); } }
-            animate x, width { duration: Theme.d-view; easing: Motion.ease; }
-        }
-        if root.overflow: TouchArea {
+        // Around the tabs and not over them, or they would get no clicks.
+        TouchArea {
             scroll-event(e) => {
+                if (!root.overflow) { return reject; }
                 root.scroll = (root.scroll - e.delta-y - e.delta-x).clamp(0px, root.max-scroll);
                 accept
             }
-            // Only the wheel is for this area.
-            pointer-event => { }
+            for tab[i] in Tabs.open: Tab {
+                property <bool> current: tab.id == Tabs.active;
+                x: parent.width - (i + 1) * (root.tab-width + 2px) + 2px + root.scroll.clamp(0px, root.max-scroll);
+                width: root.tab-width;
+                text: tab.title;
+                tip: tab.tip;
+                element-id: "tab-" + tab.id;
+                closable: true;
+                tight: root.tab-width < 165px;
+                active: current;
+                clicked => { Tabs.activate(tab.id); }
+                closed => { Tabs.close(tab.id); }
+                init => { if (self.current) { root.reveal(i); } }
+                changed current => { if (self.current) { root.reveal(i); } }
+                // Also when the window or the number of tabs changed.
+                property <length> room: root.window;
+                changed room => { if (self.current) { root.reveal(i); } }
+                animate x, width { duration: Theme.d-view; easing: Motion.ease; }
+            }
         }
     }
     IconBtn {
@@ -233,7 +233,11 @@ export component TitleBar inherits Rectangle {
         icon-size: 16px;
         label: "כל הבגרויות הפתוחות";
         element-id: "tabs-all";
-        clicked => { all.show(); }
+        // Opened with the mouse: no focus ring when the list gives the focus back.
+        property <bool> by-mouse;
+        ring: !by-mouse;
+        changed keyboard-focus => { if (!self.keyboard-focus) { by-mouse = false; } }
+        clicked => { self.by-mouse = !self.keyboard-focus; all.show(); }
         all := Popover {
             x: -24px;
             y: 26px;
@@ -248,7 +252,8 @@ export component TitleBar inherits Rectangle {
                     label: tab.title;
                     element-id: "tabs-all-" + tab.id;
                     background: self.hover ? Theme.hover : transparent;
-                    clicked => { all.close(); Tabs.activate(tab.id); }
+                    // Closing takes this row away, so it comes last.
+                    clicked => { Tabs.activate(tab.id); all.close(); }
                     Txt {
                         x: 10px;
                         width: parent.width - 20px;

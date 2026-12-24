@@ -1,4 +1,5 @@
 /target/
+/dist/
 # Ministry of Education exam material: fetched locally, never committed
 /data/pdf/
 /data/solutions/
