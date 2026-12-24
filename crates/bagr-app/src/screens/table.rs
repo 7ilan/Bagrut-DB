@@ -216,7 +216,7 @@ fn flip(set: &mut BTreeSet<String>, id: &str) {
 }
 
 fn units(lib: &bagr_core::library::Library) -> Vec<u8> {
-    lib.catalog().exams().iter().map(|e| e.units).collect::<BTreeSet<_>>().into_iter().collect()
+    lib.catalog().exams().iter().map(|e| e.units).collect::<BTreeSet<_>>().into_iter().rev().collect()
 }
 
 fn years(c: &Catalog) -> (u16, u16) {
@@ -362,7 +362,6 @@ impl State {
                 None => bands.push(UnitBand { text, from: at as i32, count: 1 }),
             }
         }
-        let banded = bands.len() > 1;
         let paper = |&i: &usize| {
             let col = &table.columns[i];
             let years = || c.exams().iter().filter(|e| e.code == col.code).map(|e| e.year);
@@ -370,7 +369,7 @@ impl State {
             Paper {
                 code: col.code.as_str().into(),
                 short: col.short.as_str().into(),
-                years: if banded { span } else { format!("{} יח׳  {span}", num(col.units)) }.into(),
+                years: span.into(),
                 tip: format!("שאלון {}, {}", num(&col.code), units_label(col.units)).into(),
             }
         };

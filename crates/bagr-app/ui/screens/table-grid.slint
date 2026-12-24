@@ -109,7 +109,7 @@ export component Grid inherits Rectangle {
     property <int> count: max(1, TableView.papers.length);
     property <length> column: ((self.width - labels - left-edge) / count).clamp(96px, 360px);
     property <length> content-width: max(self.width, count * column + labels + left-edge);
-    property <bool> banded: TableView.bands.length > 1;
+    property <bool> banded: TableView.bands.length > 0;
     property <length> header: banded ? 92px : 62px;
     // The right end is where the table begins, and it stays there when the width changes.
     property <length> from-right;
@@ -155,7 +155,8 @@ export component Grid inherits Rectangle {
                 y: 0px;
                 width: band.count * root.column - 12px;
                 height: 30px;
-                Text { y: 8px; height: 16px; text: band.text; font-size: Theme.text-tiny; color: Theme.ink2; vertical-alignment: center; }
+                // Over the first column, where it is seen however wide the group is.
+                Text { x: parent.width - (root.column - 12px + self.width) / 2; y: 8px; height: 16px; text: band.text; font-size: Theme.text-tiny; color: Theme.ink2; vertical-alignment: center; }
                 Rectangle { y: 28px; height: 2px; background: Theme.line2; }
             }
             for paper[i] in TableView.papers: Rectangle {

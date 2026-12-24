@@ -30,7 +30,7 @@ impl SheetDoc {
                 schema: 1,
                 id: new_id(),
                 title: "מתכונת במתמטיקה".into(),
-                subtitle: format!("{units} יחידות לימוד, שאלון {code}"),
+                subtitle: paper_line(units, code),
                 fields: vec!["שם:".into(), "תאריך:".into()],
                 instructions: "ענו על __שלוש__ מן השאלות 1–5, על שאלה __אחת__ לפחות מכל פרק \
                                (לכל שאלה – {33 1/3} נקודות)."
@@ -63,6 +63,11 @@ impl SheetDoc {
     pub fn display_name(&self) -> &str {
         if self.name.trim().is_empty() { &self.sheet.title } else { &self.name }
     }
+}
+
+/// The line under the title that a new test starts with.
+fn paper_line(units: u8, code: &str) -> String {
+    format!("{units} יחידות לימוד, שאלון {code}")
 }
 
 fn new_id() -> String {
@@ -306,6 +311,11 @@ impl SheetEditor {
     pub fn add_question_anyway(&mut self, lib: &Library, q: QuestionIx, at: Placement) -> Added {
         let items = &self.doc.sheet.items;
         let question = lib.catalog().question(q);
+        // The first question names the paper, unless the line was already changed by hand.
+        let paper = lib.catalog().exam(question.exam);
+        let untouched = numbers_of(items).next().is_none()
+            && lib.catalog().exams().iter().any(|e| paper_line(e.units, &e.code) == self.doc.sheet.subtitle);
+        let subtitle = untouched.then(|| paper_line(paper.units, &paper.code));
         let index = match at {
             Placement::End => items.len(),
             Placement::At(i) => i.min(items.len()),
@@ -334,6 +344,9 @@ impl SheetEditor {
         self.change(None, |d| {
             set_numbers(&mut d.sheet.items[index..], later);
             d.sheet.items.insert(index, item);
+            if let Some(line) = subtitle {
+                d.sheet.subtitle = line;
+            }
         });
         Added { uid, index, number }
     }
@@ -535,6 +548,21 @@ mod tests {
         let at = e.add_question(&l, q(&l, "35582-2023-6-q1"), Placement::At(0)).unwrap();
         assert_eq!((at.index, at.number), (0, 3), "2, 1 is not an order to join");
         assert!(matches!(&e.sheet().items[0], Item::Question { title, .. } if title.is_empty()));
+    }
+
+    #[test]
+    fn the_first_question_names_the_paper() {
+        let l = lib();
+        let mut e = SheetEditor::new(SheetDoc::new(5, "35582"));
+        e.add_question(&l, q(&l, "35572-2023-8-q1"), Placement::Auto).unwrap();
+        assert_eq!(e.sheet().subtitle, paper_line(5, "35572"));
+        e.add_question(&l, q(&l, "35582-2023-6-q1"), Placement::Auto).unwrap();
+        assert_eq!(e.sheet().subtitle, paper_line(5, "35572"), "only the first one");
+        let mut own = SheetDoc::new(5, "35582");
+        own.sheet.subtitle = "כיתה י״ב 3".into();
+        let mut e = SheetEditor::new(own);
+        e.add_question(&l, q(&l, "35572-2023-8-q1"), Placement::Auto).unwrap();
+        assert_eq!(e.sheet().subtitle, "כיתה י״ב 3");
     }
 
     #[test]

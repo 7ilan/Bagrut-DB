@@ -48,7 +48,7 @@ pub struct Cell {
 /// Depends on the catalog only: build it once, then call [`Table::cells`] after each search.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Table {
-    /// Units ascending, then the most recently introduced paper first.
+    /// Units descending, then the most recently introduced paper first.
     pub columns: Vec<Column>,
     pub groups: Vec<UnitGroup>,
     /// Newest first.
@@ -69,7 +69,7 @@ impl Table {
         }
         let mut papers: Vec<_> = first_sitting.into_values().collect();
         papers.sort_by(|(a, first_a), (b, first_b)| {
-            a.units.cmp(&b.units).then(first_b.cmp(first_a)).then_with(|| a.code.cmp(&b.code))
+            b.units.cmp(&a.units).then(first_b.cmp(first_a)).then_with(|| a.code.cmp(&b.code))
         });
         let columns: Vec<Column> = papers
             .iter()
@@ -144,14 +144,14 @@ mod tests {
         let c = Catalog::new(b);
         let t = Table::new(&c);
         let short: Vec<_> = t.columns.iter().map(|c| c.short.as_str()).collect();
-        assert_eq!(short, ["482", "572", "581", "582", "007"]);
-        assert_eq!(t.groups, [UnitGroup { units: 4, columns: 0..1 }, UnitGroup { units: 5, columns: 1..5 }]);
+        assert_eq!(short, ["572", "581", "582", "007", "482"]);
+        assert_eq!(t.groups, [UnitGroup { units: 5, columns: 0..4 }, UnitGroup { units: 4, columns: 4..5 }]);
         let rows: Vec<_> = t.rows.iter().map(|r| r.label.as_str()).collect();
         assert_eq!(rows, ["קיץ 2023, מועד ב", "קיץ 2023", "חורף 2006", "חורף 2005"]);
         let ids = |r: &Row| r.exams.iter().map(|e| e.map(|e| c.exam(e).id.clone())).collect::<Vec<_>>();
         let some = |s: &str| Some(s.to_owned());
-        assert_eq!(ids(&t.rows[0]), [None, some("35572-2023-8"), None, some("35582-2023-8"), None]);
-        assert_eq!(ids(&t.rows[2]), [None, None, None, None, some("35007-2006-1")]);
+        assert_eq!(ids(&t.rows[0]), [some("35572-2023-8"), None, some("35582-2023-8"), None, None]);
+        assert_eq!(ids(&t.rows[2]), [None, None, None, some("35007-2006-1"), None]);
     }
 
     #[test]

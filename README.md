@@ -1,8 +1,8 @@
 # Bagrut DB
 
 A Windows program for browsing Israeli maths bagrut exams and building your own tests out of their questions.
-It has all the 5-unit second papers that could be found (35007, 35807, 35582, 35572): 101 exams from 2004 to 2026,
-507 questions, each tagged by topic and content.
+It has all the 5, 4 and 3 unit papers that could be found on the Ministry's site: 722 exams from 2003 to 2026 (205, 205 and
+312), 4423 questions, each tagged by topic and content, and the official answers of 316 of the exams.
 
 ## Run it
 

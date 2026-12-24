@@ -1,10 +1,127 @@
-{ "schema": 1, "exam_id": "35481-2022-8", "questions": [
-  {"id": "35481-2022-8-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations"], "summary": "קטנוע ואופניים נפגשים בשני ימים, מהירויות ומרחק", "confidence": "high", "note": ""},
-  {"id": "35481-2022-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "circle", "parallelogram", "tangent-to-conic", "inscribed-circumscribed"], "summary": "מקבילית במערכת צירים, מעגל חוסם ובדיקת משיק", "confidence": "high", "note": ""},
-  {"id": "35481-2022-8-q3", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "tree-diagram"], "summary": "כלבים וחתולים בבית מחסה ובחירה ללא החזרה", "confidence": "high", "note": ""},
-  {"id": "35481-2022-8-q4", "topics": ["plane-geometry"], "contents": ["cyclic-quadrilateral", "similarity", "circle-geometry", "isosceles-triangle", "proof"], "summary": "מרובע חסום שהמשכי צלעותיו נפגשים, דמיון וקוטר", "confidence": "high", "note": ""},
-  {"id": "35481-2022-8-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "area-perimeter", "angle-bisector"], "summary": "משולש קהה-זווית והמשך צלע, אורכים וחוצה זווית", "confidence": "high", "note": ""},
-  {"id": "35481-2022-8-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "derivative-graph", "area-integral", "graph-matching"], "summary": "חקירת מנה ליניארית עם פרמטר וגרף הנגזרת", "confidence": "high", "note": ""},
-  {"id": "35481-2022-8-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "area-integral"], "summary": "חקירת פונקציית שורש, שיקוף הגרף ושטח בין הגרפים", "confidence": "high", "note": ""},
-  {"id": "35481-2022-8-q8", "topics": ["polynomial-functions"], "contents": ["optimization", "area-perimeter", "parabola-graph", "extremum"], "summary": "משולש עם קודקוד על פרבולה ושטח מקסימלי", "confidence": "low", "note": "could be quadratic-functions"}
-] }
+{
+ "schema": 1,
+ "exam_id": "35481-2022-8",
+ "questions": [
+  {
+   "id": "35481-2022-8-q1",
+   "topics": [
+    "word-problems"
+   ],
+   "contents": [
+    "motion",
+    "system-of-equations"
+   ],
+   "summary": "קטנוע ואופניים נפגשים בשני ימים, מהירויות ומרחק",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35481-2022-8-q2",
+   "topics": [
+    "analytic-geometry"
+   ],
+   "contents": [
+    "line",
+    "circle",
+    "parallelogram",
+    "tangent-to-conic",
+    "inscribed-circumscribed"
+   ],
+   "summary": "מקבילית במערכת צירים, מעגל חוסם ובדיקת משיק",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35481-2022-8-q3",
+   "topics": [
+    "probability"
+   ],
+   "contents": [
+    "two-way-table",
+    "conditional-probability",
+    "tree-diagram"
+   ],
+   "summary": "כלבים וחתולים בבית מחסה ובחירה ללא החזרה",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35481-2022-8-q4",
+   "topics": [
+    "plane-geometry"
+   ],
+   "contents": [
+    "cyclic-quadrilateral",
+    "similarity",
+    "circle-geometry",
+    "isosceles-triangle",
+    "proof"
+   ],
+   "summary": "מרובע חסום שהמשכי צלעותיו נפגשים, דמיון וקוטר",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35481-2022-8-q5",
+   "topics": [
+    "plane-trigonometry"
+   ],
+   "contents": [
+    "sine-law",
+    "cosine-law",
+    "area-perimeter",
+    "angle-bisector"
+   ],
+   "summary": "משולש קהה-זווית והמשך צלע, אורכים וחוצה זווית",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35481-2022-8-q6",
+   "topics": [
+    "rational-functions"
+   ],
+   "contents": [
+    "function-investigation",
+    "parameter",
+    "asymptote",
+    "derivative-graph",
+    "area-integral",
+    "graph-matching"
+   ],
+   "summary": "חקירת מנה ליניארית עם פרמטר וגרף הנגזרת",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35481-2022-8-q7",
+   "topics": [
+    "root-functions"
+   ],
+   "contents": [
+    "function-investigation",
+    "extremum",
+    "graph-transformation",
+    "area-integral"
+   ],
+   "summary": "חקירת פונקציית שורש, שיקוף הגרף ושטח בין הגרפים",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35481-2022-8-q8",
+   "topics": [
+    "polynomial-functions"
+   ],
+   "contents": [
+    "optimization",
+    "area-perimeter",
+    "parabola-graph",
+    "extremum"
+   ],
+   "summary": "משולש עם קודקוד על פרבולה ושטח מקסימלי",
+   "confidence": "low",
+   "note": "אפשר לשייך גם לפונקציה ריבועית"
+  }
+ ]
+}

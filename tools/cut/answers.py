@@ -136,6 +136,10 @@ HEADINGS = {("35006-2014-1", 6): (4, 238), ("35802-2013-8", 7): (6, 297), ("3580
 QUESTION = re.compile(r"^שאלה(\d)")
 
 
+# Drawings that run over the rule of the table or into the foot of the page: (exam, question) -> new edges of the last part.
+EDGES = {("35382-2024-1", 5): {3: 439.8}, ("35581-2021-6", 8): {0: 86.5}, ("35004-2013-6", 4): {3: 837}}
+
+
 def from_headings(pages, shown, exam_id=""):
     parts, now = {}, None
     for i in shown:
@@ -206,6 +210,9 @@ def one(args):
     else:
         with pdfplumber.open(path) as pl:
             parts = from_tables(pages, pl, shown)
+    for (exam_id, n), edges in EDGES.items():
+        if exam_id == s["exam_id"]:
+            for side, v in edges.items(): parts[n][-1]["rect"][side] = v
     if sheets:
         from PIL import Image, ImageDraw
         k, ims = 1.6, []
