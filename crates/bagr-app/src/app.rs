@@ -97,7 +97,7 @@ const SAVE_AFTER: Duration = Duration::from_millis(700);
 /// Someone who keeps typing still gets saved.
 const SAVE_AT_LEAST: Duration = Duration::from_secs(5);
 /// The paper that a new test is headed with.
-const DEFAULT_CODE: &str = "35572";
+pub const DEFAULT_CODE: &str = "35572";
 
 /// Runs `f` on the UI thread, from any thread.
 pub fn on_ui(f: impl FnOnce(&App) + Send + 'static) {
@@ -328,19 +328,50 @@ impl App {
     /// Removes the question, or an identical one, and offers to undo it.
     pub fn remove_from_test(&self, q: QuestionIx) {
         if let Some(uid) = self.in_test(q) {
-            self.remove_item(uid);
+            self.remove_item(uid, "השאלה הוסרה מהמבחן");
         }
     }
 
-    pub fn remove_item(&self, uid: u64) {
+    /// `message` says what was removed.
+    pub fn remove_item(&self, uid: u64, message: &str) {
         if self.edit_test(|test, _| test.remove(uid)) {
             let after = self.test().revision();
-            self.toast_with("השאלה הוסרה מהמבחן", "ביטול", move |app| {
+            self.toast_with(message, "ביטול", move |app| {
                 // Something else may have been changed since; then undo would take that back instead.
                 if app.test().revision() == after {
                     app.undo();
                 }
             });
+        }
+    }
+
+    /// Puts another test in the place of the one being built, which is saved first. `save` writes the new one as well.
+    pub fn open_test(&self, doc: SheetDoc, save: bool) {
+        self.save_now();
+        // Its undo would now change the wrong test.
+        self.end_toast(false);
+        self.0.test.replace(SheetEditor::new(doc));
+        self.show_test_count();
+        self.mark_dirty(|d| d.test = save);
+        self.0.settings.borrow_mut().last_sheet = Some(self.test().sheet().id.clone());
+        self.edit_settings(|_| ());
+        self.emit(Event::TestChanged);
+    }
+
+    /// Works with the saved tests on the thread that saves, after everything that was changed until now is written.
+    /// Without a folder for the user's files nothing happens.
+    pub fn with_store<T: Send + 'static>(
+        &self,
+        work: impl FnOnce(&Store) -> T + Send + 'static,
+        done: impl FnOnce(&App, T) + 'static,
+    ) {
+        self.save_now();
+        let id = self.job(done);
+        if let Some(saver) = self.0.saver.borrow().as_ref() {
+            saver.save(Job::Run(Box::new(move |store| {
+                let out = work(store);
+                on_ui(move |app| app.finish_job(id, out));
+            })));
         }
     }
 
@@ -516,6 +547,14 @@ impl App {
         work: impl FnOnce() -> T + Send + 'static,
         done: impl FnOnce(&App, T) + 'static,
     ) {
+        let id = self.job(done);
+        std::thread::spawn(move || {
+            let out = work();
+            on_ui(move |app| app.finish_job(id, out));
+        });
+    }
+
+    fn job<T: 'static>(&self, done: impl FnOnce(&App, T) + 'static) -> u64 {
         let id = self.0.next_job.get();
         self.0.next_job.set(id + 1);
         let finished: Finished = Box::new(move |app, out| {
@@ -524,15 +563,14 @@ impl App {
             }
         });
         self.0.jobs.borrow_mut().insert(id, finished);
-        std::thread::spawn(move || {
-            let out = work();
-            on_ui(move |app| {
-                let finished = app.0.jobs.borrow_mut().remove(&id);
-                if let Some(f) = finished {
-                    f(app, Box::new(out));
-                }
-            });
-        });
+        id
+    }
+
+    fn finish_job<T: 'static>(&self, id: u64, out: T) {
+        let finished = self.0.jobs.borrow_mut().remove(&id);
+        if let Some(f) = finished {
+            f(self, Box::new(out));
+        }
     }
 
     /// Open PDFs, shared with the pictures; `bagr_pdf::export` wants it.

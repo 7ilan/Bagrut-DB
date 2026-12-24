@@ -293,7 +293,8 @@ impl SheetEditor {
         })
     }
 
-    /// Adds a question titled after its primary topic, with the next free number.
+    /// Adds a question titled after its primary topic. Its number follows that of the question before it; the ones after
+    /// it move up only as far as they would collide.
     pub fn add_question(&mut self, lib: &Library, q: QuestionIx, at: Placement) -> Result<Added, AlreadyOnSheet> {
         match self.find_question(lib, q) {
             Some(uid) => Err(AlreadyOnSheet { uid }),
@@ -310,13 +311,30 @@ impl SheetEditor {
             Placement::At(i) => i.min(items.len()),
             Placement::Auto => auto_index(items, question.chapter),
         };
-        let mut number = self.numbers().max().unwrap_or(0) + 1;
-        while self.doc.skipped.contains(&number) {
-            number += 1;
+        let free = |after: u32| (after + 1..).find(|n| !self.doc.skipped.contains(n)).unwrap_or(after);
+        let mut number = free(numbers_of(&items[..index]).last().unwrap_or(0));
+        let mut later: Vec<u32> = numbers_of(&items[index..]).collect();
+        if later.is_sorted() {
+            let mut before = number;
+            for n in &mut later {
+                if *n > before {
+                    break;
+                }
+                *n = free(before);
+                before = *n;
+            }
+        }
+        if numbers_of(&items[..index]).chain(later.iter().copied()).any(|n| n == number) {
+            // The numbers are not in order, so there is no good place among them.
+            number = free(self.numbers().max().unwrap_or(0));
+            later = numbers_of(&items[index..]).collect();
         }
         let uid = self.take_uid();
         let item = Item::Question { uid, question_id: question.id.clone(), number, title: lib.default_title(q) };
-        self.change(None, |d| d.sheet.items.insert(index, item));
+        self.change(None, |d| {
+            set_numbers(&mut d.sheet.items[index..], later);
+            d.sheet.items.insert(index, item);
+        });
         Added { uid, index, number }
     }
 
@@ -348,6 +366,18 @@ impl SheetEditor {
         self.change(None, |d| {
             let item = d.sheet.items.remove(from);
             d.sheet.items.insert(index.min(d.sheet.items.len()), item);
+        })
+    }
+
+    /// Like [`Self::move_item`], but the numbers keep their places and the questions move past them: 1, 3, 4 stays
+    /// 1, 3, 4. This is what dragging does.
+    pub fn move_past_numbers(&mut self, uid: u64, index: usize) -> bool {
+        let Some(from) = self.index_of(uid) else { return false };
+        let numbers: Vec<u32> = self.numbers().collect();
+        self.change(None, |d| {
+            let item = d.sheet.items.remove(from);
+            d.sheet.items.insert(index.min(d.sheet.items.len()), item);
+            set_numbers(&mut d.sheet.items, numbers);
         })
     }
 
@@ -389,14 +419,7 @@ impl SheetEditor {
     /// Numbers the questions 1, 2, 3... in sheet order, jumping over the ones skipped on purpose.
     pub fn renumber(&mut self) -> bool {
         let fresh: Vec<u32> = self.fresh_numbers().collect();
-        self.change(None, |d| {
-            let mut fresh = fresh.into_iter();
-            for item in &mut d.sheet.items {
-                if let Item::Question { number, .. } = item {
-                    *number = fresh.next().unwrap_or(*number);
-                }
-            }
-        })
+        self.change(None, |d| set_numbers(&mut d.sheet.items, fresh))
     }
 
     fn fresh_numbers(&self) -> impl Iterator<Item = u32> {
@@ -405,7 +428,15 @@ impl SheetEditor {
 }
 
 fn numbers(sheet: &Sheet) -> impl Iterator<Item = u32> {
-    sheet.items.iter().filter_map(|i| if let Item::Question { number, .. } = i { Some(*number) } else { None })
+    numbers_of(&sheet.items)
+}
+fn numbers_of(items: &[Item]) -> impl Iterator<Item = u32> {
+    items.iter().filter_map(|i| if let Item::Question { number, .. } = i { Some(*number) } else { None })
+}
+fn set_numbers(items: &mut [Item], new: impl IntoIterator<Item = u32>) {
+    let numbers =
+        items.iter_mut().filter_map(|i| if let Item::Question { number, .. } = i { Some(number) } else { None });
+    numbers.zip(new).for_each(|(n, new)| *n = new);
 }
 
 fn auto_index(items: &[Item], chapter: Option<u32>) -> usize {
@@ -480,18 +511,21 @@ mod tests {
         let exp = e.add_question(&l, q(&l, "35582-2023-8-q4"), Placement::Auto).unwrap();
         assert_eq!((exp.index, exp.number), (2, 1));
         let ana = e.add_question(&l, q(&l, "35572-2023-8-q1"), Placement::Auto).unwrap();
-        assert_eq!((ana.index, ana.number), (1, 2), "goes under the first chapter");
+        assert_eq!((ana.index, ana.number), (1, 1), "goes under the first chapter");
+        assert_eq!(nums(&e), [1, 2], "the other one makes way");
         assert!(matches!(&e.sheet().items[1], Item::Question { title, .. } if title == "גאומטרייה אנליטית"));
         // Same question, and the same question from the other paper.
         for id in ["35572-2023-8-q1", "35582-2023-8-q1"] {
             assert_eq!(e.add_question(&l, q(&l, id), Placement::End), Err(AlreadyOnSheet { uid: ana.uid }));
         }
+        assert!(!e.needs_renumbering() && !e.renumber());
+        e.move_item(exp.uid, 0);
         assert!(e.needs_renumbering());
         assert!(e.renumber());
         assert_eq!(nums(&e), [1, 2]);
-        assert!(!e.needs_renumbering() && !e.renumber());
+        e.move_item(ana.uid, 0);
         let at = e.add_question(&l, q(&l, "35582-2023-6-q1"), Placement::At(0)).unwrap();
-        assert_eq!((at.index, at.number), (0, 3));
+        assert_eq!((at.index, at.number), (0, 3), "2, 1 is not an order to join");
         assert!(matches!(&e.sheet().items[0], Item::Question { title, .. } if title.is_empty()));
     }
 
@@ -522,6 +556,25 @@ mod tests {
         assert_eq!(e.index_of(b), Some(1));
         let uids: BTreeSet<_> = e.sheet().items.iter().map(item_uid).collect();
         assert_eq!(uids.len(), e.sheet().items.len());
+    }
+
+    #[test]
+    fn new_and_moved_questions_respect_gaps() {
+        let l = lib();
+        let (mut e, u) = filled(3);
+        e.set_number(u[1], 3);
+        e.set_number(u[2], 7);
+        assert_eq!(nums(&e), [1, 3, 7]);
+        let add = |e: &mut SheetEditor, at| e.add_question_anyway(&l, q(&l, "35007-2006-1-q2"), Placement::At(at));
+        let new = add(&mut e, 1);
+        assert_eq!(nums(&e), [1, 3, 7, 8], "2, 4, 5 and 6 are skipped");
+        assert!(e.undo() && nums(&e) == [1, 3, 7], "one step");
+        e.redo();
+        assert!(e.move_past_numbers(new.uid, 3) && nums(&e) == [1, 3, 7, 8]);
+        assert_eq!(e.index_of(new.uid), Some(3));
+        let (mut e, u) = filled(3);
+        e.remove(u[1]);
+        assert_eq!((add(&mut e, 1).number, nums(&e)), (2, vec![1, 2, 3]), "a number that is free again");
     }
 
     #[test]

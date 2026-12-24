@@ -1,57 +1,127 @@
-// The test being built. STUB: its texts and the names of its questions.
-import { Theme, Txt, Btn, ScrollArea, HebrewField, EmptyState, IconBtn } from "../components/all.slint";
+// The test being built: the page as it will be printed, and beside it the list and the settings.
+import { Theme, Motion, Txt, Btn, ButtonKind, IconBtn, EmptyState } from "../components/all.slint";
+import { TestView, TestItem, NoticeKind } from "my-test-view.slint";
+import { Notice } from "my-test-parts.slint";
+import { TestList } from "my-test-list.slint";
+import { SavedTests } from "my-test-saved.slint";
+import { Desk } from "my-test-page.slint";
 
-export struct TestItem { uid: string, text: string }
-
-export global TestView {
-    in property <string> title;
-    in property <string> instructions;
-    in property <[TestItem]> items;
-    callback set-title(text: string);
-    callback set-instructions(text: string);
-    callback end-typing();
-    callback remove(uid: string);
-    callback to-table();
-}
+export { TestView }
 
 export component TestScreen inherits Rectangle {
-    ScrollArea {
-        content-height: list.preferred-height;
-        list := VerticalLayout {
-            x: (parent.width - self.width) / 2;
-            y: 0px;
-            width: min(640px, parent.width - 60px);
-            height: self.preferred-height;
-            padding-top: 24px;
-            padding-bottom: 24px;
-            spacing: 12px;
-            HebrewField {
-                label: "כותרת המבחן";
-                element-id: "test-title";
-                text: TestView.title;
-                edited(t) => { TestView.set-title(t); }
-                finished => { TestView.end-typing(); }
+    property <bool> empty: TestView.question-count == 0;
+    property <length> side: empty && !TestView.saved-open ? 0px : root.width >= 1170px ? 320px : 288px;
+    property <length> right: root.width - side;
+
+    header := Rectangle {
+        x: root.side;
+        y: 0px;
+        width: root.right;
+        height: 76px;
+        title := Txt { x: buttons.x + buttons.width + 16px; y: 14px; width: parent.width - self.x - 20px; height: 28px; text: TestView.name; font-size: Theme.text-title; font-weight: 700; overflow: elide; accessible-id: "test-name"; }
+        Txt {
+            x: title.x;
+            y: 42px;
+            width: title.width;
+            height: 18px;
+            text: root.empty ? "" : "לוחצים על כל כותרת בדף כדי לשנות אותה";
+            font-size: Theme.text-small;
+            color: Theme.ink3;
+            overflow: elide;
+        }
+        buttons := HorizontalLayout {
+            x: 20px;
+            y: 20px;
+            width: self.preferred-width;
+            height: 36px;
+            spacing: 10px;
+            if !root.empty: Btn {
+                text: "שמירה כ־PDF";
+                kind: ButtonKind.primary;
+                icon: @image-url("../../../../design/icons/export.svg");
+                element-id: "save-pdf";
+                enabled: TestView.notice != NoticeKind.busy;
+                clicked => { TestView.save(); }
             }
-            HebrewField {
-                label: "הוראות";
-                element-id: "test-instructions";
-                multi-line: true;
-                text: TestView.instructions;
-                edited(t) => { TestView.set-instructions(t); }
-                finished => { TestView.end-typing(); }
+            if !root.empty: Btn {
+                text: "הדפסה";
+                icon: @image-url("../../../../design/icons/print.svg");
+                element-id: "print";
+                enabled: TestView.notice != NoticeKind.busy;
+                clicked => { TestView.print(); }
             }
-            for item in TestView.items: Rectangle {
-                height: 36px;
-                Txt { x: 40px; width: parent.width - 40px; text: item.text; }
-                IconBtn { x: 0px; icon: @image-url("../../../../design/icons/trash.svg"); label: "הסרה"; element-id: "remove-" + item.uid; clicked => { TestView.remove(item.uid); } }
+            if !root.empty || TestView.has-saved: Btn {
+                text: "המבחנים שלי";
+                kind: TestView.saved-open ? ButtonKind.soft : ButtonKind.secondary;
+                element-id: "saved-tests";
+                clicked => { TestView.show-saved(!TestView.saved-open); }
             }
-            if TestView.items.length == 0: EmptyState {
-                height: 240px;
-                icon: @image-url("../../../../design/icons/sheet.svg");
-                title: "עדיין אין שאלות במבחן";
-                body: "פותחים בגרות מהטבלה, ולוחצים על הוספה למבחן ליד השאלה.";
-                Btn { text: "לכל הבגרויות"; element-id: "empty-to-table"; clicked => { TestView.to-table(); } }
+            if TestView.can-undo || TestView.can-redo: VerticalLayout {
+                alignment: center;
+                HorizontalLayout {
+                    spacing: 2px;
+                    IconBtn {
+                        icon: @image-url("my-test-redo.svg");
+                        label: "ביצוע מחדש";
+                        element-id: "redo";
+                        enabled: TestView.can-redo;
+                        opacity: self.enabled ? 1 : 0.4;
+                        clicked => { TestView.redo(); }
+                    }
+                    IconBtn {
+                        icon: @image-url("../../../../design/icons/undo.svg");
+                        label: "ביטול הפעולה";
+                        element-id: "undo";
+                        enabled: TestView.can-undo;
+                        opacity: self.enabled ? 1 : 0.4;
+                        clicked => { TestView.undo(); }
+                    }
+                }
             }
         }
+        Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+    }
+
+    if root.empty: EmptyState {
+        x: root.side;
+        y: 76px;
+        width: root.right;
+        height: root.height - 76px;
+        icon: @image-url("../../../../design/icons/sheet.svg");
+        title: "המבחן עוד ריק";
+        body: "פותחים בגרות ולוחצים על „הוספה למבחן” ליד כל שאלה שרוצים.\nכאן מסדרים, משנים כותרות ומדפיסים.";
+        Btn { text: "לכל הבגרויות"; kind: ButtonKind.primary; element-id: "empty-to-table"; clicked => { TestView.to-table(); } }
+    }
+    if !root.empty: Desk { x: root.side; y: 76px; width: root.right; height: root.height - 76px; }
+
+    if TestView.notice != NoticeKind.none: Notice {
+        x: root.side + (root.right - self.width) / 2;
+        y: 88px;
+        width: min(620px, root.right - 32px);
+        kind: TestView.notice;
+        text: TestView.notice-text;
+        first: TestView.notice-a;
+        second: TestView.notice-b;
+        answered(first) => { TestView.notice-clicked(first); }
+        closed => { TestView.notice-closed(); }
+    }
+    // Offered, never done by itself.
+    if TestView.notice == NoticeKind.none && !root.empty && TestView.suggestion != "" && !TestView.edit.open: Notice {
+        x: root.side + (root.right - self.width) / 2;
+        y: 88px;
+        width: min(620px, root.right - 32px);
+        kind: NoticeKind.none;
+        text: TestView.suggestion;
+        first: "עדכון ההוראות";
+        answered => { TestView.take-suggestion(true); }
+        closed => { TestView.take-suggestion(false); }
+    }
+
+    if root.side > 0px: Rectangle {
+        x: 0px;
+        width: root.side;
+        if !TestView.saved-open: TestList { settings-open: root.height > 700px; }
+        if TestView.saved-open: SavedTests { }
+        Rectangle { x: parent.width - 1px; width: 1px; background: Theme.line; }
     }
 }

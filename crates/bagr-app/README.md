@@ -93,6 +93,11 @@ ids exam-
 shot table.png
 ```
 
+For the test tab: `add QUESTION_ID`, `press|move|release X Y` for dragging, `latency` (last change to updated pages),
+`export FILE.pdf` without the dialog, and `dialog ok|cancel` for an open dialog of this process. **`dialog ok` in the
+save dialog writes a real file**, to `export_dir` of settings.json or else the user's Documents: put `export_dir` in
+the state folder first. Windows 11 shows the print dialog from another process, so `dialog` cannot reach it.
+
 The exit code is 1 if a line failed. `ids` lists what can be clicked; an unknown command prints all of them, and
 `src/harness.rs` explains them. `expect` compares the value, or the label if there is none, with a part of the text;
 `exact` the whole value. The window opens behind the others.

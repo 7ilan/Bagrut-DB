@@ -383,6 +383,39 @@ pub mod probe {
             SendMessageW(hwnd(), WM_NCLBUTTONUP, code as usize, 0);
         }
     }
+    /// Presses OK or Cancel in the dialog of Windows that this program has open.
+    pub fn answer_dialog(ok: bool) -> Result<(), String> {
+        unsafe extern "system" fn find(window: HWND, found: LPARAM) -> windows_sys::core::BOOL {
+            let mut class = [0u16; 16];
+            let mut process = 0;
+            // SAFETY: called by EnumWindows with a live window and the address of `found` below.
+            unsafe {
+                let n = GetClassNameW(window, class.as_mut_ptr(), class.len() as i32).max(0) as usize;
+                GetWindowThreadProcessId(window, &mut process);
+                if process == std::process::id()
+                    && String::from_utf16_lossy(&class[..n]) == "#32770"
+                    && IsWindowVisible(window) != 0
+                {
+                    *(found as *mut HWND) = window;
+                    return 0;
+                }
+            }
+            1
+        }
+        let mut found: HWND = std::ptr::null_mut();
+        // SAFETY: `found` outlives the call; the message goes to a dialog of this process.
+        unsafe {
+            EnumWindows(Some(find), &raw mut found as LPARAM);
+            if found.is_null() {
+                return Err("no dialog is open".into());
+            }
+            let mut title = [0u16; 100];
+            let n = GetWindowTextW(found, title.as_mut_ptr(), 100).max(0) as usize;
+            println!("dialog: {}", String::from_utf16_lossy(&title[..n]));
+            PostMessageW(found, WM_COMMAND, if ok { IDOK } else { IDCANCEL } as usize, 0);
+        }
+        Ok(())
+    }
     /// Behind every other window and never active, so that a test does not get in the user's way.
     pub fn send_to_back() {
         // SAFETY: our own window.

@@ -1,0 +1,59 @@
+// All saved tests, in the place of the list.
+import { Theme, Motion, Txt, Icon, Pressable, Btn, IconBtn, ScrollArea, HebrewField } from "../components/all.slint";
+import { TestView } from "my-test-view.slint";
+
+export component SavedTests inherits Rectangle {
+    property <string> renaming;
+    background: Theme.side;
+    Txt { x: 44px; y: 14px; width: parent.width - 60px; height: 24px; text: "המבחנים שלי"; font-size: Theme.text-heading; font-weight: 700; }
+    IconBtn { x: 10px; y: 12px; icon: @image-url("../../../../design/icons/close.svg"); icon-size: 16px; label: "חזרה למבחן"; element-id: "saved-close"; clicked => { TestView.show-saved(false); } }
+    Btn {
+        x: 12px;
+        y: 50px;
+        width: parent.width - 24px;
+        text: "מבחן חדש";
+        icon: @image-url("../../../../design/icons/plus.svg");
+        element-id: "new-test";
+        clicked => { TestView.new-test(); }
+    }
+    ScrollArea {
+        y: 98px;
+        height: parent.height - self.y;
+        content-height: TestView.saved.length * 62px + 12px;
+        for test[i] in TestView.saved: Rectangle {
+            property <bool> rename: root.renaming == test.id;
+            x: 8px;
+            y: i * 62px;
+            width: parent.width - 16px;
+            height: 60px;
+            open := Pressable {
+                border-radius: Theme.r-button;
+                background: test.current ? Theme.soft : self.hover ? Theme.hover : transparent;
+                animate background { duration: Theme.d-hover; }
+                label: test.name + ", " + test.detail;
+                element-id: "saved-" + i;
+                clicked => { TestView.open-test(test.id); }
+            }
+            if !rename: Txt { x: 100px; y: 9px; width: parent.width - 110px; height: 22px; text: test.name; font-weight: test.current ? 700 : 400; overflow: elide; accessible-role: none; }
+            if !rename: Txt { x: 100px; y: 32px; width: parent.width - 110px; height: 16px; text: test.detail; font-size: Theme.text-tiny; color: Theme.ink3; overflow: elide; accessible-role: none; }
+            if !rename: IconBtn { x: 66px; icon: @image-url("../../../../design/icons/edit.svg"); icon-size: 16px; label: "שינוי שם"; element-id: "rename-" + i; clicked => { root.renaming = test.id; } }
+            if !rename: IconBtn { x: 36px; icon: @image-url("my-test-copy.svg"); icon-size: 16px; label: "שכפול"; element-id: "duplicate-" + i; clicked => { TestView.duplicate-test(test.id); } }
+            if !rename: IconBtn { x: 6px; icon: @image-url("../../../../design/icons/trash.svg"); icon-size: 16px; label: "מחיקה"; element-id: "delete-" + i; clicked => { TestView.delete-test(test.id); } }
+            if rename: HebrewField {
+                x: 8px;
+                width: parent.width - 16px;
+                label: "שם המבחן";
+                element-id: "name-field";
+                text: test.name;
+                // Enter and Esc end it before the focus leaves.
+                property <bool> done;
+                start-selected: true;
+                init => { self.focus(); }
+                accepted(t) => { self.done = true; TestView.rename-test(test.id, t); root.renaming = ""; }
+                cancelled => { self.done = true; root.renaming = ""; }
+                finished(t) => { if (!self.done) { TestView.rename-test(test.id, t); root.renaming = ""; } }
+                key(e) => { e.text == Key.Escape ? accept : reject }
+            }
+        }
+    }
+}

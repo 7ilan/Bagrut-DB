@@ -110,6 +110,12 @@ impl Line {
         self.ascent + self.descent
     }
 
+    /// Left and right end of the letters.
+    pub fn extent(&self) -> Option<[f32; 2]> {
+        let ends = self.runs.iter().map(|r| [r.x, r.x + r.size * r.glyphs.iter().map(|g| g.advance).sum::<f32>()]);
+        ends.reduce(|a, b| [a[0].min(b[0]), a[1].max(b[1])])
+    }
+
     pub fn shift(&mut self, dx: f32) {
         self.runs.iter_mut().for_each(|r| r.x += dx);
         for r in &mut self.rules {

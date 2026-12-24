@@ -49,6 +49,8 @@ pub struct PlacedItem {
     pub part: Part,
     /// Points from the top left of the page.
     pub rect: Rect,
+    /// Left and right end of what is drawn in it; a text line is as wide as the page's text area, its letters are not.
+    pub ink: [f32; 2],
 }
 
 #[derive(Debug, Clone, Default)]
@@ -161,6 +163,13 @@ impl TextBlock {
         LEADING * self.style.size
     }
 
+    /// Left and right end of the letters, with the text area at `left`.
+    fn ink(&self, left: f32) -> [f32; 2] {
+        let ends = self.lines.iter().filter_map(Line::extent);
+        let [a, b] = ends.reduce(|a, b| [a[0].min(b[0]), a[1].max(b[1])]).unwrap_or_default();
+        [left + a, left + b]
+    }
+
     fn height(&self) -> f32 {
         self.lines.iter().map(Line::height).sum::<f32>() + self.leading() * (self.lines.len().max(1) - 1) as f32
     }
@@ -256,11 +265,12 @@ impl Pager {
     fn text(&mut self, block: &TextBlock) {
         let (left, width) = (self.left, self.width);
         let mut from = self.y;
+        let ink = block.ink(left);
         for (i, line) in block.lines.iter().enumerate() {
             if self.y + line.height() > self.bottom + 0.01 && !self.is_fresh() {
                 if i > 0 {
                     let rect = [left, from, left + width, self.y];
-                    self.page().items.push(PlacedItem { part: block.part, rect });
+                    self.page().items.push(PlacedItem { part: block.part, rect, ink });
                 }
                 self.next();
                 from = self.y;
@@ -271,7 +281,7 @@ impl Pager {
         }
         self.y -= block.leading();
         let rect = [left, from, left + width, self.y];
-        self.page().items.push(PlacedItem { part: block.part, rect });
+        self.page().items.push(PlacedItem { part: block.part, rect, ink });
     }
 
     fn exam(&mut self, uid: u64, pieces: Vec<Piece>, gap: f32) {
@@ -290,7 +300,7 @@ impl Pager {
             self.y += h;
         }
         let rect = [x0, from, x1, self.y];
-        self.page().items.push(PlacedItem { part: Part::Question(uid), rect });
+        self.page().items.push(PlacedItem { part: Part::Question(uid), rect, ink: [x0, x1] });
     }
 }
 
@@ -356,6 +366,7 @@ pub fn layout(sheet: &Sheet, resolver: &dyn Resolver, store: &PdfStore) -> Layou
             page.items.push(PlacedItem {
                 part: Part::PageNumber,
                 rect: [margin, top, margin + width, top + line.height()],
+                ink: block.ink(margin),
             });
             page.ops.push(Op::Text { x: margin, y: top + line.ascent, line, gray: PAGE_NUMBER.gray });
         }
@@ -419,7 +430,8 @@ fn fields(labels: &[String], p: &mut Pager) {
             let x = p.left;
             let page = p.page();
             page.ops.push(Op::Text { line, x, y: base, gray: BODY.gray });
-            page.items.push(PlacedItem { part: Part::Field(n + i), rect: [left, top, right, top + FIELD_ROW] });
+            let rect = [left, top, right, top + FIELD_ROW];
+            page.items.push(PlacedItem { part: Part::Field(n + i), rect, ink: [right - label, right] });
             right = left - BETWEEN;
         }
         p.y += FIELD_ROW;
