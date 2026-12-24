@@ -35,3 +35,6 @@ Only questions whose `same_as` is null are tagged by hand; `fill.py` copies the 
    - Always tag when they take part: `optimization`, `area-integral`, `tangent-line`, `asymptote`, `extremum`,
      `conditional-probability`, `binomial`, `normal-distribution`, `arithmetic-sequence`, `geometric-sequence`, `infinite-series`,
      `sequence-sum`, `similarity`, `sine-law`, `cosine-law`, `area-perimeter`, `derivative-graph`, `parameter`.
+   - Linear programming (constraints, feasible region, objective function): topic `linear-programming`, content `linear-programming`.
+     One-step chance (a die, a raffle, a pie chart): content `simple-probability`. A geometric or motion problem that asks for the
+     largest or smallest value: `optimization` always; its topic is the family of the function that is differentiated.

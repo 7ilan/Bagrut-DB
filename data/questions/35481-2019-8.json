@@ -202,14 +202,19 @@
       39.02,
       516.75,
       504.5,
-      665.25
+      662.25
      ],
-     "masks": []
+     "masks": [
+      [
+       256.48,
+       648.76,
+       310.36,
+       662.25
+      ]
+     ]
     }
    ],
-   "review": [
-    "heading or instructions share rows with the question"
-   ],
+   "review": [],
    "same_as": null
   }
  ]

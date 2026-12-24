@@ -21,9 +21,14 @@ FAMILY_WIDTHS = (371.0, 458.0, 487.0)   # body column widths of the three page l
 WORKERS = max(1, (os.cpu_count() or 4) - 4)
 
 FOOTER = re.compile(r"המשךבעמוד|המשךמעבר|מעברלדף")
+HEAD = re.compile(r"מתמטיקה(,|קיץ|חורף|תש)")
 PAGE_NO = re.compile(r"^-\d+-$")
-STOP = re.compile(r"^פרק(ראשון|שני|שלישי|רביעי)|^בהצלחה|בהמשךדפי(מחברת|טיוטה)|דפימחברתנוספים|^טיוטה|^זכותהיוצרים|^איןלהעתיק|^השאלות$"
+STOP = re.compile(r"^פרק(ראשון|שני|שלישי|רביעי)|^בהצלחה|בהמשךדפי(מחברת|טיוטה)|דפימחברתנוספים|^טיוטה|^נוסחאותבהסתברות|^נוסחתבייס|^\d*[AP]M:\d|^זכותהיוצרים|^איןלהעתיק|^השאלות$"
                   r"|^(ענה|ענו|עליךלענות|ישלענות)על.*השאלות\d")
+# What may interrupt a running question from the right margin. Anything else there is a label of a figure.
+HEADING = re.compile(r"^(אלגברה|טריגונומטרי|הסתברות|סטטיסטיק|חשבוןדיפ|הנדסת|גי?אומטרי|סדרות|אשכול|וקטורים|פרופורציה|חשיבה|ישקשר"
+                     r"|גדילהודעיכה|מספריםמרוכבים|פ[וי]נקציות|נוסח|פרק|מןהפרקים|\(?לכלשאלה|ענה|ענו|פתור|אםתענ|שיםלב|שימולב|בשאלוןזה|אסור)")
+GO_ON = re.compile(r"המשךהשאלהבעמודהבא|סעיפים.{1,6}בעמודהבא")
 SMALL_FRACTION = re.compile(r"(33|66)(?=\D|$)")
 
 
@@ -32,7 +37,7 @@ class Finder:
         self.id, self.pages, self.ov = exam_id, pages, override
         self.review, self.furniture = {}, {}
         # Booklets have more pages before the questions: those have no running header.
-        first = next((p.index for p in pages[1:] if any(l.base < .2 * p.h and "מתמטיקה," in l.squeezed for l in p.lines)), 1)
+        first = next((p.index for p in pages[1:] if any(l.base < .2 * p.h and HEAD.search(l.squeezed) for l in p.lines)), 1)
         # The formula sheets bound in behind the questions.
         end = next((p.index for p in pages[first:] if any("נוסחאוןמתמטיקה" in l.squeezed for l in p.lines[:3])), len(pages))
         self.body = [p for p in pages[first:end] if p.has_text and p.index not in override.get("skip_pages", [])]
@@ -80,7 +85,7 @@ class Finder:
         body = float(np.median([near for *_, near in nums if near > right - 45]))
         lefts = []
         for p in self.body:
-            hdr = [l for l in p.lines if l.base < 0.2 * p.h and "מתמטיקה," in l.squeezed]
+            hdr = [l for l in p.lines if l.base < 0.2 * p.h and HEAD.search(l.squeezed)]
             if hdr:
                 y = hdr[0]
                 box = p.ink_box(0, y.y0 - 1, p.w * .5, y.y1 + 3)
@@ -96,17 +101,19 @@ class Finder:
     def limits(self, p):
         """Top and bottom of the area that can hold questions."""
         top, bottom = 0.0, p.h
-        head = [l.base for l in p.lines if l.base < 0.2 * p.h and "מתמטיקה," in l.squeezed]
+        head = [l.base for l in p.lines if l.base < 0.2 * p.h and HEAD.search(l.squeezed)]
         for l in p.lines:
             t = l.squeezed
             if head and abs(l.base - head[0]) < 17 and (l.base == head[0] or PAGE_NO.search(t)
                                                           or l.base > head[0] and len(t) < 8 and l.x1 < .6 * p.w and HEB.search(t)):
                 top = max(top, l.y1)
         # the rule under the header
-        for a, b in p.bands(top - 2, min(p.h, top + 30)):
+        for a, b in p.bands(top - 9, min(p.h, top + 30)):
             box = p.ink_box(0, a, p.w, b)
             if a < top + 9 and b - a < 2.5 and box and box[0] < self.L + 14 and box[2] - box[0] > 80:
                 top = max(top, b)
+            elif head and a <= top < b < top + 3:      # the rule touches the letters
+                top = b
         return top + 0.5, bottom
 
     def erase_footer(self, p):
@@ -114,7 +121,7 @@ class Finder:
         A last line of text may share rows with them, so they are boxes, not a cut-off height."""
         boxes = []
         for l in p.lines:
-            if l.base > 0.55 * p.h and FOOTER.search(l.squeezed):
+            if l.base > (0.55 if "/" in l.squeezed else 0.3) * p.h and FOOTER.search(l.squeezed):
                 cs = sorted(l.chars, key=lambda c: c.x0)
                 run = [cs[0]]
                 for c in cs[1:]:
@@ -141,6 +148,7 @@ class Finder:
         for x, y, w, h, _ in st[1:] / SCALE:
             if w > 15 and h < 2 and (x + w < self.L or x > self.R + 4) or w < 2 and h > 15 and (x < 2 or x + w > p.w - 2):
                 boxes.append([x - .3, y - .3, x + w + .3, y + h + .3])      # fold and cut lines in the margin
+            if any(x < (c.x0 + c.x1) / 2 < x + w and y < (c.y0 + c.y1) / 2 < y + h for c in p.chars if c.text != "+"): continue
             if 7 < w < 10 and 7 < h < 10 and (x + w < self.L + 2 or x > self.R - 6) and (y < .15 * p.h or y > .75 * p.h):
                 boxes.append([x - .3, y - .3, x + w + .3, y + h + .3])
             elif 3 < w < 11 and 3 < h < 11 and (x < self.L + 24 or x > self.R - 6) and (y < .15 * p.h or y > .7 * p.h) \
@@ -188,7 +196,12 @@ class Finder:
             for a, b in rows:
                 here = [l for l in p.lines if l.y1 > a + .3 and l.y0 < b - .3 and not FOOTER.search(l.squeezed)]
                 num = [m for m in marks if a - .5 <= (m[1].y0 + m[1].y1) / 2 <= b + .5]
-                stop = [l for l in here if self.is_stop(l, num)]
+                for l in [l for l in here if GO_ON.search(l.squeezed)]:       # "the question goes on on the next page"
+                    self.hide(p, [l.x0 - 2, l.y0 - 2, l.x1 + 2, l.y1 + 2]); here.remove(l)
+                stop = [l for l in here if self.is_stop(l, num, current is not None)]
+                if num:
+                    for l in [l for l in stop if re.match(r"בה?צלחה|זכותהיוצרים|איןלהעתיק", l.squeezed)]:
+                        self.hide(p, [l.x0 - 3, l.y0 - 2, l.x1 + 3, l.y1 + 2]); stop.remove(l)
                 if num and (head := self.heading_over(p, a, num[0][1], here)):
                     # The figure of the question reaches up beside the small heading, so they share rows.
                     text, box = head
@@ -212,8 +225,9 @@ class Finder:
                     part = {"page": p.index, "y0": a, "y1": b}
                     if above and a - above[1] < 14:
                         part["y0"] = above[0]; self.furniture[p.index] += above[2]
-                        x0, y0, x1, y1 = (int(round(v * SCALE)) for v in above[2][0])
-                        p.ink[y0:y1, x0:x1] = False
+                        for m in above[2]:
+                            x0, y0, x1, y1 = (int(round(v * SCALE)) for v in m)
+                            p.ink[y0:y1, x0:x1] = False
                     above = None
                     qs[current] = {"number": current + 1, "chapter": chapter, "parts": [part], "num": num[0]}
                     in_head = False
@@ -244,10 +258,19 @@ class Finder:
                     part["y1"] = b
                 else:
                     text = [l for l in here if HEB.search(l.text)]
+                    # A label at the top of a figure, between the heading and the first line of the question.
+                    box = p.ink_box(max(0, L - 12), a, min(p.w, R + 6), b)
+                    if not text and box and not all(l.squeezed.isdigit() for l in here):
+                        above = (above[0], b, above[2]) if above and a - above[1] < 14 else (a, b, [])
                     if in_head and text and chapter and len(text[0].squeezed) > 4:
                         titles[chapter] += " " + self.clean(p, text[0])
                     excluded.append((p.index, a, b))
         return self.finish(qs, titles, instr, excluded)
+
+    def hide(self, p, box):
+        self.furniture[p.index].append(box)
+        x0, y0, x1, y1 = (int(round(v * SCALE)) for v in box)
+        p.ink[y0:y1, x0:x1] = False
 
     def words_of(self, l):
         """The words of a heading: from the right margin to the first wide gap, without labels of a figure beside it."""
@@ -301,12 +324,14 @@ class Finder:
     def is_instruction(self, t):
         return bool(re.search(r"^(ענה|ענו|עליך|יש|שים|שימו|אםתענה|אםתענו|לכלשאלה|בשאלוןזה)", t))
 
-    def is_stop(self, l, num):
+    def is_stop(self, l, num, running=False):
         if num and any(c is num[0][1] for c in l.chars):
             return False
         t = l.squeezed
         if STOP.search(t) or re.match(r"בה?צלחה", t):
             return True
+        if running and not HEADING.search(t):
+            return False
         return l.x1 > self.B + 8 and l.x1 > self.R - (12 if self.R - self.B > 21 else 6) and len(t) > 4 and not num
 
     def flag(self, i, why):
@@ -358,6 +383,11 @@ class Finder:
                     self.flag(i, "empty segment"); continue
                 x0, x1 = min(L, box[0]) - AIR, max(B, box[2]) + AIR
                 rect = [max(0, x0), box[1] - min(AIR, room[0]), min(p.w, x1), box[3] + min(AIR, room[1])]
+                for e in p.erased:          # the air stops at squared paper and at the strip beside the page
+                    if e[1] == 0 and e[3] == p.h:
+                        if e[2] <= box[0]: rect[0] = max(rect[0], e[2])
+                        elif e[0] >= box[2]: rect[2] = min(rect[2], e[0])
+                    elif box[3] <= e[1] + 1: rect[3] = max(min(rect[3], e[1] + .3), box[3])
                 for f in self.furniture[p.index]:
                     if box[3] <= f[1]: rect[3] = min(rect[3], max(f[1], box[3] + .5))
                 if box[0] < L - 4: self.flag(i, "content reaches left of the column")

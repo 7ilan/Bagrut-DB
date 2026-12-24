@@ -78,13 +78,13 @@ class Page:
         img = self.pdf.render(scale=SCALE, grayscale=True).to_numpy()
         self.gray = img[:, :, 0] if img.ndim == 3 else img
         self.ink = self.gray < INK_LEVEL
-        self.erased = self._booklet()
-        self.chars = [c for c in self._chars() if self._visible(c)
-                      and not any(b[0] <= (c.x0 + c.x1) / 2 <= b[2] and b[1] <= (c.y0 + c.y1) / 2 <= b[3] for b in self.erased)]
+        raw = [c for c in self._chars() if self._visible(c)]
+        self.erased = self._booklet(raw)
+        self.chars = [c for c in raw if not any(b[0] <= (c.x0 + c.x1) / 2 <= b[2] and b[1] <= (c.y0 + c.y1) / 2 <= b[3] for b in self.erased)]
         self.lines = self._lines()
         self.has_text = len(self.chars) > 20
 
-    def _booklet(self):
+    def _booklet(self, chars):
         """The 3-unit exams are answer booklets: patterned strips at the edge and squared paper to write on.
         Takes both out of the ink map and returns their boxes."""
         boxes, k = [], SCALE
@@ -101,11 +101,12 @@ class Page:
             end = (far[-1] if far else end) + int(1.5 * k)
             boxes.append([0, 0, end / k, self.h] if side == 1 else [(n - end) / k, 0, self.w, self.h])
         for b in boxes: self.ink[:, int(b[0] * k):int(np.ceil(b[2] * k))] = False
+        chars = [c for c in chars if not any(b[0] <= (c.x0 + c.x1) / 2 <= b[2] for b in boxes)]
         # Squared paper: long horizontal lines at an even distance, crossed by many upright ones.
         lines = []
         for y in np.where(self.ink.sum(axis=1) > 150 * k)[0]:
             xs = np.where(self.ink[y])[0]
-            cut = np.where(np.diff(xs) > 5 * k)[0]
+            cut = np.where(np.diff(xs) > 18 * k)[0]
             a, b = max(zip(np.r_[0, cut + 1], np.r_[cut, len(xs) - 1]), key=lambda t: xs[t[1]] - xs[t[0]])
             if xs[b] - xs[a] < 330 * k: continue
             if lines and y - lines[-1][1] <= 3: lines[-1][1] = y; lines[-1][2] = min(lines[-1][2], xs[a]); lines[-1][3] = max(lines[-1][3], xs[b])
@@ -116,6 +117,18 @@ class Page:
             y0, y1, x0, x1 = run[0][0], run[-1][1], min(l[2] for l in run), max(l[3] for l in run)
             upright = (self.ink[y0:y1, x0:x1 + 1].mean(axis=0) > .3).astype(np.int8)
             if (np.diff(upright) == 1).sum() < 18: return
+            # Words below it other than the foot of the page: it is the graph of a question, not paper to write on.
+            low = {}
+            for c in chars:
+                if c.y0 > y1 / k + 2 and c.y1 < .9 * self.h and HEB.search(c.text): low.setdefault(round(c.base), []).append(c)
+            if any(len(t) > 12 and not re.search("המשך|יוצרים|להעתיק|מחברת|טיוטה|הצלחה", "".join(c.text for c in sorted(t, key=lambda c: -c.x0)))
+                   for t in low.values()): return
+            # The rows at its ends may be of another height; and nothing below it belongs to a question.
+            for l in lines[::-1]:
+                if 0 < y0 - l[0] < 24 * k and abs(l[2] - x0) < 4 * k and abs(l[3] - x1) < 4 * k: y0 = l[0]
+            step = int(np.median([b[0] - a[0] for a, b in zip(run, run[1:])]))
+            if y0 > step and self.ink[y0 - step:y0 - 3, x0:x1 + 1][:, upright > 0].mean() > .4: y0 -= step + 3
+            y1 = max(y1, min([y1 + 40 * k, .95 * self.h * k] + [c.y0 * k - 12 for c in chars if c.y0 * k > y1]))
             boxes.append([x0 / k - 2, y0 / k - 1.5, x1 / k + 2, y1 / k + 1.5])
         for l in lines:
             if run:
@@ -124,7 +137,7 @@ class Page:
                     close(); run = [run[-1]] if 7 * k < step < 22 * k else []
             run.append(l)
         close()
-        for b in boxes: self.ink[max(0, int(b[1] * k)):int(np.ceil(b[3] * k)), max(0, int(b[0] * k)):int(np.ceil(b[2] * k))] = False
+        for b in boxes: self.ink[max(0, int(b[1] * k)):int(np.ceil(b[3] * k)) + 8, max(0, int(b[0] * k) - 12):int(np.ceil(b[2] * k)) + 12] = False
         return boxes
 
     def _chars(self):

@@ -77,11 +77,23 @@ def number_of(page, a, b, top, bottom):
     return int(m[1]) if m else None
 
 
+def split(page, a, b, sections):
+    """One file has no rule between two questions: a second number further down opens its own section."""
+    for top, bottom in sections:
+        n = number_of(page, a, b, top, bottom)
+        for l in page.lines:
+            cs = [c for c in l.chars if c.x0 > b - 26 and c.x1 < b]
+            if n and top + 24 < l.base < bottom and re.fullmatch(rf"\.?{n + 1}\.?", "".join(c.text for c in sorted(cs, key=lambda c: c.x0))):
+                yield top, l.base - 13
+                top, n = l.base - 13, n + 1
+        yield top, bottom
+
+
 def from_tables(pages, plumb, shown):
     parts, now = {}, None
     for i in shown:
         for a, b, sections in tables(pages[i], plumb.pages[i]):
-            for top, bottom in sections:
+            for top, bottom in split(pages[i], a, b, sections):
                 n = number_of(pages[i], a, b, top, bottom)
                 if n is not None: now = n
                 ink = pages[i].ink_box(a + 2, top + 2, b - 2, bottom - 2)
@@ -109,18 +121,22 @@ def part(page, x0, y0, x1, y1, right):
 
 
 def answer_heading(t):
-    """The number in "תשובה לשאלה 3". Two files have the letters of hidden text mixed into it."""
-    if not re.fullmatch(r".{7,26}\d", t) or t.startswith("המשך"): return None
+    """The number in "תשובה לשאלה 3". A few files have the letters of hidden text mixed into it."""
+    digits = re.findall(r"\d", t)
+    if not 7 <= len(t) <= 27 or len(digits) != 1 or t.startswith("המשך") or t[0].isdigit(): return None
     def inside(word):
         rest = iter(t)
         return all(c in rest for c in word)
-    return int(t[-1]) if t[:-1].endswith("לשאלה") or inside("תשובהלשאלה") or inside("פתרוןלשאלה") else None
+    n = digits[0]
+    return int(n) if t.endswith("לשאלה" + n) or any(inside(w + n) for w in ("תשובהלשאלה", "פתרוןלשאלה", "פתרוןשאלה")) else None
 
 
+# Headings that hidden text makes unreadable: (exam, page) -> question and height of the answer, read by eye.
+HEADINGS = {("35006-2014-1", 6): (4, 238), ("35802-2013-8", 7): (6, 297), ("35806-2014-1", 2): (2, 329)}
 QUESTION = re.compile(r"^שאלה(\d)")
 
 
-def from_headings(pages, shown):
+def from_headings(pages, shown, exam_id=""):
     parts, now = {}, None
     for i in shown:
         p = pages[i]
@@ -144,6 +160,7 @@ def from_headings(pages, shown):
             elif QUESTION.match(t):
                 if now is not None and start is not None: spans.append((now, start, l.y0 - 2))
                 now = start = None
+        if (exam_id, i) in HEADINGS: now, start = HEADINGS[exam_id, i]
         if now is not None and start is not None: spans.append((now, start, end_of_page - 1))
         for n, a, b in spans:
             box = p.ink_box(20, a, p.w - 20, b)
@@ -161,13 +178,31 @@ def from_headings(pages, shown):
     return parts
 
 
+def judge(pages):
+    """Kind of a file and the pages to show, for files nobody looked at yet. Files with answers to three versions of
+    the exam name the version on its first page at least; only version alef is that of the archived exam."""
+    text = [re.sub(r"\s", "", " ".join(l.squeezed for l in p.lines)) for p in pages]
+    table = ["התשובההנכונה" in t for t in text]
+    if not any(table):
+        return "full", [0, len(pages) - 1]
+    letters = [m[1] if (m := re.search(r"(?:גרסה|גירסה|נוסח)([אבג])(?![א-ת])", t)) else "" for t in text]
+    first = table.index(True)
+    if not any(letters[first:]):
+        return "final-answers", [0, len(pages) - 1]
+    if letters[first] != "א": raise RuntimeError(f"version letters {letters}")
+    end = next((i for i in range(first, len(pages)) if letters[i] in ("ב", "ג")), len(pages))
+    return "final-answers", [first, end - 1]
+
+
 def one(args):
     s, sheets = args
     path = ROOT / "data/solutions" / f"{s['exam_id']}.pdf"
     doc, pages = open_pages(str(path))
+    if "kind" not in s:
+        s["kind"], s["show_pages"] = judge(pages)
     shown = range(s["show_pages"][0], s["show_pages"][1] + 1)
     if s["kind"] == "full":
-        parts = from_headings(pages, shown)
+        parts = from_headings(pages, shown, s["exam_id"])
     else:
         with pdfplumber.open(path) as pl:
             parts = from_tables(pages, pl, shown)
@@ -190,7 +225,7 @@ def one(args):
             sheet = Image.new("RGB", (sum(t.width + 8 for t in ims), max(t.height for t in ims)), "gray"); x = 0
             for t in ims: sheet.paste(t, (x, 0)); x += t.width + 8
             sheet.save(Path(sheets) / f"{s['exam_id']}.png")
-    return s["exam_id"], parts
+    return s["exam_id"], parts, s["kind"], s["show_pages"]
 
 
 def main():
@@ -200,9 +235,12 @@ def main():
     data = json.loads(file.read_text(encoding="utf-8"))
     bad = 0
     with ProcessPoolExecutor(6) as pool:
-        done = dict(pool.map(one, [(s, sheets) for s in data["solutions"]]))
+        done = {r[0]: r[1:] for r in pool.map(one, [(s, sheets) for s in data["solutions"]])}
     for s in data["solutions"]:
-        parts = done[s["exam_id"]]
+        parts, s["kind"], s["show_pages"] = done[s["exam_id"]]
+        if "questions" not in s:
+            exam = json.loads((ROOT / "data/questions" / f"{s['exam_id']}.json").read_text(encoding="utf-8"))
+            s["questions"] = {str(q["number"]): parts[q["number"]][0]["page"] if q["number"] in parts else None for q in exam["questions"]}
         want = sorted(int(n) for n in s["questions"])
         starts = {n: ps[0]["page"] for n, ps in parts.items()}
         problems = []
