@@ -6,3 +6,4 @@
 /data/cache/
 *.pdf
 __pycache__/
+/.claude/worktrees/
