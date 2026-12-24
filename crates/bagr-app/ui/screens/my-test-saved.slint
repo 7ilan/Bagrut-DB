@@ -49,8 +49,8 @@ export component SavedTests inherits Rectangle {
                 property <bool> done;
                 start-selected: true;
                 init => { self.focus(); }
-                accepted(t) => { self.done = true; TestView.rename-test(test.id, t); root.renaming = ""; }
-                cancelled => { self.done = true; root.renaming = ""; }
+                accepted(t) => { self.done = true; TestView.rename-test(test.id, t); root.renaming = ""; TestView.end-edit(); }
+                cancelled => { self.done = true; root.renaming = ""; TestView.end-edit(); }
                 finished(t) => { if (!self.done) { TestView.rename-test(test.id, t); root.renaming = ""; } }
                 key(e) => { e.text == Key.Escape ? accept : reject }
             }

@@ -98,8 +98,9 @@ component Row inherits Rectangle {
         align: center;
         start-selected: true;
         init => { self.focus(); }
-        accepted(t) => { TestView.set-number(item.uid, t); root.number-done(); }
-        cancelled => { self.text = item.number; root.number-done(); }
+        // `end-edit` gives the keyboard back to the window.
+        accepted(t) => { TestView.set-number(item.uid, t); root.number-done(); TestView.end-edit(); }
+        cancelled => { self.text = item.number; root.number-done(); TestView.end-edit(); }
         finished(t) => { if (root.numbering) { TestView.set-number(item.uid, t); root.number-done(); } }
         key(e) => { e.text == Key.Escape ? accept : reject }
     }
