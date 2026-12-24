@@ -125,6 +125,8 @@ question files. 5c follows 1, 5a and 5b. 6 and 7 come last.
 `solutions`: `exam_id`, `url`, `bytes`, `sha256`, `pages`, `kind` (`final-answers` | `full`), `questions` (number to 0-based
 start page), `show_pages` `[first, last]` 0-based inclusive, optional `show_bottom` (points from the top of the last shown page).
 `missing`: exam ids with none found.
+`parts`: question number to segments (same format as a question's) that hold its answer and nothing else; made by
+`tools/cut/answers.py`, required for every question in `questions`. The reprinted question in full solutions is left out.
 
 - 15 files also hold answers for versions ב and ג, whose numbers differ. Only `show_pages` may ever be shown.
 - An exam without a solution can still answer a question through its identical twin (`same_as`) when the twin's exam has one.

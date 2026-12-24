@@ -588,7 +588,11 @@ fn draw(app: &App, row: i32, page: i32) {
         }
         let o = s.open(row)?;
         o.slots.get(page as usize).filter(|slot| slot.near)?;
-        Some((Subject::SolutionPage(o.plan.exam, o.plan.pages.start() + page as u32), page_width, tab))
+        let subject = match o.plan.number {
+            Some(n) => Subject::Answer(o.plan.exam, n),
+            None => Subject::SolutionPage(o.plan.exam, o.plan.pages.start() + page as u32),
+        };
+        Some((subject, page_width, tab))
     });
     let Some((subject, width, tab)) = wanted else { return };
     let ticket = app.picture(subject, width, move |_, result| {
@@ -733,8 +737,8 @@ impl Open {
         self.plan.pages = start..=end;
         while self.slots.len() < (end - start + 1) as usize {
             self.slots.push(Slot::default());
-            // A4 until it is known better.
-            self.pages.push(ExamPage { ratio: 1.414, ..Default::default() });
+            // Until it is known better.
+            self.pages.push(ExamPage { ratio: self.plan.ratio, ..Default::default() });
         }
     }
 
@@ -949,8 +953,11 @@ mod tests {
     fn a_solution_never_grows_beyond_its_last_page() {
         let lib = Library::new(bagr_core::catalog::Catalog::embedded(), Default::default());
         let c = lib.catalog();
-        let plan = solution::of_question(c, c.question_by_id("35582-2022-6-q1").unwrap()).unwrap();
-        let mut open = Open::new(plan, 1);
+        let q = solution::of_question(c, c.question_by_id("35582-2022-6-q1").unwrap()).unwrap();
+        let mut open = Open::new(q, 1);
+        open.grow(2);
+        assert_eq!((open.plan.pages.clone(), open.slots.len()), (1..=1, 1), "an answer is one picture");
+        let mut open = Open::new(solution::of_exam(c, c.exam_by_id("35582-2022-6").unwrap()).unwrap(), 1);
         assert_eq!((open.plan.pages.clone(), open.slots.len()), (1..=1, 1));
         open.grow(2);
         open.grow(3);

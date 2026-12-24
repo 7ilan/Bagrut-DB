@@ -1,4 +1,4 @@
-//! Which pages of an official solution to show, and what to say above them.
+//! Which part of an official solution to show, and what to say above it.
 
 use std::ops::RangeInclusive;
 
@@ -7,35 +7,46 @@ use bagr_core::labels::short_code;
 
 use crate::words::num;
 
-/// Pages of one solution file, counted from 0. They never leave `Solution::show_pages`.
+/// The answer to one question, drawn as one picture, or pages of the file, counted from 0. They never leave
+/// `Solution::show_pages`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Plan {
     pub exam: ExamIx,
-    /// The number of the question there, when it is about one question.
+    /// The number of the question there, when it is about one question. Then only its answer is shown, not the page.
     pub number: Option<u32>,
     pub from_twin: bool,
     pub kind: SolutionKind,
     pub pages: RangeInclusive<u32>,
     /// The last page that may be shown.
     pub last: u32,
+    /// Height for a width of 1 of the first picture, before it is drawn.
+    pub ratio: f32,
 }
 
-/// From the page on which the solution of the question starts to where the next one starts on a later page. The rest is
-/// one click away, because a solution may go on at the top of that page.
+const A4: f32 = 1.414;
+
 pub fn of_question(c: &Catalog, q: QuestionIx) -> Option<Plan> {
     let s = c.question_solution(q)?;
-    let last = *s.solution.show_pages().end();
-    let next = s.solution.start_pages().iter().filter(|&(n, page)| *n > s.number && *page > s.start_page);
-    let end = next.map(|(_, page)| page - 1).min().unwrap_or(last).clamp(s.start_page, last);
+    let parts = s.solution.answer(s.number)?;
+    let ratio = parts.iter().map(|p| (p.rect[3] - p.rect[1]) / (p.column[1] - p.column[0])).sum();
+    let page = parts[0].page;
     let kind = s.solution.kind();
-    Some(Plan { exam: s.exam, number: Some(s.number), from_twin: s.from_twin, kind, pages: s.start_page..=end, last })
+    Some(Plan {
+        exam: s.exam,
+        number: Some(s.number),
+        from_twin: s.from_twin,
+        kind,
+        pages: page..=page,
+        last: page,
+        ratio,
+    })
 }
 
 /// The whole file of the exam, or that of the twin paper if every question has its solution there.
 pub fn of_exam(c: &Catalog, exam: ExamIx) -> Option<Plan> {
     let all = |from: ExamIx, s: &Solution, from_twin| {
         let pages = s.show_pages();
-        Plan { exam: from, number: None, from_twin, kind: s.kind(), last: *pages.end(), pages }
+        Plan { exam: from, number: None, from_twin, kind: s.kind(), last: *pages.end(), pages, ratio: A4 }
     };
     if let Some(s) = c.exam_solution(exam) {
         return Some(all(exam, s, false));
@@ -96,7 +107,7 @@ mod tests {
                 let allowed = c.exam_solution(p.exam).unwrap().show_pages();
                 assert!(p.pages.start() <= p.pages.end(), "{}", exam.id);
                 assert!(allowed.contains(p.pages.start()) && allowed.contains(p.pages.end()), "{}", exam.id);
-                assert_eq!(p.last, *allowed.end());
+                assert_eq!(p.last, if p.number.is_some() { *p.pages.start() } else { *allowed.end() });
                 assert_eq!(p.from_twin, p.exam != ix);
                 assert_eq!(p.from_twin, !p.twin_line(&c).is_empty());
                 plans += 1;
@@ -106,12 +117,31 @@ mod tests {
     }
 
     #[test]
-    fn starts_at_the_question() {
+    fn a_question_gets_its_own_answer_only() {
         let c = Catalog::embedded();
         let of = |id: &str| of_question(&c, c.question_by_id(id).unwrap());
         let p = of("35807-2013-6-q2").unwrap();
-        assert_eq!((p.pages.clone(), p.last, p.button(false).as_str()), (3..=4, 10, "הצגת הפתרון"));
-        assert_eq!(of("35807-2013-6-q5").unwrap().pages, 9..=10);
+        assert_eq!((p.pages.clone(), p.last, p.button(false).as_str()), (3..=3, 3, "הצגת הפתרון"));
+        // No two answers of a file overlap, and every one is smaller than the page.
+        let mut seen = 0;
+        for i in 0..c.exams().len() {
+            let Some(s) = c.exam_solution(ExamIx(i as u32)) else { continue };
+            let all: Vec<_> =
+                s.start_pages().keys().flat_map(|&n| s.answer(n).unwrap().iter().map(move |p| (n, p))).collect();
+            for (k, (n, a)) in all.iter().enumerate() {
+                assert!(a.rect[3] - a.rect[1] < 800.0, "{} {n}", s.exam_id());
+                for (m, b) in &all[k + 1..] {
+                    let apart = a.page != b.page
+                        || a.rect[2] <= b.rect[0]
+                        || b.rect[2] <= a.rect[0]
+                        || a.rect[3] <= b.rect[1]
+                        || b.rect[3] <= a.rect[1];
+                    assert!(apart, "{}: {n} and {m}", s.exam_id());
+                }
+            }
+            seen += s.start_pages().len();
+        }
+        assert!(seen >= 220);
         // The versions of the exam that follow in this file are never reached.
         let p = of("35582-2022-6-q5").unwrap();
         assert_eq!((p.pages.clone(), p.last, p.button(true).as_str()), (2..=2, 2, "הסתרת התשובה"));

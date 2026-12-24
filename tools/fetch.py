@@ -25,9 +25,18 @@ ROOT = Path(__file__).resolve().parent.parent
 PDF_DIR = ROOT / "data" / "pdf"
 MANIFEST = ROOT / "data" / "manifest.json"
 
-# Only these codes are approved for download. Ask the user before adding any.
-CODES = {c: {"units": 5, "paper": 2} for c in ("35007", "35807", "35582", "35572")}
-YEARS = range(2003, 2027)
+# Only these codes are approved for download (the user, 2026-12-24: all of 3, 4 and 5 units). Ask before adding any.
+# code: units, which paper of the set it is, first and last year to ask about.
+PAPERS = {
+    "35007": (5, 2, 2003, 2026), "35807": (5, 2, 2003, 2026), "35582": (5, 2, 2003, 2026), "35572": (5, 2, 2003, 2026),
+    "35006": (5, 1, 2003, 2014), "35806": (5, 1, 2008, 2020), "35581": (5, 1, 2014, 2026), "35571": (5, 1, 2021, 2026),
+    "35004": (4, 1, 2003, 2014), "35804": (4, 1, 2008, 2020), "35481": (4, 1, 2014, 2026), "35471": (4, 1, 2021, 2026),
+    "35005": (4, 2, 2003, 2014), "35805": (4, 2, 2008, 2020), "35482": (4, 2, 2014, 2026), "35472": (4, 2, 2021, 2026),
+    "35001": (3, 1, 2003, 2014), "35801": (3, 1, 2008, 2020), "35182": (3, 1, 2014, 2026), "35172": (3, 1, 2021, 2026),
+    "35002": (3, 2, 2003, 2014), "35802": (3, 2, 2008, 2020), "35381": (3, 2, 2014, 2026), "35371": (3, 2, 2021, 2026),
+    "35003": (3, 3, 2003, 2014), "35803": (3, 3, 2008, 2020), "35382": (3, 3, 2014, 2026), "35372": (3, 3, 2021, 2026),
+}
+CODES = {c: {"units": u, "paper": p} for c, (u, p, _, _) in PAPERS.items()}
 MONTHS = (1, 6, 8)
 # Probed by hand before this tool existed (BRIEF.md).
 KNOWN_MISSING = {"35007-2003-1", "35007-2003-6", "35007-2003-8", "35007-2004-1", "35007-2004-8",
@@ -134,7 +143,7 @@ def main():
     old_missing = set(old["missing"]) | KNOWN_MISSING
     exams, missing, encrypted, stopped = {}, set(), [], None
 
-    for exam_id in (f"{c}-{y}-{m}" for c in CODES for y in YEARS for m in MONTHS):
+    for exam_id in (f"{c}-{y}-{m}" for c, (_, _, a, b) in PAPERS.items() for y in range(a, b + 1) for m in MONTHS):
         path = PDF_DIR / f"{exam_id}.pdf"
         prev = known.get(exam_id)
         try:

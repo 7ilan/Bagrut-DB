@@ -23,6 +23,9 @@ pub enum Subject {
     /// A page of the official solution, counted from 0. Pages that must stay hidden give [`NoPicture::Hidden`]; the last page is cut
     /// off where it has to be.
     SolutionPage(ExamIx, u32),
+    /// The official answer to the question with this number in that exam, without the answers beside it. Hidden if there is
+    /// none.
+    Answer(ExamIx, u32),
     /// A page of the test as it will be printed.
     TestPage(Arc<Exported>, usize),
 }
@@ -227,6 +230,13 @@ impl Pictures {
                 };
                 let bottom = s.show_bottom().filter(|_| page == *s.show_pages().end());
                 (key(2, e.0, page), exam_pdf(PdfKind::Solution, e), What::Page(page, bottom))
+            }
+            Subject::Answer(e, number) => {
+                let Some(parts) = catalog.exam_solution(e).and_then(|s| s.answer(number)) else {
+                    done(Err(NoPicture::Hidden));
+                    return ticket;
+                };
+                (key(3, e.0, number), exam_pdf(PdfKind::Solution, e), What::Question(parts.to_vec()))
             }
             Subject::TestPage(test, page) => (None, None, What::Test(test, page)),
         };

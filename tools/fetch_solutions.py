@@ -34,7 +34,7 @@ VERSION_A = {
                      "35582-2024-1", "35582-2024-6", "35582-2024-8", "35582-2025-6", "35582-2025-8",
                      "35572-2026-6", "35572-2026-8"), [1, 2]),
 }
-JUDGED = ("kind", "problem", "questions")
+JUDGED = ("kind", "problem", "questions", "parts")
 
 
 def get(url):

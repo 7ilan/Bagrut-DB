@@ -60,6 +60,7 @@ impl Solution {
         let last = last.min(entry.pages.checked_sub(1)?);
         entry.show_pages[1] = last;
         entry.questions.retain(|_, page| (first..=last).contains(page));
+        entry.parts.retain(|_, p| !p.is_empty() && p.iter().all(|s| (first..=last).contains(&s.page)));
         (first <= last).then_some(Solution { entry })
     }
     pub fn exam_id(&self) -> &str {
@@ -79,6 +80,10 @@ impl Solution {
     /// Page on which each question's solution starts, by question number.
     pub fn start_pages(&self) -> &BTreeMap<u32, u32> {
         &self.entry.questions
+    }
+    /// The regions that answer one question and nothing else.
+    pub fn answer(&self, number: u32) -> Option<&[Segment]> {
+        self.entry.parts.get(&number).map(Vec::as_slice)
     }
     pub(crate) fn entry(&self) -> &SolutionEntry {
         &self.entry
@@ -303,6 +308,7 @@ mod tests {
         assert_eq!((own.exam, own.number, own.start_page, own.from_twin), (exam("35582-2023-8"), 1, 1, false));
         let twin = of("35572-2023-8-q1").unwrap();
         assert_eq!((twin.exam, twin.number, twin.start_page, twin.from_twin), (exam("35582-2023-8"), 1, 1, true));
+        assert!(s.answer(1).is_some() && s.answer(5).is_none(), "5 is on a page that stays hidden");
         assert!(c.exam_solution(exam("35572-2023-8")).is_none());
         assert!(of("35007-2006-1-q1").is_none());
     }

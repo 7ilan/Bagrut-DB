@@ -111,6 +111,7 @@ pub fn small_bundle() -> Bundle {
     let mut twin = question("35582-2023-8", 1);
     twin.same_as = Some("35572-2023-8-q1".into());
     let tag = |exam: &str, t: Vec<TagEntry>| TagFile { schema: 1, exam_id: exam.into(), questions: t };
+    let part = |page| vec![Segment { page, column: [50.0, 530.0], rect: [300.0, 100.0, 520.0, 300.0], masks: vec![] }];
     let solution = SolutionEntry {
         exam_id: "35582-2023-8".into(),
         url: "https://example.test/pitron.pdf".into(),
@@ -121,6 +122,7 @@ pub fn small_bundle() -> Bundle {
         questions: [(1, 1), (4, 3), (5, 5)].into(),
         show_pages: [0, 3],
         show_bottom: Some(400.0),
+        parts: [(1, part(1)), (4, part(3)), (5, part(5))].into(),
     };
     Bundle {
         solutions: SolutionFile { schema: 1, solutions: vec![solution], missing: vec![] },

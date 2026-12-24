@@ -119,7 +119,9 @@ component SolutionPage inherits Rectangle {
     in property <int> index;
     in property <ExamPage> page;
     property <length> inner: self.width - 2px;
-    height: 2px + (page.problem != "" ? 160px : round(inner * page.ratio / 1phx) * 1phx);
+    // The answer to one question is cut close to its ink.
+    property <length> air: nr >= 0 ? 8px : 0px;
+    height: 2px + 2 * air + (page.problem != "" ? 160px : round(inner * page.ratio / 1phx) * 1phx);
     background: Theme.paper;
     border-width: 1px;
     border-color: Theme.line;
@@ -130,9 +132,9 @@ component SolutionPage inherits Rectangle {
     if root.page.loaded: place := Snapped {
         Image {
             x: 1px + place.dx;
-            y: 1px + place.dy;
+            y: 1px + root.air + place.dy;
             width: root.inner;
-            height: root.height - 2px;
+            height: root.height - 2px - 2 * root.air;
             source: root.page.picture;
             image-fit: fill;
         }

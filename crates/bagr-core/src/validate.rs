@@ -3,7 +3,7 @@
 use std::collections::{HashMap, HashSet};
 
 use crate::data::{Bundle, Moed, Season};
-use crate::geom::Rect;
+use crate::geom::{Rect, Segment};
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Findings {
@@ -157,6 +157,18 @@ pub fn validate(b: &Bundle) -> Findings {
                 err(format!("{at}: the exam has no question {n}"));
             }
         }
+        if !s.parts.keys().eq(s.questions.keys()) {
+            err(format!("{at}: parts for {:?}, solutions for {:?}", s.parts.keys(), s.questions.keys()));
+        }
+        for (n, parts) in &s.parts {
+            let good = |p: &Segment| {
+                let [x0, y0, x1, y1] = p.rect;
+                (first..=last).contains(&p.page) && x0 < x1 && y0 < y1 && p.column[0] <= x0 && x1 <= p.column[1]
+            };
+            if parts.is_empty() || !parts.iter().all(good) {
+                err(format!("{at}: impossible part for question {n}"));
+            }
+        }
         for q in b.questions.iter().filter(|f| f.exam_id == s.exam_id).flat_map(|f| &f.questions) {
             if !s.questions.contains_key(&q.number) {
                 f.warnings.push(format!("{at}: no page for question {}", q.number));
@@ -206,6 +218,7 @@ mod tests {
     fn good_data() {
         let mut b = small_bundle();
         b.solutions.solutions[0].questions.remove(&5);
+        b.solutions.solutions[0].parts.remove(&5);
         let f = validate(&b);
         assert_eq!(f.errors, Vec::<String>::new());
         assert_eq!(f.warnings, ["35007-2005-1: no questions yet", "35582-2023-6-q1: no tags yet"]);
@@ -222,9 +235,11 @@ mod tests {
         b.tags[0].questions[0].contents.push("elipse".into());
         b.tags[0].questions[1].id = "35007-2006-1-q9".into();
         b.solutions.missing.push("35582-2023-8".into());
+        b.solutions.solutions[0].parts.remove(&4);
         let all = validate(&b).errors.join("\n");
         for part in [
             "id 35007-2005-1 does not match",
+            "solutions: 35582-2023-8: parts for",
             "month, season and moed disagree",
             "same_as nope does not exist",
             "page 99 does not exist",

@@ -162,6 +162,9 @@ pub struct SolutionEntry {
     /// Where to cut the last shown page, in points from its top.
     #[serde(default)]
     pub show_bottom: Option<f32>,
+    /// Question number to the regions that answer it and nothing else, in reading order. `tools/cut/answers.py` finds them.
+    #[serde(default)]
+    pub parts: BTreeMap<u32, Vec<Segment>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
