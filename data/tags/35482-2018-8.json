@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35482-2018-8", "questions": [
+  {"id": "35482-2018-8-q1", "topics": ["sequences"], "contents": ["geometric-sequence", "infinite-series"], "summary": "שני טורים הנדסיים אין־סופיים עם יחס סכומים נתון", "confidence": "high", "note": ""},
+  {"id": "35482-2018-8-q2", "topics": ["solid-trigonometry"], "contents": ["box", "pyramid", "angle-in-space", "surface-area"], "summary": "קובייה: זווית בין גובה משולש לפאה ושטח פנים של פירמידה", "confidence": "high", "note": ""},
+  {"id": "35482-2018-8-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "area-integral", "tangent-line"], "summary": "חקירת פונקציה טריגונומטרית ושטח בינה לבין משיק אופקי", "confidence": "high", "note": ""},
+  {"id": "35482-2018-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "parameter", "extremum", "antiderivative"], "summary": "חקירת מנה מעריכית עם פרמטר וקיצון של פונקציה קדומה", "confidence": "high", "note": ""},
+  {"id": "35482-2018-8-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "asymptote", "extremum", "graph-matching", "derivative-graph"], "summary": "חקירת ln של x בריבוע חלקי x בריבוע ובחירת גרף הנגזרת", "confidence": "high", "note": ""}
+] }

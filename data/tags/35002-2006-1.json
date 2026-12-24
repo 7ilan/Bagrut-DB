@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35002-2006-1", "questions": [
+  {"id": "35002-2006-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "inequality", "quadratic-equation"], "summary": "חיתוך פרבולה וישר והתחום שבו הפרבולה מתחת לישר", "confidence": "high", "note": ""},
+  {"id": "35002-2006-1-q2", "topics": ["sequences"], "contents": ["geometric-sequence"], "summary": "הכנסת שלושה מספרים בין שני מספרים לקבלת סדרה הנדסית", "confidence": "high", "note": ""},
+  {"id": "35002-2006-1-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "תפריט דיאטה במחיר מינימלי: כתיבת אילוצים ופונקציית מטרה", "confidence": "high", "note": ""},
+  {"id": "35002-2006-1-q4", "topics": ["plane-trigonometry"], "contents": ["median-midsegment", "right-triangle-trigonometry", "area-perimeter", "angle-bisector"], "summary": "משולש שווה צלעות עם תיכון נתון: צלע, היקף וחוצה זווית", "confidence": "high", "note": ""},
+  {"id": "35002-2006-1-q5", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה שבסיסה מלבן: גובה וזווית בין פאה לבסיס", "confidence": "high", "note": ""},
+  {"id": "35002-2006-1-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "ציונים בהתפלגות נורמלית: הסתברויות בתחום וציון לפי אחוז", "confidence": "high", "note": ""}
+] }

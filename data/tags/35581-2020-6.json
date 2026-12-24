@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35581-2020-6", "questions": [
+  {"id": "35581-2020-6-q1", "topics": ["word-problems"], "contents": ["motion", "ratio", "inequality"], "summary": "רוכבת והולכת בין שתי נקודות: מהירויות ותחום", "confidence": "high", "note": ""},
+  {"id": "35581-2020-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "sequence-sum", "infinite-series", "proof"], "summary": "סדרה הנדסית וסדרת סכומי שלשות: הוכחה וטור", "confidence": "high", "note": ""},
+  {"id": "35581-2020-6-q3", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability", "binomial"], "summary": "כדורים ממוספרים בכד: הסתברות למכפלה זוגית", "confidence": "high", "note": ""},
+  {"id": "35581-2020-6-q4", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "cyclic-quadrilateral", "similarity", "circle-geometry", "area-perimeter", "proof"], "summary": "שני מעגלים משיקים וחותכים: הוכחת מכפלות ומרובע חסום", "confidence": "high", "note": ""},
+  {"id": "35581-2020-6-q5", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "isosceles-triangle", "median-midsegment", "area-perimeter", "sine-law"], "summary": "משולש שווה שוקיים עם תיכון: בסיס, זוויות ושטח", "confidence": "high", "note": ""},
+  {"id": "35581-2020-6-q6", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote", "parameter", "graph-transformation"], "summary": "חקירת פונקציה עם שורש ופרמטר והזזה", "confidence": "high", "note": ""},
+  {"id": "35581-2020-6-q7", "topics": ["trigonometric-functions"], "contents": ["graph-matching", "parameter", "area-integral", "definite-integral"], "summary": "זיהוי משוואת גרף מחזורי, שטח ופונקציה צוברת", "confidence": "high", "note": ""},
+  {"id": "35581-2020-6-q8", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "definite-integral", "optimization"], "summary": "חקירת מנה המצטמצמת לפולינום ואינטגרל מינימלי", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35481-2020-8", "questions": [
+  {"id": "35481-2020-8-q1", "topics": ["word-problems"], "contents": ["motion", "quadratic-equation", "inequality"], "summary": "מרוץ שליחים של שני רצים, הבעת זמנים ומציאת מהירות", "confidence": "high", "note": ""},
+  {"id": "35481-2020-8-q2", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל דרך הראשית, משיק בנקודה ושטח טרפז", "confidence": "high", "note": ""},
+  {"id": "35481-2020-8-q3", "topics": ["probability"], "contents": ["conditional-probability", "tree-diagram", "binomial", "independent-events"], "summary": "קטיף פרחים בשלושה צבעים משדה גדול והכנת זרים", "confidence": "high", "note": ""},
+  {"id": "35481-2020-8-q4", "topics": ["plane-geometry"], "contents": ["parallelogram", "similarity", "area-perimeter", "proof"], "summary": "מקבילית עם קטע לאלכסון, דמיון משולשים ויחס אורכים", "confidence": "high", "note": ""},
+  {"id": "35481-2020-8-q5", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "sine-law", "area-perimeter", "inscribed-circumscribed", "tangent-to-circle"], "summary": "משולש חסום במעגל ומשיק, זווית, רדיוסים ואורך קטע", "confidence": "high", "note": ""},
+  {"id": "35481-2020-8-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "derivative-graph", "area-integral", "parameter", "graph-matching"], "summary": "חקירת פונקציה רציונלית, גרף הנגזרת ושטח עם פרמטר", "confidence": "high", "note": ""},
+  {"id": "35481-2020-8-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "number-of-solutions", "graph-transformation"], "summary": "חקירת מכפלה של x בשורש ושיקוף הגרף", "confidence": "high", "note": ""},
+  {"id": "35481-2020-8-q8", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter", "extremum"], "summary": "מלבן שקודקודו על גרף מנה ושטח מינימלי", "confidence": "high", "note": ""}
+] }

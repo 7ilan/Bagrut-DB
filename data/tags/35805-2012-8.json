@@ -1,0 +1,6 @@
+{ "schema": 1, "exam_id": "35805-2012-8", "questions": [
+  {"id": "35805-2012-8-q1", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "דעיכת חומר רדיואקטיבי: מספר השנים עד לכמות נתונה", "confidence": "high", "note": ""},
+  {"id": "35805-2012-8-q2", "topics": ["exponential-functions"], "contents": ["tangent-line", "area-integral"], "summary": "פונקציה מעריכית: משיק, אנך במינימום ושטח כלוא", "confidence": "high", "note": ""},
+  {"id": "35805-2012-8-q3", "topics": ["logarithmic-functions"], "contents": ["tangent-line", "extremum", "graph-matching", "number-of-solutions", "parameter"], "summary": "מנת לוגריתם עם פרמטר: שיפוע, קיצון והתאמת גרף", "confidence": "high", "note": ""},
+  {"id": "35805-2012-8-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שבסיסה מלבן: מקצוע בסיס וזווית גובה פאה", "confidence": "high", "note": ""}
+] }

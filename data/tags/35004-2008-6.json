@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35004-2008-6", "questions": [
+  {"id": "35004-2008-6-q1", "topics": ["plane-trigonometry"], "contents": ["circle-geometry", "sine-law", "area-perimeter", "isosceles-triangle"], "summary": "מיתרים ורדיוסים במעגל: יחס שטחי משולשים ומציאת זווית", "confidence": "high", "note": ""},
+  {"id": "35004-2008-6-q2", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "asymptote", "extremum"], "summary": "חקירת מנה עם סינוס: אסימפטוטות, חיתוך וקיצון", "confidence": "high", "note": ""},
+  {"id": "35004-2008-6-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "extremum", "asymptote", "tangent-line"], "summary": "חקירת פונקציה רציונלית עם פרמטר שנמצא לפי משיק אופקי", "confidence": "high", "note": ""},
+  {"id": "35004-2008-6-q4", "topics": ["exponential-functions"], "contents": ["area-integral", "exponential-equation"], "summary": "שטח בין פונקציה מעריכית, ציר y וישר אופקי", "confidence": "high", "note": ""},
+  {"id": "35004-2008-6-q5", "topics": ["logarithmic-functions"], "contents": ["optimization"], "summary": "מלבן שקדקודו על גרף x·ln2x: היקף מינימלי", "confidence": "high", "note": ""}
+] }

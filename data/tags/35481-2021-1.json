@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35481-2021-1", "questions": [
+  {"id": "35481-2021-1-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations", "ratio"], "summary": "שתי רוכבות אופניים נפגשות, מציאת מהירויות ויחס מרחקים", "confidence": "high", "note": ""},
+  {"id": "35481-2021-1-q2", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "inscribed-circumscribed", "area-perimeter"], "summary": "מעגל ומשיק בנקודה, קוטר ומרכז מעגל חוסם", "confidence": "high", "note": ""},
+  {"id": "35481-2021-1-q3", "topics": ["probability"], "contents": ["tree-diagram", "independent-events", "conditional-probability"], "summary": "ניסיונות חוזרים במבחן נהיגה עד להצלחה", "confidence": "high", "note": ""},
+  {"id": "35481-2021-1-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "similarity", "area-perimeter", "proof"], "summary": "קוטר ומשיק במעגל, דמיון משולשים ויחס שטחים", "confidence": "high", "note": ""},
+  {"id": "35481-2021-1-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "area-perimeter", "isosceles-triangle"], "summary": "משולש עם נקודה על צלע, זווית, אורכים ושטח", "confidence": "high", "note": ""},
+  {"id": "35481-2021-1-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "extremum"], "summary": "חקירת מנה של פולינומים ריבועיים עם פרמטר", "confidence": "high", "note": ""},
+  {"id": "35481-2021-1-q7", "topics": ["rational-functions"], "contents": ["optimization", "extremum"], "summary": "שתי נקודות על היפרבולה של מנה ומרחק מינימלי ביניהן", "confidence": "high", "note": ""},
+  {"id": "35481-2021-1-q8", "topics": ["root-functions"], "contents": ["derivative-graph", "graph-matching", "function-investigation"], "summary": "התאמת גרפי נגזרת לשתי פונקציות שורש וסקיצות", "confidence": "high", "note": ""}
+] }

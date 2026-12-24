@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35002-2013-1", "questions": [
+  {"id": "35002-2013-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "inequality"], "summary": "פרבולה ללא חיתוך עם ציר איקס: קדקוד ושליליות", "confidence": "high", "note": ""},
+  {"id": "35002-2013-1-q2", "topics": ["growth-decay"], "contents": ["compound-interest", "percentages"], "summary": "חיסכון שהוכפל בעשר שנים: גידול שנתי ואחוז רווח", "confidence": "high", "note": ""},
+  {"id": "35002-2013-1-q3", "topics": ["sequences"], "contents": ["geometric-sequence", "sequence-sum"], "summary": "סדרה הנדסית לפי שני איברים: איבר שני וסכום", "confidence": "high", "note": ""},
+  {"id": "35002-2013-1-q4", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "right-triangle-trigonometry", "area-perimeter"], "summary": "משולש שווה שוקיים עם גובה לשוק: זוויות, שוק ושטח", "confidence": "high", "note": ""},
+  {"id": "35002-2013-1-q5", "topics": ["probability"], "contents": ["binomial", "tree-diagram"], "summary": "בחירת שלושה לומדים באוניברסיטה: הסתברות לפי מגדר", "confidence": "high", "note": ""},
+  {"id": "35002-2013-1-q6", "topics": ["statistics"], "contents": ["mean"], "summary": "ממוצע ציוני תלמיד לאחר הוספת מבחנים ותיקון ציונים", "confidence": "high", "note": ""}
+] }

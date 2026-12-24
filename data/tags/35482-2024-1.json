@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35482-2024-1", "questions": [
+  {"id": "35482-2024-1-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "geometric-sequence", "sequence-sum"], "summary": "ייצור מחשבים בסדרה חשבונית ומכירה בסדרה הנדסית", "confidence": "high", "note": ""},
+  {"id": "35482-2024-1-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "box", "angle-in-space", "volume", "right-triangle-trigonometry"], "summary": "פירמידה שבסיסה מלבן: גובה, זוויות, נפח וקובייה שוות נפח", "confidence": "high", "note": ""},
+  {"id": "35482-2024-1-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "parameter", "tangent-line", "area-integral"], "summary": "חקירת סכום קוסינוס וסינוס עם פרמטר ושטח עד ישר", "confidence": "high", "note": ""},
+  {"id": "35482-2024-1-q4", "topics": ["exponential-functions"], "contents": ["graph-matching", "derivative-graph", "function-investigation", "extremum", "area-integral"], "summary": "זיהוי פונקציה ונגזרתה, חקירת מכפלה מעריכית ושטח", "confidence": "high", "note": ""},
+  {"id": "35482-2024-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "asymptote", "extremum", "graph-matching", "tangent-line"], "summary": "חקירת מנה עם ln, התאמת גרף וחיתוך עם ישר אופקי", "confidence": "high", "note": ""}
+] }

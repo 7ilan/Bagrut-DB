@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35581-2021-1", "questions": [
+  {"id": "35581-2021-1-q1", "topics": ["word-problems"], "contents": ["motion", "inequality", "percentages"], "summary": "שני שליחים זה לקראת זה: אורך הדרך ושעת מפגש", "confidence": "high", "note": ""},
+  {"id": "35581-2021-1-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "infinite-series", "proof"], "summary": "שתי סדרות הנדסיות וסדרת המנות שלהן: הוכחה ומנות", "confidence": "high", "note": ""},
+  {"id": "35581-2021-1-q3", "topics": ["probability"], "contents": ["conditional-probability", "binomial", "two-way-table"], "summary": "צבע עיניים ושיער ילדים: הסתברות מותנית ובינומית", "confidence": "high", "note": ""},
+  {"id": "35581-2021-1-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "isosceles-triangle", "parallelogram", "angle-bisector", "proof"], "summary": "משיק למעגל ומיתרים: הוכחת שוויון, ניצבות ומעוין", "confidence": "high", "note": ""},
+  {"id": "35581-2021-1-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "area-perimeter", "inscribed-circumscribed"], "summary": "משולש קהה זווית ומחומש משוכלל חסום: זוויות וצלע", "confidence": "high", "note": ""},
+  {"id": "35581-2021-1-q6", "topics": ["polynomial-functions"], "contents": ["function-investigation", "extremum", "number-of-solutions", "tangent-line", "definite-integral"], "summary": "חקירת פולינום, מספר פתרונות ואינטגרל מינימלי", "confidence": "high", "note": ""},
+  {"id": "35581-2021-1-q7", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "even-odd", "extremum", "definite-integral", "parameter", "trigonometric-identity"], "summary": "חקירת פונקציות טריגונומטריות, צמצום ואינטגרל", "confidence": "high", "note": ""},
+  {"id": "35581-2021-1-q8", "topics": ["root-functions"], "contents": ["optimization", "tangent-line", "graph-transformation"], "summary": "הנקודה על גרף הקרובה ביותר לראשית הצירים", "confidence": "high", "note": ""}
+] }

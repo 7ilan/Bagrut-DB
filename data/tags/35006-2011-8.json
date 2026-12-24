@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35006-2011-8", "questions": [
+  {"id": "35006-2011-8-q1", "topics": ["word-problems"], "contents": ["motion", "ratio", "system-of-equations"], "summary": "שני רוכבים זה לקראת זה, יחס מהירויות ומרחק", "confidence": "high", "note": ""},
+  {"id": "35006-2011-8-q2", "topics": ["induction"], "contents": ["proof", "sequence-sum", "arithmetic-sequence"], "summary": "ריבוע הסכום שווה לסכום השלישיות, ומציאת מספר מחוברים", "confidence": "high", "note": ""},
+  {"id": "35006-2011-8-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "asymptote", "even-odd", "solid-of-revolution", "extremum"], "summary": "חקירת הופכי של קוסינוס ונפח גוף סיבוב", "confidence": "high", "note": ""},
+  {"id": "35006-2011-8-q4", "topics": ["root-functions"], "contents": ["derivative-graph", "graph-matching", "inflection", "area-integral", "antiderivative"], "summary": "מהנגזרת השנייה: זיהוי גרפים, קעירות ושטח", "confidence": "low", "note": "הפונקציה עצמה לא נתונה, הנושא הראשי לא ברור"},
+  {"id": "35006-2011-8-q5", "topics": ["root-functions"], "contents": ["optimization", "cone", "volume"], "summary": "חרוט בעל נפח מקסימלי לקו יוצר נתון", "confidence": "low", "note": "בעיית קיצון בגוף; אפשר גם פולינום"}
+] }

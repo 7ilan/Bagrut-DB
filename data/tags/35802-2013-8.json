@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35802-2013-8", "questions": [
+  {"id": "35802-2013-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph"], "summary": "התאמת משוואות לשתי פרבולות, קדקודים והיעדר חיתוך", "confidence": "high", "note": ""},
+  {"id": "35802-2013-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "לימוד מילים בקצב קבוע לעומת קצב עולה: מספר ימים", "confidence": "high", "note": ""},
+  {"id": "35802-2013-8-q3", "topics": ["growth-decay"], "contents": ["percentages", "reading-graph"], "summary": "ערך מכונית יורד מעריכית לפי גרף: אחוז ומחיר מכירה", "confidence": "high", "note": ""},
+  {"id": "35802-2013-8-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry", "area-perimeter"], "summary": "טרפז לפי בסיסים, שוק וזווית: גובה, שטח וזווית", "confidence": "high", "note": ""},
+  {"id": "35802-2013-8-q5", "topics": ["probability"], "contents": ["tree-diagram", "independent-events"], "summary": "תרופה לשני חולים: הסתברויות להחלמה, לפחות ולכל היותר", "confidence": "high", "note": ""},
+  {"id": "35802-2013-8-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "השוואת הצלחה בשני מבחנים בעזרת ציוני תקן", "confidence": "high", "note": ""}
+] }

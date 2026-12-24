@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35482-2025-1", "questions": [
+  {"id": "35482-2025-1-q1", "topics": ["sequences"], "contents": ["geometric-sequence", "arithmetic-sequence", "sequence-sum"], "summary": "סדרה הנדסית וסדרה חשבונית הקשורות בסכומיהן", "confidence": "high", "note": ""},
+  {"id": "35482-2025-1-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "volume", "angle-bisector", "right-triangle-trigonometry"], "summary": "פירמידה שבסיסה מלבן: גובה, נפח ונקודה על הגובה", "confidence": "high", "note": ""},
+  {"id": "35482-2025-1-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "parameter", "area-integral"], "summary": "חקירת קוסינוס עם פרמטר ושטח בינה לבין ישר המינימום", "confidence": "high", "note": ""},
+  {"id": "35482-2025-1-q4", "topics": ["exponential-functions"], "contents": ["derivative-graph", "function-investigation", "extremum", "area-integral"], "summary": "זיהוי גרף נגזרת, חקירת מכפלה מעריכית ושטח", "confidence": "high", "note": ""},
+  {"id": "35482-2025-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "asymptote", "graph-matching", "antiderivative", "parameter"], "summary": "חקירת מנה לוגריתמית וקיצון של פונקציה לפי נגזרתה", "confidence": "high", "note": ""}
+] }

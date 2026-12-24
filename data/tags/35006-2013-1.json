@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35006-2013-1", "questions": [
+  {"id": "35006-2013-1-q1", "topics": ["word-problems"], "contents": ["motion", "inequality"], "summary": "שני רוכבי אופניים באותה דרך, תחום מהירות", "confidence": "high", "note": ""},
+  {"id": "35006-2013-1-q2", "topics": ["induction"], "contents": ["proof", "inequality"], "summary": "הוכחת אי־שוויון בין מכפלות והסקה ממנו", "confidence": "high", "note": ""},
+  {"id": "35006-2013-1-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "inflection", "parameter", "area-integral"], "summary": "חקירת פונקציה רציונלית עם פרמטר ושטח תחת הנגזרת", "confidence": "high", "note": ""},
+  {"id": "35006-2013-1-q4", "topics": ["trigonometric-functions"], "contents": ["extremum", "composite-function", "tangent-line", "inequality"], "summary": "שורש של סינוס: תחום, קיצון ומשיק משותף", "confidence": "high", "note": ""},
+  {"id": "35006-2013-1-q5", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "isosceles-triangle", "area-perimeter", "proof"], "summary": "נקודה בתוך משולש שווה־צלעות: הוכחת זהות ושטח", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35806-2014-8", "questions": [
+  {"id": "35806-2014-8-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations"], "summary": "שלושה רצים: זמן המפגש של הרץ השלישי", "confidence": "high", "note": ""},
+  {"id": "35806-2014-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "system-of-equations"], "summary": "סדרה חשבונית: מציאת איבר ומספר איברים בתת־סדרה", "confidence": "high", "note": ""},
+  {"id": "35806-2014-8-q3", "topics": ["probability"], "contents": ["conditional-probability", "two-way-table", "independent-events", "binomial"], "summary": "מסלולי טיול שנתי: אי־תלות ומספר הבנות שנבחרו", "confidence": "high", "note": ""},
+  {"id": "35806-2014-8-q4", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "similarity", "proof", "circle-geometry"], "summary": "שני מעגלים ומשיק משותף פנימי: יחסים, דמיון וישרות", "confidence": "high", "note": ""},
+  {"id": "35806-2014-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "inscribed-circumscribed", "cosine-law", "right-triangle"], "summary": "משולש ישר זווית ותיכון: רדיוס חוסם ומרחק נקודה", "confidence": "high", "note": ""},
+  {"id": "35806-2014-8-q6", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "derivative-graph", "absolute-value"], "summary": "חקירת שתי פונקציות שורש והתאמת גרף הנגזרת", "confidence": "high", "note": ""},
+  {"id": "35806-2014-8-q7", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "inflection"], "summary": "חקירת פונקציית מנה וסימני הנגזרות לפי הסקיצה", "confidence": "high", "note": ""},
+  {"id": "35806-2014-8-q8", "topics": ["trigonometric-functions"], "contents": ["optimization", "area-integral", "area-perimeter", "right-triangle-trigonometry"], "summary": "מלבן וחצי מעגל: שטח מקסימלי ואינטגרל לפי זווית", "confidence": "high", "note": ""}
+] }

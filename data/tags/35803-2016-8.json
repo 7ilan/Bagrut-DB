@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35803-2016-8", "questions": [
+  {"id": "35803-2016-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "קניית עפרונות ועטים והנחה על העפרונות", "confidence": "high", "note": ""},
+  {"id": "35803-2016-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "trapezoid", "area-perimeter"], "summary": "משולש שווה־שוקיים: משוואת בסיס, קודקודים ושטח טרפז", "confidence": "high", "note": ""},
+  {"id": "35803-2016-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "מעגל עם מרכז נתון: משוואה, חיתוך, קוטר ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35803-2016-8-q4", "topics": ["root-functions"], "contents": ["tangent-line", "extremum"], "summary": "פונקציית שורש: תחום, חיתוך, היעדר קיצון ומשיק", "confidence": "high", "note": ""},
+  {"id": "35803-2016-8-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral", "line"], "summary": "פרבולה וישר: נקודות חיתוך, מינימום ושטח כלוא", "confidence": "high", "note": ""},
+  {"id": "35803-2016-8-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "area-perimeter"], "summary": "שני ריבועים זה על זה בגובה קבוע: שטח מינימלי", "confidence": "high", "note": ""}
+] }

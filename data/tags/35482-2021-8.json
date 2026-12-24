@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35482-2021-8", "questions": [
+  {"id": "35482-2021-8-q1", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "קניית מקרר בתשלומים חודשיים הפוחתים בסכום קבוע", "confidence": "high", "note": ""},
+  {"id": "35482-2021-8-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "volume", "angle-in-space", "area-perimeter"], "summary": "פירמידה שבסיסה משולש ישר־זווית: גובה, נפח וזווית", "confidence": "high", "note": ""},
+  {"id": "35482-2021-8-q3", "topics": ["trigonometric-functions"], "contents": ["derivative-graph", "extremum", "tangent-line", "function-investigation"], "summary": "הסקה מגרף הנגזרת, חקירה ונקודת חיתוך של משיקים", "confidence": "high", "note": ""},
+  {"id": "35482-2021-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "area-integral", "tangent-line"], "summary": "חקירת פונקציה מעריכית, התאמת גרף ושטח עם משיק", "confidence": "high", "note": ""},
+  {"id": "35482-2021-8-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "parameter", "extremum", "antiderivative"], "summary": "חקירת x כפול ln עם פרמטר וקיצון של קדומה", "confidence": "high", "note": ""}
+] }

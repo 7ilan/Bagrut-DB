@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35581-2017-1", "questions": [
+  {"id": "35581-2017-1-q1", "topics": ["word-problems"], "contents": ["work-rate", "inequality", "parameter"], "summary": "שני צינורות ממלאים בריכה: תחום ומציאת זמן מילוי", "confidence": "high", "note": ""},
+  {"id": "35581-2017-1-q2", "topics": ["sequences"], "contents": ["recursive-sequence", "geometric-sequence", "sequence-sum", "proof"], "summary": "סדרה לפי כלל נסיגה: סדרה הנדסית וסכומי הופכיים", "confidence": "high", "note": ""},
+  {"id": "35581-2017-1-q3", "topics": ["probability"], "contents": ["binomial", "conditional-probability"], "summary": "זריקת חצים למטרה: מציאת הסיכוי והסתברות לניצחון", "confidence": "high", "note": ""},
+  {"id": "35581-2017-1-q4", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "trapezoid", "median-midsegment", "similarity", "proof"], "summary": "שני מעגלים משיקים ומשיקים משותפים: טרפז וקטע אמצעים", "confidence": "high", "note": ""},
+  {"id": "35581-2017-1-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "trapezoid", "circle-geometry", "area-perimeter", "inscribed-circumscribed"], "summary": "טרפז חסום בחצי מעגל: בסיס, תחום זווית ויחס רדיוסים", "confidence": "high", "note": ""},
+  {"id": "35581-2017-1-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "parameter", "absolute-value", "area-integral"], "summary": "חקירת פונקציה רציונלית עם פרמטרים ושטח לפונקציה מורכבת", "confidence": "high", "note": ""},
+  {"id": "35581-2017-1-q7", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote", "parameter", "derivative-graph", "definite-integral", "even-odd"], "summary": "חקירת פונקציה עם שורש ופרמטר, נגזרת ואינטגרלים", "confidence": "high", "note": ""},
+  {"id": "35581-2017-1-q8", "topics": ["trigonometric-functions"], "contents": ["optimization", "right-triangle-trigonometry", "area-perimeter"], "summary": "גזרת עיגול: שטח מינימלי ושטח משולש מקסימלי", "confidence": "high", "note": ""}
+] }

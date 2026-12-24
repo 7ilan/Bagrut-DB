@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35372-2025-8", "questions": [
+  {"id": "35372-2025-8-q1", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "ייצור סלטים עם אילוצי זמן מכונות ומציאת רווח מקסימלי", "confidence": "high", "note": ""},
+  {"id": "35372-2025-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "area-perimeter", "median-midsegment"], "summary": "משולש ישר־זווית במערכת צירים: קודקודים, אמצע צלע ושטח", "confidence": "high", "note": ""},
+  {"id": "35372-2025-8-q3", "topics": ["statistics"], "contents": ["normal-distribution", "mean"], "summary": "תוצאות קפיצה לגובה בהתפלגות נורמלית: ממוצע, אחוזים וציוני תקן", "confidence": "high", "note": ""},
+  {"id": "35372-2025-8-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "quadratic-equation"], "summary": "גשר בצורת פרבולה: נקודות קצה, גובה מקסימלי ותחום ירידה", "confidence": "high", "note": ""},
+  {"id": "35372-2025-8-q5", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "מבנה קוביות: מבטים מלפנים ומימין, הוספת קוביות ותרשים מספרים", "confidence": "high", "note": ""},
+  {"id": "35372-2025-8-q6", "topics": ["solid-trigonometry"], "contents": ["box", "cylinder", "volume", "surface-area"], "summary": "מכונת כביסה בצורת תיבה ותוף גלילי: שטח מעטפת ונפחים", "confidence": "high", "note": ""}
+] }

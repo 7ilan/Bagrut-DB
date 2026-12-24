@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35006-2010-6", "questions": [
+  {"id": "35006-2010-6-q1", "topics": ["word-problems"], "contents": ["motion", "ratio", "quadratic-equation"], "summary": "שני רוכבים זה לקראת זה, יחס מהירויות וזמנים", "confidence": "high", "note": ""},
+  {"id": "35006-2010-6-q2", "topics": ["induction"], "contents": ["proof"], "summary": "הוכחת התחלקות ב־24 של ביטוי ממעלה שלישית", "confidence": "high", "note": ""},
+  {"id": "35006-2010-6-q3", "topics": ["polynomial-functions", "rational-functions"], "contents": ["tangent-line", "area-integral", "absolute-value", "function-investigation"], "summary": "מנה שמצטמצמת לפולינום: משיק, שטח וגרף ערך מוחלט", "confidence": "low", "note": "פונקציה רציונלית שהיא בעצם פולינום"},
+  {"id": "35006-2010-6-q4", "topics": ["trigonometric-functions"], "contents": ["extremum", "derivative-graph", "area-integral", "parameter", "function-investigation"], "summary": "חקירת פונקציה טריגונומטרית, גרף הנגזרת ושטח", "confidence": "high", "note": ""},
+  {"id": "35006-2010-6-q5", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "cosine-law", "area-perimeter", "proof", "right-triangle"], "summary": "טרפז שאלכסוניו מאונכים: הוכחות ושטחים", "confidence": "high", "note": ""}
+] }

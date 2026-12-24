@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35801-2016-8", "questions": [
+  {"id": "35801-2016-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations", "percentages"], "summary": "כרטיסי קולנוע רגילים ומוזלים, הפרש באחוזים ומספר כרטיסים מכל סוג", "confidence": "high", "note": ""},
+  {"id": "35801-2016-8-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "גרף מרחק של משאית מתל אביב, עצירות ומהירות", "confidence": "high", "note": ""},
+  {"id": "35801-2016-8-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "שורות כיסאות באולם כסדרה חשבונית, איבר כללי וסך הכיסאות", "confidence": "high", "note": ""},
+  {"id": "35801-2016-8-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משולש הנוצר משני ישרים וציר x, קדקודים, מרחק ושטח", "confidence": "high", "note": ""},
+  {"id": "35801-2016-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "משולש קהה זווית בתוך משולש ישר זווית, חישוב צלעות ושטחים", "confidence": "high", "note": ""},
+  {"id": "35801-2016-8-q6", "topics": ["probability"], "contents": ["tree-diagram", "independent-events"], "summary": "הטלת קובייה עם אותיות פעמיים ובדיקת הוגנות של משחק", "confidence": "high", "note": ""}
+] }

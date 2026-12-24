@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35004-2009-1", "questions": [
+  {"id": "35004-2009-1-q1", "topics": ["solid-trigonometry"], "contents": ["prism", "angle-in-space", "right-triangle-trigonometry"], "summary": "מנסרה משולשת ישרה: גובה בחתך וזוויות עם הבסיס", "confidence": "high", "note": ""},
+  {"id": "35004-2009-1-q2", "topics": ["trigonometric-functions"], "contents": ["graph-matching", "tangent-line", "area-integral"], "summary": "התאמת גרפי סינוס וקוסינוס ושטח בינם לבין משיק", "confidence": "high", "note": ""},
+  {"id": "35004-2009-1-q3", "topics": ["root-functions"], "contents": ["function-investigation", "parameter", "extremum"], "summary": "חקירת מנה של שורש וריבוע ומציאת פרמטר לפי חיתוכים", "confidence": "high", "note": ""},
+  {"id": "35004-2009-1-q4", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "asymptote", "graph-matching", "inequality"], "summary": "ln של ביטוי ריבועי: תחום, אסימפטוטות, התאמת גרף ושליליות", "confidence": "high", "note": ""},
+  {"id": "35004-2009-1-q5", "topics": ["growth-decay"], "contents": ["exponential-equation", "percentages", "half-life"], "summary": "דעיכת שני חומרים רדיואקטיביים: אחוז הירידה השנתי", "confidence": "high", "note": ""}
+] }

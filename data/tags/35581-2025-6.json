@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35581-2025-6", "questions": [
+  {"id": "35581-2025-6-q1", "topics": ["word-problems"], "contents": ["motion", "parameter"], "summary": "אוטובוס עם תחנות ואופניים: מהירות וזמן קצר ביותר", "confidence": "high", "note": ""},
+  {"id": "35581-2025-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "infinite-series", "proof", "parameter"], "summary": "סדרה הנדסית אינסופית וסדרות הנבנות ממכפלות איבריה", "confidence": "high", "note": ""},
+  {"id": "35581-2025-6-q3", "topics": ["probability"], "contents": ["binomial", "conditional-probability", "tree-diagram"], "summary": "הצבעה לשתי מפלגות וסקר טלפוני בין צעירים", "confidence": "high", "note": ""},
+  {"id": "35581-2025-6-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "similarity", "median-midsegment", "area-perimeter", "proof"], "summary": "שני מעגלים ומשיק, הוכחת מרכז, דמיון ויחס שטחים", "confidence": "high", "note": ""},
+  {"id": "35581-2025-6-q5", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "inscribed-circumscribed", "sine-law", "cosine-law", "area-perimeter"], "summary": "מעגל חסום במשולש שווה שוקיים, רדיוס ואורכי קטעים", "confidence": "high", "note": ""},
+  {"id": "35581-2025-6-q6", "topics": ["root-functions"], "contents": ["function-investigation", "parameter", "even-odd", "asymptote", "reciprocal-function", "area-integral"], "summary": "חקירת מנה עם שורש והופכי ריבועה, מציאת פרמטר משטח", "confidence": "high", "note": ""},
+  {"id": "35581-2025-6-q7", "topics": ["trigonometric-functions"], "contents": ["derivative-graph", "extremum", "absolute-value", "function-investigation"], "summary": "גרפי פונקציה ונגזרתה, חקירת מנה עם סינוס וערך מוחלט", "confidence": "high", "note": ""},
+  {"id": "35581-2025-6-q8", "topics": ["rational-functions"], "contents": ["tangent-line", "optimization", "parameter", "asymptote"], "summary": "משיק לפונקציה רציונלית ושטח משולש מינימלי", "confidence": "high", "note": ""}
+] }

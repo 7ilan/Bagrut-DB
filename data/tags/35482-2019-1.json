@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35482-2019-1", "questions": [
+  {"id": "35482-2019-1-q1", "topics": ["sequences"], "contents": ["geometric-sequence", "sequence-sum", "infinite-series"], "summary": "סדרה הנדסית: סכומי מקומות זוגיים ואי־זוגיים וטור אין־סופי", "confidence": "high", "note": ""},
+  {"id": "35482-2019-1-q2", "topics": ["solid-trigonometry"], "contents": ["box", "angle-in-space", "area-perimeter"], "summary": "קובייה: אלכסונים, הזוויות ביניהם ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35482-2019-1-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "area-integral"], "summary": "חקירת פונקציה עם סינוס בריבוע, גרף הנגזרת ושטח", "confidence": "high", "note": ""},
+  {"id": "35482-2019-1-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "parameter"], "summary": "חקירת מכפלה מעריכית והזזה אנכית עד להשקה לישר", "confidence": "high", "note": ""},
+  {"id": "35482-2019-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "graph-transformation"], "summary": "חקירת סכום לוגריתמים וסקיצת הגרף המשוקף", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35006-2012-6", "questions": [
+  {"id": "35006-2012-6-q1", "topics": ["word-problems"], "contents": ["work-rate", "inequality", "quadratic-equation"], "summary": "צינור עם הפסקה והגברת קצב, תחום זמן מילוי", "confidence": "high", "note": ""},
+  {"id": "35006-2012-6-q2", "topics": ["induction", "sequences"], "contents": ["proof", "sequence-sum"], "summary": "מציאת נוסחה לסכום טלסקופי והוכחתה באינדוקציה", "confidence": "high", "note": ""},
+  {"id": "35006-2012-6-q3", "topics": ["rational-functions"], "contents": ["asymptote", "extremum", "parameter", "derivative-graph", "function-investigation"], "summary": "שרטוט פונקציה רציונלית לפי תכונות ומציאת חיתוך", "confidence": "high", "note": ""},
+  {"id": "35006-2012-6-q4", "topics": ["trigonometric-functions"], "contents": ["extremum", "inequality", "area-integral", "trigonometric-identity"], "summary": "חקירת מכפלת ריבועי סינוס וקוסינוס, אי־שוויון ושטח", "confidence": "high", "note": ""},
+  {"id": "35006-2012-6-q5", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "inscribed-circumscribed", "area-perimeter", "ratio"], "summary": "טרפז חסום במעגל על קוטר, יחס קטעים ושטח", "confidence": "high", "note": ""}
+] }

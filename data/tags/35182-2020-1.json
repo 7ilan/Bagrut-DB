@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35182-2020-1", "questions": [
+  {"id": "35182-2020-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "linear-equation"], "summary": "מחירי חולצה ושמלה לפי הפרש ותשלום כולל", "confidence": "high", "note": ""},
+  {"id": "35182-2020-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "גרף מרחק מהבית של רוכב אופניים לאורך היום", "confidence": "high", "note": ""},
+  {"id": "35182-2020-1-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence"], "summary": "מכירת כרטיסי קולנוע הגדלה בקבוע מדי יום", "confidence": "high", "note": ""},
+  {"id": "35182-2020-1-q4", "topics": ["analytic-geometry"], "contents": ["line"], "summary": "משולש על הצירים, חיתוכים, משוואת צלע ושיעורי קדקוד", "confidence": "high", "note": ""},
+  {"id": "35182-2020-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "isosceles-triangle", "area-perimeter"], "summary": "גובה לבסיס במשולש שווה שוקיים, זווית, אורך ושטח", "confidence": "high", "note": ""},
+  {"id": "35182-2020-1-q6", "topics": ["probability"], "contents": ["two-way-table"], "summary": "טבלת סכומים בהטלת שתי קוביות והסתברויות", "confidence": "high", "note": ""}
+] }

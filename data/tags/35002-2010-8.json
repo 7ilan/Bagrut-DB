@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35002-2010-8", "questions": [
+  {"id": "35002-2010-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "quadratic-equation", "trapezoid", "area-perimeter"], "summary": "פרבולה: נקודות חיתוך ושטחי טרפז ומשולש", "confidence": "high", "note": ""},
+  {"id": "35002-2010-8-q2", "topics": ["financial-mathematics"], "contents": ["compound-interest", "percentages", "loan-saving"], "summary": "בחירה בין ריבית שנתית לדו־שנתית לחיסכון של ארבע שנים", "confidence": "high", "note": ""},
+  {"id": "35002-2010-8-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality", "linear-equation"], "summary": "ייצור סלטים: אילוצים, פונקציית מטרה וכמות לרווח מקסימלי", "confidence": "high", "note": ""},
+  {"id": "35002-2010-8-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry"], "summary": "טרפז שווה שוקיים עם אלכסון ניצב לשוק: בסיסים וגובה", "confidence": "high", "note": ""},
+  {"id": "35002-2010-8-q5", "topics": ["solid-trigonometry"], "contents": ["box", "angle-in-space", "right-triangle-trigonometry"], "summary": "תיבה: אלכסון הבסיס וזווית אלכסון התיבה עם הבסיס", "confidence": "high", "note": ""},
+  {"id": "35002-2010-8-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "אורך חיי נורות בהתפלגות נורמלית: אחוזים והסתברות", "confidence": "high", "note": ""}
+] }

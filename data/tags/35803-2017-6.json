@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35803-2017-6", "questions": [
+  {"id": "35803-2017-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "מחירי שני סוגי אופניים לאחר התייקרות והוזלה", "confidence": "high", "note": ""},
+  {"id": "35803-2017-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment", "area-perimeter"], "summary": "משולש על ציר x: קודקודים, תיכון, ניצבות ויחס שטחים", "confidence": "high", "note": ""},
+  {"id": "35803-2017-6-q3", "topics": ["analytic-geometry"], "contents": ["circle", "area-perimeter"], "summary": "מעגל המשיק לציר x: משוואה, חיתוך עם y והיקף משולש", "confidence": "high", "note": ""},
+  {"id": "35803-2017-6-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "asymptote"], "summary": "חקירת פונקציה רציונלית: תחום, קיצון, עלייה, ירידה וסקיצה", "confidence": "high", "note": ""},
+  {"id": "35803-2017-6-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "tangent-line", "area-integral"], "summary": "משיק לפרבולה ושטח בין גרף, משיק וציר x", "confidence": "high", "note": ""},
+  {"id": "35803-2017-6-q6", "topics": ["root-functions"], "contents": ["optimization", "right-triangle"], "summary": "מלבן עם צלע שורשית: הפרש צלעות מקסימלי ואורך אלכסון", "confidence": "high", "note": ""}
+] }

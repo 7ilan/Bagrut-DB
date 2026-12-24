@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35382-2023-6", "questions": [
+  {"id": "35382-2023-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "קניית פיצות ועוגות עם הנחה והשוואת מחירים באחוזים", "confidence": "high", "note": ""},
+  {"id": "35382-2023-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משולש במערכת צירים: ניצבות, ישר פנימי ושטחים", "confidence": "high", "note": ""},
+  {"id": "35382-2023-6-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line"], "summary": "משוואת מעגל, ישר דרך נקודה ונקודות חיתוך", "confidence": "high", "note": ""},
+  {"id": "35382-2023-6-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "tangent-line"], "summary": "חקירת פונקציה רציונלית, התאמת גרף ומשוואת משיק", "confidence": "high", "note": ""},
+  {"id": "35382-2023-6-q5", "topics": ["polynomial-functions"], "contents": ["extremum", "tangent-line", "area-integral"], "summary": "פולינום ממעלה שלישית: קיצון, משיק ושטח מקווקו", "confidence": "high", "note": ""},
+  {"id": "35382-2023-6-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "extremum", "area-perimeter"], "summary": "מדשאה מלבנית בתוך חצר, שטח מקסימלי", "confidence": "high", "note": ""}
+] }

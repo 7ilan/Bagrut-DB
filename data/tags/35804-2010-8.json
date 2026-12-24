@@ -1,0 +1,11 @@
+{ "schema": 1, "exam_id": "35804-2010-8", "questions": [
+  {"id": "35804-2010-8-q1", "topics": ["word-problems"], "contents": ["percentages", "area-perimeter", "buying-selling"], "summary": "חלון ריבועי משני סוגי זכוכית עם הנחות שונות", "confidence": "high", "note": ""},
+  {"id": "35804-2010-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "circle"], "summary": "ריבוע לפי קדקוד ואלכסון: מעגל חוסם וחסום", "confidence": "high", "note": ""},
+  {"id": "35804-2010-8-q3", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability", "quadratic-equation"], "summary": "שלושה משחקי שש־בש שתוצאתם תלויה בקודם", "confidence": "high", "note": ""},
+  {"id": "35804-2010-8-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "parallelogram", "isosceles-triangle", "proof"], "summary": "מרובע חסום בחצי מעגל: הוכחת שוויון והקבלה", "confidence": "high", "note": ""},
+  {"id": "35804-2010-8-q5", "topics": ["plane-geometry"], "contents": ["angle-bisector", "median-midsegment", "thales", "proof"], "summary": "חוצי זוויות ליד תיכון: הוכחת יחסים והקבלה", "confidence": "high", "note": ""},
+  {"id": "35804-2010-8-q6", "topics": ["plane-trigonometry"], "contents": ["inscribed-circumscribed", "right-triangle-trigonometry", "right-triangle"], "summary": "רדיוס מעגל חסום ויחסו לרדיוס החוסם", "confidence": "high", "note": ""},
+  {"id": "35804-2010-8-q7", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum"], "summary": "קיצון, חיתוך וסקיצה של מנה טריגונומטרית", "confidence": "high", "note": ""},
+  {"id": "35804-2010-8-q8", "topics": ["polynomial-functions"], "contents": ["extremum", "tangent-line", "area-integral", "parameter"], "summary": "פולינום ממעלה שלישית עם פרמטר: קיצון ושטח", "confidence": "high", "note": ""},
+  {"id": "35804-2010-8-q9", "topics": ["root-functions"], "contents": ["function-investigation", "tangent-line", "parameter"], "summary": "חקירת שורש של טרינום עם פרמטר לפי שיפוע משיק", "confidence": "high", "note": ""}
+] }

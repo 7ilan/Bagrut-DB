@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35382-2020-6", "questions": [
+  {"id": "35382-2020-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "מחירי ממתק וחטיף לפי הרכב שקיות", "confidence": "high", "note": ""},
+  {"id": "35382-2020-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "trapezoid", "isosceles-triangle"], "summary": "טרפז ישר־זווית: התאמת משוואות בסיסים, קודקודים ומשולש שווה־שוקיים", "confidence": "high", "note": ""},
+  {"id": "35382-2020-6-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "area-perimeter"], "summary": "מעגל דרך הראשית: משוואה, קוטר, משיק ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35382-2020-6-q4", "topics": ["rational-functions"], "contents": ["extremum", "asymptote", "graph-matching", "number-of-solutions"], "summary": "פונקציה רציונלית: אסימפטוטה, קיצון, התאמת גרף וחיתוך עם ישר", "confidence": "high", "note": ""},
+  {"id": "35382-2020-6-q5", "topics": ["polynomial-functions"], "contents": ["tangent-line", "area-integral"], "summary": "פונקציה ממעלה שלישית: משיק ושטח כלוא ברביע השני", "confidence": "high", "note": ""},
+  {"id": "35382-2020-6-q6", "topics": ["polynomial-functions"], "contents": ["optimization"], "summary": "שלושה מספרים שסכומם קבוע: מכפלה מקסימלית", "confidence": "high", "note": ""}
+] }

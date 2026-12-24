@@ -1,0 +1,11 @@
+{ "schema": 1, "exam_id": "35806-2011-1", "questions": [
+  {"id": "35806-2011-1-q1", "topics": ["word-problems"], "contents": ["motion", "quadratic-equation"], "summary": "נהג עם תקלה בדרך, מציאת המהירות המקורית", "confidence": "high", "note": ""},
+  {"id": "35806-2011-1-q2", "topics": ["induction"], "contents": ["proof", "sequence-sum"], "summary": "הוכחת נוסחת סכום עם חזקות של 4 ושימוש בה", "confidence": "high", "note": ""},
+  {"id": "35806-2011-1-q3", "topics": ["probability"], "contents": ["binomial", "conditional-probability", "tree-diagram"], "summary": "תקר בגלגלי מכונית וגלגל רזרבי: הסתברות בינומית ומותנית", "confidence": "high", "note": ""},
+  {"id": "35806-2011-1-q4", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "circle-geometry", "congruence", "proof", "trapezoid"], "summary": "חותך ומשיקים למעגל: שוויון קטעים, חפיפה וצלעות מקבילות", "confidence": "high", "note": ""},
+  {"id": "35806-2011-1-q5", "topics": ["plane-geometry"], "contents": ["inscribed-circumscribed", "tangent-to-circle", "median-midsegment", "area-perimeter", "right-triangle-trigonometry"], "summary": "מעגל חסום במשולש: הוכחות ניצבות ושטח משולש בעזרת זוויות", "confidence": "high", "note": ""},
+  {"id": "35806-2011-1-q6", "topics": ["plane-trigonometry"], "contents": ["circle-geometry", "sine-law", "area-perimeter", "ratio"], "summary": "משולש חסום במעגל עם קוטר: זווית, יחס שטחים ומציאת אלפא", "confidence": "high", "note": ""},
+  {"id": "35806-2011-1-q7", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "inflection"], "summary": "חקירת פונקציה רציונלית עם פרמטר והשפעת סימנו", "confidence": "high", "note": ""},
+  {"id": "35806-2011-1-q8", "topics": ["root-functions"], "contents": ["tangent-line", "solid-of-revolution", "parameter"], "summary": "משיק משותף לשתי פונקציות שורש ונפח גוף סיבוב", "confidence": "high", "note": ""},
+  {"id": "35806-2011-1-q9", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "asymptote", "extremum", "area-integral", "antiderivative"], "summary": "חקירת פונקציית טנגנס בריבוע וחישוב שטח בעזרת נגזרת", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35803-2012-8", "questions": [
+  {"id": "35803-2012-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages"], "summary": "שתי הזמנות חולצות, בשנייה הנחה: מציאת המחיר", "confidence": "high", "note": ""},
+  {"id": "35803-2012-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "trapezoid"], "summary": "טרפז לפי קדקודים: שיפועים, משוואת הגובה ונקודתו", "confidence": "high", "note": ""},
+  {"id": "35803-2012-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line", "right-triangle"], "summary": "מעגל המשיק לציר x עם שני מיתרים מאונכים וקוטר", "confidence": "high", "note": ""},
+  {"id": "35803-2012-8-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum"], "summary": "חקירת x-2√x-3: תחום, קיצון, סקיצה וחיוביות", "confidence": "high", "note": ""},
+  {"id": "35803-2012-8-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral"], "summary": "שטח מוגבל בין פרבולה, ישר אופקי והצירים", "confidence": "high", "note": ""},
+  {"id": "35803-2012-8-q6", "topics": ["polynomial-functions"], "contents": ["optimization"], "summary": "שלושה מספרים שסכומם 18: מקסימום מכפלתם", "confidence": "high", "note": ""}
+] }

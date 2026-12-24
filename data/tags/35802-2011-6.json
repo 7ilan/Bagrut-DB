@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35802-2011-6", "questions": [
+  {"id": "35802-2011-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum"], "summary": "פרבולה נתונה: חיתוך, תחומי ירידה ושליליות וערך מקסימלי", "confidence": "high", "note": ""},
+  {"id": "35802-2011-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence"], "summary": "מחיר כרטיס טיסה יורד משורה לשורה: מחיר ומספר שורה", "confidence": "high", "note": ""},
+  {"id": "35802-2011-6-q3", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "אוכלוסיית עיר גדלה באחוז קבוע: מספר שנים וגודל עתידי", "confidence": "high", "note": ""},
+  {"id": "35802-2011-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "משולש ישר זווית עם קטע פנימי: שטחים, יחס וזווית", "confidence": "high", "note": ""},
+  {"id": "35802-2011-6-q5", "topics": ["statistics"], "contents": ["mean", "median-mode", "frequency-table", "simple-probability"], "summary": "ציוני בחינה בטבלה: שכיחות חסרה, הסתברות וחציון", "confidence": "high", "note": ""},
+  {"id": "35802-2011-6-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation", "percentages"], "summary": "אורך מלפפונים מתפלג נורמלית: סטיית תקן ואחוזי מיון", "confidence": "high", "note": ""}
+] }

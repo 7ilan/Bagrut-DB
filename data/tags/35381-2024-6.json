@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35381-2024-6", "questions": [
+  {"id": "35381-2024-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter"], "summary": "פרבולה: חיתוכים, קדקוד, שטח ומספר נקודות חיתוך", "confidence": "high", "note": ""},
+  {"id": "35381-2024-6-q2", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "תוכנית ריצה לפי דקות בסדרה חשבונית", "confidence": "high", "note": ""},
+  {"id": "35381-2024-6-q3", "topics": ["growth-decay", "graph-reading"], "contents": ["population-growth", "percentages", "reading-graph"], "summary": "גידול אוכלוסייה בשתי ערים והשוואה לפי גרף", "confidence": "high", "note": ""},
+  {"id": "35381-2024-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "area-perimeter"], "summary": "מלבן עם נקודה על צלע: אורכים, זווית והיקף", "confidence": "high", "note": ""},
+  {"id": "35381-2024-6-q5", "topics": ["probability"], "contents": ["simple-probability", "independent-events"], "summary": "כדורים בשני צבעים: הוצאה עם החזרה", "confidence": "high", "note": ""},
+  {"id": "35381-2024-6-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "אורך חיי סוללות: ממוצע, אחוזים וסוללות פגומות", "confidence": "high", "note": ""}
+] }

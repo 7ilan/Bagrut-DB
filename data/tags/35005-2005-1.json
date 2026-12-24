@@ -1,0 +1,9 @@
+{ "schema": 1, "exam_id": "35005-2005-1", "questions": [
+  {"id": "35005-2005-1-q1", "topics": ["plane-geometry"], "contents": ["circle-geometry", "parallelogram", "proof"], "summary": "מלבן חסום ונקודה על קשת, הוכחת שוויון קטעים וזוויות", "confidence": "high", "note": ""},
+  {"id": "35005-2005-1-q2", "topics": ["plane-geometry"], "contents": ["area-perimeter", "similarity", "ratio"], "summary": "משולש שווה־צלעות על צלע משולש, יחס גבהים ושוויון שטחים", "confidence": "low", "note": "אפשר לפתור גם בטריגונומטריה"},
+  {"id": "35005-2005-1-q3", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "sine-law", "circle-geometry"], "summary": "משולש ומעגל שמרכזו על צלע, חישוב רדיוס, צלע וזווית", "confidence": "high", "note": ""},
+  {"id": "35005-2005-1-q4", "topics": ["solid-trigonometry"], "contents": ["box", "pyramid", "angle-in-space"], "summary": "מנסרה ריבועית ופירמידה בתוכה, זווית בין פאה לבסיס", "confidence": "high", "note": ""},
+  {"id": "35005-2005-1-q5", "topics": ["algebra"], "contents": ["inequality", "parameter"], "summary": "ערכי פרמטר שעבורם אי־שוויון ריבועי מתקיים לכל x", "confidence": "high", "note": ""},
+  {"id": "35005-2005-1-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability"], "summary": "תומכים ומתנגדים לבנייה, צעירים ומבוגרים, הסתברויות", "confidence": "high", "note": ""},
+  {"id": "35005-2005-1-q7", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability"], "summary": "הצלחה במבחן מול למידה למבחן, חישוב פרופורציות", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35801-2015-6", "questions": [
+  {"id": "35801-2015-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "linear-equation"], "summary": "מחיר שכירת אוטובוס שמתחלק בין משתתפים נוספים", "confidence": "high", "note": ""},
+  {"id": "35801-2015-6-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "linear-function-graph", "buying-selling"], "summary": "השוואת הצעות מחיר של קבלני גינון לפי גרפים", "confidence": "high", "note": ""},
+  {"id": "35801-2015-6-q3", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter", "median-midsegment"], "summary": "ריבוע שצלעותיו על ישרים: קדקודים, אמצעי צלעות ושטח", "confidence": "high", "note": ""},
+  {"id": "35801-2015-6-q4", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "איברים וסכום האיברים האחרונים בסדרה חשבונית", "confidence": "high", "note": ""},
+  {"id": "35801-2015-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "right-triangle"], "summary": "אלכסון מלבן והזוויות שהוא יוצר", "confidence": "high", "note": ""},
+  {"id": "35801-2015-6-q6", "topics": ["probability"], "contents": ["simple-probability", "independent-events", "tree-diagram"], "summary": "הוצאת שני כדורים עם החזרה מכד בשלושה צבעים", "confidence": "high", "note": ""}
+] }

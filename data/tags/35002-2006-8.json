@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35002-2006-8", "questions": [
+  {"id": "35002-2006-8-q1", "topics": ["algebra"], "contents": ["system-of-equations", "parameter"], "summary": "מערכת משוואות לינאריות עם פרמטר: הבעת הנעלמים", "confidence": "high", "note": ""},
+  {"id": "35002-2006-8-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "sequence-sum"], "summary": "סדרה הנדסית לפי איבר רביעי ומנה: איבר ראשון וסכום", "confidence": "high", "note": ""},
+  {"id": "35002-2006-8-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "ייצור ארונות בנגרייה: אילוצים, פונקציית מטרה ורווח מקסימלי", "confidence": "high", "note": ""},
+  {"id": "35002-2006-8-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry", "area-perimeter"], "summary": "חישוב שטח טרפז שווה שוקיים לפי שוק, בסיס וזווית", "confidence": "high", "note": ""},
+  {"id": "35002-2006-8-q5", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה שבסיסה מלבן: גובה וזווית בין פאה נוספת לבסיס", "confidence": "high", "note": ""},
+  {"id": "35002-2006-8-q6", "topics": ["word-problems", "statistics"], "contents": ["mean", "linear-equation"], "summary": "שכר שעתי בשתי דרגות לפי השכר הממוצע במפעל", "confidence": "high", "note": ""}
+] }

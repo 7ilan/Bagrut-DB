@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35006-2005-6", "questions": [
+  {"id": "35006-2005-6-q1", "topics": ["word-problems"], "contents": ["work-rate", "percentages", "quadratic-equation"], "summary": "שלושה צינורות ממלאים בריכה, זמן מילוי של כל אחד", "confidence": "high", "note": ""},
+  {"id": "35006-2005-6-q2", "topics": ["induction"], "contents": ["proof", "inequality"], "summary": "הוכחת אי־שוויון על מכפלת שברים באינדוקציה", "confidence": "high", "note": ""},
+  {"id": "35006-2005-6-q3", "topics": ["solid-trigonometry"], "contents": ["box", "angle-in-space", "trapezoid"], "summary": "טרפז בקובייה: גובהו וזווית מישורו עם הבסיס", "confidence": "high", "note": ""},
+  {"id": "35006-2005-6-q4", "topics": ["plane-geometry"], "contents": ["optimization", "similarity", "area-perimeter"], "summary": "ריבוע ומשולש שווה־שוקיים, מינימום סכום שטחי שלושה משולשים", "confidence": "low", "note": "נושא ראשי יכול להיות בעיית קיצון"},
+  {"id": "35006-2005-6-q5", "topics": ["polynomial-functions", "rational-functions"], "contents": ["tangent-line", "area-integral", "definite-integral"], "summary": "מנה שמצטמצמת לפרבולה: משיק ושטח עם ציר x", "confidence": "low", "note": "פונקציה רציונלית שהיא בעצם ריבועית"}
+] }

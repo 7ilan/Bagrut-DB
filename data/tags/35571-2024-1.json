@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35571-2024-1", "questions": [
+  {"id": "35571-2024-1-q1", "topics": ["algebra", "plane-geometry", "root-functions"], "contents": ["proof", "similarity", "cyclic-quadrilateral", "graph-matching", "derivative-graph", "definite-integral"], "summary": "ארבעה תרגילים: אינדוקציה, מרובע במעגל, אסימפטוטות וגרפי נגזרת", "confidence": "low", "note": "שאלת תרגילים מעורבים, הנושא הראשי שרירותי"},
+  {"id": "35571-2024-1-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "parameter", "proof"], "summary": "סדרה חשבונית עם פרמטר וסכום הפרשי ריבועים מתחלפים", "confidence": "high", "note": ""},
+  {"id": "35571-2024-1-q3", "topics": ["probability"], "contents": ["conditional-probability", "two-way-table", "binomial"], "summary": "סקר בין מבוגרים וצעירים על הקמת פארק ביישוב", "confidence": "high", "note": ""},
+  {"id": "35571-2024-1-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "cyclic-quadrilateral", "similarity", "angle-bisector", "proof"], "summary": "שני מעגלים נחתכים, מרובע בר חסימה, יחסים ואורכים", "confidence": "high", "note": ""},
+  {"id": "35571-2024-1-q5", "topics": ["plane-trigonometry"], "contents": ["tangent-to-circle", "sine-law", "right-triangle-trigonometry", "inscribed-circumscribed", "area-perimeter"], "summary": "משיק וחותך למעגל, זוויות מרובע, אורך קטע ויחס שטחים", "confidence": "high", "note": ""},
+  {"id": "35571-2024-1-q6", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote", "extremum", "inflection", "tangent-line", "definite-integral"], "summary": "חקירת מנה עם שורש, קשר לנגזרת ואינטגרל של מכפלה", "confidence": "high", "note": ""},
+  {"id": "35571-2024-1-q7", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "parameter", "extremum", "number-of-solutions", "definite-integral"], "summary": "חקירת מנה של סינוסים עם פרמטר והערכת אינטגרל", "confidence": "high", "note": ""},
+  {"id": "35571-2024-1-q8", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter", "parameter"], "summary": "שתי גינות מלבניות צמודות, יחס שטחים מינימלי ומקסימלי", "confidence": "high", "note": ""}
+] }

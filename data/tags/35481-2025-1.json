@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35481-2025-1", "questions": [
+  {"id": "35481-2025-1-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations"], "summary": "רוכבת והולך בין יישובים, מהירויות ושעת פגישה", "confidence": "high", "note": ""},
+  {"id": "35481-2025-1-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "מעגל שקוטרו צלע משולש, מציאת נקודות ושטח מרובע", "confidence": "high", "note": ""},
+  {"id": "35481-2025-1-q3", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "tree-diagram"], "summary": "רישיון נהיגה לפי בנים ובנות: הסתברות מותנית ובחירת שניים", "confidence": "high", "note": ""},
+  {"id": "35481-2025-1-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "kite", "similarity", "proof"], "summary": "משיקים למעגל ומשולש על קוטר, הוכחת דלתון ודמיון", "confidence": "high", "note": ""},
+  {"id": "35481-2025-1-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "area-perimeter", "inscribed-circumscribed"], "summary": "נקודה בתוך משולש ויחס רדיוסים חוסמים, זוויות ושטח", "confidence": "high", "note": ""},
+  {"id": "35481-2025-1-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "extremum", "antiderivative"], "summary": "חקירת מנה עם פרמטר וקיצון של פונקציה קדומה", "confidence": "high", "note": ""},
+  {"id": "35481-2025-1-q7", "topics": ["root-functions"], "contents": ["derivative-graph", "extremum", "area-integral", "graph-matching", "function-investigation"], "summary": "פונקציה ליניארית עם שורש, גרף הנגזרת ושטח", "confidence": "high", "note": ""},
+  {"id": "35481-2025-1-q8", "topics": ["rational-functions"], "contents": ["optimization", "asymptote", "area-perimeter"], "summary": "משולש עם קודקוד על גרף פונקציית מנה: שטח מינימלי", "confidence": "high", "note": ""}
+] }

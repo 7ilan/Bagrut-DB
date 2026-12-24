@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35004-2007-8", "questions": [
+  {"id": "35004-2007-8-q1", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "cosine-law", "area-perimeter", "similarity"], "summary": "היקף טרפז ואורך קטע עד מפגש המשכי השוקיים", "confidence": "high", "note": ""},
+  {"id": "35004-2007-8-q2", "topics": ["trigonometric-functions"], "contents": ["tangent-line", "trigonometric-equation"], "summary": "חיתוך עם הצירים ומשיק בנקודת אפס של פונקציה טריגונומטרית", "confidence": "high", "note": ""},
+  {"id": "35004-2007-8-q3", "topics": ["logarithmic-functions"], "contents": ["parameter", "tangent-line", "function-investigation"], "summary": "פרמטר לפי משיק אופקי, תחום ועלייה של פונקציה עם ln", "confidence": "high", "note": ""},
+  {"id": "35004-2007-8-q4", "topics": ["exponential-functions"], "contents": ["area-integral", "extremum", "exponential-equation", "parameter"], "summary": "מינימום של פונקציה מעריכית ומציאת גבול לפי שטח נתון", "confidence": "high", "note": ""},
+  {"id": "35004-2007-8-q5", "topics": ["growth-decay"], "contents": ["population-growth", "percentages", "exponential-equation"], "summary": "השוואת גידול דגים בשתי ברכות: שוויון ויחס כמויות", "confidence": "high", "note": ""}
+] }

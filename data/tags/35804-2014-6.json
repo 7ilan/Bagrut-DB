@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35804-2014-6", "questions": [
+  {"id": "35804-2014-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "השוואת מחירי טיסה ואירוח בשתי חברות תיירות", "confidence": "high", "note": ""},
+  {"id": "35804-2014-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "trapezoid", "area-perimeter"], "summary": "מרובע עם צלעות מקבילות: שיעורי קדקודים ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35804-2014-6-q3", "topics": ["probability"], "contents": ["conditional-probability", "binomial", "two-way-table"], "summary": "סקר על לימודים אקדמיים: הסתברות מותנית ובחירת חמישה", "confidence": "high", "note": ""},
+  {"id": "35804-2014-6-q4", "topics": ["plane-geometry"], "contents": ["similarity", "cyclic-quadrilateral", "proof"], "summary": "מרובע ואלכסוניו: הוכחות דמיון ומקבילות", "confidence": "high", "note": ""},
+  {"id": "35804-2014-6-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "circle-geometry", "isosceles-triangle", "inscribed-circumscribed"], "summary": "משולש שווה שוקיים חסום במעגל: צלע, זוויות ורדיוס", "confidence": "high", "note": ""},
+  {"id": "35804-2014-6-q6", "topics": ["root-functions"], "contents": ["function-investigation", "number-of-solutions"], "summary": "חקירת √(x²-4x+3) וחיתוך עם ישר", "confidence": "high", "note": ""},
+  {"id": "35804-2014-6-q7", "topics": ["polynomial-functions"], "contents": ["derivative-graph", "antiderivative", "extremum"], "summary": "מגרף הנגזרת: תחומי עלייה, קיצון ומציאת הפונקציה", "confidence": "high", "note": ""},
+  {"id": "35804-2014-6-q8", "topics": ["quadratic-functions"], "contents": ["optimization", "area-perimeter", "percentages"], "summary": "ציפוי קיר בקרמיקה: מינימום שטח ריבועים ומשולש", "confidence": "high", "note": ""}
+] }

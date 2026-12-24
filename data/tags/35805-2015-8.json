@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35805-2015-8", "questions": [
+  {"id": "35805-2015-8-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "geometric-sequence", "infinite-series"], "summary": "איברים בסדרה חשבונית והנדסית וטור אינסופי יורד", "confidence": "high", "note": ""},
+  {"id": "35805-2015-8-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "volume", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שבסיסה ריבוע: זוויות ושטח משולש לפי נפח", "confidence": "high", "note": ""},
+  {"id": "35805-2015-8-q3", "topics": ["trigonometric-functions"], "contents": ["tangent-line", "area-integral", "extremum"], "summary": "פונקציה טריגונומטרית: משיק במקסימום, שטח והזזה", "confidence": "high", "note": ""},
+  {"id": "35805-2015-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "parameter"], "summary": "מנת ביטוי ריבועי בחזקה של e: פרמטר וחקירה", "confidence": "high", "note": ""},
+  {"id": "35805-2015-8-q5", "topics": ["logarithmic-functions"], "contents": ["derivative-graph", "graph-matching", "area-integral"], "summary": "פונקציה ונגזרתה עם לוגריתם בריבוע: זיהוי גרפים ושטח", "confidence": "high", "note": ""}
+] }

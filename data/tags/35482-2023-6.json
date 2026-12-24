@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35482-2023-6", "questions": [
+  {"id": "35482-2023-6-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "proof"], "summary": "סדרה חשבונית: סכומים כביטוי ומציאת מספר האיברים", "confidence": "high", "note": ""},
+  {"id": "35482-2023-6-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "volume", "right-triangle-trigonometry"], "summary": "פירמידה משולשת ישרה: צלעות לפי אנך למקצוע ונפח", "confidence": "high", "note": ""},
+  {"id": "35482-2023-6-q3", "topics": ["trigonometric-functions"], "contents": ["antiderivative", "extremum", "area-perimeter", "function-investigation"], "summary": "מציאת פונקציה מנגזרתה ושטח משולש מנקודות הקיצון", "confidence": "high", "note": ""},
+  {"id": "35482-2023-6-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "area-integral"], "summary": "חקירת פונקציה מעריכית, חיתוך עם e^3x ושטח", "confidence": "high", "note": ""},
+  {"id": "35482-2023-6-q5", "topics": ["logarithmic-functions"], "contents": ["composite-function", "function-investigation", "asymptote", "extremum", "graph-transformation"], "summary": "חקירת ln של פולינום ממעלה שלישית הנתון בגרף", "confidence": "high", "note": ""}
+] }

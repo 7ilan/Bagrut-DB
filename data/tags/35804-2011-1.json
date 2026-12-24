@@ -1,0 +1,11 @@
+{ "schema": 1, "exam_id": "35804-2011-1", "questions": [
+  {"id": "35804-2011-1-q1", "topics": ["word-problems"], "contents": ["motion", "percentages"], "summary": "זמן חזרה ברכב בדרך קצרה ובמהירות מופחתת", "confidence": "high", "note": ""},
+  {"id": "35804-2011-1-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "tangent-to-conic"], "summary": "משיק למעגל, נקודה עליו ומעגל דרך שלוש נקודות", "confidence": "high", "note": ""},
+  {"id": "35804-2011-1-q3", "topics": ["probability"], "contents": ["conditional-probability", "binomial", "tree-diagram"], "summary": "כובעים פגומים משלושה מפעלים והסתברות במדגם", "confidence": "high", "note": ""},
+  {"id": "35804-2011-1-q4", "topics": ["plane-geometry"], "contents": ["similarity", "circle-geometry", "proof"], "summary": "מיתר והמשכי מיתרים במעגל: דמיון ואורכי קטעים", "confidence": "high", "note": ""},
+  {"id": "35804-2011-1-q5", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "circle-geometry", "right-triangle", "proof"], "summary": "משיקים למעגל מנקודה: אורך, זווית והוכחת מאונכות", "confidence": "high", "note": ""},
+  {"id": "35804-2011-1-q6", "topics": ["plane-trigonometry"], "contents": ["inscribed-circumscribed", "cosine-law", "area-perimeter"], "summary": "היקף ושטח משולש שווה־צלעות לפי רדיוס ואורך קטע", "confidence": "high", "note": ""},
+  {"id": "35804-2011-1-q7", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum"], "summary": "חקירת הפרש שני שברים רציונליים וסקיצה", "confidence": "high", "note": ""},
+  {"id": "35804-2011-1-q8", "topics": ["polynomial-functions"], "contents": ["tangent-line", "extremum", "antiderivative", "derivative-graph", "parameter"], "summary": "פולינום עם פרמטר ומציאת פונקציה קדומה שלו", "confidence": "high", "note": ""},
+  {"id": "35804-2011-1-q9", "topics": ["trigonometric-functions"], "contents": ["optimization", "graph-matching", "trigonometric-equation"], "summary": "התאמת גרפים ואורך מרבי של קטע ביניהם", "confidence": "high", "note": ""}
+] }

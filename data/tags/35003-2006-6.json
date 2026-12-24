@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35003-2006-6", "questions": [
+  {"id": "35003-2006-6-q1", "topics": ["algebra"], "contents": ["quadratic-equation", "area-perimeter"], "summary": "צלע ריבוע בתוך מלבן לפי סכום שטחי ריבוע ומשולש", "confidence": "high", "note": ""},
+  {"id": "35003-2006-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram"], "summary": "קדקוד, משוואת צלע ומפגש אלכסונים במקבילית", "confidence": "high", "note": ""},
+  {"id": "35003-2006-6-q3", "topics": ["quadratic-functions"], "contents": ["reciprocal-function", "reading-graph", "parabola-graph"], "summary": "השוואת תכונות פונקציה נתונה בגרף לפונקציה ההופכית לה", "confidence": "high", "note": ""},
+  {"id": "35003-2006-6-q4", "topics": ["polynomial-functions"], "contents": ["function-investigation", "extremum", "tangent-line"], "summary": "קיצון, חיתוך ומשיקים של פונקציה ממעלה שלישית", "confidence": "high", "note": ""},
+  {"id": "35003-2006-6-q5", "topics": ["quadratic-functions"], "contents": ["antiderivative", "area-integral", "extremum"], "summary": "מציאת פונקציה לפי הנגזרת וחישוב השטח עם ציר x", "confidence": "high", "note": ""},
+  {"id": "35003-2006-6-q6", "topics": ["root-functions"], "contents": ["parameter", "tangent-line", "extremum", "function-investigation"], "summary": "פונקציית שורש עם פרמטר לפי שיפוע משיק, וקיצון", "confidence": "high", "note": ""}
+] }

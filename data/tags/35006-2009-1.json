@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35006-2009-1", "questions": [
+  {"id": "35006-2009-1-q1", "topics": ["word-problems"], "contents": ["motion", "inequality"], "summary": "רכבת משא ורכבת נוסעים, תחום מהירות ומקום פגיעה", "confidence": "high", "note": ""},
+  {"id": "35006-2009-1-q2", "topics": ["induction", "algebra"], "contents": ["proof", "absolute-value", "inequality"], "summary": "התחלקות ב־7 באינדוקציה ואי־שוויון עם ערך מוחלט", "confidence": "high", "note": ""},
+  {"id": "35006-2009-1-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "area-integral", "parameter"], "summary": "חקירת פונקציית קוסינוס עם פרמטר, גרף הנגזרת ושטח", "confidence": "high", "note": ""},
+  {"id": "35006-2009-1-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "proof"], "summary": "פירמידה משולשת ישרה, קשר בין זווית ראש לזווית בין פאות", "confidence": "high", "note": ""},
+  {"id": "35006-2009-1-q5", "topics": ["polynomial-functions"], "contents": ["tangent-line", "area-integral", "optimization", "solid-of-revolution", "cone"], "summary": "משיק לפרבולה, שטח מינימלי ורדיוס חרוט סיבוב", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35002-2007-8", "questions": [
+  {"id": "35002-2007-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "inequality"], "summary": "פרבולה: חיתוך עם הצירים, סקיצה, חיוביות ומינימום", "confidence": "high", "note": ""},
+  {"id": "35002-2007-8-q2", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "ירידת ערך מכונית באחוז קבוע: מחיר עתידי ומחיר קנייה", "confidence": "high", "note": ""},
+  {"id": "35002-2007-8-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "linear-function-graph", "system-of-equations", "parameter"], "summary": "תחום אילוצים מרובע: קדקודים ופרמטר בפונקציית המטרה", "confidence": "high", "note": ""},
+  {"id": "35002-2007-8-q4", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "right-triangle-trigonometry"], "summary": "מציאת זוויות משולש שווה שוקיים לפי שוק וגובה", "confidence": "high", "note": ""},
+  {"id": "35002-2007-8-q5", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה שבסיסה מלבן: גובה הפאה וזווית עם הבסיס", "confidence": "high", "note": ""},
+  {"id": "35002-2007-8-q6", "topics": ["statistics"], "contents": ["mean", "standard-deviation"], "summary": "השוואת הצלחה בשתי בחינות לפי ציון תקן וציון שקול", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35803-2013-8", "questions": [
+  {"id": "35803-2013-8-q1", "topics": ["financial-mathematics", "word-problems"], "contents": ["percentages", "system-of-equations"], "summary": "שינוי באחוזים בשכר בסיסי ובתוספות של פועל", "confidence": "low", "note": "שאלת משכורת: אפשר לסווג גם כבעיה מילולית בלבד"},
+  {"id": "35803-2013-8-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "שני משיקים למעגל, נקודת מפגשם ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35803-2013-8-q3", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "area-perimeter"], "summary": "ישרים מקבילים ואנך להם: נקודות חיתוך ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35803-2013-8-q4", "topics": ["polynomial-functions"], "contents": ["tangent-line", "area-integral"], "summary": "נקודת השקה בשיפוע נתון ושטח בין x³+1 לישרים", "confidence": "high", "note": ""},
+  {"id": "35803-2013-8-q5", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "graph-matching"], "summary": "חקירת x+4/x² והתאמת גרף", "confidence": "high", "note": ""},
+  {"id": "35803-2013-8-q6", "topics": ["quadratic-functions"], "contents": ["optimization"], "summary": "נקודה על גרף 2√x הקרובה ביותר לנקודה נתונה", "confidence": "low", "note": "ריבוע המרחק הוא פונקציה ריבועית; אפשר לסווג כפונקציית שורש"}
+] }

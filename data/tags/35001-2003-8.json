@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35001-2003-8", "questions": [
+  {"id": "35001-2003-8-q1", "topics": ["algebra"], "contents": ["quadratic-equation"], "summary": "פתרון משוואה עם שברים המובילה למשוואה ריבועית", "confidence": "high", "note": ""},
+  {"id": "35001-2003-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment"], "summary": "אמצע צלע ומשוואת תיכון במשולש לפי קדקודיו", "confidence": "high", "note": ""},
+  {"id": "35001-2003-8-q3", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "מחיר אגסים לפני ואחרי התייקרות באחוזים", "confidence": "high", "note": ""},
+  {"id": "35001-2003-8-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "זווית וניצב במשולש ישר-זווית עם גובה ליתר", "confidence": "high", "note": ""},
+  {"id": "35001-2003-8-q5", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry"], "summary": "אלכסון ארוך וזווית קהה במעוין לפי צלע ואלכסון", "confidence": "high", "note": ""},
+  {"id": "35001-2003-8-q6", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "reading-graph"], "summary": "ממוצע ציונים והסתברות לפי דיאגרמת מקלות", "confidence": "high", "note": ""}
+] }

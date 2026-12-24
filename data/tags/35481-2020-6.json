@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35481-2020-6", "questions": [
+  {"id": "35481-2020-6-q1", "topics": ["word-problems"], "contents": ["motion", "percentages", "quadratic-equation"], "summary": "קבוצת צועדים בשני ימים, מציאת מהירות וזמן הליכה", "confidence": "high", "note": ""},
+  {"id": "35481-2020-6-q2", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "parameter", "area-perimeter"], "summary": "מעגל שמרכזו על ציר y, משיק ושטחי צורות", "confidence": "high", "note": ""},
+  {"id": "35481-2020-6-q3", "topics": ["probability"], "contents": ["binomial", "two-way-table", "conditional-probability"], "summary": "תלמידים עם מחשב נייד, בנים ובנות, הסתברות מותנית", "confidence": "high", "note": ""},
+  {"id": "35481-2020-6-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "similarity", "isosceles-triangle", "proof"], "summary": "משיק וחותך דרך מרכז המעגל, דמיון וזוויות", "confidence": "high", "note": ""},
+  {"id": "35481-2020-6-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "area-perimeter", "inscribed-circumscribed"], "summary": "משולש עם נקודה על צלע, שטח נתון ורדיוס חוסם", "confidence": "high", "note": ""},
+  {"id": "35481-2020-6-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "derivative-graph", "area-integral", "graph-matching"], "summary": "חקירת מנה עם פרמטר, התאמת גרף נגזרת ושטח", "confidence": "high", "note": ""},
+  {"id": "35481-2020-6-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "number-of-solutions", "even-odd", "graph-transformation"], "summary": "חקירת שורש של פולינום ממעלה רביעית ושיקוף גרף", "confidence": "high", "note": ""},
+  {"id": "35481-2020-6-q8", "topics": ["rational-functions"], "contents": ["optimization", "right-triangle", "area-perimeter", "extremum"], "summary": "משולש ישר-זווית ושטח נתון, אורך ריבועי מינימלי", "confidence": "low", "note": "function being differentiated is x^2 plus 1/x^2; family debatable"}
+] }

@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35471-2022-6", "questions": [
+  {"id": "35471-2022-6-q1", "topics": ["sequences"], "contents": ["recursive-sequence", "arithmetic-sequence", "sequence-sum"], "summary": "סדרה לפי כלל נסיגה: איבר כללי, איברים חיוביים וסכום השליליים", "confidence": "high", "note": ""},
+  {"id": "35471-2022-6-q2", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "זמן האזנה לפודקאסטים בהתפלגות נורמלית לפני שינוי ואחריו", "confidence": "high", "note": ""},
+  {"id": "35471-2022-6-q3", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability"], "summary": "שלושה שלבי מיון לעבודה: הסתברות קבלה והסתברות מותנית", "confidence": "high", "note": ""},
+  {"id": "35471-2022-6-q4", "topics": ["analytic-geometry", "plane-geometry"], "contents": ["circle", "line", "circle-geometry", "area-perimeter", "proof"], "summary": "מרובע חסום במעגל שקוטרו על ציר y: משוואות, שטח וזוויות", "confidence": "high", "note": ""},
+  {"id": "35471-2022-6-q5", "topics": ["analytic-geometry", "plane-geometry"], "contents": ["line", "similarity", "parallelogram", "area-perimeter", "proof"], "summary": "ריבוע במערכת צירים: הוכחת דמיון, מציאת קודקודים ושטח", "confidence": "high", "note": ""},
+  {"id": "35471-2022-6-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "graph-transformation", "parameter"], "summary": "חקירת מנה של ריבועים והזזה ושיקוף של הגרף", "confidence": "high", "note": ""},
+  {"id": "35471-2022-6-q7", "topics": ["root-functions"], "contents": ["function-investigation", "parameter", "extremum", "derivative-graph", "graph-matching", "area-integral"], "summary": "חקירת פונקציית שורש עם פרמטר, גרף הנגזרת ושטח", "confidence": "high", "note": ""},
+  {"id": "35471-2022-6-q8", "topics": ["polynomial-functions"], "contents": ["derivative-graph", "extremum", "area-integral", "antiderivative", "number-of-solutions"], "summary": "מגרף הנגזרת ושטח נתון: קיצון, ערך הפונקציה וסקיצה", "confidence": "high", "note": ""}
+] }

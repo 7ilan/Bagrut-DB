@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35382-2026-6", "questions": [
+  {"id": "35382-2026-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "מחירי בגדי ים ומשקפות והשוואת שני מבצעים", "confidence": "high", "note": ""},
+  {"id": "35382-2026-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "trapezoid", "area-perimeter"], "summary": "טרפז ישר זווית במערכת צירים, ישרים ושטח", "confidence": "high", "note": ""},
+  {"id": "35382-2026-6-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "isosceles-triangle"], "summary": "מעגל, משיק ובדיקת משולש שווה שוקיים", "confidence": "high", "note": ""},
+  {"id": "35382-2026-6-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "asymptote", "number-of-solutions"], "summary": "חקירת פונקציה רציונלית ובדיקת היגדים לפי גרף", "confidence": "high", "note": ""},
+  {"id": "35382-2026-6-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "area-integral"], "summary": "נקודות חיתוך של פרבולה, ישר ושטח ביניהם", "confidence": "high", "note": ""},
+  {"id": "35382-2026-6-q6", "topics": ["polynomial-functions"], "contents": ["optimization", "extremum", "area-perimeter"], "summary": "מלבן שקודקודו על פולינום, היקף מקסימלי", "confidence": "high", "note": ""}
+] }

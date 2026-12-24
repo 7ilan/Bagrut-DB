@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35801-2013-6", "questions": [
+  {"id": "35801-2013-6-q1", "topics": ["graph-reading"], "contents": ["reading-graph", "linear-function-graph", "buying-selling"], "summary": "קריאת גרף תשלום עבור ספרים ומחיר לספר", "confidence": "high", "note": ""},
+  {"id": "35801-2013-6-q2", "topics": ["algebra"], "contents": ["linear-equation", "buying-selling"], "summary": "נוסחת תשלום לצביעת חדרים והשוואת הצעות קבלנים", "confidence": "high", "note": ""},
+  {"id": "35801-2013-6-q3", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "שטח משולש בין ישר לצירים וישר מקביל לו", "confidence": "high", "note": ""},
+  {"id": "35801-2013-6-q4", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "system-of-equations"], "summary": "איבר ראשון והפרש לפי יחס איברים וסכום", "confidence": "high", "note": ""},
+  {"id": "35801-2013-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "isosceles-triangle"], "summary": "גובה לשוק במשולש שווה־שוקיים, זווית ראש ואורך השוק", "confidence": "high", "note": ""},
+  {"id": "35801-2013-6-q6", "topics": ["probability"], "contents": ["simple-probability", "independent-events"], "summary": "שתי הטלות מטבע שעל צדדיו אותיות", "confidence": "high", "note": ""}
+] }

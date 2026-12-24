@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35803-2014-1", "questions": [
+  {"id": "35803-2014-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages"], "summary": "חולצות פגומות ומכירה ברווח: כמה נקנו ובאיזה מחיר", "confidence": "high", "note": ""},
+  {"id": "35803-2014-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "מלבן עם קדקודים על הצירים: שיעורים ושטח מרובע", "confidence": "high", "note": ""},
+  {"id": "35803-2014-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line"], "summary": "מעגל דרך הראשית: משוואה, קוטר ואנך החותך את ציר x", "confidence": "high", "note": ""},
+  {"id": "35803-2014-1-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-matching"], "summary": "חקירת 4√x-2x והתאמת גרף", "confidence": "high", "note": ""},
+  {"id": "35803-2014-1-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "tangent-line", "area-integral"], "summary": "משיק לפרבולה ושטח בינה לציר x ולאנך", "confidence": "high", "note": ""},
+  {"id": "35803-2014-1-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "area-perimeter"], "summary": "שני מלבנים: מקסימום סכום השטחים", "confidence": "high", "note": ""}
+] }

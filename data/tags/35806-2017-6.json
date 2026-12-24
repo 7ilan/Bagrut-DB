@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35806-2017-6", "questions": [
+  {"id": "35806-2017-6-q1", "topics": ["word-problems"], "contents": ["motion", "geometric-sequence"], "summary": "רוכבת במסלול במהירויות מוכפלות: אורך המסלול ומפגש", "confidence": "high", "note": ""},
+  {"id": "35806-2017-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "sequence-sum", "inequality", "proof"], "summary": "סדרה כהפרש שתי סדרות הנדסיות: איברים, סכומים ואי שוויון", "confidence": "high", "note": ""},
+  {"id": "35806-2017-6-q3", "topics": ["probability"], "contents": ["binomial", "conditional-probability"], "summary": "דיירים עם קלנועית: הסתברות בינומית, מותנית ובחירה עד הצלחה", "confidence": "high", "note": ""},
+  {"id": "35806-2017-6-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "congruence", "trapezoid", "proof"], "summary": "טרפז ישר זווית ומעגל משיק: זוויות, חפיפה ואורכים", "confidence": "high", "note": ""},
+  {"id": "35806-2017-6-q5", "topics": ["plane-geometry"], "contents": ["median-midsegment", "isosceles-triangle", "tangent-to-circle", "area-perimeter", "right-triangle-trigonometry", "proof"], "summary": "תיכונים במשולש שווה שוקיים ומעגל: שטחים, זווית ואורך", "confidence": "high", "note": ""},
+  {"id": "35806-2017-6-q6", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote", "graph-transformation", "even-odd", "definite-integral"], "summary": "חקירת פונקציה עם שורש, הזזה לאי זוגית ואינטגרלים", "confidence": "high", "note": ""},
+  {"id": "35806-2017-6-q7", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "asymptote", "area-integral"], "summary": "חקירת מנת סינוס בקוסינוס בשלישית ושטח", "confidence": "high", "note": ""},
+  {"id": "35806-2017-6-q8", "topics": ["polynomial-functions"], "contents": ["optimization", "parabola-graph", "area-perimeter"], "summary": "פרבולה וציר x: שטח משולש מקסימלי", "confidence": "high", "note": ""}
+] }

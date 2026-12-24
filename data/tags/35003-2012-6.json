@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35003-2012-6", "questions": [
+  {"id": "35003-2012-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "מחירי לחם וחלב לפני ההוזלה ואחוז ההוזלה", "confidence": "high", "note": ""},
+  {"id": "35003-2012-6-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "tangent-to-conic", "area-perimeter"], "summary": "מעגל המשיק לישר דרך הראשית ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35003-2012-6-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "tangent-line"], "summary": "חקירת פונקציה ללא קיצון ומשיקים מקבילים", "confidence": "high", "note": ""},
+  {"id": "35003-2012-6-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral", "graph-matching"], "summary": "זיהוי שתי פרבולות והשטח שביניהן מעל ציר x", "confidence": "high", "note": ""},
+  {"id": "35003-2012-6-q5", "topics": ["root-functions"], "contents": ["optimization", "area-perimeter"], "summary": "מלבן מתחת לגרף שורש בעל היקף מינימלי", "confidence": "high", "note": ""},
+  {"id": "35003-2012-6-q6", "topics": ["polynomial-functions"], "contents": ["parameter", "extremum", "tangent-line"], "summary": "קיצון ומשיק של פונקציה ממעלה שלישית עם פרמטר", "confidence": "high", "note": ""}
+] }

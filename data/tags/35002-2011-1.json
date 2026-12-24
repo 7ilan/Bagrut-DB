@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35002-2011-1", "questions": [
+  {"id": "35002-2011-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "inequality"], "summary": "פרבולה הפוכה: חיתוך, ירידה, שליליות וערך מקסימלי", "confidence": "high", "note": ""},
+  {"id": "35002-2011-1-q2", "topics": ["growth-decay"], "contents": ["percentages", "exponential-equation"], "summary": "דעיכת חומר רדיואקטיבי: אחוז הקטנה שנתי ומספר שנים", "confidence": "high", "note": ""},
+  {"id": "35002-2011-1-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "ייצור בשלוש מכונות: אילוצים ומכונה שאינה מנוצלת", "confidence": "high", "note": ""},
+  {"id": "35002-2011-1-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry", "area-perimeter"], "summary": "טרפז שווה שוקיים: זווית חדה ושטח לפי צלעות", "confidence": "high", "note": ""},
+  {"id": "35002-2011-1-q5", "topics": ["statistics"], "contents": ["mean", "linear-equation"], "summary": "גיל ממוצע במסיבת יום הולדת ומציאת גיל הסבים", "confidence": "high", "note": ""},
+  {"id": "35002-2011-1-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "ציונים בהתפלגות נורמלית: הסתברות וציון לפי שכיחות יחסית", "confidence": "high", "note": ""}
+] }

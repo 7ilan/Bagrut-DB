@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35804-2015-8", "questions": [
+  {"id": "35804-2015-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "הנחות סוף עונה על שלושה פריטי לבוש", "confidence": "high", "note": ""},
+  {"id": "35804-2015-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "parallelogram", "area-perimeter"], "summary": "משולש ישר זווית: משוואת צלע, קדקודים ושטח מקבילית", "confidence": "high", "note": ""},
+  {"id": "35804-2015-8-q3", "topics": ["probability"], "contents": ["conditional-probability", "binomial", "tree-diagram"], "summary": "תמיכה במועמדים בקרב בנים ובנות ובחירת ארבעה", "confidence": "high", "note": ""},
+  {"id": "35804-2015-8-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "congruence", "similarity", "proof"], "summary": "שני מעגלים נחתכים: הוכחות חפיפה ודמיון", "confidence": "high", "note": ""},
+  {"id": "35804-2015-8-q5", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "circle-geometry", "inscribed-circumscribed", "area-perimeter"], "summary": "טרפז חסום במעגל: זוויות, רדיוס ושטח", "confidence": "high", "note": ""},
+  {"id": "35804-2015-8-q6", "topics": ["polynomial-functions"], "contents": ["function-investigation", "area-integral", "linear-function-graph"], "summary": "חקירת 8(2x-1)³ ושטח בינה לישר", "confidence": "high", "note": ""},
+  {"id": "35804-2015-8-q7", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "parameter", "derivative-graph"], "summary": "מציאת פרמטר, תחומי עלייה וסקיצת הנגזרת לפונקציה רציונלית", "confidence": "high", "note": ""},
+  {"id": "35804-2015-8-q8", "topics": ["root-functions"], "contents": ["optimization", "area-perimeter"], "summary": "מלבן שקדקודו על גרף שורש: שטח מקסימלי", "confidence": "high", "note": ""}
+] }

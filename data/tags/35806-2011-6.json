@@ -1,0 +1,11 @@
+{ "schema": 1, "exam_id": "35806-2011-6", "questions": [
+  {"id": "35806-2011-6-q1", "topics": ["word-problems"], "contents": ["work-rate", "system-of-equations", "ratio"], "summary": "פועל ותיק ופועל חדש מרכיבים מחשבונים: יחס זמנים ועבודת צוות", "confidence": "high", "note": ""},
+  {"id": "35806-2011-6-q2", "topics": ["sequences"], "contents": ["infinite-series", "geometric-sequence"], "summary": "טור הנדסי אין־סופי: סכום האיברים שאחרי האיבר העשירי", "confidence": "high", "note": ""},
+  {"id": "35806-2011-6-q3", "topics": ["probability"], "contents": ["conditional-probability", "two-way-table", "binomial", "parameter"], "summary": "צפייה בערוצי אקטואליה וסרטים: הבעת הסתברות בפרמטר ובינומית", "confidence": "high", "note": ""},
+  {"id": "35806-2011-6-q4", "topics": ["plane-geometry"], "contents": ["similarity", "thales", "parallelogram", "area-perimeter", "proof"], "summary": "מקבילים במשולש: יחס קטעים ושטח בעזרת שטחים נתונים", "confidence": "high", "note": ""},
+  {"id": "35806-2011-6-q5", "topics": ["plane-geometry"], "contents": ["trapezoid", "tangent-to-circle", "circle-geometry", "proof", "right-triangle-trigonometry"], "summary": "טרפז שווה שוקיים ומעגל שקוטרו שוק ומשיק לקו האמצעים", "confidence": "high", "note": ""},
+  {"id": "35806-2011-6-q6", "topics": ["plane-trigonometry"], "contents": ["tangent-to-circle", "circle-geometry", "sine-law", "cosine-law", "similarity"], "summary": "שני מעגלים משיקים: רדיוסים ואורך קטע בעזרת זוויות", "confidence": "high", "note": ""},
+  {"id": "35806-2011-6-q7", "topics": ["root-functions"], "contents": ["function-investigation", "parameter", "asymptote", "graph-transformation"], "summary": "חקירת פונקציה עם שורש במכנה ופרמטר, והזזה אנכית", "confidence": "high", "note": ""},
+  {"id": "35806-2011-6-q8", "topics": ["trigonometric-functions"], "contents": ["extremum", "composite-function", "area-integral", "derivative-graph"], "summary": "קוסינוס של ביטוי ריבועי: קיצון ושטח תחת הנגזרת", "confidence": "high", "note": ""},
+  {"id": "35806-2011-6-q9", "topics": ["root-functions"], "contents": ["optimization", "motion", "right-triangle"], "summary": "הליכה בשבילים ועל מדשאה מלבנית בזמן הקצר ביותר", "confidence": "high", "note": ""}
+] }

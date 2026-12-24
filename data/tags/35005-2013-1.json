@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35005-2013-1", "questions": [
+  {"id": "35005-2013-1-q1", "topics": ["linear-functions"], "contents": ["parameter", "linear-function-graph"], "summary": "משפחת ישרים עם פרמטר ונקודה משותפת", "confidence": "high", "note": ""},
+  {"id": "35005-2013-1-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית עם סכומים שווים וסדרה חדשה", "confidence": "high", "note": ""},
+  {"id": "35005-2013-1-q3", "topics": ["plane-geometry"], "contents": ["circle-geometry", "cyclic-quadrilateral", "right-triangle", "similarity", "proof"], "summary": "מרובע חסום במשולש ישר־זווית, קוטר וזוויות", "confidence": "high", "note": ""},
+  {"id": "35005-2013-1-q4", "topics": ["plane-geometry"], "contents": ["parallelogram", "median-midsegment", "isosceles-triangle", "proof"], "summary": "תיכון והמשכו, הוכחת מקבילית ומשולש שווה־שוקיים", "confidence": "high", "note": ""},
+  {"id": "35005-2013-1-q5", "topics": ["probability"], "contents": ["conditional-probability", "tree-diagram"], "summary": "מבחן תאוריה חוזר עם וללא קורס הכנה", "confidence": "high", "note": ""},
+  {"id": "35005-2013-1-q6", "topics": ["probability"], "contents": ["conditional-probability", "two-way-table"], "summary": "דיוק בדיקה רפואית לאבחון מחלה", "confidence": "high", "note": ""}
+] }

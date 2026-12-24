@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35381-2020-8", "questions": [
+  {"id": "35381-2020-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "system-of-equations"], "summary": "פרבולה וישר: קדקוד, נקודות חיתוך ומספר נקודות משותפות", "confidence": "high", "note": ""},
+  {"id": "35381-2020-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence"], "summary": "פרסים בתחרות בסדרה חשבונית יורדת: ערך ומספר", "confidence": "high", "note": ""},
+  {"id": "35381-2020-8-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "השוואת גידול משכורות של שני עובדים", "confidence": "high", "note": ""},
+  {"id": "35381-2020-8-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space", "area-perimeter"], "summary": "פירמידה עם בסיס מלבן: מקצוע צדדי, זווית ושטח", "confidence": "high", "note": ""},
+  {"id": "35381-2020-8-q5", "topics": ["statistics"], "contents": ["mean", "standard-deviation"], "summary": "רשימת ציונים: ממוצע, סטיית תקן והוספת ציון", "confidence": "high", "note": ""},
+  {"id": "35381-2020-8-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציוני מבחן ארצי: ממוצע, הסתברות ומספר נבחנים", "confidence": "high", "note": ""}
+] }

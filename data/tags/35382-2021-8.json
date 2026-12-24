@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35382-2021-8", "questions": [
+  {"id": "35382-2021-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "מחירי חומרי ציור לשני חוגים והשוואת הכסף שנשאר", "confidence": "high", "note": ""},
+  {"id": "35382-2021-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "מרובע במערכת צירים: אמצע קטע, ישרים מקבילים, היקף ושטח", "confidence": "high", "note": ""},
+  {"id": "35382-2021-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "משוואת מעגל, הוכחת קוטר, משיק ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35382-2021-8-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-matching"], "summary": "תחום, קיצון, עלייה וירידה והתאמת גרף לפונקציית שורש", "confidence": "high", "note": ""},
+  {"id": "35382-2021-8-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral"], "summary": "זיהוי שתי פרבולות, נקודות חיתוך ושטח מקווקו", "confidence": "high", "note": ""},
+  {"id": "35382-2021-8-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "extremum", "area-perimeter"], "summary": "שלושה ריבועים זה על זה, סכום שטחים מינימלי", "confidence": "high", "note": ""}
+] }

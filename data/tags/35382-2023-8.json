@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35382-2023-8", "questions": [
+  {"id": "35382-2023-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "מחירי מאפה ושתייה, מבצע ודמי שירות", "confidence": "high", "note": ""},
+  {"id": "35382-2023-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "מרובע במערכת צירים: ניצבות, קודקודים ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35382-2023-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל נתון, משיק בנקודה והיקף משולש", "confidence": "high", "note": ""},
+  {"id": "35382-2023-8-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "tangent-line"], "summary": "חקירת פונקציה רציונלית ובדיקת טענות על משיקים", "confidence": "high", "note": ""},
+  {"id": "35382-2023-8-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "area-integral"], "summary": "חיתוך פרבולה וישר והשטח עם הצירים", "confidence": "high", "note": ""},
+  {"id": "35382-2023-8-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "extremum", "area-perimeter"], "summary": "מלבן וריבוע, סכום שטחים מינימלי", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35802-2011-8", "questions": [
+  {"id": "35802-2011-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "area-perimeter"], "summary": "פרבולה וישר: נקודות חיתוך ושטח משולש ביניהן", "confidence": "high", "note": ""},
+  {"id": "35802-2011-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "area-perimeter"], "summary": "היקפי ריבועים בסדרה חשבונית: איבר, סכום ובדיקת שייכות", "confidence": "high", "note": ""},
+  {"id": "35802-2011-8-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "כמות אצות שגדלה בכל חודש: טענה וחישוב קדימה ואחורה", "confidence": "high", "note": ""},
+  {"id": "35802-2011-8-q4", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry", "area-perimeter"], "summary": "מעוין לפי צלע ואלכסון: אלכסון שני, זווית קהה ושטח", "confidence": "high", "note": ""},
+  {"id": "35802-2011-8-q5", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הוצאת שני כדורים מכד עם החזרה רק לשחור", "confidence": "high", "note": ""},
+  {"id": "35802-2011-8-q6", "topics": ["statistics"], "contents": ["normal-distribution", "mean", "percentages"], "summary": "ציוני מבחן ארצי מתפלגים נורמלית: ממוצע, כמויות וסף לשבח", "confidence": "high", "note": ""}
+] }

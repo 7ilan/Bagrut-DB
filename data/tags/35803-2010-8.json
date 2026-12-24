@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35803-2010-8", "questions": [
+  {"id": "35803-2010-8-q1", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "מלבן לפי שני קדקודים ואלכסון: קדקוד ושטח", "confidence": "high", "note": ""},
+  {"id": "35803-2010-8-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line"], "summary": "מעגל דרך הראשית: משוואה, נקודה עליו ומקבילות מיתרים", "confidence": "high", "note": ""},
+  {"id": "35803-2010-8-q3", "topics": ["word-problems"], "contents": ["motion", "linear-equation"], "summary": "שני הולכי רגל הולכים זה לקראת זה, מציאת מהירויות", "confidence": "high", "note": ""},
+  {"id": "35803-2010-8-q4", "topics": ["polynomial-functions"], "contents": ["function-investigation", "extremum", "tangent-line"], "summary": "חקירת פולינום ממעלה שלישית ומשיק בנקודת המקסימום", "confidence": "high", "note": ""},
+  {"id": "35803-2010-8-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral", "ratio"], "summary": "פרבולה מחלקת מלבן: חישוב יחס בין שני שטחים", "confidence": "high", "note": ""},
+  {"id": "35803-2010-8-q6", "topics": ["polynomial-functions"], "contents": ["optimization"], "summary": "שני מספרים שסכומם 24: מקסימום מכפלה בריבוע", "confidence": "high", "note": ""}
+] }

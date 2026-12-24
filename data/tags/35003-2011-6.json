@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35003-2011-6", "questions": [
+  {"id": "35003-2011-6-q1", "topics": ["word-problems"], "contents": ["percentages", "linear-equation", "area-perimeter"], "summary": "מלבן שהופך לריבוע בשינוי צלעות באחוזים", "confidence": "high", "note": ""},
+  {"id": "35003-2011-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "circle", "right-triangle"], "summary": "משולש ישר זווית ומעגל שקוטרו היתר", "confidence": "high", "note": ""},
+  {"id": "35003-2011-6-q3", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "number-of-solutions"], "summary": "חקירת פונקציית שורש, התאמת גרף וחיתוך עם ישר אופקי", "confidence": "high", "note": ""},
+  {"id": "35003-2011-6-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral", "extremum"], "summary": "שטח בין פרבולה לישר מנקודת המקסימום", "confidence": "high", "note": ""},
+  {"id": "35003-2011-6-q5", "topics": ["quadratic-functions"], "contents": ["optimization", "parabola-graph", "area-perimeter"], "summary": "משולש עם קדקוד על פרבולה בעל שטח מרבי", "confidence": "high", "note": ""},
+  {"id": "35003-2011-6-q6", "topics": ["polynomial-functions"], "contents": ["antiderivative", "area-integral"], "summary": "מציאת פונקציה לפי הנגזרת ושטח עם ציר x", "confidence": "high", "note": ""}
+] }

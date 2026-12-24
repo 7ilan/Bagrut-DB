@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35482-2026-8", "questions": [
+  {"id": "35482-2026-8-q1", "topics": ["sequences", "word-problems"], "contents": ["geometric-sequence", "arithmetic-sequence", "sequence-sum"], "summary": "איסוף בקבוקים כסדרה הנדסית וחשבונית למימון מסיבה", "confidence": "high", "note": ""},
+  {"id": "35482-2026-8-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "volume", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה ריבועית: צלע מנפח, זווית ופירמידה פנימית", "confidence": "high", "note": ""},
+  {"id": "35482-2026-8-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "parameter", "tangent-line", "extremum", "antiderivative"], "summary": "מציאת פרמטר משיפוע, חקירה וטענות על הקדומה", "confidence": "high", "note": ""},
+  {"id": "35482-2026-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "parameter", "extremum", "graph-transformation"], "summary": "חקירת מכפלה מעריכית עם פרמטר ופונקציה מותמרת", "confidence": "high", "note": ""},
+  {"id": "35482-2026-8-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "asymptote", "graph-matching", "area-integral", "derivative-graph"], "summary": "חקירת מנה לוגריתמית, התאמת גרפים ושטח", "confidence": "high", "note": ""}
+] }

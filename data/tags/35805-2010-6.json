@@ -1,0 +1,6 @@
+{ "schema": 1, "exam_id": "35805-2010-6", "questions": [
+  {"id": "35805-2010-6-q1", "topics": ["growth-decay"], "contents": ["half-life", "percentages"], "summary": "שני חומרים רדיואקטיביים: זמן מחצית חיים, אחוז דעיכה וכמות", "confidence": "high", "note": ""},
+  {"id": "35805-2010-6-q2", "topics": ["rational-functions"], "contents": ["tangent-line", "area-integral", "parameter"], "summary": "פונקציה רציונלית: נקודת השקה ושטח בין ישרים וגרף", "confidence": "high", "note": ""},
+  {"id": "35805-2010-6-q3", "topics": ["exponential-functions"], "contents": ["optimization"], "summary": "מינימום היחס בין ערכי שתי פונקציות מעריכיות על אנך", "confidence": "high", "note": ""},
+  {"id": "35805-2010-6-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "cosine-law", "angle-in-space"], "summary": "פירמידה שבסיסה ריבוע: גובה לפאה וזווית בין פאות", "confidence": "high", "note": ""}
+] }

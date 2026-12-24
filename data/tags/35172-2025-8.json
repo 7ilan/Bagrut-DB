@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35172-2025-8", "questions": [
+  {"id": "35172-2025-8-q1", "topics": ["statistics", "graph-reading"], "contents": ["chart", "mean", "median-mode", "percentages"], "summary": "דיאגרמת מכוניות למשפחה, ממוצע, אחוז, חציון והשפעת תוספת", "confidence": "high", "note": ""},
+  {"id": "35172-2025-8-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הטלת שתי קוביות והסתברויות לפי סכום וערכי כל קובייה", "confidence": "high", "note": ""},
+  {"id": "35172-2025-8-q3", "topics": ["plane-geometry"], "contents": ["right-triangle", "area-perimeter", "percentages", "parallelogram"], "summary": "ארגז חול מלבני, שטח, אלכסון והגדלת צלעות באחוזים", "confidence": "high", "note": ""},
+  {"id": "35172-2025-8-q4", "topics": ["plane-geometry", "word-problems"], "contents": ["area-perimeter", "buying-selling"], "summary": "כיכר עגולה עם דשא ופרחים, שטחים, עלות שתילה ואורך גדר", "confidence": "high", "note": ""},
+  {"id": "35172-2025-8-q5", "topics": ["graph-reading", "word-problems"], "contents": ["chart", "percentages", "reading-graph", "ratio"], "summary": "דיאגרמת עיגול של הוצאות משפחה, חישוב סכומים ואחוזים", "confidence": "high", "note": ""},
+  {"id": "35172-2025-8-q6", "topics": ["financial-mathematics", "linear-functions"], "contents": ["linear-equation", "buying-selling"], "summary": "השוואת מנוי קבוע לתשלום לשיעור שחייה ונקודת שוויון", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,11 @@
+{ "schema": 1, "exam_id": "35804-2013-8", "questions": [
+  {"id": "35804-2013-8-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling", "quadratic-equation"], "summary": "מינוי למכון כושר עם שתי הנחות עוקבות באותו אחוז", "confidence": "high", "note": ""},
+  {"id": "35804-2013-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "tangent-to-conic", "circle"], "summary": "מקבילית לפי ישרים ומפגש אלכסונים, ובדיקת השקה למעגל", "confidence": "high", "note": ""},
+  {"id": "35804-2013-8-q3", "topics": ["probability"], "contents": ["binomial", "conditional-probability", "simple-probability"], "summary": "הצלחה במבחן נהיגה אצל ארבעה נבחנים", "confidence": "high", "note": ""},
+  {"id": "35804-2013-8-q4", "topics": ["plane-geometry"], "contents": ["congruence", "parallelogram", "area-perimeter", "proof"], "summary": "מעוין עם זווית 60 מעלות: חפיפת משולשים ושטח", "confidence": "high", "note": ""},
+  {"id": "35804-2013-8-q5", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "similarity", "proof"], "summary": "מעגל דרך קדקוד משולש: הוכחות דמיון ושוויון קטעים", "confidence": "high", "note": ""},
+  {"id": "35804-2013-8-q6", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "tangent-to-circle", "area-perimeter", "trapezoid"], "summary": "רבע מעגל עם שני משיקים: שטח מרובע וזווית", "confidence": "high", "note": ""},
+  {"id": "35804-2013-8-q7", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "derivative-graph", "graph-matching"], "summary": "חקירת 9/(x+1)²-1 והתאמת גרף הנגזרת", "confidence": "high", "note": ""},
+  {"id": "35804-2013-8-q8", "topics": ["root-functions"], "contents": ["asymptote", "area-integral", "definite-integral"], "summary": "שתי פונקציות שורש במכנה: אסימפטוטות ושטח ביניהן", "confidence": "high", "note": ""},
+  {"id": "35804-2013-8-q9", "topics": ["rational-functions"], "contents": ["optimization", "similarity", "area-perimeter"], "summary": "מלבן וישר חותך: דמיון ומינימום סכום שטחי משולשים", "confidence": "low", "note": "שאלה גאומטרית שמסתיימת בקיצון; אפשר לסווג כגאומטרייה"}
+] }

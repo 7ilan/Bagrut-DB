@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35002-2012-6", "questions": [
+  {"id": "35002-2012-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "inequality"], "summary": "פרבולה: חיתוך עם הצירים, מינימום, סרטוט וחיוביות", "confidence": "high", "note": ""},
+  {"id": "35002-2012-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "sequence-sum"], "summary": "מרחק הליכה שקטן בכל שעה ביחס קבוע: ראשון וסך הכול", "confidence": "high", "note": ""},
+  {"id": "35002-2012-6-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "דעיכת חומר רדיואקטיבי: כמות במדידה שלישית ואחוז שעתי", "confidence": "high", "note": ""},
+  {"id": "35002-2012-6-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry", "area-perimeter"], "summary": "טרפז עם שוקיים שונות: גובה, זווית ושטח", "confidence": "high", "note": ""},
+  {"id": "35002-2012-6-q5", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הטלת קובייה עם אותיות שם שלוש פעמים", "confidence": "high", "note": ""},
+  {"id": "35002-2012-6-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "הסתברות להתקבל לחוגים לפי ציון פסיכומטרי נורמלי", "confidence": "high", "note": ""}
+] }

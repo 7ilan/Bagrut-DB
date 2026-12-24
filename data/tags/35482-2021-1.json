@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35482-2021-1", "questions": [
+  {"id": "35482-2021-1-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "proof"], "summary": "שתי סדרות חשבוניות וסדרת ההפרש שלהן: הוכחה וסכומים", "confidence": "high", "note": ""},
+  {"id": "35482-2021-1-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "surface-area", "area-perimeter"], "summary": "פירמידה ישרה שבסיסה מלבן: זוויות ראש ושטח מעטפת", "confidence": "high", "note": ""},
+  {"id": "35482-2021-1-q3", "topics": ["trigonometric-functions"], "contents": ["extremum", "parameter", "graph-transformation", "trigonometric-equation", "tangent-line"], "summary": "קיצון של סכום קוסינוסים ומציאת פרמטרים של השקה לישר", "confidence": "high", "note": ""},
+  {"id": "35482-2021-1-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "parameter", "asymptote", "absolute-value"], "summary": "חקירת מנה מעריכית עם פרמטר וערך מוחלט שלה", "confidence": "high", "note": ""},
+  {"id": "35482-2021-1-q5", "topics": ["logarithmic-functions"], "contents": ["composite-function", "function-investigation", "asymptote"], "summary": "חקירת ln של פונקציה ריבועית הנתונה בגרף", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35805-2017-6", "questions": [
+  {"id": "35805-2017-6-q1", "topics": ["sequences"], "contents": ["recursive-sequence", "arithmetic-sequence", "sequence-sum", "proof"], "summary": "סדרת נסיגה שסדרת ההפרשים שלה חשבונית", "confidence": "high", "note": ""},
+  {"id": "35805-2017-6-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "volume", "angle-in-space"], "summary": "פירמידה משולשת ישרה: גובה לפי הנפח וזווית מקצוע לבסיס", "confidence": "high", "note": ""},
+  {"id": "35805-2017-6-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "area-integral", "trigonometric-equation"], "summary": "חקירת פונקציה עם קוסינוס ושטח בין אנכים מנקודות הקיצון", "confidence": "high", "note": ""},
+  {"id": "35805-2017-6-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "parameter", "asymptote", "extremum"], "summary": "חקירת מנה מעריכית עם פרמטר: אסימפטוטה, קיצון ותחומים", "confidence": "high", "note": ""},
+  {"id": "35805-2017-6-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "asymptote", "extremum", "graph-transformation"], "summary": "חקירת מנה עם ln וסקיצת הגרף המשוקף", "confidence": "high", "note": ""}
+] }

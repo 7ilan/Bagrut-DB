@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35003-2008-1", "questions": [
+  {"id": "35003-2008-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "quadratic-equation"], "summary": "סוחר עפרונות: כמות ומחיר קנייה לפי הרווח", "confidence": "high", "note": ""},
+  {"id": "35003-2008-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "circle", "parallelogram"], "summary": "מלבן במערכת צירים ומעגל שאלכסונו קוטר", "confidence": "high", "note": ""},
+  {"id": "35003-2008-1-q3", "topics": ["rational-functions"], "contents": ["parameter", "extremum", "tangent-line"], "summary": "פונקציה רציונלית עם פרמטר ומשיק בעל שיפוע נתון", "confidence": "high", "note": ""},
+  {"id": "35003-2008-1-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "tangent-line", "area-integral"], "summary": "שטח בין פרבולה, משיק במינימום ואנך", "confidence": "high", "note": ""},
+  {"id": "35003-2008-1-q5", "topics": ["polynomial-functions"], "contents": ["optimization", "box", "volume"], "summary": "תיבה בעלת בסיס ריבועי ונפח מרבי", "confidence": "high", "note": ""},
+  {"id": "35003-2008-1-q6", "topics": ["root-functions"], "contents": ["tangent-line"], "summary": "משיק לפונקציה של שורש ואיבר הופכי וחיתוכו עם הצירים", "confidence": "high", "note": ""}
+] }

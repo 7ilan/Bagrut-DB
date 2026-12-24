@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35481-2026-1", "questions": [
+  {"id": "35481-2026-1-q1", "topics": ["word-problems"], "contents": ["motion", "percentages", "quadratic-equation"], "summary": "משאית בשלושה ימים, מציאת מהירות ואחוז הגדלה", "confidence": "high", "note": ""},
+  {"id": "35481-2026-1-q2", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל המשיק לציר x, משיק ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35481-2026-1-q3", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability"], "summary": "משפחות ממחזרות ומתנדבות ביישוב: הסתברות מותנית", "confidence": "high", "note": ""},
+  {"id": "35481-2026-1-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "similarity", "median-midsegment", "area-perimeter", "proof"], "summary": "קוטר ומשיק במעגל, דמיון, רדיוס ושטח טרפז", "confidence": "high", "note": ""},
+  {"id": "35481-2026-1-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "area-perimeter", "inscribed-circumscribed"], "summary": "משולש עם משולש שווה-צלעות פנימי, זוויות ורדיוסים", "confidence": "high", "note": ""},
+  {"id": "35481-2026-1-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "derivative-graph", "graph-matching", "area-integral"], "summary": "חקירת מנה עם פרמטר, גרף הנגזרת ושטחים", "confidence": "high", "note": ""},
+  {"id": "35481-2026-1-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "parameter"], "summary": "חקירת ריבוע כפול שורש והזזה אופקית עם פרמטר", "confidence": "high", "note": ""},
+  {"id": "35481-2026-1-q8", "topics": ["rational-functions"], "contents": ["optimization", "asymptote", "area-perimeter", "extremum"], "summary": "מלבן עם קודקוד על גרף מנה והיקף מינימלי", "confidence": "high", "note": ""}
+] }

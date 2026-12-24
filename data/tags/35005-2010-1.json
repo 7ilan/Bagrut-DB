@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35005-2010-1", "questions": [
+  {"id": "35005-2010-1-q1", "topics": ["quadratic-functions"], "contents": ["parameter", "parabola-graph", "quadratic-equation"], "summary": "ערכי פרמטר לחיתוך ציר x באותו צד", "confidence": "high", "note": ""},
+  {"id": "35005-2010-1-q2", "topics": ["sequences", "word-problems"], "contents": ["geometric-sequence", "sequence-sum"], "summary": "מילוי בריכה בכמויות שהן סדרה הנדסית", "confidence": "high", "note": ""},
+  {"id": "35005-2010-1-q3", "topics": ["plane-geometry"], "contents": ["circle-geometry", "parallelogram", "proof"], "summary": "מיתר שהוא אנך אמצעי לרדיוס, הוכחת מעוין וזווית", "confidence": "high", "note": ""},
+  {"id": "35005-2010-1-q4", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "circle-geometry", "similarity", "area-perimeter"], "summary": "שני מעגלים נחתכים ומיתרים משיקים, הקבלה ויחס שטחים", "confidence": "high", "note": ""},
+  {"id": "35005-2010-1-q5", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability"], "summary": "שלוש קופסאות כדורים והוצאה בלי החזרה", "confidence": "high", "note": ""},
+  {"id": "35005-2010-1-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "independent-events"], "summary": "ורדים נבולים משלוש משתלות וקשר סטטיסטי", "confidence": "high", "note": ""}
+] }

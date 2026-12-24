@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35003-2006-8", "questions": [
+  {"id": "35003-2006-8-q1", "topics": ["word-problems"], "contents": ["motion", "ratio"], "summary": "הולך רגל ורוכב אופניים יוצאים בכיוונים מנוגדים", "confidence": "high", "note": ""},
+  {"id": "35003-2006-8-q2", "topics": ["analytic-geometry"], "contents": ["line"], "summary": "גבהים במשולש ומציאת הקדקוד השלישי", "confidence": "high", "note": ""},
+  {"id": "35003-2006-8-q3", "topics": ["quadratic-functions"], "contents": ["reciprocal-function", "parabola-graph", "extremum", "reading-graph"], "summary": "סקיצה וחקירה של הפונקציה ההופכית לפרבולה נתונה בגרף", "confidence": "high", "note": ""},
+  {"id": "35003-2006-8-q4", "topics": ["root-functions"], "contents": ["extremum", "function-investigation"], "summary": "קיצון ועלייה וירידה של מינוס שורש של פונקציה ריבועית", "confidence": "high", "note": ""},
+  {"id": "35003-2006-8-q5", "topics": ["polynomial-functions"], "contents": ["extremum", "tangent-line", "area-integral"], "summary": "קיצון של פונקציה ממעלה שלישית ושטח מתחת למשיק", "confidence": "high", "note": ""},
+  {"id": "35003-2006-8-q6", "topics": ["polynomial-functions"], "contents": ["antiderivative", "tangent-line"], "summary": "מציאת פונקציה לפי הנגזרת ומשיק המקביל לישר", "confidence": "high", "note": ""}
+] }

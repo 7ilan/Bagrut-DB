@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35003-2005-1", "questions": [
+  {"id": "35003-2005-1-q1", "topics": ["sequences"], "contents": ["geometric-sequence", "system-of-equations"], "summary": "מציאת איבר ראשון בסדרה הנדסית לפי איבר שלישי וסכום", "confidence": "high", "note": ""},
+  {"id": "35003-2005-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "circle", "right-triangle"], "summary": "משולש ישר זווית, משוואת ניצב ומעגל שקוטרו היתר", "confidence": "high", "note": ""},
+  {"id": "35003-2005-1-q3", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "מחירי חולצה וחצאית לפני הוזלה והתייקרות", "confidence": "high", "note": ""},
+  {"id": "35003-2005-1-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "parameter"], "summary": "פונקציה רציונלית עם פרמטר: מציאתו, קיצון וסקיצה", "confidence": "high", "note": ""},
+  {"id": "35003-2005-1-q5", "topics": ["quadratic-functions"], "contents": ["area-integral", "parabola-graph", "linear-function-graph"], "summary": "שטח הכלוא בין פרבולה, ישר וציר x", "confidence": "high", "note": ""},
+  {"id": "35003-2005-1-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "area-perimeter"], "summary": "משולשים בפינות ריבוע, סכום שטחים מינימלי", "confidence": "high", "note": ""}
+] }

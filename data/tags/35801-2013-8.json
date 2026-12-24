@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35801-2013-8", "questions": [
+  {"id": "35801-2013-8-q1", "topics": ["algebra"], "contents": ["quadratic-equation", "powers-roots"], "summary": "נוסחת נפילה חופשית: חישוב מרחק, זמן ובידוד משתנה", "confidence": "high", "note": ""},
+  {"id": "35801-2013-8-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "linear-function-graph"], "summary": "קריאת גרף דופק מקסימלי ואזור מטרה לפי גיל", "confidence": "high", "note": ""},
+  {"id": "35801-2013-8-q3", "topics": ["analytic-geometry"], "contents": ["area-perimeter", "median-midsegment", "line"], "summary": "משולשים ישרי־זווית במערכת צירים: שטחים ומשוואת תיכון", "confidence": "high", "note": ""},
+  {"id": "35801-2013-8-q4", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "אורך השלב התחתון בסולם לפי סכום אורכי השלבים", "confidence": "high", "note": ""},
+  {"id": "35801-2013-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "זוויות, שטח והיקף של מעוין לפי אלכסוניו", "confidence": "high", "note": ""},
+  {"id": "35801-2013-8-q6", "topics": ["statistics"], "contents": ["chart", "simple-probability", "percentages"], "summary": "התפלגות ציונים באחוזים, הסתברויות ודיאגרמת עוגה", "confidence": "high", "note": ""}
+] }

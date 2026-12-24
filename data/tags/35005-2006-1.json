@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35005-2006-1", "questions": [
+  {"id": "35005-2006-1-q1", "topics": ["quadratic-functions"], "contents": ["parameter", "parabola-graph", "inequality"], "summary": "ערכי פרמטר לחיתוך ציר x ולמיקום מעל ישר", "confidence": "high", "note": ""},
+  {"id": "35005-2006-1-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית בת 3n איברים, מציאת האיבר הראשון", "confidence": "high", "note": ""},
+  {"id": "35005-2006-1-q3", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "right-triangle", "similarity"], "summary": "חצי מעגל חסום במשולש ישר־זווית, הוכחת ריבוע וחישוב יתר", "confidence": "high", "note": ""},
+  {"id": "35005-2006-1-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "parallelogram", "proof"], "summary": "שני מעגלים שווים נחתכים, הוכחה שמרובע הקטרים מקבילית", "confidence": "high", "note": ""},
+  {"id": "35005-2006-1-q5", "topics": ["probability"], "contents": ["binomial", "conditional-probability"], "summary": "אורחי מלון דוברי עברית, לפחות אחד והסתברות מותנית", "confidence": "high", "note": ""},
+  {"id": "35005-2006-1-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "percentages"], "summary": "סקר תחביב מאמץ בקרב גברים ונשים, ביקורת טענה", "confidence": "high", "note": ""}
+] }

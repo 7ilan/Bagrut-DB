@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35371-2023-6", "questions": [
+  {"id": "35371-2023-6-q1", "topics": ["growth-decay", "graph-reading"], "contents": ["reading-graph", "percentages", "rate-of-change"], "summary": "תפיחת שני סוגי בצק בגידול מעריכי לפי גרף ואחוזים", "confidence": "high", "note": ""},
+  {"id": "35371-2023-6-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הוצאת פתקים ממעטפה עם החזרה והסתברויות לסכום", "confidence": "high", "note": ""},
+  {"id": "35371-2023-6-q3", "topics": ["plane-geometry"], "contents": ["similarity", "isosceles-triangle", "right-triangle", "area-perimeter", "ratio"], "summary": "חותכני עוגיות משולשים דומים, שטחים ומספר העוגיות מהבצק", "confidence": "high", "note": ""},
+  {"id": "35371-2023-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "area-perimeter", "right-triangle", "parallelogram"], "summary": "גינה מלבנית עם שבילים, צלעות, שטח, היקף וזווית", "confidence": "high", "note": ""},
+  {"id": "35371-2023-6-q5", "topics": ["statistics", "graph-reading"], "contents": ["chart", "mean", "median-mode", "percentages", "linear-equation"], "summary": "דיאגרמת עובדים בשני מפעלים, משכורת ממוצעת וחציון", "confidence": "high", "note": ""},
+  {"id": "35371-2023-6-q6", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "quadratic-equation", "graph-matching"], "summary": "מזרקה כפרבולה, חיתוך עם הציר, התאמת גרף ונקודת מקסימום", "confidence": "high", "note": ""}
+] }

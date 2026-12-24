@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35581-2021-6", "questions": [
+  {"id": "35581-2021-6-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations"], "summary": "שתי מעליות עם עצירות ביניים: מהירויות וגובה", "confidence": "high", "note": ""},
+  {"id": "35581-2021-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "geometric-sequence", "infinite-series", "sequence-sum", "proof"], "summary": "סדרה לפי סכום ושתי סדרות הנדסיות: הוכחות ומספר איברים", "confidence": "high", "note": ""},
+  {"id": "35581-2021-6-q3", "topics": ["probability"], "contents": ["two-way-table", "binomial", "conditional-probability"], "summary": "סקר בדיקות קורונה בבית ספר: הסתברות בינומית ומותנית", "confidence": "high", "note": ""},
+  {"id": "35581-2021-6-q4", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "right-triangle", "similarity", "area-perimeter", "proof"], "summary": "שני מעגלים משיקים ומשיק משותף: זווית ישרה ויחסים", "confidence": "high", "note": ""},
+  {"id": "35581-2021-6-q5", "topics": ["plane-trigonometry"], "contents": ["cyclic-quadrilateral", "tangent-to-circle", "sine-law", "inscribed-circumscribed", "right-triangle-trigonometry"], "summary": "משיקים למעגל ומרובעים חסומים: קוטרים וזווית", "confidence": "high", "note": ""},
+  {"id": "35581-2021-6-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "even-odd", "antiderivative", "definite-integral", "graph-matching"], "summary": "שתי פונקציות רציונליות: התאמת גרף, קדומה ושטח", "confidence": "high", "note": ""},
+  {"id": "35581-2021-6-q7", "topics": ["root-functions"], "contents": ["function-investigation", "reciprocal-function", "parameter", "even-odd", "asymptote", "extremum"], "summary": "חקירת פונקציה עם שורש ופרמטר וההופכית שלה", "confidence": "high", "note": ""},
+  {"id": "35581-2021-6-q8", "topics": ["trigonometric-functions"], "contents": ["optimization", "sine-law", "area-perimeter", "isosceles-triangle", "proof"], "summary": "היקף מקסימלי של משולש עם צלע וזווית נתונות", "confidence": "high", "note": ""}
+] }

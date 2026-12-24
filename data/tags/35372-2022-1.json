@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35372-2022-1", "questions": [
+  {"id": "35372-2022-1-q1", "topics": ["statistics"], "contents": ["normal-distribution", "mean", "standard-deviation"], "summary": "גבהי תלמידים בהתפלגות נורמלית: ממוצע, אחוזים, מספר תלמידים וציון תקן", "confidence": "high", "note": ""},
+  {"id": "35372-2022-1-q2", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "תפריט משני משקאות עם אילוצי תזונה, ומציאת ההוצאה המינימלית", "confidence": "high", "note": ""},
+  {"id": "35372-2022-1-q3", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle"], "summary": "מרובע עם אלכסונים מאונכים: מציאת קודקודים ובדיקה אם משולש שווה־שוקיים", "confidence": "high", "note": ""},
+  {"id": "35372-2022-1-q4", "topics": ["solid-trigonometry"], "contents": ["box", "pyramid", "volume"], "summary": "קופסאות פופקורן בצורת תיבה ופירמידה: נפחים, גובה ומספר קופסאות", "confidence": "high", "note": ""},
+  {"id": "35372-2022-1-q5", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "מבני קוביות: תרשים מספרי, מבטים והתאמת מבנים למבטים נתונים", "confidence": "high", "note": ""}
+] }

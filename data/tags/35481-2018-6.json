@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35481-2018-6", "questions": [
+  {"id": "35481-2018-6-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations", "linear-equation"], "summary": "מכונית ורוכב אופניים נפגשים, מהירויות וזמן פגישה", "confidence": "high", "note": ""},
+  {"id": "35481-2018-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "median-midsegment"], "summary": "משולש עם תיכון, מציאת קודקוד ושטח משולש פנימי", "confidence": "high", "note": ""},
+  {"id": "35481-2018-6-q3", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability"], "summary": "הוצאת שני פירות מסל ללא החזרה ומציאת מספרם", "confidence": "high", "note": ""},
+  {"id": "35481-2018-6-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "angle-bisector", "similarity", "median-midsegment", "area-perimeter", "proof"], "summary": "קוטר וחותך מנקודה חיצונית, דמיון וקטע אמצעים", "confidence": "high", "note": ""},
+  {"id": "35481-2018-6-q5", "topics": ["plane-trigonometry"], "contents": ["area-perimeter", "cosine-law", "sine-law", "parallelogram", "inscribed-circumscribed"], "summary": "מקבילית ששטחה נתון, זווית, אלכסון ורדיוס מעגל חוסם", "confidence": "high", "note": ""},
+  {"id": "35481-2018-6-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "area-integral", "graph-transformation"], "summary": "חקירת פונקציה רציונלית מוזזת וחישוב שטחים", "confidence": "high", "note": ""},
+  {"id": "35481-2018-6-q7", "topics": ["root-functions"], "contents": ["function-investigation", "parameter", "extremum", "graph-transformation"], "summary": "חקירת מכפלת חזקה בשורש והזזה אנכית למשיק לציר", "confidence": "high", "note": ""},
+  {"id": "35481-2018-6-q8", "topics": ["polynomial-functions"], "contents": ["optimization", "extremum", "area-perimeter"], "summary": "משולש עם קודקוד על גרף x בשלישית ושטח מקסימלי", "confidence": "high", "note": ""}
+] }

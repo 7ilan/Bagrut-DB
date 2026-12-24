@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35806-2015-6", "questions": [
+  {"id": "35806-2015-6-q1", "topics": ["word-problems"], "contents": ["motion", "linear-equation"], "summary": "שלוש מכוניות באותו כיוון: מהירות השלישית ומרחקים", "confidence": "high", "note": ""},
+  {"id": "35806-2015-6-q2", "topics": ["sequences"], "contents": ["infinite-series", "geometric-sequence", "sequence-sum", "proof"], "summary": "סדרה הנדסית יורדת: מנה, סדרה נגזרת וסכום", "confidence": "high", "note": ""},
+  {"id": "35806-2015-6-q3", "topics": ["probability"], "contents": ["conditional-probability", "tree-diagram", "simple-probability", "parameter"], "summary": "יצירת מספרים מספרות זוגיות ואי־זוגיות ללא החזרה", "confidence": "high", "note": ""},
+  {"id": "35806-2015-6-q4", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "circle-geometry", "similarity", "thales", "proof"], "summary": "שני משיקים מנקודה וקוטר: מקבילות, דמיון ויחס", "confidence": "high", "note": ""},
+  {"id": "35806-2015-6-q5", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "sine-law", "area-perimeter", "parallelogram"], "summary": "טרפז ומקביל לאלכסון: זווית וגובה הטרפז", "confidence": "high", "note": ""},
+  {"id": "35806-2015-6-q6", "topics": ["trigonometric-functions"], "contents": ["asymptote", "extremum", "derivative-graph", "area-integral", "function-investigation"], "summary": "חקירת מנת סינוס וקוסינוס, גרף הנגזרת ושטח", "confidence": "high", "note": ""},
+  {"id": "35806-2015-6-q7", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "inflection", "area-integral"], "summary": "חקירת פונקציית מנה, נקודות פיתול והערכת שטח", "confidence": "high", "note": ""},
+  {"id": "35806-2015-6-q8", "topics": ["polynomial-functions"], "contents": ["function-investigation", "parameter", "extremum", "number-of-solutions"], "summary": "פונקציה ממעלה שלישית עם פרמטר: מיקום המינימום ופתרונות", "confidence": "high", "note": ""}
+] }

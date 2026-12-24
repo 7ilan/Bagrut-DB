@@ -1,0 +1,11 @@
+{ "schema": 1, "exam_id": "35804-2010-1", "questions": [
+  {"id": "35804-2010-1-q1", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram"], "summary": "מעוין: משוואות אלכסון וצלע וקדקוד נגדי", "confidence": "high", "note": ""},
+  {"id": "35804-2010-1-q2", "topics": ["solid-trigonometry"], "contents": ["box", "surface-area"], "summary": "צלע בסיס של תיבה פתוחה עם מחיצה לפי עלות", "confidence": "high", "note": ""},
+  {"id": "35804-2010-1-q3", "topics": ["probability"], "contents": ["simple-probability", "conditional-probability", "tree-diagram"], "summary": "שלושה קלפים דו־צדדיים והסתברות מותנית לצד הנסתר", "confidence": "high", "note": ""},
+  {"id": "35804-2010-1-q4", "topics": ["plane-geometry"], "contents": ["similarity", "angle-bisector", "isosceles-triangle", "proof"], "summary": "חוצה זווית במשולש: דמיון, אורכים והוכחת מאונכות", "confidence": "high", "note": ""},
+  {"id": "35804-2010-1-q5", "topics": ["plane-geometry"], "contents": ["circle-geometry", "congruence", "isosceles-triangle", "proof"], "summary": "קוטר המאונך למיתר: חפיפה ושוויון זוויות", "confidence": "high", "note": ""},
+  {"id": "35804-2010-1-q6", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "parallelogram", "isosceles-triangle"], "summary": "אלכסון וגובה במקבילית לפי צלעות וזווית", "confidence": "high", "note": ""},
+  {"id": "35804-2010-1-q7", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "parameter"], "summary": "מציאת פרמטרים לפי תחום ואסימפטוטה וחקירת פונקציה רציונלית", "confidence": "high", "note": ""},
+  {"id": "35804-2010-1-q8", "topics": ["trigonometric-functions"], "contents": ["tangent-line", "area-integral", "trigonometric-equation"], "summary": "ישר המשיק לגרף x ועוד סינוס ושטח ביניהם", "confidence": "high", "note": ""},
+  {"id": "35804-2010-1-q9", "topics": ["root-functions"], "contents": ["optimization", "function-investigation", "asymptote"], "summary": "תחום, מכפלת שיעורים מינימלית וסקיצה של פונקציית שורש", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35805-2014-6", "questions": [
+  {"id": "35805-2014-6-q1", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum", "buying-selling"], "summary": "שתי הצעות תשלומים בסדרות חשבוניות: מספר תשלומים ומחיר", "confidence": "high", "note": ""},
+  {"id": "35805-2014-6-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space", "area-perimeter"], "summary": "פירמידה שגובהה שווה לאלכסון: זווית מקצוע ואנך אליו", "confidence": "high", "note": ""},
+  {"id": "35805-2014-6-q3", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum"], "summary": "מנת ביטוי ריבועי בחזקה של e: קיצון וסקיצה", "confidence": "high", "note": ""},
+  {"id": "35805-2014-6-q4", "topics": ["trigonometric-functions"], "contents": ["extremum", "area-integral", "trigonometric-equation", "parameter"], "summary": "פונקציה טריגונומטרית עם פרמטר: חיתוך עם הציר ושטח", "confidence": "high", "note": ""},
+  {"id": "35805-2014-6-q5", "topics": ["rational-functions"], "contents": ["tangent-line", "area-integral"], "summary": "פונקציה רציונלית: משיק בשיפוע נתון ושטח כלוא", "confidence": "high", "note": ""}
+] }

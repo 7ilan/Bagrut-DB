@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35482-2021-6", "questions": [
+  {"id": "35482-2021-6-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "parameter", "quadratic-equation"], "summary": "שלושה איברים עם פרמטר בסדרה חשבונית: מספר איברים וסכום", "confidence": "high", "note": ""},
+  {"id": "35482-2021-6-q2", "topics": ["solid-trigonometry"], "contents": ["box", "angle-in-space", "surface-area", "area-perimeter"], "summary": "תיבה שבסיסה מלבן: גובה, זווית בין אלכסונים ושטח מרובע", "confidence": "high", "note": ""},
+  {"id": "35482-2021-6-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "area-integral"], "summary": "חקירת פונקציה עם קוסינוס ושטח בין הנגזרת לציר", "confidence": "high", "note": ""},
+  {"id": "35482-2021-6-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "parameter", "extremum", "graph-transformation", "area-integral"], "summary": "חקירת סכום מעריכיים, שיקוף הגרף ושטח בין הגרפים", "confidence": "high", "note": ""},
+  {"id": "35482-2021-6-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "parameter", "extremum", "graph-transformation", "graph-matching"], "summary": "חקירת מנה עם ln ופרמטר והתאמת גרף להזזה", "confidence": "high", "note": ""}
+] }

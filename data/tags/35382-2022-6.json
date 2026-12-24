@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35382-2022-6", "questions": [
+  {"id": "35382-2022-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "קניית רמקולים ומטענים בהנחות ואחוז ההנחה הכולל", "confidence": "high", "note": ""},
+  {"id": "35382-2022-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משולש במערכת צירים: קודקודים, ישרים, ניצבות ושטח", "confidence": "high", "note": ""},
+  {"id": "35382-2022-6-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל שקוטרו קטע בין הצירים, משיק ושטח מרובע", "confidence": "high", "note": ""},
+  {"id": "35382-2022-6-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "asymptote", "graph-matching"], "summary": "חקירת פונקציה רציונלית: תחום, אסימפטוטה, קיצון וגרף", "confidence": "high", "note": ""},
+  {"id": "35382-2022-6-q5", "topics": ["polynomial-functions"], "contents": ["extremum", "tangent-line", "area-integral"], "summary": "קיצון של פולינום ממעלה שלישית, משיק ושטח ביניהם", "confidence": "high", "note": ""},
+  {"id": "35382-2022-6-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "parabola-graph", "area-perimeter"], "summary": "מלבן בין שתי פרבולות, היקף מינימלי", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35004-2007-1", "questions": [
+  {"id": "35004-2007-1-q1", "topics": ["solid-trigonometry"], "contents": ["box", "angle-in-space", "right-triangle-trigonometry", "area-perimeter"], "summary": "תיבה שבסיסה ריבוע: זווית בין מישור אלכסוני לבסיס ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35004-2007-1-q2", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "tangent-line"], "summary": "חקירת פונקציית סינוס ושטח מלבן שיוצרים משיק, אנך והצירים", "confidence": "high", "note": ""},
+  {"id": "35004-2007-1-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "number-of-solutions"], "summary": "חקירת פונקציה רציונלית ומספר הפתרונות של משוואה עם פרמטר", "confidence": "high", "note": ""},
+  {"id": "35004-2007-1-q4", "topics": ["exponential-functions"], "contents": ["area-integral", "exponential-equation"], "summary": "קטע אנכי באורך נתון בין שתי פונקציות מעריכיות ושטח ביניהן", "confidence": "high", "note": ""},
+  {"id": "35004-2007-1-q5", "topics": ["growth-decay"], "contents": ["population-growth", "percentages", "exponential-equation"], "summary": "אוכלוסייה שיורדת ואחר כך גדלה: מתי תחזור לגודלה", "confidence": "high", "note": ""}
+] }

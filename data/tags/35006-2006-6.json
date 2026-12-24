@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35006-2006-6", "questions": [
+  {"id": "35006-2006-6-q1", "topics": ["word-problems"], "contents": ["percentages", "system-of-equations"], "summary": "שתי תמיסות מלח, הוספת מים ואידוי לריכוז שווה", "confidence": "high", "note": ""},
+  {"id": "35006-2006-6-q2", "topics": ["induction"], "contents": ["proof", "sequence-sum", "parameter"], "summary": "מציאת פרמטרים בנוסחת סכום והוכחתה באינדוקציה", "confidence": "high", "note": ""},
+  {"id": "35006-2006-6-q3", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote", "tangent-line", "area-integral"], "summary": "חקירת x חלקי שורש, משיק בראשית ושטח", "confidence": "high", "note": ""},
+  {"id": "35006-2006-6-q4", "topics": ["root-functions"], "contents": ["optimization"], "summary": "ג'יפ בחול ובכביש, נקודת עלייה לזמן נסיעה מינימלי", "confidence": "low", "note": "בעיית קיצון עם פונקציית שורש; אין נושא לבעיות קיצון"},
+  {"id": "35006-2006-6-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "inscribed-circumscribed", "circle-geometry", "ratio"], "summary": "משולש חסום במעגל וקטע דרך המרכז, יחס קטעים", "confidence": "high", "note": ""}
+] }

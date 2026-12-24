@@ -1,0 +1,11 @@
+{ "schema": 1, "exam_id": "35806-2014-1", "questions": [
+  {"id": "35806-2014-1-q1", "topics": ["word-problems"], "contents": ["motion", "quadratic-equation"], "summary": "רפסודה וסירה בנהר עם זרם, זמני הגעה", "confidence": "high", "note": ""},
+  {"id": "35806-2014-1-q2", "topics": ["sequences"], "contents": ["infinite-series", "geometric-sequence", "proof", "sequence-sum"], "summary": "טורים הנדסיים אין־סופיים, סדרת הופכיים וסכומה", "confidence": "high", "note": ""},
+  {"id": "35806-2014-1-q3", "topics": ["probability"], "contents": ["independent-events", "binomial", "conditional-probability"], "summary": "חוגי ריקודי עם ותאטרון: אי־תלות והסתברות בינומית", "confidence": "high", "note": ""},
+  {"id": "35806-2014-1-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "parallelogram", "isosceles-triangle", "proof"], "summary": "משולש שווה צלעות חסום במעגל: מקבילית ושוויון אורכים", "confidence": "high", "note": ""},
+  {"id": "35806-2014-1-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "angle-bisector", "inscribed-circumscribed", "ratio"], "summary": "אנך אמצעי במשולש: יחס קטעים ורדיוס מעגל חסום", "confidence": "high", "note": ""},
+  {"id": "35806-2014-1-q6", "topics": ["plane-trigonometry"], "contents": ["tangent-to-circle", "circle-geometry", "sine-law", "ratio"], "summary": "שני מעגלים משיקים מבפנים: יחס מיתרים ורדיוסים", "confidence": "high", "note": ""},
+  {"id": "35806-2014-1-q7", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "extremum", "area-integral"], "summary": "חקירת פונקציית מנה עם פרמטר ושטח מתחת לנגזרת", "confidence": "high", "note": ""},
+  {"id": "35806-2014-1-q8", "topics": ["plane-trigonometry"], "contents": ["optimization", "isosceles-triangle", "right-triangle-trigonometry"], "summary": "משולש שווה־שוקיים, זווית ראש לאנך מקסימלי", "confidence": "low", "note": "משלב בעיית קיצון טריגונומטרית"},
+  {"id": "35806-2014-1-q9", "topics": ["root-functions"], "contents": ["composite-function", "inflection", "derivative-graph", "proof"], "summary": "ניתוח פונקציה לפי טבלת ערכים והשורש שלה", "confidence": "low", "note": "פונקציה כללית; רק g היא שורש של f"}
+] }

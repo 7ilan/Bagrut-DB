@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35182-2020-8", "questions": [
+  {"id": "35182-2020-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations", "percentages"], "summary": "מחירי שולחן וכיסא לפי הפרש וסכום והתייקרות באחוזים", "confidence": "high", "note": ""},
+  {"id": "35182-2020-8-q2", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "linear-function-graph", "buying-selling"], "summary": "השוואת הצעות מחיר של שני גננים לפי גרפים", "confidence": "high", "note": ""},
+  {"id": "35182-2020-8-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "אימון ריצה עם תוספת יומית קבועה, מרחק ויום", "confidence": "high", "note": ""},
+  {"id": "35182-2020-8-q4", "topics": ["analytic-geometry"], "contents": ["line"], "summary": "מרובע במערכת צירים, משוואות אלכסונים ונקודת המפגש", "confidence": "high", "note": ""},
+  {"id": "35182-2020-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry"], "summary": "גובה במשולש עם זווית נתונה, חישוב קטעים, זווית וצלע", "confidence": "high", "note": ""},
+  {"id": "35182-2020-8-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הסתברות לזכייה בפרסים בהגרלה עם כרטיס אחד", "confidence": "high", "note": ""}
+] }

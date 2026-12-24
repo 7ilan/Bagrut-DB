@@ -1,0 +1,9 @@
+{ "schema": 1, "exam_id": "35005-2004-6", "questions": [
+  {"id": "35005-2004-6-q1", "topics": ["plane-geometry"], "contents": ["circle-geometry", "congruence", "proof"], "summary": "נקודות על מעגל, הוכחת חפיפת משולשים ושוויון מיתרים", "confidence": "high", "note": ""},
+  {"id": "35005-2004-6-q2", "topics": ["plane-geometry"], "contents": ["angle-bisector", "circle-geometry", "inscribed-circumscribed"], "summary": "משולש חסום ואמצע קשת, חישוב קטע על הצלע", "confidence": "high", "note": ""},
+  {"id": "35005-2004-6-q3", "topics": ["plane-trigonometry"], "contents": ["sine-law", "circle-geometry", "cyclic-quadrilateral", "inscribed-circumscribed"], "summary": "מרובע חסום שצלעו קוטר, חישוב צלע ורדיוס מעגל חוסם", "confidence": "high", "note": ""},
+  {"id": "35005-2004-6-q4", "topics": ["solid-trigonometry"], "contents": ["box", "angle-in-space", "right-triangle-trigonometry"], "summary": "תיבה שבסיסה ריבוע, זוויות בין אלכסון למישורים", "confidence": "high", "note": ""},
+  {"id": "35005-2004-6-q5", "topics": ["algebra"], "contents": ["inequality", "parameter"], "summary": "ערכי פרמטר שעבורם אי־שוויון ריבועי מתקיים תמיד", "confidence": "high", "note": ""},
+  {"id": "35005-2004-6-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability"], "summary": "זכאות לבגרות בשני בתי ספר, הסתברויות מותנות", "confidence": "high", "note": ""},
+  {"id": "35005-2004-6-q7", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "percentages"], "summary": "משאל על שעת אפס בקרב מורים ותלמידים", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35002-2005-1", "questions": [
+  {"id": "35002-2005-1-q1", "topics": ["algebra"], "contents": ["system-of-equations", "linear-equation"], "summary": "פתרון מערכת שתי משוואות לינאריות עם שברים", "confidence": "high", "note": ""},
+  {"id": "35002-2005-1-q2", "topics": ["growth-decay"], "contents": ["population-growth", "percentages", "exponential-equation"], "summary": "גידול מעריכי של אוכלוסיית עיר: מציאת מספר השנים", "confidence": "high", "note": ""},
+  {"id": "35002-2005-1-q3", "topics": ["quadratic-functions", "rational-functions"], "contents": ["reciprocal-function", "parabola-graph", "asymptote"], "summary": "סרטוט פונקציה ריבועית וההופכית שלה באותה מערכת צירים", "confidence": "high", "note": ""},
+  {"id": "35002-2005-1-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry", "area-perimeter"], "summary": "טרפז ישר זווית: חישוב גובה הטרפז והיקפו", "confidence": "high", "note": ""},
+  {"id": "35002-2005-1-q5", "topics": ["solid-trigonometry"], "contents": ["box", "right-triangle-trigonometry", "cosine-law"], "summary": "תיבה שבסיסה ריבוע וזווית בין אלכסוני פאות: אלכסון וצלע הבסיס", "confidence": "high", "note": ""},
+  {"id": "35002-2005-1-q6", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הסתברות שעובד אקראי במוסד אינו מעשן, לפי מגדר", "confidence": "high", "note": ""}
+] }

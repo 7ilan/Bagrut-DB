@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35482-2026-1", "questions": [
+  {"id": "35482-2026-1-q1", "topics": ["sequences"], "contents": ["geometric-sequence", "arithmetic-sequence", "sequence-sum"], "summary": "מכירות ביריד ספרים ותרומה בתשלומים עולים", "confidence": "high", "note": ""},
+  {"id": "35482-2026-1-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "box", "volume", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה שבסיסה מלבן: צלע, נפח והשוואה לנפח קובייה", "confidence": "high", "note": ""},
+  {"id": "35482-2026-1-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "parameter", "tangent-line", "area-integral"], "summary": "חקירת קוסינוס עם פרמטר, משיק במינימום ושטח", "confidence": "high", "note": ""},
+  {"id": "35482-2026-1-q4", "topics": ["exponential-functions"], "contents": ["derivative-graph", "graph-matching", "even-odd", "extremum", "area-integral"], "summary": "גרף הנגזרת, זוגיות וחקירת מנה מעריכית ושטח", "confidence": "high", "note": ""},
+  {"id": "35482-2026-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "parameter", "tangent-line", "graph-matching", "graph-transformation"], "summary": "חקירת מכפלה עם ln ופרמטר ופונקציה מותמרת", "confidence": "high", "note": ""}
+] }

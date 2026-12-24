@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35581-2020-8", "questions": [
+  {"id": "35581-2020-8-q1", "topics": ["word-problems"], "contents": ["motion", "inequality"], "summary": "תחרות טריאתלון: מהירות ריצה וזמני מקצים", "confidence": "high", "note": ""},
+  {"id": "35581-2020-8-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "sequence-sum", "proof"], "summary": "סדרה לפי נוסחת סכום: איבר כללי וסדרת הפרשים", "confidence": "high", "note": ""},
+  {"id": "35581-2020-8-q3", "topics": ["probability"], "contents": ["binomial", "conditional-probability", "tree-diagram"], "summary": "יעדי טיסה של נוסעים: הסתברות בינומית ומותנית", "confidence": "high", "note": ""},
+  {"id": "35581-2020-8-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "thales", "trapezoid", "area-perimeter", "proof", "isosceles-triangle"], "summary": "מיתר ורדיוס מקבילים במעגל: זוויות ושטחים", "confidence": "high", "note": ""},
+  {"id": "35581-2020-8-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "isosceles-triangle", "inscribed-circumscribed", "proof"], "summary": "משולש שווה שוקיים ומעגל: רדיוס, יחס וחישוב צלע", "confidence": "high", "note": ""},
+  {"id": "35581-2020-8-q6", "topics": ["polynomial-functions"], "contents": ["function-investigation", "reciprocal-function", "graph-transformation", "extremum", "definite-integral", "inequality"], "summary": "חקירת פולינום והפונקציה ההופכית המוזזת ואינטגרל", "confidence": "high", "note": ""},
+  {"id": "35581-2020-8-q7", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote", "parameter", "even-odd"], "summary": "חקירת פונקציה זוגית עם שורש ופרמטר בשני מקרים", "confidence": "high", "note": ""},
+  {"id": "35581-2020-8-q8", "topics": ["trigonometric-functions"], "contents": ["optimization", "cosine-law", "sine-law", "inscribed-circumscribed"], "summary": "משולש חסום: רדיוס מינימלי של המעגל החוסם", "confidence": "high", "note": ""}
+] }

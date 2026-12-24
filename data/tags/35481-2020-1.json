@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35481-2020-1", "questions": [
+  {"id": "35481-2020-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "מחירי כרטיסים למוזאון לפי סוג מבקר והכנסות יומיות", "confidence": "high", "note": ""},
+  {"id": "35481-2020-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "circle", "right-triangle", "inscribed-circumscribed"], "summary": "משולש במערכת צירים ומעגל חוסם, מיקום נקודה", "confidence": "high", "note": ""},
+  {"id": "35481-2020-1-q3", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "binomial"], "summary": "בנים ובנות שיצאו לטיול, הסתברות מותנית וברנולי", "confidence": "high", "note": ""},
+  {"id": "35481-2020-1-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "similarity", "median-midsegment", "area-perimeter", "proof"], "summary": "שני מעגלים משיקים מבפנים, דמיון וקטע אמצעים", "confidence": "high", "note": ""},
+  {"id": "35481-2020-1-q5", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "sine-law", "area-perimeter"], "summary": "משולש עם נקודה על צלע, זווית, שטח ואורך", "confidence": "high", "note": ""},
+  {"id": "35481-2020-1-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "area-integral", "parameter"], "summary": "חקירת פונקציה עם מנה, הזזה אנכית וחישוב שטח", "confidence": "high", "note": ""},
+  {"id": "35481-2020-1-q7", "topics": ["root-functions"], "contents": ["derivative-graph", "extremum", "function-investigation", "area-integral", "graph-matching"], "summary": "גרפי נגזרות, חקירת פונקציית שורש ושטח", "confidence": "high", "note": ""},
+  {"id": "35481-2020-1-q8", "topics": ["polynomial-functions"], "contents": ["optimization", "area-perimeter", "parabola-graph", "extremum"], "summary": "טרפז חסום תחת פרבולה ושטח מקסימלי", "confidence": "low", "note": "could be quadratic-functions"}
+] }

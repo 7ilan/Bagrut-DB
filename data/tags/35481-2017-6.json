@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35481-2017-6", "questions": [
+  {"id": "35481-2017-6-q1", "topics": ["word-problems"], "contents": ["motion", "percentages"], "summary": "שתי מכוניות נוסעות בכיוונים מנוגדים, מציאת מרחק ומהירות", "confidence": "high", "note": ""},
+  {"id": "35481-2017-6-q2", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "inscribed-circumscribed"], "summary": "שני משיקים למעגל מנקודה חיצונית ומעגל חוסם משולש", "confidence": "high", "note": ""},
+  {"id": "35481-2017-6-q3", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability", "binomial"], "summary": "משחק הטלת קובייה פעמיים וצבירת נקודות", "confidence": "high", "note": ""},
+  {"id": "35481-2017-6-q4", "topics": ["plane-geometry"], "contents": ["trapezoid", "congruence", "similarity", "right-triangle", "proof"], "summary": "טרפז ישר-זווית עם מאונך לאלכסון, חפיפה ודמיון משולשים", "confidence": "high", "note": ""},
+  {"id": "35481-2017-6-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "area-perimeter"], "summary": "משולש עם קטע פנימי, חישוב זווית, צלעות ויחס שטחים", "confidence": "high", "note": ""},
+  {"id": "35481-2017-6-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "extremum", "number-of-solutions"], "summary": "חקירת פונקציה רציונלית זוגית עם פרמטר ומספר פתרונות", "confidence": "high", "note": ""},
+  {"id": "35481-2017-6-q7", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote", "graph-transformation", "area-integral"], "summary": "חקירת מנה עם שורש, הזזה אנכית ושטח עם הצירים", "confidence": "high", "note": ""},
+  {"id": "35481-2017-6-q8", "topics": ["polynomial-functions"], "contents": ["optimization", "area-perimeter", "right-triangle", "extremum"], "summary": "שני משולשים ישרי-זווית צמודים, שטח מרובע מינימלי", "confidence": "high", "note": ""}
+] }

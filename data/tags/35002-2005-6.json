@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35002-2005-6", "questions": [
+  {"id": "35002-2005-6-q1", "topics": ["algebra"], "contents": ["linear-equation", "parameter"], "summary": "משוואה ממעלה ראשונה עם פרמטר: הבעת הנעלם ומציאת הפרמטר", "confidence": "high", "note": ""},
+  {"id": "35002-2005-6-q2", "topics": ["sequences"], "contents": ["recursive-sequence", "geometric-sequence"], "summary": "סדרה לפי כלל נסיגה: איברים ראשונים והפיכתם לסדרה הנדסית", "confidence": "high", "note": ""},
+  {"id": "35002-2005-6-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "linear-function-graph", "inequality"], "summary": "סרטוט התחום האפשרי של מערכת אילוצים לינאריים", "confidence": "high", "note": ""},
+  {"id": "35002-2005-6-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "volume", "right-triangle-trigonometry"], "summary": "פירמידה שבסיסה מלבן: גובה, זווית בין פאה לבסיס ונפח", "confidence": "high", "note": ""},
+  {"id": "35002-2005-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "area-perimeter", "right-triangle"], "summary": "משולש ישר זווית עם נקודה על ניצב: שטחים וזווית", "confidence": "high", "note": ""},
+  {"id": "35002-2005-6-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation", "mean"], "summary": "התפלגות נורמלית: מציאת הממוצע לפי ציון תקן והסתברות", "confidence": "high", "note": ""}
+] }

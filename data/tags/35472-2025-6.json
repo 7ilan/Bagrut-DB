@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35472-2025-6", "questions": [
+  {"id": "35472-2025-6-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "geometric-sequence", "infinite-series"], "summary": "סדרה חשבונית וסדרה הנדסית אינסופית קשורות", "confidence": "high", "note": ""},
+  {"id": "35472-2025-6-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "algebraic-vectors", "dot-product", "pyramid", "area-perimeter"], "summary": "פירמידה: ניצבות לפאה, קואורדינטות ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35472-2025-6-q3", "topics": ["growth-decay"], "contents": ["percentages", "exponential-equation"], "summary": "גידול ומכירת צמחים בשתי משתלות", "confidence": "high", "note": ""},
+  {"id": "35472-2025-6-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "asymptote", "parameter", "graph-transformation", "number-of-solutions"], "summary": "חקירת מנה מעריכית עם פרמטר ופונקציה משוקפת", "confidence": "high", "note": ""},
+  {"id": "35472-2025-6-q5", "topics": ["logarithmic-functions"], "contents": ["derivative-graph", "function-investigation", "extremum", "graph-matching", "area-integral"], "summary": "חקירת x כפול ריבוע לוגריתם והתאמת גרפים", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35003-2010-6", "questions": [
+  {"id": "35003-2010-6-q1", "topics": ["word-problems"], "contents": ["motion", "percentages"], "summary": "רוכב אופניים בכביש ישיר ובכביש עוקף ארוך יותר", "confidence": "high", "note": ""},
+  {"id": "35003-2010-6-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "parameter"], "summary": "מעגל המשיק לציר y ומיתרים בשיפועים נתונים", "confidence": "high", "note": ""},
+  {"id": "35003-2010-6-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "asymptote"], "summary": "קיצון ואסימפטוטה של פונקציה רציונלית והשוואה לשנייה", "confidence": "high", "note": ""},
+  {"id": "35003-2010-6-q4", "topics": ["quadratic-functions"], "contents": ["parameter", "tangent-line", "area-integral", "parabola-graph"], "summary": "פרבולה עם שני משיקים והשטח הכלוא ביניהם", "confidence": "high", "note": ""},
+  {"id": "35003-2010-6-q5", "topics": ["rational-functions"], "contents": ["optimization", "graph-matching"], "summary": "קטע אנכי מינימלי בין ישר להיפרבולה", "confidence": "high", "note": ""},
+  {"id": "35003-2010-6-q6", "topics": ["rational-functions"], "contents": ["parameter", "extremum", "function-investigation", "tangent-line"], "summary": "פרמטר לפי השקה לציר x, קיצון ועלייה", "confidence": "high", "note": ""}
+] }

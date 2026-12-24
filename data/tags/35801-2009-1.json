@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35801-2009-1", "questions": [
+  {"id": "35801-2009-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum"], "summary": "פרבולה הפוכה: חיתוך עם הצירים, מרחק ותחום עלייה", "confidence": "high", "note": ""},
+  {"id": "35801-2009-1-q2", "topics": ["algebra"], "contents": ["linear-equation"], "summary": "שינוי נושא נוסחה והצבת ערכים לחישוב משתנה", "confidence": "high", "note": ""},
+  {"id": "35801-2009-1-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "משכורת שעולה בסכום קבוע: חודש 12 וסך שנה", "confidence": "high", "note": ""},
+  {"id": "35801-2009-1-q4", "topics": ["analytic-geometry"], "contents": ["parallelogram", "area-perimeter"], "summary": "מלבן במערכת צירים: שטח, מפגש אלכסונים ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35801-2009-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "חישוב קטעים וצלעות במשולש עם גובה ושתי זוויות", "confidence": "high", "note": ""},
+  {"id": "35801-2009-1-q6", "topics": ["statistics"], "contents": ["mean", "ratio"], "summary": "מספר בנים ובנות לפי יחס וממוצע גובה משוקלל", "confidence": "high", "note": ""}
+] }

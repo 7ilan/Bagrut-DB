@@ -1,0 +1,11 @@
+{ "schema": 1, "exam_id": "35806-2012-1", "questions": [
+  {"id": "35806-2012-1-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations"], "summary": "משאית ומכונית הנוסעת הלוך ושוב: מציאת מהירות לפי פגישות", "confidence": "high", "note": ""},
+  {"id": "35806-2012-1-q2", "topics": ["sequences", "induction"], "contents": ["recursive-sequence", "sequence-sum", "proof"], "summary": "הוכחת סכום סכומים וסדרה מחזורית לפי כלל נסיגה", "confidence": "high", "note": ""},
+  {"id": "35806-2012-1-q3", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability"], "summary": "סקר צעירים ומבוגרים על קניית טלפון חדשני", "confidence": "high", "note": ""},
+  {"id": "35806-2012-1-q4", "topics": ["plane-geometry"], "contents": ["thales", "similarity", "median-midsegment", "proof"], "summary": "מקביל לבסיס במשולש: הוכחה שהישר דרך החיתוך חוצה צלעות", "confidence": "high", "note": ""},
+  {"id": "35806-2012-1-q5", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "circle-geometry", "similarity", "right-triangle", "proof"], "summary": "קוטר, משיק ואנך למרכז: שוויון קטעים וחישוב אורך", "confidence": "high", "note": ""},
+  {"id": "35806-2012-1-q6", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "sine-law", "inscribed-circumscribed"], "summary": "משולש ישר זווית עם גובה: יחסי צלעות ורדיוסים חוסמים", "confidence": "high", "note": ""},
+  {"id": "35806-2012-1-q7", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote", "extremum", "composite-function"], "summary": "חקירת מנה עם שורש ותחומי ירידה של פונקציה נלווית", "confidence": "high", "note": ""},
+  {"id": "35806-2012-1-q8", "topics": ["trigonometric-functions"], "contents": ["definite-integral", "area-integral", "parameter", "antiderivative"], "summary": "אינטגרל של פונקציה טריגונומטרית עם שורש ומציאת פרמטר", "confidence": "high", "note": ""},
+  {"id": "35806-2012-1-q9", "topics": ["root-functions"], "contents": ["optimization", "circle-geometry", "area-perimeter"], "summary": "שטח מקסימלי של משולש שצלעו מיתר המאונך לקוטר", "confidence": "low", "note": "אפשר לגזור גם לפי זווית, ואז הנושא טריגונומטרי"}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35803-2009-6", "questions": [
+  {"id": "35803-2009-6-q1", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "מרכז מעגל כחיתוך ישרים, משוואת המעגל ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35803-2009-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle"], "summary": "משולש: אמצע צלע, שיעורי קדקוד והוכחת ניצבות צלעות", "confidence": "high", "note": ""},
+  {"id": "35803-2009-6-q3", "topics": ["word-problems"], "contents": ["buying-selling", "linear-equation"], "summary": "קניית קפה זול ויקר: מחיר לקילוגרם וכמות שנקנתה", "confidence": "high", "note": ""},
+  {"id": "35803-2009-6-q4", "topics": ["quadratic-functions"], "contents": ["extremum", "derivative-graph", "graph-matching", "parabola-graph"], "summary": "קיצון של פונקציה ריבועית והתאמת גרף לנגזרת", "confidence": "high", "note": ""},
+  {"id": "35803-2009-6-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "area-integral"], "summary": "חיתוך פרבולה וישר ושטח מוגבל גם על ידי ציר x", "confidence": "high", "note": ""},
+  {"id": "35803-2009-6-q6", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter"], "summary": "ריבוע ומשולש שווה צלעות: מינימום סכום ההיקפים", "confidence": "low", "note": "פונקציית המטרה היא x+36/x; אפשר לסווג גם כבעיית קיצון אחרת"}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35002-2011-8", "questions": [
+  {"id": "35002-2011-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "inequality", "quadratic-equation"], "summary": "חיתוך פרבולה וישר והתחום שבו הפרבולה מתחת לישר", "confidence": "high", "note": ""},
+  {"id": "35002-2011-8-q2", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "כמות אצות שגדלה בכל חודש: טענה וחישוב קדימה ואחורה", "confidence": "high", "note": ""},
+  {"id": "35002-2011-8-q3", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry", "area-perimeter"], "summary": "מעוין עם אלכסון ארוך מהצלע: אלכסון, זווית ושטח", "confidence": "high", "note": ""},
+  {"id": "35002-2011-8-q4", "topics": ["solid-trigonometry"], "contents": ["box", "angle-in-space", "right-triangle-trigonometry", "area-perimeter"], "summary": "תיבה לפי זווית אלכסונה: אלכסון בסיס, גובה ושטח פנים", "confidence": "high", "note": ""},
+  {"id": "35002-2011-8-q5", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הוצאת שני כדורים מכד עם החזרה רק לשחור", "confidence": "high", "note": ""},
+  {"id": "35002-2011-8-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation", "mean", "percentages"], "summary": "ציוני מבחן ארצי: ממוצע, מספר תלמידים בתחום וציון לשבח", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35482-2022-8", "questions": [
+  {"id": "35482-2022-8-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית: איבר ראשון וסכומים לאחר מחיקת כל רביעי", "confidence": "high", "note": ""},
+  {"id": "35482-2022-8-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "volume", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה שבסיסה מלבן: גובה מנפח, זוויות וקטע פנימי", "confidence": "high", "note": ""},
+  {"id": "35482-2022-8-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "derivative-graph", "area-integral"], "summary": "חקירת פונקציה עם סינוס בריבוע והתאמת גרף הנגזרת", "confidence": "high", "note": ""},
+  {"id": "35482-2022-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "area-integral"], "summary": "חקירת x בריבוע כפול מעריכית והבעת שטח בין גרפים", "confidence": "high", "note": ""},
+  {"id": "35482-2022-8-q5", "topics": ["logarithmic-functions"], "contents": ["extremum", "graph-matching", "parameter", "inequality"], "summary": "פונקציות לוגריתמיות עם פרמטר, התאמת גרף וחיתוך", "confidence": "high", "note": ""}
+] }

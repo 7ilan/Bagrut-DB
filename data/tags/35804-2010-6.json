@@ -1,0 +1,11 @@
+{ "schema": 1, "exam_id": "35804-2010-6", "questions": [
+  {"id": "35804-2010-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations"], "summary": "מחיר מטר בד משני סוגים וכמות המטרים בחנות", "confidence": "high", "note": ""},
+  {"id": "35804-2010-6-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "tangent-to-conic", "area-perimeter"], "summary": "מעגל לפי מיתר, משיק וישרים דרך המרכז", "confidence": "high", "note": ""},
+  {"id": "35804-2010-6-q3", "topics": ["probability"], "contents": ["tree-diagram", "independent-events", "conditional-probability"], "summary": "הסתברות לעבור מבחן בן שלושה תרגילים", "confidence": "high", "note": ""},
+  {"id": "35804-2010-6-q4", "topics": ["plane-geometry"], "contents": ["similarity", "trapezoid", "congruence", "cyclic-quadrilateral", "area-perimeter", "proof"], "summary": "מרובע שאלכסוניו יוצרים שטחים: יחסים, דמיון וחפיפה", "confidence": "high", "note": ""},
+  {"id": "35804-2010-6-q5", "topics": ["plane-geometry"], "contents": ["circle-geometry", "cyclic-quadrilateral", "proof"], "summary": "שני מעגלים נחתכים וישר חותך: חישוב זוויות", "confidence": "high", "note": ""},
+  {"id": "35804-2010-6-q6", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "sine-law", "cosine-law", "angle-bisector", "median-midsegment"], "summary": "תיכון וחוצה זווית במשולש שווה־שוקיים: אורכים וזווית", "confidence": "high", "note": ""},
+  {"id": "35804-2010-6-q7", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum"], "summary": "חקירת שורש של קוסינוס בתחום נתון", "confidence": "high", "note": ""},
+  {"id": "35804-2010-6-q8", "topics": ["polynomial-functions"], "contents": ["tangent-line", "area-integral", "parameter"], "summary": "משיק משותף לשתי פרבולות ויחס השטחים", "confidence": "high", "note": ""},
+  {"id": "35804-2010-6-q9", "topics": ["root-functions"], "contents": ["function-investigation", "tangent-line", "extremum", "parameter"], "summary": "חקירת פונקציית שורש עם פרמטר לפי משיק נתון", "confidence": "high", "note": ""}
+] }

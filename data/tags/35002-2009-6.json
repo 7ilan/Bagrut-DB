@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35002-2009-6", "questions": [
+  {"id": "35002-2009-6-q1", "topics": ["algebra"], "contents": ["system-of-equations", "quadratic-equation"], "summary": "מערכת משוואות עם נעלמים במכנה", "confidence": "high", "note": ""},
+  {"id": "35002-2009-6-q2", "topics": ["sequences"], "contents": ["recursive-sequence", "proof"], "summary": "סדרה לפי כלל נסיגה: הפרש איברים ונימוק אי־אפשרות", "confidence": "high", "note": ""},
+  {"id": "35002-2009-6-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "ייצור ארונות: אילוצים, רווח מקסימלי ושימוש בחומרים", "confidence": "high", "note": ""},
+  {"id": "35002-2009-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "angle-bisector", "right-triangle"], "summary": "משולש ישר זווית: אורך גובה וקטע עד חוצה הזווית", "confidence": "high", "note": ""},
+  {"id": "35002-2009-6-q5", "topics": ["statistics"], "contents": ["mean", "standard-deviation"], "summary": "ממוצע וסטיית תקן של ציונים בשני מקצועות והשוואת פיזור", "confidence": "high", "note": ""},
+  {"id": "35002-2009-6-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "מיון עגבניות לקבוצות לפי קוטר בהתפלגות נורמלית", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35382-2018-6", "questions": [
+  {"id": "35382-2018-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "מחירי טבעות ושעונים ומספר הפריטים שנמכרו", "confidence": "high", "note": ""},
+  {"id": "35382-2018-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "median-midsegment", "area-perimeter"], "summary": "משולש ישר־זווית: משוואת ניצב, קודקודים ושטח", "confidence": "high", "note": ""},
+  {"id": "35382-2018-6-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "area-perimeter"], "summary": "מעגל: רדיוס, חיתוך עם ציר y, משיק והיקף מרובע", "confidence": "high", "note": ""},
+  {"id": "35382-2018-6-q4", "topics": ["root-functions"], "contents": ["tangent-line", "extremum"], "summary": "פונקציית שורש: תחום, משיק ותחומי עלייה", "confidence": "high", "note": ""},
+  {"id": "35382-2018-6-q5", "topics": ["polynomial-functions"], "contents": ["extremum", "area-integral"], "summary": "פונקציה ממעלה שלישית: נקודות קיצון ושטח מעל ישר", "confidence": "high", "note": ""},
+  {"id": "35382-2018-6-q6", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter"], "summary": "מלבן בעל שטח קבוע שהוארך: היקף מינימלי", "confidence": "high", "note": ""}
+] }

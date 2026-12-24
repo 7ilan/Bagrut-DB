@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35003-2005-8", "questions": [
+  {"id": "35003-2005-8-q1", "topics": ["word-problems"], "contents": ["motion", "quadratic-equation"], "summary": "שתי מכוניות יוצאות זו לקראת זו ונפגשות באמצע", "confidence": "high", "note": ""},
+  {"id": "35003-2005-8-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line"], "summary": "חיתוך מעגל עם הצירים, ישר מאונך וישר מקביל", "confidence": "high", "note": ""},
+  {"id": "35003-2005-8-q3", "topics": ["root-functions"], "contents": ["extremum", "function-investigation"], "summary": "קיצון, קצוות וסקיצה של פונקציית שורש בתחום סגור", "confidence": "high", "note": ""},
+  {"id": "35003-2005-8-q4", "topics": ["quadratic-functions"], "contents": ["optimization", "area-perimeter"], "summary": "שני ריבועים זה על זה, סכום שטחים מינימלי", "confidence": "high", "note": ""},
+  {"id": "35003-2005-8-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral", "definite-integral"], "summary": "שטח מתחת לשתי פרבולות בין ישרים אנכיים", "confidence": "high", "note": ""}
+] }

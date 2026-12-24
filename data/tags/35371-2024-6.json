@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35371-2024-6", "questions": [
+  {"id": "35371-2024-6-q1", "topics": ["growth-decay", "graph-reading"], "contents": ["population-growth", "percentages", "reading-graph"], "summary": "גידול מעריכי של תושבים בשתי ערים והשוואת אחוזי הגידול", "confidence": "high", "note": ""},
+  {"id": "35371-2024-6-q2", "topics": ["probability"], "contents": ["tree-diagram", "independent-events"], "summary": "סיבוב שני גלגלים עם גזרות שונות והסתברויות לצירופים", "confidence": "high", "note": ""},
+  {"id": "35371-2024-6-q3", "topics": ["plane-geometry"], "contents": ["similarity", "isosceles-triangle", "right-triangle", "area-perimeter"], "summary": "שתי מראות משולשות דומות, גובה, שטחים והיקף לקישוט", "confidence": "high", "note": ""},
+  {"id": "35371-2024-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "שתי שחייניות אל מצוף, חישוב מרחקים וזוויות", "confidence": "high", "note": ""},
+  {"id": "35371-2024-6-q5", "topics": ["statistics", "graph-reading"], "contents": ["chart", "mean", "percentages", "linear-equation"], "summary": "דיאגרמת כלי שיט להשכרה ומחיר ממוצע לשעה", "confidence": "high", "note": ""},
+  {"id": "35371-2024-6-q6", "topics": ["linear-functions", "financial-mathematics"], "contents": ["linear-function-graph", "linear-equation", "buying-selling"], "summary": "שתי חבילות נופש, התאמת גרפים, ביטויים ונקודת שוויון", "confidence": "high", "note": ""}
+] }

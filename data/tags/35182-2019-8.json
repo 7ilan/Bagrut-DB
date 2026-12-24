@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35182-2019-8", "questions": [
+  {"id": "35182-2019-8-q1", "topics": ["word-problems"], "contents": ["percentages", "linear-equation", "buying-selling"], "summary": "מחיר ארון עם הובלה לפני התייקרות באחוזים ואחריה", "confidence": "high", "note": ""},
+  {"id": "35182-2019-8-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "גרפים של מרחק וזמן לשתי קבוצות צועדים", "confidence": "high", "note": ""},
+  {"id": "35182-2019-8-q3", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משולש בין שני ישרים וציר x, קדקודים, אורך ושטח", "confidence": "high", "note": ""},
+  {"id": "35182-2019-8-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "גובה במעוין עם זווית חדה, צלע, היקף ושטח", "confidence": "high", "note": ""},
+  {"id": "35182-2019-8-q5", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "median-mode", "reading-graph"], "summary": "דיאגרמת ציונים, ממוצע, חציון, שכיח והסתברות", "confidence": "high", "note": ""},
+  {"id": "35182-2019-8-q6", "topics": ["probability"], "contents": ["independent-events", "two-way-table"], "summary": "זריקת שתי קוביות בצבעים שונים והסתברויות לתוצאות", "confidence": "high", "note": ""}
+] }

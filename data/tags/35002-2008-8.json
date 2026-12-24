@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35002-2008-8", "questions": [
+  {"id": "35002-2008-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "parameter", "reading-graph"], "summary": "מציאת שני פרמטרים של פרבולה לפי הגרף שלה", "confidence": "high", "note": ""},
+  {"id": "35002-2008-8-q2", "topics": ["financial-mathematics"], "contents": ["compound-interest", "percentages", "loan-saving"], "summary": "השוואת ריבית שנתית בשתי תוכניות חיסכון לתקופות שונות", "confidence": "high", "note": ""},
+  {"id": "35002-2008-8-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "linear-function-graph", "inequality"], "summary": "סרטוט תחום אילוצים וחישוב פונקציית המטרה בנקודת חיתוך", "confidence": "high", "note": ""},
+  {"id": "35002-2008-8-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "median-midsegment", "right-triangle"], "summary": "חישוב זווית שיוצר תיכון במשולש ישר זווית", "confidence": "high", "note": ""},
+  {"id": "35002-2008-8-q5", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה שבסיסה מלבן: אלכסון וזוויות של מקצועות צדדיים", "confidence": "high", "note": ""},
+  {"id": "35002-2008-8-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "גילי עובדים בהתפלגות נורמלית: שיעור הנבדקים בבדיקות רפואיות", "confidence": "high", "note": ""}
+] }

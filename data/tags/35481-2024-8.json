@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35481-2024-8", "questions": [
+  {"id": "35481-2024-8-q1", "topics": ["word-problems"], "contents": ["motion", "quadratic-equation"], "summary": "רכבת שיצאה באיחור או האטה, מציאת מהירות וזמנים", "confidence": "high", "note": ""},
+  {"id": "35481-2024-8-q2", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "inscribed-circumscribed"], "summary": "מעגל וישר חותך, משיק ומעגל חוסם משולש", "confidence": "high", "note": ""},
+  {"id": "35481-2024-8-q3", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability", "independent-events"], "summary": "משחק בשני סיבובים עם ניצחון או תיקו: הסתברויות", "confidence": "high", "note": ""},
+  {"id": "35481-2024-8-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "similarity", "thales", "area-perimeter", "proof"], "summary": "משולש חסום במעגל ומקביל למשיק, דמיון ואורכים", "confidence": "high", "note": ""},
+  {"id": "35481-2024-8-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "area-perimeter", "inscribed-circumscribed"], "summary": "משולש לפי רדיוס חוסם, זוויות, אורכים ושטחים", "confidence": "high", "note": ""},
+  {"id": "35481-2024-8-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "extremum", "antiderivative"], "summary": "חקירת מנה עם פרמטר וקיצון של פונקציה קדומה", "confidence": "high", "note": ""},
+  {"id": "35481-2024-8-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "graph-matching", "area-integral", "graph-transformation"], "summary": "חקירת ריבוע כפול שורש, גרף הנגזרת ושטח עם פרמטר", "confidence": "high", "note": ""},
+  {"id": "35481-2024-8-q8", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter", "extremum"], "summary": "משולש עם קודקוד על גרף מנה ושטח מקסימלי", "confidence": "high", "note": ""}
+] }

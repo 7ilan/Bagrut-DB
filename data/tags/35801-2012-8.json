@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35801-2012-8", "questions": [
+  {"id": "35801-2012-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "system-of-equations", "inequality"], "summary": "חיתוך פרבולה וישר ותחום החיוביות של הפרבולה", "confidence": "high", "note": ""},
+  {"id": "35801-2012-8-q2", "topics": ["word-problems"], "contents": ["percentages", "linear-equation"], "summary": "שתי משכורות שמשתוות אחרי העלאה באחוזים", "confidence": "high", "note": ""},
+  {"id": "35801-2012-8-q3", "topics": ["graph-reading"], "contents": ["reading-graph", "chart"], "summary": "מחיר משלוח מכתב לפי משקל בגרף מדרגות וטבלה", "confidence": "high", "note": ""},
+  {"id": "35801-2012-8-q4", "topics": ["analytic-geometry"], "contents": ["line", "linear-function-graph", "system-of-equations"], "summary": "התאמת משוואות לישרים, נקודת חיתוך וישר מקביל", "confidence": "high", "note": ""},
+  {"id": "35801-2012-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "זווית, גובה ליתר ושטח במשולש ישר־זווית", "confidence": "high", "note": ""},
+  {"id": "35801-2012-8-q6", "topics": ["statistics"], "contents": ["frequency-table", "mean", "median-mode", "percentages"], "summary": "טבלת מספר ילדים: שכיחות יחסית, ממוצע וחציון", "confidence": "high", "note": ""}
+] }

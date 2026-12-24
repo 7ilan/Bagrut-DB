@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35005-2010-8", "questions": [
+  {"id": "35005-2010-8-q1", "topics": ["algebra"], "contents": ["system-of-equations", "parameter"], "summary": "מערכת משוואות עם פרמטר ומספר הפתרונות", "confidence": "high", "note": ""},
+  {"id": "35005-2010-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "proof"], "summary": "סדרה חשבונית לפי איבר כללי, סכומים ומחיקת איברים", "confidence": "high", "note": ""},
+  {"id": "35005-2010-8-q3", "topics": ["plane-geometry"], "contents": ["circle-geometry", "similarity", "cyclic-quadrilateral", "proof"], "summary": "מיתרים במעגל ואנך להמשך מיתר, דמיון וחישוב אורך", "confidence": "high", "note": ""},
+  {"id": "35005-2010-8-q4", "topics": ["plane-geometry"], "contents": ["thales", "similarity", "area-perimeter", "proof"], "summary": "מקבילים לצלעות מרובע, יחסי קטעים ושטחים", "confidence": "high", "note": ""},
+  {"id": "35005-2010-8-q5", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability", "independent-events"], "summary": "שלוש קופסאות מטבעות זהב וכסף ואי־תלות", "confidence": "high", "note": ""},
+  {"id": "35005-2010-8-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability"], "summary": "הכנה לבחינות והצלחה, בדיקת כותרת עיתון", "confidence": "high", "note": ""}
+] }

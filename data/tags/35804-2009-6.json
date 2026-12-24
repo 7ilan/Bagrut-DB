@@ -1,0 +1,11 @@
+{ "schema": 1, "exam_id": "35804-2009-6", "questions": [
+  {"id": "35804-2009-6-q1", "topics": ["analytic-geometry"], "contents": ["line", "circle", "tangent-to-conic", "right-triangle", "area-perimeter"], "summary": "קדקודי משולש ישר־זווית, שטח ומשיק למעגל החוסם", "confidence": "high", "note": ""},
+  {"id": "35804-2009-6-q2", "topics": ["solid-trigonometry"], "contents": ["box", "surface-area", "volume"], "summary": "ממדי תיבה לפי שטח פנים ומספר קוביות שממלאות אותה", "confidence": "high", "note": ""},
+  {"id": "35804-2009-6-q3", "topics": ["probability"], "contents": ["simple-probability", "binomial"], "summary": "הסתברות בכיתה ובחירה עם החזרה של פתקים", "confidence": "high", "note": ""},
+  {"id": "35804-2009-6-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "proof", "right-triangle"], "summary": "מיתרים נחתכים במעגל: הוכחת קוטר, מאונכות ושוויון קטעים", "confidence": "high", "note": ""},
+  {"id": "35804-2009-6-q5", "topics": ["plane-geometry"], "contents": ["parallelogram", "proof", "median-midsegment"], "summary": "מקבילים לאלכסוני מלבן: הוכחת מעוין וחישוב היקפו", "confidence": "high", "note": ""},
+  {"id": "35804-2009-6-q6", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "isosceles-triangle", "area-perimeter"], "summary": "יחס שטחי משולשים בעלי בסיס משותף באמצעות זווית", "confidence": "high", "note": ""},
+  {"id": "35804-2009-6-q7", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "parameter"], "summary": "קיצון ותחומי עלייה של פונקציה רציונלית עם פרמטר", "confidence": "high", "note": ""},
+  {"id": "35804-2009-6-q8", "topics": ["root-functions"], "contents": ["optimization", "area-perimeter"], "summary": "אורך מרבי של קטע בין גרף שורש לפרבולה", "confidence": "high", "note": ""},
+  {"id": "35804-2009-6-q9", "topics": ["trigonometric-functions"], "contents": ["area-integral", "definite-integral", "parameter"], "summary": "שטחים בין פונקציה טריגונומטרית לישרים ומציאת פרמטר", "confidence": "high", "note": ""}
+] }

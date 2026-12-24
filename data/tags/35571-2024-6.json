@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35571-2024-6", "questions": [
+  {"id": "35571-2024-6-q1", "topics": ["algebra", "plane-geometry", "induction"], "contents": ["proof", "derivative-graph", "inflection", "absolute-value", "similarity", "cyclic-quadrilateral"], "summary": "ארבעה תרגילים: אינדוקציה, נגזרת שנייה, ערך מוחלט ומרובע חסום", "confidence": "low", "note": "שאלת תרגילים מעורבים, הנושא הראשי שרירותי"},
+  {"id": "35571-2024-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "infinite-series", "sequence-sum", "proof"], "summary": "סדרה הנדסית עם מנה שלילית וסדרות שנבנות ממנה", "confidence": "high", "note": ""},
+  {"id": "35571-2024-6-q3", "topics": ["probability"], "contents": ["binomial", "conditional-probability"], "summary": "חידון בן חמש שאלות וניקוד לפי מספר השאלה", "confidence": "high", "note": ""},
+  {"id": "35571-2024-6-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "cyclic-quadrilateral", "tangent-to-circle", "similarity", "angle-bisector", "area-perimeter"], "summary": "מרובע חסום ומשיק למעגל, הוכחות זוויות ויחסי שטחים", "confidence": "high", "note": ""},
+  {"id": "35571-2024-6-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "median-midsegment", "area-perimeter", "inscribed-circumscribed"], "summary": "משולש עם תיכון וקטע נחתכים, אורכים, זוויות ורדיוסים", "confidence": "high", "note": ""},
+  {"id": "35571-2024-6-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "inflection", "antiderivative"], "summary": "חקירת פונקציה רציונלית, הפונקציה הקדומה שלה ומכפלתן", "confidence": "high", "note": ""},
+  {"id": "35571-2024-6-q7", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "even-odd", "extremum", "derivative-graph", "area-integral"], "summary": "חקירת קוסינוס פחות שורשו, גרף הנגזרת ושטחים", "confidence": "high", "note": ""},
+  {"id": "35571-2024-6-q8", "topics": ["root-functions"], "contents": ["optimization", "area-perimeter", "circle-geometry", "parameter"], "summary": "מלבן הנבנה על קוטר המעגל, שטח מקסימלי", "confidence": "high", "note": ""}
+] }

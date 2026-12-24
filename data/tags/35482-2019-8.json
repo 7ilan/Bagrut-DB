@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35482-2019-8", "questions": [
+  {"id": "35482-2019-8-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "proof"], "summary": "שתי סדרות חשבוניות קשורות: הפרש, סכומים ואיבר ראשון", "confidence": "high", "note": ""},
+  {"id": "35482-2019-8-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "volume", "angle-in-space", "area-perimeter"], "summary": "פירמידה ריבועית עם פרמטר: גובה, שטח משולש ופירמידה פנימית", "confidence": "high", "note": ""},
+  {"id": "35482-2019-8-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "even-odd", "graph-transformation", "parameter"], "summary": "חקירת פונקציה עם קוסינוס בריבוע, זוגיות והשקה לציר", "confidence": "high", "note": ""},
+  {"id": "35482-2019-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "asymptote", "area-integral", "exponential-equation", "proof"], "summary": "שתי פונקציות מעריכיות: אסימפטוטות, חיתוך ושטח עד ציר x", "confidence": "high", "note": ""},
+  {"id": "35482-2019-8-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "parameter", "extremum", "graph-transformation"], "summary": "חקירת מנה עם ln ופרמטר ומציאתו לפי ערך הקיצון", "confidence": "high", "note": ""}
+] }

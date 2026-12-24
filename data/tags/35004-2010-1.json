@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35004-2010-1", "questions": [
+  {"id": "35004-2010-1-q1", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "sine-law", "proof"], "summary": "הוכחת יחס קטעי הבסיס בעזרת סינוסים ומציאת זווית", "confidence": "high", "note": ""},
+  {"id": "35004-2010-1-q2", "topics": ["trigonometric-functions"], "contents": ["tangent-line", "area-integral", "parameter"], "summary": "משיק בשיפוע נתון לפונקציה עם סינוס ושטחים מתחתיו", "confidence": "high", "note": ""},
+  {"id": "35004-2010-1-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "tangent-line", "graph-transformation"], "summary": "חקירת מנה קווית, משיקים מקבילים והזזה אנכית", "confidence": "high", "note": ""},
+  {"id": "35004-2010-1-q4", "topics": ["logarithmic-functions"], "contents": ["area-integral", "antiderivative"], "summary": "שטח בין גרף ln לצלעות ריבוע בעזרת נגזרת xlnx", "confidence": "high", "note": ""},
+  {"id": "35004-2010-1-q5", "topics": ["exponential-functions"], "contents": ["optimization", "area-perimeter", "trapezoid"], "summary": "שטח מרבי של טרפז שקדקודיו על גרף מעריכי", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35005-2011-6", "questions": [
+  {"id": "35005-2011-6-q1", "topics": ["algebra"], "contents": ["system-of-equations", "parameter", "inequality"], "summary": "חיתוך שני ישרים עם פרמטר בתוך מלבן", "confidence": "high", "note": ""},
+  {"id": "35005-2011-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "infinite-series"], "summary": "שזירת איברים לטור הנדסי חדש, מנה וסכום", "confidence": "high", "note": ""},
+  {"id": "35005-2011-6-q3", "topics": ["plane-geometry"], "contents": ["parallelogram", "thales", "area-perimeter", "proof"], "summary": "מקבילית והמשכי צלעות, יחסים ושוויון שטחים", "confidence": "high", "note": ""},
+  {"id": "35005-2011-6-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "congruence", "angle-bisector", "proof"], "summary": "קשתות שוות במעגל, חפיפה, יחסים והקבלה", "confidence": "high", "note": ""},
+  {"id": "35005-2011-6-q5", "topics": ["probability"], "contents": ["binomial", "conditional-probability"], "summary": "קובייה לא מאוזנת וקובייה מאוזנת, סכום והסתברות מותנית", "confidence": "high", "note": ""},
+  {"id": "35005-2011-6-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "independent-events"], "summary": "עמדת תלמידים לשבוע בן חמישה ימים", "confidence": "high", "note": ""}
+] }

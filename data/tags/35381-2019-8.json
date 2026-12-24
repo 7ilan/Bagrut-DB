@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35381-2019-8", "questions": [
+  {"id": "35381-2019-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter"], "summary": "פרבולה: חיתוכים, חיוביות, נקודה ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35381-2019-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence"], "summary": "מספר המספרים התלת ספרתיים המתחלקים בשבע", "confidence": "high", "note": ""},
+  {"id": "35381-2019-8-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "עליית מחיר קרקע באחוז קבוע: אחוז ומחיר קודם", "confidence": "high", "note": ""},
+  {"id": "35381-2019-8-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "right-triangle", "area-perimeter"], "summary": "מלבן עם אנך לאלכסון: צלע, זווית ושטח", "confidence": "high", "note": ""},
+  {"id": "35381-2019-8-q5", "topics": ["probability"], "contents": ["simple-probability", "independent-events"], "summary": "כדורים בשלושה צבעים: הסתברויות ומספר כדורים", "confidence": "high", "note": ""},
+  {"id": "35381-2019-8-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "גיל עובדים נורמלי: אחוזים ומספר הנבדקים", "confidence": "high", "note": ""}
+] }

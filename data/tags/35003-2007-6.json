@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35003-2007-6", "questions": [
+  {"id": "35003-2007-6-q1", "topics": ["algebra"], "contents": ["area-perimeter", "percentages", "quadratic-equation"], "summary": "שטח דשא בגינה ריבועית לפני ואחרי הגדלה", "confidence": "high", "note": ""},
+  {"id": "35003-2007-6-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "tangent-to-conic", "area-perimeter"], "summary": "מעגל שקוטרו קטע מישר, משיק ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35003-2007-6-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "asymptote"], "summary": "תחום, חיתוך, קיצון ואסימפטוטה של פונקציה רציונלית", "confidence": "high", "note": ""},
+  {"id": "35003-2007-6-q4", "topics": ["quadratic-functions"], "contents": ["parameter", "area-integral", "parabola-graph"], "summary": "שטח בין פרבולה, מיתר וציר x", "confidence": "high", "note": ""},
+  {"id": "35003-2007-6-q5", "topics": ["root-functions"], "contents": ["optimization"], "summary": "מרחק מינימלי מנקודה על ציר x לגרף שורש", "confidence": "high", "note": ""},
+  {"id": "35003-2007-6-q6", "topics": ["polynomial-functions"], "contents": ["antiderivative", "extremum"], "summary": "מציאת פונקציה לפי הנגזרת השנייה ונתוני קיצון", "confidence": "high", "note": ""}
+] }

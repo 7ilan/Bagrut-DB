@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35006-2011-1", "questions": [
+  {"id": "35006-2011-1-q1", "topics": ["word-problems"], "contents": ["motion", "quadratic-equation"], "summary": "נהג עם תקלה בדרך, מציאת המהירות המקורית", "confidence": "high", "note": ""},
+  {"id": "35006-2011-1-q2", "topics": ["induction"], "contents": ["proof", "sequence-sum"], "summary": "הוכחת נוסחת סכום עם חזקות של 4 ושימוש בה", "confidence": "high", "note": ""},
+  {"id": "35006-2011-1-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "inflection", "parameter"], "summary": "חקירת פונקציה רציונלית עם פרמטר חיובי ושלילי", "confidence": "high", "note": ""},
+  {"id": "35006-2011-1-q4", "topics": ["root-functions"], "contents": ["tangent-line", "solid-of-revolution", "area-integral"], "summary": "משיק משותף לשתי פונקציות שורש ונפח סיבוב", "confidence": "high", "note": ""},
+  {"id": "35006-2011-1-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "circle-geometry", "area-perimeter", "inscribed-circumscribed"], "summary": "משולש חסום במעגל, זווית ויחס שטחי משולשים", "confidence": "high", "note": ""}
+] }

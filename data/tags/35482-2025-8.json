@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35482-2025-8", "questions": [
+  {"id": "35482-2025-8-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "geometric-sequence", "sequence-sum", "loan-saving"], "summary": "הפקדות חודשיות כסדרה חשבונית ותשלומים כסדרה הנדסית", "confidence": "high", "note": ""},
+  {"id": "35482-2025-8-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "volume", "angle-in-space", "area-perimeter"], "summary": "פירמידה שבסיסה מלבן: היקף אלכסוני, נפח ופירמידה פנימית", "confidence": "high", "note": ""},
+  {"id": "35482-2025-8-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "tangent-line", "area-integral", "graph-transformation"], "summary": "קיצון ומשיק לפונקציה טריגונומטרית, שטח והזזה אנכית", "confidence": "high", "note": ""},
+  {"id": "35482-2025-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "asymptote", "derivative-graph", "area-integral", "extremum"], "summary": "חקירת מנה מעריכית לפי גרף הנגזרת ושטח", "confidence": "high", "note": ""},
+  {"id": "35482-2025-8-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "graph-transformation", "parameter"], "summary": "חקירת x בריבוע כפול ביטוי ln ומתיחה בפרמטר", "confidence": "high", "note": ""}
+] }

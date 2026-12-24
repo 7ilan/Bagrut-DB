@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35471-2024-6", "questions": [
+  {"id": "35471-2024-6-q1", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation", "percentages"], "summary": "מיון מלפפונים לפי אורך בהתפלגות נורמלית", "confidence": "high", "note": ""},
+  {"id": "35471-2024-6-q2", "topics": ["statistics"], "contents": ["regression", "mean", "standard-deviation", "chart"], "summary": "דיאגרמת פיזור ורגרסיה בין מספר ילדים להוצאה על דלק", "confidence": "high", "note": ""},
+  {"id": "35471-2024-6-q3", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability"], "summary": "דירות משופצות לפי כיוון: טבלת הסתברויות והסתברות מותנית", "confidence": "high", "note": ""},
+  {"id": "35471-2024-6-q4", "topics": ["analytic-geometry", "plane-trigonometry"], "contents": ["line", "trapezoid", "right-triangle-trigonometry", "area-perimeter"], "summary": "טרפז ישר זווית במערכת צירים: קודקודים, זוויות ושטח", "confidence": "high", "note": ""},
+  {"id": "35471-2024-6-q5", "topics": ["analytic-geometry", "plane-geometry"], "contents": ["circle", "tangent-to-conic", "isosceles-triangle", "similarity", "median-midsegment", "proof"], "summary": "מעגל עם קוטר ומשיק: משולש שווה שוקיים, נקודות ויחס שטחים", "confidence": "high", "note": ""},
+  {"id": "35471-2024-6-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "derivative-graph", "graph-matching"], "summary": "חקירת פונקציה רציונלית, גרף הנגזרת ושיפועי משיקים", "confidence": "high", "note": ""},
+  {"id": "35471-2024-6-q7", "topics": ["root-functions"], "contents": ["function-investigation", "parameter", "extremum", "antiderivative"], "summary": "חקירת שורש ועוד איבר קווי וקיצון של פונקציה קדומה", "confidence": "high", "note": ""},
+  {"id": "35471-2024-6-q8", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter"], "summary": "משולש עם קודקודים על גרף: שטח מינימלי והיקף", "confidence": "high", "note": ""}
+] }

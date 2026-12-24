@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35182-2025-8", "questions": [
+  {"id": "35182-2025-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "linear-equation", "percentages"], "summary": "מחירי לינה למבוגר ולילד למשפחה במלון והנחה", "confidence": "high", "note": ""},
+  {"id": "35182-2025-8-q2", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "linear-function-graph", "buying-selling"], "summary": "השוואת הצעות מחיר של שני גננים לפי גרפים", "confidence": "high", "note": ""},
+  {"id": "35182-2025-8-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "שורות כיסאות באולם כסדרה חשבונית וסך הכיסאות", "confidence": "high", "note": ""},
+  {"id": "35182-2025-8-q4", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram"], "summary": "מקבילית שקדקודיה על הצירים, שיפועים, משוואות ואלכסון", "confidence": "high", "note": ""},
+  {"id": "35182-2025-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "area-perimeter"], "summary": "גובה במשולש עם זווית נתונה, קטעים, זווית ושטח", "confidence": "high", "note": ""},
+  {"id": "35182-2025-8-q6", "topics": ["statistics"], "contents": ["frequency-table", "mean", "median-mode", "percentages"], "summary": "טבלת ציונים עם שכיחות חסרה, שכיח וממוצע", "confidence": "high", "note": ""}
+] }

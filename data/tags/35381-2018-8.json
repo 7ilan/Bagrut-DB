@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35381-2018-8", "questions": [
+  {"id": "35381-2018-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter"], "summary": "פרבולה וישר אופקי: קדקוד, חיתוכים ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35381-2018-8-q2", "topics": ["growth-decay", "graph-reading"], "contents": ["population-growth", "reading-graph", "percentages"], "summary": "גידול אוכלוסייה לפי גרף: מקדם גדילה ואחוז", "confidence": "high", "note": ""},
+  {"id": "35381-2018-8-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "שכר שעולה בסכום קבוע: תוספת, שכר וסך הכול", "confidence": "high", "note": ""},
+  {"id": "35381-2018-8-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "trapezoid", "area-perimeter"], "summary": "טרפז עם שני גבהים: גובה, זווית, צלע והיקף", "confidence": "high", "note": ""},
+  {"id": "35381-2018-8-q5", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הטלת שתי קוביות: אותו מספר, סכום ומכפלה", "confidence": "high", "note": ""},
+  {"id": "35381-2018-8-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "תנובת חלב בהתפלגות נורמלית: ממוצע, אחוזים ומספר פרות", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35382-2020-1", "questions": [
+  {"id": "35382-2020-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "מחירי פלאפל ושתייה והשוואת תשלום לאחר הנחה", "confidence": "high", "note": ""},
+  {"id": "35382-2020-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "area-perimeter"], "summary": "שני משולשים צמודים: קודקודים, ניצבות ושטחים", "confidence": "high", "note": ""},
+  {"id": "35382-2020-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "area-perimeter"], "summary": "מעגל לפי קוטר: משוואה, משיק והיקף משולש", "confidence": "high", "note": ""},
+  {"id": "35382-2020-1-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "graph-matching"], "summary": "חקירת פונקציה רציונלית: תחום, קיצון, עלייה והתאמת גרף", "confidence": "high", "note": ""},
+  {"id": "35382-2020-1-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "tangent-line", "area-integral"], "summary": "פרבולה ומשיק: קיצון ושטח כלוא עם אנך", "confidence": "high", "note": ""},
+  {"id": "35382-2020-1-q6", "topics": ["root-functions"], "contents": ["optimization"], "summary": "מציאת x שבו סכום שורש x ומינוס x מקסימלי", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35005-2008-8", "questions": [
+  {"id": "35005-2008-8-q1", "topics": ["quadratic-functions"], "contents": ["parameter", "parabola-graph", "quadratic-equation"], "summary": "ערכי פרמטר לחיתוך ציר x ולמיקום קדקוד", "confidence": "high", "note": ""},
+  {"id": "35005-2008-8-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "sequence-sum", "system-of-equations"], "summary": "שתי סדרות הנדסיות וסדרת מנות", "confidence": "high", "note": ""},
+  {"id": "35005-2008-8-q3", "topics": ["plane-geometry"], "contents": ["parallelogram", "median-midsegment", "area-perimeter", "proof"], "summary": "תיכון מחלק שטח, קטעי אמצעים במקבילית ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35005-2008-8-q4", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "circle-geometry", "proof"], "summary": "שני מעגלים משיקים ומשיקים מנקודה, הוכחות שוויון", "confidence": "high", "note": ""},
+  {"id": "35005-2008-8-q5", "topics": ["probability"], "contents": ["conditional-probability"], "summary": "מספרים דו־ספרתיים על פתקיות ובחירה אקראית", "confidence": "high", "note": ""},
+  {"id": "35005-2008-8-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability"], "summary": "מורה המזהה מי לא הכין שיעורי בית", "confidence": "high", "note": ""}
+] }

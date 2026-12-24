@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35802-2016-6", "questions": [
+  {"id": "35802-2016-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "graph-matching"], "summary": "התאמת שתי פרבולות לגרפים, חיתוכים, חיוביות וקדקוד", "confidence": "high", "note": ""},
+  {"id": "35802-2016-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "mean"], "summary": "משכורות בסדרה חשבונית: הפרש, סכום וממוצע", "confidence": "high", "note": ""},
+  {"id": "35802-2016-6-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "גידול מעריכי של כמות עץ ביער: אחוז שנתי וכמויות", "confidence": "high", "note": ""},
+  {"id": "35802-2016-6-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה ישרה עם בסיס מלבן: גובה, גובה פאה וזווית", "confidence": "high", "note": ""},
+  {"id": "35802-2016-6-q5", "topics": ["statistics"], "contents": ["mean", "median-mode", "linear-equation"], "summary": "שתי דרגות שכר במפעל: שכר לפי ממוצע, שכיח וחציון", "confidence": "high", "note": ""},
+  {"id": "35802-2016-6-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציוני שני מבחנים נורמליים: אחוזים מעל ציון והשוואה יחסית", "confidence": "high", "note": ""}
+] }

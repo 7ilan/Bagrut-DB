@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35472-2026-8", "questions": [
+  {"id": "35472-2026-8-q1", "topics": ["sequences"], "contents": ["geometric-sequence", "arithmetic-sequence", "sequence-sum"], "summary": "איסוף בקבוקים בסדרה הנדסית ובסדרה חשבונית", "confidence": "high", "note": ""},
+  {"id": "35472-2026-8-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "box", "area-perimeter"], "summary": "תיבה: וקטורים, הוכחה שהיא קובייה ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35472-2026-8-q3", "topics": ["growth-decay"], "contents": ["percentages", "population-growth", "exponential-equation"], "summary": "ירידה וגידול במספר הפינגווינים בשני אזורים", "confidence": "high", "note": ""},
+  {"id": "35472-2026-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "parameter", "absolute-value", "graph-matching"], "summary": "חקירת מכפלה מעריכית עם פרמטר וערך מוחלט", "confidence": "high", "note": ""},
+  {"id": "35472-2026-8-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "asymptote", "graph-matching", "area-integral", "derivative-graph"], "summary": "חקירת מנה לוגריתמית, התאמת גרפים ושטח", "confidence": "high", "note": ""}
+] }

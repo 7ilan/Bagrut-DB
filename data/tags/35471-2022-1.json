@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35471-2022-1", "questions": [
+  {"id": "35471-2022-1-q1", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum", "buying-selling"], "summary": "תשלומים בסדרה חשבונית לקניית אופנוע מול תשלומים שווים", "confidence": "high", "note": ""},
+  {"id": "35471-2022-1-q2", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation", "median-mode"], "summary": "ציוני שתי מתכונות בהתפלגות נורמלית: אחוזים, ממוצע והשוואת הצלחה", "confidence": "high", "note": ""},
+  {"id": "35471-2022-1-q3", "topics": ["probability"], "contents": ["conditional-probability", "two-way-table", "tree-diagram"], "summary": "בנים ובנות בחוגי כדורגל וטניס: הסתברות מותנית ובחירת שניים", "confidence": "high", "note": ""},
+  {"id": "35471-2022-1-q4", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "משולש במערכת צירים: מציאת קודקודים, הוכחת מקבילית, שטח וזווית", "confidence": "high", "note": ""},
+  {"id": "35471-2022-1-q5", "topics": ["analytic-geometry", "plane-geometry"], "contents": ["circle", "tangent-to-conic", "similarity", "circle-geometry", "tangent-to-circle", "line"], "summary": "מעגל עם קוטר ומשיק מהראשית: דמיון, משוואת מעגל וזוויות", "confidence": "high", "note": ""},
+  {"id": "35471-2022-1-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "derivative-graph", "graph-matching", "area-integral"], "summary": "חקירת פונקציה רציונלית עם פרמטר, התאמת גרף הנגזרת ושטח", "confidence": "high", "note": ""},
+  {"id": "35471-2022-1-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "area-perimeter"], "summary": "חקירת x כפול שורש, מתיחת הגרף ושטח משולש נקודות קיצון", "confidence": "high", "note": ""},
+  {"id": "35471-2022-1-q8", "topics": ["polynomial-functions"], "contents": ["optimization", "parabola-graph", "parallelogram"], "summary": "מלבן בין פרבולה לישר אנכי: מציאת שטח מקסימלי", "confidence": "high", "note": ""}
+] }

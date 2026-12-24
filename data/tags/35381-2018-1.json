@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35381-2018-1", "questions": [
+  {"id": "35381-2018-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter", "trapezoid"], "summary": "פרבולה: חיתוכים עם הצירים ושטחי משולש וטרפז", "confidence": "high", "note": ""},
+  {"id": "35381-2018-1-q2", "topics": ["growth-decay", "financial-mathematics"], "contents": ["loan-saving", "percentages", "compound-interest"], "summary": "תוכנית חיסכון ברווח קבוע: סכום עתידי, התחלתי ושנה", "confidence": "high", "note": ""},
+  {"id": "35381-2018-1-q3", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "trapezoid"], "summary": "טרפז שווה שוקיים עם גובה: אורכים וזווית", "confidence": "high", "note": ""},
+  {"id": "35381-2018-1-q4", "topics": ["solid-trigonometry"], "contents": ["box", "right-triangle-trigonometry", "angle-in-space", "surface-area"], "summary": "תיבה עם זווית אלכסון לבסיס: גובה ושטח מעטפת", "confidence": "high", "note": ""},
+  {"id": "35381-2018-1-q5", "topics": ["probability"], "contents": ["simple-probability", "independent-events"], "summary": "שני גלגלי מזל: מכפלה, סכום והשוואת תוצאות", "confidence": "high", "note": ""},
+  {"id": "35381-2018-1-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציוני מבחן: ממוצע, הסתברות וזכאות לתעודת הצטיינות", "confidence": "high", "note": ""}
+] }

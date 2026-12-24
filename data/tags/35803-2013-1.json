@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35803-2013-1", "questions": [
+  {"id": "35803-2013-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "קניית גבינה וקמח בהנחה ומספר הפיצות שניתן להכין", "confidence": "high", "note": ""},
+  {"id": "35803-2013-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "parallelogram"], "summary": "משולש: מציאת פרמטר, הוכחת זווית ישרה ומקבילית", "confidence": "high", "note": ""},
+  {"id": "35803-2013-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line"], "summary": "מעגל וישר, קוטר ומשיק: נקודת חיתוך עם המשך מיתר", "confidence": "high", "note": ""},
+  {"id": "35803-2013-1-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum"], "summary": "חקירה וסקיצה של פונקציה ריבועית פחות שורש", "confidence": "high", "note": ""},
+  {"id": "35803-2013-1-q5", "topics": ["polynomial-functions"], "contents": ["extremum", "area-integral"], "summary": "קיצון של פולינום ממעלה שלישית ושטח בינו לישר", "confidence": "high", "note": ""},
+  {"id": "35803-2013-1-q6", "topics": ["rational-functions"], "contents": ["optimization"], "summary": "שני מספרים שמכפלתם קבועה וסכום מינימלי", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35481-2025-8", "questions": [
+  {"id": "35481-2025-8-q1", "topics": ["word-problems"], "contents": ["motion", "quadratic-equation"], "summary": "הולך עם עצירה במסלול, מציאת מהירות ושעת הגעה", "confidence": "high", "note": ""},
+  {"id": "35481-2025-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "circle", "parallelogram", "area-perimeter"], "summary": "ריבוע במערכת צירים, אלכסונים ומעגל חוסם", "confidence": "high", "note": ""},
+  {"id": "35481-2025-8-q3", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability"], "summary": "הוצאת תפוחים ואגסים ממגירות ומציאת מספר שנוספו", "confidence": "high", "note": ""},
+  {"id": "35481-2025-8-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "similarity", "parallelogram", "area-perimeter", "proof"], "summary": "משולש על קוטר ומשיק, דמיון והוכחת מלבן", "confidence": "high", "note": ""},
+  {"id": "35481-2025-8-q5", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "sine-law", "area-perimeter", "angle-bisector", "inscribed-circumscribed"], "summary": "משולש עם חוצה זווית והמשך צלע, זוויות ורדיוס", "confidence": "high", "note": ""},
+  {"id": "35481-2025-8-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "number-of-solutions", "graph-transformation"], "summary": "חקירת מנה, חיתוך עם ישר אופקי והזזת הגרף", "confidence": "high", "note": ""},
+  {"id": "35481-2025-8-q7", "topics": ["root-functions"], "contents": ["derivative-graph", "graph-matching", "function-investigation", "extremum", "area-integral"], "summary": "חקירת מכפלה עם שורש, גרף הנגזרת ושטח", "confidence": "high", "note": ""},
+  {"id": "35481-2025-8-q8", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter", "extremum"], "summary": "משולש עם קודקוד על גרף מנה ושטח מינימלי", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35003-2014-1", "questions": [
+  {"id": "35003-2014-1-q1", "topics": ["word-problems"], "contents": ["motion", "percentages"], "summary": "רכבת שעצרה והגבירה מהירות כדי להגיע בזמן", "confidence": "high", "note": ""},
+  {"id": "35003-2014-1-q2", "topics": ["analytic-geometry"], "contents": ["circle", "parameter", "line"], "summary": "מעגל עם פרמטר, קוטר וגובה במשולש", "confidence": "high", "note": ""},
+  {"id": "35003-2014-1-q3", "topics": ["root-functions"], "contents": ["function-investigation", "extremum"], "summary": "חקירה וסקיצה של איבר קווי פחות שורש", "confidence": "high", "note": ""},
+  {"id": "35003-2014-1-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral", "linear-function-graph", "extremum"], "summary": "שטח בין פרבולה, ישר והצירים", "confidence": "high", "note": ""},
+  {"id": "35003-2014-1-q5", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter"], "summary": "עמוד פרסום עם שוליים ושטח הדפסה מרבי", "confidence": "high", "note": ""},
+  {"id": "35003-2014-1-q6", "topics": ["quadratic-functions"], "contents": ["antiderivative", "tangent-line", "parameter"], "summary": "מציאת פונקציה לפי הנגזרת ומשיק מקביל לישר", "confidence": "high", "note": ""}
+] }

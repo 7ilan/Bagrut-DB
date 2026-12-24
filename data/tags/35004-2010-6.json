@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35004-2010-6", "questions": [
+  {"id": "35004-2010-6-q1", "topics": ["plane-trigonometry"], "contents": ["sine-law", "inscribed-circumscribed"], "summary": "זוויות משולש לפי רדיוס המעגל החוסם ויחס צלעות", "confidence": "high", "note": ""},
+  {"id": "35004-2010-6-q2", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "asymptote"], "summary": "תחום, אסימפטוטה ועלייה וירידה של פונקציה עם טנגנס", "confidence": "high", "note": ""},
+  {"id": "35004-2010-6-q3", "topics": ["root-functions"], "contents": ["graph-matching", "parameter", "composite-function", "function-investigation"], "summary": "שלוש פונקציות שורש: תחום, התאמת גרפים ונגזרת אחת מהן", "confidence": "high", "note": ""},
+  {"id": "35004-2010-6-q4", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "logarithmic-equation", "derivative-graph"], "summary": "חקירת פולינום ב־ln וסרטוט גרף הנגזרת", "confidence": "high", "note": ""},
+  {"id": "35004-2010-6-q5", "topics": ["exponential-functions"], "contents": ["area-integral", "function-investigation"], "summary": "פונקציה מעריכית: עלייה, חיתוך עם הצירים ושטח", "confidence": "high", "note": ""}
+] }

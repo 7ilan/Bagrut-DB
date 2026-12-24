@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35004-2005-6", "questions": [
+  {"id": "35004-2005-6-q1", "topics": ["trigonometric-functions"], "contents": ["parameter", "tangent-line", "extremum", "trigonometric-equation"], "summary": "פרמטר לפי שיפוע משיק וקיצון מוחלט של פונקציה טריגונומטרית", "confidence": "high", "note": ""},
+  {"id": "35004-2005-6-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "volume", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה ישרה שבסיסה מלבן: נפח וזוויות עם הבסיס", "confidence": "high", "note": ""},
+  {"id": "35004-2005-6-q3", "topics": ["algebra"], "contents": ["exponential-equation", "logarithmic-equation", "inequality"], "summary": "תחום הגדרה של שורש עם חזקות ומשוואה לוגריתמית", "confidence": "high", "note": ""},
+  {"id": "35004-2005-6-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "number-of-solutions", "parameter"], "summary": "חקירת פונקציה רציונלית וישרים אופקיים שאינם חותכים אותה", "confidence": "high", "note": ""},
+  {"id": "35004-2005-6-q5", "topics": ["exponential-functions"], "contents": ["tangent-line", "area-integral"], "summary": "משיק לפונקציה מעריכית ושטח בין הגרף, המשיק והצירים", "confidence": "high", "note": ""}
+] }

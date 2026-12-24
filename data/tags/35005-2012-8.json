@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35005-2012-8", "questions": [
+  {"id": "35005-2012-8-q1", "topics": ["algebra"], "contents": ["linear-equation", "parameter", "inequality"], "summary": "משוואה ממעלה ראשונה עם פרמטר ומספר פתרונות", "confidence": "high", "note": ""},
+  {"id": "35005-2012-8-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "infinite-series"], "summary": "טור הנדסי עם פרמטר, מנה ויחס סכומים", "confidence": "high", "note": ""},
+  {"id": "35005-2012-8-q3", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "angle-bisector", "right-triangle", "proof"], "summary": "משפט שני משיקים וישר דרך המרכז, חישוב ניצב", "confidence": "high", "note": ""},
+  {"id": "35005-2012-8-q4", "topics": ["plane-geometry"], "contents": ["trapezoid", "congruence", "isosceles-triangle", "proof"], "summary": "טרפז שווה־שוקיים, חפיפה והוכחות שוויון והקבלה", "confidence": "high", "note": ""},
+  {"id": "35005-2012-8-q5", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability"], "summary": "בחירת תלמידים משלוש כיתות לפי מין", "confidence": "high", "note": ""},
+  {"id": "35005-2012-8-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "independent-events"], "summary": "קשר בין הצלחה בבגרות להצלחה בשנה א", "confidence": "high", "note": ""}
+] }

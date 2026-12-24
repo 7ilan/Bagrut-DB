@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35804-2014-8", "questions": [
+  {"id": "35804-2014-8-q1", "topics": ["word-problems"], "contents": ["motion", "quadratic-equation"], "summary": "רוכב אופניים הלוך וחזור במהירויות שונות", "confidence": "high", "note": ""},
+  {"id": "35804-2014-8-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "מעגל וישר אופקי: נקודת חיתוך ושטח מרובע", "confidence": "high", "note": ""},
+  {"id": "35804-2014-8-q3", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "binomial"], "summary": "סקר מורים על שעת התחלה: הסתברות מותנית ובינומית", "confidence": "high", "note": ""},
+  {"id": "35804-2014-8-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "congruence", "isosceles-triangle", "proof"], "summary": "משולש חסום ומשיק: הוכחת שוקיים שוות וחפיפה", "confidence": "high", "note": ""},
+  {"id": "35804-2014-8-q5", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "area-perimeter", "sine-law"], "summary": "טרפז שווה שוקיים: מציאת זווית ואורך צלע משטח", "confidence": "high", "note": ""},
+  {"id": "35804-2014-8-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "tangent-line"], "summary": "חקירת 1-1/(x-5)² ומשיק החותך את האסימפטוטות", "confidence": "high", "note": ""},
+  {"id": "35804-2014-8-q7", "topics": ["root-functions"], "contents": ["derivative-graph", "antiderivative", "extremum", "area-integral"], "summary": "מגרף הנגזרת: קיצון, מציאת הפונקציה ושטח", "confidence": "high", "note": ""},
+  {"id": "35804-2014-8-q8", "topics": ["polynomial-functions"], "contents": ["optimization", "parabola-graph", "area-perimeter"], "summary": "משולש עם קדקודים על שתי פרבולות: שטח מקסימלי", "confidence": "high", "note": ""}
+] }

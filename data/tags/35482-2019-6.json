@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35482-2019-6", "questions": [
+  {"id": "35482-2019-6-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "proof", "sequence-sum"], "summary": "הוכחה שסדרות נגזרות הן חשבוניות וחישוב סכום", "confidence": "high", "note": ""},
+  {"id": "35482-2019-6-q2", "topics": ["solid-trigonometry"], "contents": ["prism", "angle-in-space", "volume", "isosceles-triangle"], "summary": "מנסרה ישרה משולשת: זווית עם הבסיס ונפח לפי שטח", "confidence": "high", "note": ""},
+  {"id": "35482-2019-6-q3", "topics": ["trigonometric-functions"], "contents": ["antiderivative", "function-investigation", "extremum", "area-integral"], "summary": "מציאת פונקציה מנגזרת סינוסית, חקירתה וחישוב שטח", "confidence": "high", "note": ""},
+  {"id": "35482-2019-6-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "graph-transformation"], "summary": "חקירת פונקציה מעריכית ושל כפולה שלילית שלה", "confidence": "high", "note": ""},
+  {"id": "35482-2019-6-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "parameter", "extremum", "asymptote"], "summary": "חקירת ln של ביטוי ריבועי ומציאת פרמטר מנקודת הקיצון", "confidence": "high", "note": ""}
+] }

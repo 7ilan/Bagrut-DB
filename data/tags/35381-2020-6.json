@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35381-2020-6", "questions": [
+  {"id": "35381-2020-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter"], "summary": "פרבולה וישר אופקי: קדקוד, חיתוכים ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35381-2020-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence"], "summary": "לוח שברים בסדרות חשבוניות: השלמת מספרים ומיקום", "confidence": "high", "note": ""},
+  {"id": "35381-2020-6-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "תפיחת בצק מעריכית: מקדם גדילה, נפח ושעה", "confidence": "high", "note": ""},
+  {"id": "35381-2020-6-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space", "volume"], "summary": "פירמידה עם בסיס מלבן: גובה, זווית מקצוע ונפח", "confidence": "high", "note": ""},
+  {"id": "35381-2020-6-q5", "topics": ["probability"], "contents": ["independent-events", "tree-diagram"], "summary": "הצלחה בשני מבחנים: בשניהם, באחד ולפחות באחד", "confidence": "high", "note": ""},
+  {"id": "35381-2020-6-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "גבהי תלמידים נורמליים: אחוזים ומספר התלמידים", "confidence": "high", "note": ""}
+] }

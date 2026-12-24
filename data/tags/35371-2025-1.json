@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35371-2025-1", "questions": [
+  {"id": "35371-2025-1-q1", "topics": ["statistics", "graph-reading"], "contents": ["chart", "mean", "median-mode", "percentages", "frequency-table"], "summary": "דיאגרמת טיסות עובדים, ממוצע, חציון ומציאת ערך חסר", "confidence": "high", "note": ""},
+  {"id": "35371-2025-1-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "קליעה למטרה פעמיים עם הסתברויות שונות לכל אזור", "confidence": "high", "note": ""},
+  {"id": "35371-2025-1-q3", "topics": ["plane-geometry"], "contents": ["similarity", "right-triangle", "area-perimeter", "ratio", "parallelogram"], "summary": "משולשים דומים על דלת מלבנית, אורכים ושטח צבוע", "confidence": "high", "note": ""},
+  {"id": "35371-2025-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "trapezoid", "right-triangle"], "summary": "מתקן בצורת טרפז, אורך חבל, קטעים וזווית קורת התמיכה", "confidence": "high", "note": ""},
+  {"id": "35371-2025-1-q5", "topics": ["growth-decay", "graph-reading"], "contents": ["percentages", "reading-graph"], "summary": "מחירי שתי מכוניות בגידול ודעיכה מעריכיים לפי גרפים", "confidence": "high", "note": ""},
+  {"id": "35371-2025-1-q6", "topics": ["linear-functions", "financial-mathematics"], "contents": ["linear-function-graph", "linear-equation", "buying-selling"], "summary": "קניית פרחים בחנות או באינטרנט, גרפים ונקודת שוויון", "confidence": "high", "note": ""}
+] }

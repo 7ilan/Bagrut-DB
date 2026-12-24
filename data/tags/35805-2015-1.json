@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35805-2015-1", "questions": [
+  {"id": "35805-2015-1-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "geometric-sequence", "infinite-series"], "summary": "סכום המתחלקים בשש וסדרה הנדסית אינסופית", "confidence": "high", "note": ""},
+  {"id": "35805-2015-1-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "volume", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שבסיסה משולש ישר זווית: נפח וגובה פאה", "confidence": "high", "note": ""},
+  {"id": "35805-2015-1-q3", "topics": ["exponential-functions", "root-functions"], "contents": ["extremum", "number-of-solutions"], "summary": "השוואת פונקציית שורש לפונקציה מעריכית: קיצון וחיתוך", "confidence": "high", "note": ""},
+  {"id": "35805-2015-1-q4", "topics": ["trigonometric-functions"], "contents": ["extremum", "tangent-line", "area-integral"], "summary": "סכום סינוס וקוסינוס: נקודות קיצון ושטח ליד משיק", "confidence": "high", "note": ""},
+  {"id": "35805-2015-1-q5", "topics": ["logarithmic-functions"], "contents": ["tangent-line", "graph-matching", "parameter"], "summary": "לוגריתם של ביטוי ריבועי עם פרמטר: תחום והתאמת גרף", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35382-2024-1", "questions": [
+  {"id": "35382-2024-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "קניית בדי משי וכותנה, הנחה ואחוז השאריות", "confidence": "high", "note": ""},
+  {"id": "35382-2024-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "מרובע במערכת צירים: ישרים מאונכים ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35382-2024-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "משוואת מעגל, משיק והיקף משולש", "confidence": "high", "note": ""},
+  {"id": "35382-2024-1-q4", "topics": ["root-functions"], "contents": ["extremum", "tangent-line", "function-investigation"], "summary": "פונקציית שורש: תחום, מקסימום, חיתוכים ומשיק", "confidence": "high", "note": ""},
+  {"id": "35382-2024-1-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "extremum", "area-integral"], "summary": "חיתוך פרבולה וישר ושטח עם אנך והצירים", "confidence": "high", "note": ""},
+  {"id": "35382-2024-1-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "extremum", "area-perimeter"], "summary": "מצולע בתוך מלבן, שטח מינימלי", "confidence": "high", "note": ""}
+] }

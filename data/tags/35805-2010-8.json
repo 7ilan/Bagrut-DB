@@ -1,0 +1,6 @@
+{ "schema": 1, "exam_id": "35805-2010-8", "questions": [
+  {"id": "35805-2010-8-q1", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "ערך שתי מכוניות יורד באחוז קבוע: אחוז ומספר שנים", "confidence": "high", "note": ""},
+  {"id": "35805-2010-8-q2", "topics": ["exponential-functions"], "contents": ["function-investigation", "derivative-graph", "area-perimeter"], "summary": "חקירת פונקציה מעריכית ונגזרתה, סקיצות ושטח מלבן", "confidence": "high", "note": ""},
+  {"id": "35805-2010-8-q3", "topics": ["rational-functions"], "contents": ["area-integral", "parameter", "proof"], "summary": "פונקציה עם פרמטר: הוכחה ששטחים אינם תלויים בו", "confidence": "high", "note": ""},
+  {"id": "35805-2010-8-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שבסיסה ריבוע: זוויות בין פאות ובין מקצועות", "confidence": "high", "note": ""}
+] }

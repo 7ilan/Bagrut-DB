@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35581-2019-6", "questions": [
+  {"id": "35581-2019-6-q1", "topics": ["word-problems"], "contents": ["work-rate", "ratio", "system-of-equations"], "summary": "שתי מכונות לייצור עוגות: כמויות, זמנים ויחס קצבים", "confidence": "high", "note": ""},
+  {"id": "35581-2019-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "proof"], "summary": "סדרה הנדסית עם מכפלת איברים נתונה: איברים ומכפלה", "confidence": "high", "note": ""},
+  {"id": "35581-2019-6-q3", "topics": ["probability"], "contents": ["binomial", "conditional-probability"], "summary": "משחק בסיבובים: הסתברות לניצחון ולתיקו", "confidence": "high", "note": ""},
+  {"id": "35581-2019-6-q4", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "trapezoid", "similarity", "inscribed-circumscribed", "area-perimeter", "proof"], "summary": "משיקים למעגל וטרפז חוסם: הוכחות והיקף", "confidence": "high", "note": ""},
+  {"id": "35581-2019-6-q5", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "inscribed-circumscribed", "tangent-to-circle", "sine-law", "area-perimeter"], "summary": "מעוין ומעגל חסום במשולש: רדיוס, זווית ושטח", "confidence": "high", "note": ""},
+  {"id": "35581-2019-6-q6", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote", "parameter", "definite-integral"], "summary": "משפחת פונקציות עם שורש ופרמטר: חקירה ואינטגרל", "confidence": "high", "note": ""},
+  {"id": "35581-2019-6-q7", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "even-odd", "extremum", "inflection", "derivative-graph", "number-of-solutions"], "summary": "חקירת x בשלישית כפול סינוס, זוגיות ונגזרת", "confidence": "high", "note": ""},
+  {"id": "35581-2019-6-q8", "topics": ["root-functions"], "contents": ["solid-of-revolution", "optimization", "definite-integral"], "summary": "שתי פונקציות שורש: נפח סיבוב מקסימלי ומינימלי", "confidence": "high", "note": ""}
+] }

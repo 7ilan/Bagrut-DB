@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35006-2009-8", "questions": [
+  {"id": "35006-2009-8-q1", "topics": ["word-problems"], "contents": ["motion", "right-triangle", "quadratic-equation"], "summary": "הולך רגל במסלול משולש ישר־זווית, מציאת מרחק", "confidence": "high", "note": ""},
+  {"id": "35006-2009-8-q2", "topics": ["induction"], "contents": ["proof", "inequality", "sequence-sum"], "summary": "אי־שוויון על סכום הופכי ריבועים ומספר איברים", "confidence": "high", "note": ""},
+  {"id": "35006-2009-8-q3", "topics": ["trigonometric-functions"], "contents": ["tangent-line", "area-integral"], "summary": "משיק לגרף מנה עם קוסינוס ושורש, ושטח כלוא", "confidence": "high", "note": ""},
+  {"id": "35006-2009-8-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "tangent-line", "parameter", "inflection"], "summary": "חקירת מנת פונקציות קוויות עם שני פרמטרים", "confidence": "high", "note": ""},
+  {"id": "35006-2009-8-q5", "topics": ["root-functions"], "contents": ["tangent-line", "optimization", "even-odd", "area-perimeter"], "summary": "משיקים לפונקציית שורש זוגית ושטח משולש מינימלי", "confidence": "high", "note": ""}
+] }

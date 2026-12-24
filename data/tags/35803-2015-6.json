@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35803-2015-6", "questions": [
+  {"id": "35803-2015-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "רכישת מחשבים ולוחות חכמים והקטנת הכמות באחוזים", "confidence": "high", "note": ""},
+  {"id": "35803-2015-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "ישרים מקבילים ואנכים: זיהוי מלבן ושטחו", "confidence": "high", "note": ""},
+  {"id": "35803-2015-6-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line"], "summary": "מעגל ומשיק בנקודת החיתוך עם ציר y", "confidence": "high", "note": ""},
+  {"id": "35803-2015-6-q4", "topics": ["root-functions"], "contents": ["tangent-line", "extremum"], "summary": "משיקים לפונקציה עם שורש ונקודת המפגש שלהם", "confidence": "high", "note": ""},
+  {"id": "35803-2015-6-q5", "topics": ["polynomial-functions"], "contents": ["antiderivative", "tangent-line"], "summary": "מציאת פונקציה מנגזרתה ומשיק נתון", "confidence": "high", "note": ""},
+  {"id": "35803-2015-6-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "area-perimeter"], "summary": "גינה מלבנית: מינימום שטח הדשא ומחיר השתילה", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35481-2025-6", "questions": [
+  {"id": "35481-2025-6-q1", "topics": ["word-problems"], "contents": ["motion", "quadratic-equation"], "summary": "שתי הולכות על מסלול, אחת עוצרת, מציאת מהירויות", "confidence": "high", "note": ""},
+  {"id": "35481-2025-6-q2", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "inscribed-circumscribed", "area-perimeter"], "summary": "מעגל שמרכזו על ציר x, שני משיקים ומרובע", "confidence": "high", "note": ""},
+  {"id": "35481-2025-6-q3", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability"], "summary": "תלמידים מתנדבים לפי בנים ובנות: הסתברות מותנית", "confidence": "high", "note": ""},
+  {"id": "35481-2025-6-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "cyclic-quadrilateral", "tangent-to-circle", "similarity", "angle-bisector", "proof"], "summary": "מרובע חסום עם אלכסון חוצה זווית ומשיק, דמיון", "confidence": "high", "note": ""},
+  {"id": "35481-2025-6-q5", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "sine-law", "area-perimeter", "inscribed-circumscribed"], "summary": "משולש עם נקודה על צלע, זווית, רדיוס חוסם ושטח", "confidence": "high", "note": ""},
+  {"id": "35481-2025-6-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "derivative-graph", "area-integral", "graph-matching"], "summary": "חקירת מנה של פולינומים ריבועיים, גרף נגזרת ושטח", "confidence": "high", "note": ""},
+  {"id": "35481-2025-6-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "graph-matching"], "summary": "חקירת מכפלה של ביטוי ליניארי בשורש והזזה אופקית", "confidence": "high", "note": ""},
+  {"id": "35481-2025-6-q8", "topics": ["rational-functions"], "contents": ["optimization", "tangent-line", "parameter"], "summary": "קטע אנכי בין היפרבולה למשיק: אורך מינימלי", "confidence": "high", "note": ""}
+] }

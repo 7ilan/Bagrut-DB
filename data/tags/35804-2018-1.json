@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35804-2018-1", "questions": [
+  {"id": "35804-2018-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "סוחר קונה ומוכר מוצרים ברווחים שונים, מציאת מספרם", "confidence": "high", "note": ""},
+  {"id": "35804-2018-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "kite"], "summary": "דלתון במערכת צירים, מציאת קודקודים ושטחי צורות", "confidence": "high", "note": ""},
+  {"id": "35804-2018-1-q3", "topics": ["probability"], "contents": ["tree-diagram", "independent-events", "binomial"], "summary": "משחקי קובייה ומטבע עם כללי זכייה שונים", "confidence": "high", "note": ""},
+  {"id": "35804-2018-1-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "median-midsegment", "parallelogram", "isosceles-triangle", "proof"], "summary": "משולש חסום במעגל שמרכזו על צלע, הוכחת מעוין", "confidence": "high", "note": ""},
+  {"id": "35804-2018-1-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "inscribed-circumscribed", "isosceles-triangle"], "summary": "משולש שווה-שוקיים והמשך בסיסו, אורכים לפי רדיוס חוסם", "confidence": "high", "note": ""},
+  {"id": "35804-2018-1-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "extremum", "number-of-solutions"], "summary": "חקירת פונקציה רציונלית עם פרמטר וחיתוכים עם ישר אופקי", "confidence": "high", "note": ""},
+  {"id": "35804-2018-1-q7", "topics": ["root-functions"], "contents": ["function-investigation", "derivative-graph", "asymptote", "area-integral"], "summary": "חקירת שורש של פרבולה, סקיצת נגזרת ושטח", "confidence": "high", "note": ""},
+  {"id": "35804-2018-1-q8", "topics": ["root-functions"], "contents": ["optimization", "extremum", "right-triangle", "parameter"], "summary": "שני ריבועים צמודים, אורך קטע מינימלי ויחס צלעות", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35182-2026-8", "questions": [
+  {"id": "35182-2026-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations", "percentages"], "summary": "מחירי שולחן וכיסא בשתי חנויות רהיטים", "confidence": "high", "note": ""},
+  {"id": "35182-2026-8-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "גרפים של מרחק וזמן לשתי קבוצות מטיילים", "confidence": "high", "note": ""},
+  {"id": "35182-2026-8-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "קטיף תפוחים בתוספת יומית קבועה, ימים וסך הכמות", "confidence": "high", "note": ""},
+  {"id": "35182-2026-8-q4", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment", "area-perimeter"], "summary": "משולש עם צלע על ציר y, אמצע צלע ושטח", "confidence": "high", "note": ""},
+  {"id": "35182-2026-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "גובה במעוין עם זווית חדה, צלע, היקף וזווית", "confidence": "high", "note": ""},
+  {"id": "35182-2026-8-q6", "topics": ["probability"], "contents": ["two-way-table", "independent-events"], "summary": "הטלת שתי קוביות והסתברויות לתוצאות ולסכומים", "confidence": "high", "note": ""}
+] }

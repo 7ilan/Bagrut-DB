@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35005-2008-1", "questions": [
+  {"id": "35005-2008-1-q1", "topics": ["quadratic-functions"], "contents": ["parameter", "parabola-graph", "inequality"], "summary": "ערכי פרמטר למיקום פרבולה ולחיתוך ציר x", "confidence": "high", "note": ""},
+  {"id": "35005-2008-1-q2", "topics": ["sequences"], "contents": ["recursive-sequence", "geometric-sequence", "sequence-sum"], "summary": "כלל נסיגה וסדרה הנדסית נלווית, איבר כללי וסכום", "confidence": "high", "note": ""},
+  {"id": "35005-2008-1-q3", "topics": ["plane-geometry"], "contents": ["trapezoid", "similarity", "right-triangle"], "summary": "טרפז שווה־שוקיים, יחס ואורך קטע בגובה", "confidence": "high", "note": ""},
+  {"id": "35005-2008-1-q4", "topics": ["plane-geometry"], "contents": ["congruence", "isosceles-triangle", "similarity", "proof"], "summary": "משולשים שווי־צלעות, הוכחת חפיפה וזוויות שוות", "confidence": "high", "note": ""},
+  {"id": "35005-2008-1-q5", "topics": ["probability"], "contents": ["binomial", "tree-diagram", "conditional-probability"], "summary": "קובייה ושני כדים, הוצאות חוזרות והסתברות מותנית", "confidence": "high", "note": ""},
+  {"id": "35005-2008-1-q6", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability", "two-way-table"], "summary": "עדות עד ראייה על צבע אופנוע פוגע", "confidence": "high", "note": ""}
+] }

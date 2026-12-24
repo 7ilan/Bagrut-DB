@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35001-2010-8", "questions": [
+  {"id": "35001-2010-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "quadratic-equation"], "summary": "נקודות חיתוך של פרבולה עם הצירים ומרחק מהראשית", "confidence": "high", "note": ""},
+  {"id": "35001-2010-8-q2", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "linear-function-graph", "buying-selling"], "summary": "קריאת גרף תשלום לפי מספר הספרים הנקנים", "confidence": "high", "note": ""},
+  {"id": "35001-2010-8-q3", "topics": ["algebra"], "contents": ["linear-equation", "box"], "summary": "בידוד גובה בנוסחת שטח המעטפת של תיבה", "confidence": "high", "note": ""},
+  {"id": "35001-2010-8-q4", "topics": ["analytic-geometry"], "contents": ["parallelogram", "area-perimeter"], "summary": "הוכחת מעוין ושטחים לפי שיעורי הקדקודים", "confidence": "high", "note": ""},
+  {"id": "35001-2010-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "גובה וזוויות במשולש לפי שטחו וחלקי הצלע", "confidence": "high", "note": ""},
+  {"id": "35001-2010-8-q6", "topics": ["statistics"], "contents": ["mean"], "summary": "השפעת תלמידים נעדרים על ממוצע הגובה בכיתה", "confidence": "high", "note": ""}
+] }

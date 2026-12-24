@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35001-2009-1", "questions": [
+  {"id": "35001-2009-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "system-of-equations"], "summary": "נקודות החיתוך בין פרבולה לישר", "confidence": "high", "note": ""},
+  {"id": "35001-2009-1-q2", "topics": ["word-problems"], "contents": ["percentages", "linear-equation"], "summary": "מחיר התחלתי של אופנוע אחרי התייקרות והוזלה", "confidence": "high", "note": ""},
+  {"id": "35001-2009-1-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "system-of-equations"], "summary": "הפרש ואיבר ראשון לפי שני סכומים בסדרה חשבונית", "confidence": "high", "note": ""},
+  {"id": "35001-2009-1-q4", "topics": ["analytic-geometry"], "contents": ["parallelogram", "area-perimeter"], "summary": "מפגש אלכסונים ושטחים במעוין לפי קדקודיו", "confidence": "high", "note": ""},
+  {"id": "35001-2009-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "median-midsegment"], "summary": "ניצב ושטח במשולש ישר-זווית עם תיכון", "confidence": "high", "note": ""},
+  {"id": "35001-2009-1-q6", "topics": ["statistics"], "contents": ["mean"], "summary": "השפעת תלמידים נעדרים על ממוצע הגובה בכיתה", "confidence": "high", "note": ""}
+] }

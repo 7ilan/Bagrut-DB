@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35803-2017-1", "questions": [
+  {"id": "35803-2017-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "תעריפי שתי חברות השכרת רכב ובחירת החברה הזולה", "confidence": "high", "note": ""},
+  {"id": "35803-2017-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle"], "summary": "מרובע עם זווית ישרה: משוואת צלע, קודקודים ובדיקת שוקיים", "confidence": "high", "note": ""},
+  {"id": "35803-2017-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "area-perimeter"], "summary": "מעגל דרך הראשית: רדיוס, קוטר, משיק ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35803-2017-1-q4", "topics": ["root-functions"], "contents": ["extremum", "tangent-line"], "summary": "פונקציית שורש: תחום, מקסימום ושני משיקים ונקודת מפגשם", "confidence": "high", "note": ""},
+  {"id": "35803-2017-1-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral", "linear-function-graph"], "summary": "פרבולה וישר: מינימום, נקודות חיתוך ושטח כלוא", "confidence": "high", "note": ""},
+  {"id": "35803-2017-1-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "area-perimeter"], "summary": "שינוי ממדי מלבן ומציאת שטח מקסימלי", "confidence": "high", "note": ""}
+] }

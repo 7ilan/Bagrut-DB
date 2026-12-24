@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35372-2025-1", "questions": [
+  {"id": "35372-2025-1-q1", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "מפעל ספות וכורסאות: אילוצי שעות מכונה, תחום אפשרי ורווח מקסימלי", "confidence": "high", "note": ""},
+  {"id": "35372-2025-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "area-perimeter", "median-midsegment"], "summary": "משולש ישר־זווית במערכת צירים: קודקודים, משוואות צלעות ושטחים", "confidence": "high", "note": ""},
+  {"id": "35372-2025-1-q3", "topics": ["statistics"], "contents": ["normal-distribution", "mean"], "summary": "צריכת מים בהתפלגות נורמלית: ממוצע, אחוזים ומספר משפחות", "confidence": "high", "note": ""},
+  {"id": "35372-2025-1-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "quadratic-equation"], "summary": "מגלשת מים בצורת פרבולה: גובה סולם, מינימום ותחום עלייה", "confidence": "high", "note": ""},
+  {"id": "35372-2025-1-q5", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "שני מבני קוביות: התאמת מבטים, הסרת קוביות ותרשים מספרים", "confidence": "high", "note": ""},
+  {"id": "35372-2025-1-q6", "topics": ["solid-trigonometry"], "contents": ["pyramid", "cone", "volume", "surface-area"], "summary": "נרות בצורת פירמידה וחרוט: נפחי שעווה, קו יוצר ומעטפת", "confidence": "high", "note": ""}
+] }

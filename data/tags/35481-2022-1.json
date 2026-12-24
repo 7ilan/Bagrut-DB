@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35481-2022-1", "questions": [
+  {"id": "35481-2022-1-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations"], "summary": "שני רצים מנקודות על מסלול, מציאת אורך המסלול", "confidence": "high", "note": ""},
+  {"id": "35481-2022-1-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "tangent-to-conic", "area-perimeter"], "summary": "מעגל וישר נחתכים, מאונכות, משיק ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35481-2022-1-q3", "topics": ["probability"], "contents": ["conditional-probability", "two-way-table", "tree-diagram"], "summary": "בנים ובנות בחוגי כדורגל וטניס: הסתברות מותנית ובחירת שניים", "confidence": "high", "note": ""},
+  {"id": "35481-2022-1-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "similarity", "median-midsegment", "area-perimeter", "proof"], "summary": "קוטר ומשיק במעגל, אנך למשיק, דמיון ואורך הקוטר", "confidence": "high", "note": ""},
+  {"id": "35481-2022-1-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "area-perimeter", "angle-bisector"], "summary": "שני משולשים עם צלע משותפת, אורכים וזוויות", "confidence": "high", "note": ""},
+  {"id": "35481-2022-1-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "derivative-graph", "graph-matching", "area-integral"], "summary": "חקירת פונקציה רציונלית עם פרמטר, התאמת גרף הנגזרת ושטח", "confidence": "high", "note": ""},
+  {"id": "35481-2022-1-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "area-perimeter"], "summary": "חקירת x כפול שורש, מתיחת הגרף ושטח משולש נקודות קיצון", "confidence": "high", "note": ""},
+  {"id": "35481-2022-1-q8", "topics": ["polynomial-functions"], "contents": ["optimization", "parabola-graph", "parallelogram"], "summary": "מלבן בין פרבולה לישר אנכי: מציאת שטח מקסימלי", "confidence": "high", "note": ""}
+] }

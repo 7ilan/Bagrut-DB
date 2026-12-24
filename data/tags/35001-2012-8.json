@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35001-2012-8", "questions": [
+  {"id": "35001-2012-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "system-of-equations"], "summary": "חיתוך פרבולה וישר ותחום חיוביות", "confidence": "high", "note": ""},
+  {"id": "35001-2012-8-q2", "topics": ["word-problems"], "contents": ["percentages", "linear-equation"], "summary": "משכורת התחלתית לפי הפרש והעלאה באחוזים", "confidence": "high", "note": ""},
+  {"id": "35001-2012-8-q3", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "גרף מדרגות של מחיר בול לפי משקל מכתב", "confidence": "high", "note": ""},
+  {"id": "35001-2012-8-q4", "topics": ["analytic-geometry"], "contents": ["line", "linear-function-graph", "system-of-equations"], "summary": "התאמת משוואות לישרים, נקודת חיתוך וישר מקביל", "confidence": "high", "note": ""},
+  {"id": "35001-2012-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle", "right-triangle-trigonometry", "area-perimeter"], "summary": "יתר, שטח, גובה וזווית במשולש ישר-זווית", "confidence": "high", "note": ""},
+  {"id": "35001-2012-8-q6", "topics": ["statistics", "probability"], "contents": ["frequency-table", "mean", "percentages"], "summary": "טבלת שכיחויות ילדים, שכיחות חסרה, ממוצע והסתברות", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35382-2018-8", "questions": [
+  {"id": "35382-2018-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "מבצע הנחה על ספר שני: תשלום ואחוז ההנחה", "confidence": "high", "note": ""},
+  {"id": "35382-2018-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "isosceles-triangle", "area-perimeter"], "summary": "משולש ישר־זווית: משוואות, קודקודים, שוקיים והיקף מרובע", "confidence": "high", "note": ""},
+  {"id": "35382-2018-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "area-perimeter"], "summary": "מעגל ומשיק: קוטר, ישר מקביל לציר ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35382-2018-8-q4", "topics": ["rational-functions"], "contents": ["extremum", "graph-matching", "function-investigation"], "summary": "פונקציה עם שבר: תחום, קיצון, עלייה וירידה והתאמת גרף", "confidence": "high", "note": ""},
+  {"id": "35382-2018-8-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral", "linear-function-graph"], "summary": "פרבולה, ישר ומשיק במינימום: שטח כלוא ביניהם", "confidence": "high", "note": ""},
+  {"id": "35382-2018-8-q6", "topics": ["root-functions"], "contents": ["optimization"], "summary": "קטע אנכי מקסימלי בין גרף שורש לישר", "confidence": "high", "note": ""}
+] }

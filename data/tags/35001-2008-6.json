@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35001-2008-6", "questions": [
+  {"id": "35001-2008-6-q1", "topics": ["word-problems"], "contents": ["percentages", "linear-equation"], "summary": "מציאת משכורת לפי הפרש והעלאה באחוזים", "confidence": "high", "note": ""},
+  {"id": "35001-2008-6-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "השוואת תעריפי שני חניונים לפי גרף מדרגות", "confidence": "high", "note": ""},
+  {"id": "35001-2008-6-q3", "topics": ["analytic-geometry"], "contents": ["area-perimeter", "median-midsegment"], "summary": "שטחי משולשים ואמצע צלע לפי שיעורי הקדקודים", "confidence": "high", "note": ""},
+  {"id": "35001-2008-6-q4", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry", "area-perimeter"], "summary": "צלע, היקף וקטע במעוין לפי גובה וזווית חדה", "confidence": "high", "note": ""},
+  {"id": "35001-2008-6-q5", "topics": ["statistics", "probability"], "contents": ["frequency-table", "chart", "mean"], "summary": "דיאגרמה, ממוצע והסתברות של מספר ילדים למשפחה", "confidence": "high", "note": ""},
+  {"id": "35001-2008-6-q6", "topics": ["probability"], "contents": ["independent-events"], "summary": "הסתברויות לתוצאות שונות בהטלת שני מטבעות", "confidence": "high", "note": ""}
+] }

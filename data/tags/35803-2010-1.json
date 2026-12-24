@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35803-2010-1", "questions": [
+  {"id": "35803-2010-1-q1", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram"], "summary": "מלבן עם אלכסון מקביל לציר x: משוואות צלעות ואורך קטע", "confidence": "high", "note": ""},
+  {"id": "35803-2010-1-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "מעגל דרך הראשית: נקודות חיתוך, אנך לקוטר ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35803-2010-1-q3", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "קניית חולצות כותנה ופשתן במחירים שונים באחוזים", "confidence": "high", "note": ""},
+  {"id": "35803-2010-1-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "graph-matching"], "summary": "תחום, קיצון והתאמת גרף לפונקציה 2/x-x²", "confidence": "high", "note": ""},
+  {"id": "35803-2010-1-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral"], "summary": "חיתוך פרבולה עם ישר ושטח מוגבל עם הצירים", "confidence": "high", "note": ""},
+  {"id": "35803-2010-1-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "parabola-graph", "area-perimeter"], "summary": "מלבן שקדקודו על פרבולה: היקף מקסימלי", "confidence": "high", "note": ""}
+] }

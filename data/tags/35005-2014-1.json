@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35005-2014-1", "questions": [
+  {"id": "35005-2014-1-q1", "topics": ["linear-functions"], "contents": ["parameter", "linear-function-graph", "system-of-equations"], "summary": "מצב הדדי של שני ישרים עם פרמטר", "confidence": "low", "note": "אפשר גם אלגברה"},
+  {"id": "35005-2014-1-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "infinite-series"], "summary": "טור הנדסי וסדרה עם סימנים מתחלפים", "confidence": "high", "note": ""},
+  {"id": "35005-2014-1-q3", "topics": ["plane-geometry"], "contents": ["right-triangle", "isosceles-triangle", "similarity", "proof"], "summary": "נקודה בתוך משולש ישר־זווית שווה־שוקיים, הוכחות", "confidence": "high", "note": ""},
+  {"id": "35005-2014-1-q4", "topics": ["plane-geometry"], "contents": ["parallelogram", "median-midsegment", "congruence", "inscribed-circumscribed", "proof"], "summary": "ריבוע חסום במעגל, אנכים מהמרכז, חפיפה ויחס", "confidence": "high", "note": ""},
+  {"id": "35005-2014-1-q5", "topics": ["probability"], "contents": ["conditional-probability", "tree-diagram"], "summary": "הוצאת כדורים מכד לעומת שלושה כדים", "confidence": "high", "note": ""},
+  {"id": "35005-2014-1-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability"], "summary": "קורס הכנה לפסיכומטרי והסתברות לפי תיאור", "confidence": "high", "note": ""}
+] }

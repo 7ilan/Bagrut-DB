@@ -1,0 +1,11 @@
+{ "schema": 1, "exam_id": "35804-2011-6", "questions": [
+  {"id": "35804-2011-6-q1", "topics": ["word-problems"], "contents": ["motion", "percentages"], "summary": "מציאת זמן המפגש של מכונית מהירה שיצאה מאוחר", "confidence": "high", "note": ""},
+  {"id": "35804-2011-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "circle", "area-perimeter"], "summary": "שני ישרים וציר y: משולש ומעגל חוסם", "confidence": "high", "note": ""},
+  {"id": "35804-2011-6-q3", "topics": ["probability"], "contents": ["binomial", "independent-events", "simple-probability"], "summary": "הטלת שתי קוביות כמה פעמים והסתברות בינומית", "confidence": "high", "note": ""},
+  {"id": "35804-2011-6-q4", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "circle-geometry", "similarity", "proof"], "summary": "שני מעגלים משיקים: הוכחת זוויות, יחסים וגבהים", "confidence": "high", "note": ""},
+  {"id": "35804-2011-6-q5", "topics": ["plane-geometry"], "contents": ["trapezoid", "inscribed-circumscribed", "tangent-to-circle", "right-triangle-trigonometry", "proof"], "summary": "טרפז ישר־זווית החוסם מעגל: הוכחה, זוויות ואורך", "confidence": "high", "note": ""},
+  {"id": "35804-2011-6-q6", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "sine-law", "parallelogram"], "summary": "ריבועים על צלעות משולש וחישוב המשולש בין מרכזיהם", "confidence": "high", "note": ""},
+  {"id": "35804-2011-6-q7", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "parameter"], "summary": "חקירת פונקציה רציונלית עם פרמטרים והשוואה להזזה", "confidence": "high", "note": ""},
+  {"id": "35804-2011-6-q8", "topics": ["trigonometric-functions"], "contents": ["extremum", "area-integral", "parameter"], "summary": "קיצון של פונקציית סינוס ומציאת פרמטר לפי שטח", "confidence": "high", "note": ""},
+  {"id": "35804-2011-6-q9", "topics": ["polynomial-functions"], "contents": ["optimization", "parallelogram", "area-perimeter"], "summary": "שטח מרבי של מרובע החסום במלבן", "confidence": "high", "note": ""}
+] }

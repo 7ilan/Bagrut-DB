@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35006-2005-1", "questions": [
+  {"id": "35006-2005-1-q1", "topics": ["word-problems"], "contents": ["motion", "quadratic-equation"], "summary": "שני רוכבי אופניים, פגישה וחזרה, מציאת מהירות", "confidence": "high", "note": ""},
+  {"id": "35006-2005-1-q2", "topics": ["sequences"], "contents": ["infinite-series", "geometric-sequence", "ratio"], "summary": "הכנסת איברים לסדרה הנדסית אינסופית והשוואת סכומים", "confidence": "high", "note": ""},
+  {"id": "35006-2005-1-q3", "topics": ["induction"], "contents": ["proof", "arithmetic-sequence", "powers-roots"], "summary": "הוכחת התחלקות ב־38 של ביטוי מעריכי עם איברי סדרה", "confidence": "high", "note": ""},
+  {"id": "35006-2005-1-q4", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "inflection", "trigonometric-identity"], "summary": "חקירת סכום חזקות רביעיות של סינוס וקוסינוס: קיצון ופיתול", "confidence": "high", "note": ""},
+  {"id": "35006-2005-1-q5", "topics": ["plane-geometry"], "contents": ["optimization", "trapezoid", "inscribed-circumscribed", "area-perimeter"], "summary": "טרפז חסום במעגל על קוטר, בסיס קטן לשטח מקסימלי", "confidence": "low", "note": "נושא ראשי יכול להיות בעיית קיצון או טריגונומטריה ולא גאומטריה"},
+  {"id": "35006-2005-1-q6", "topics": ["polynomial-functions"], "contents": ["area-integral", "tangent-line", "parabola-graph", "ratio"], "summary": "משיק לפרבולה ומשולש, יחס בין שני שטחים שהגרף יוצר", "confidence": "high", "note": ""}
+] }

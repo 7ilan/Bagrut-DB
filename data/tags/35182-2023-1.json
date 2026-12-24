@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35182-2023-1", "questions": [
+  {"id": "35182-2023-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "שכירת אוטובוס לטיול עם ביטולים ושינוי התשלום לאדם", "confidence": "high", "note": ""},
+  {"id": "35182-2023-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "גרפים של מרחק וזמן לשתי קבוצות צועדים", "confidence": "high", "note": ""},
+  {"id": "35182-2023-1-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "תשלומים חודשיים על תנור כסדרה חשבונית, מספרם וסכומם", "confidence": "high", "note": ""},
+  {"id": "35182-2023-1-q4", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment", "isosceles-triangle"], "summary": "משולש עם קדקוד על ציר y, אמצע צלע והוכחת שווה שוקיים", "confidence": "high", "note": ""},
+  {"id": "35182-2023-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "isosceles-triangle", "area-perimeter"], "summary": "גובה לבסיס במשולש שווה שוקיים, אורכים ושטח", "confidence": "high", "note": ""},
+  {"id": "35182-2023-1-q6", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "reading-graph"], "summary": "דיאגרמת ציונים בספרות, ממוצע, הסתברות ושינוי הממוצע", "confidence": "high", "note": ""}
+] }

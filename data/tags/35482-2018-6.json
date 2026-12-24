@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35482-2018-6", "questions": [
+  {"id": "35482-2018-6-q1", "topics": ["sequences"], "contents": ["recursive-sequence", "arithmetic-sequence", "sequence-sum", "proof"], "summary": "סדרה הנבנית מסכומי איברים עוקבים: הוכחה וסכומים", "confidence": "high", "note": ""},
+  {"id": "35482-2018-6-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "surface-area", "right-triangle-trigonometry"], "summary": "פירמידה ריבועית: זוויות ומציאת צלע לפי שטח המעטפת", "confidence": "high", "note": ""},
+  {"id": "35482-2018-6-q3", "topics": ["trigonometric-functions"], "contents": ["antiderivative", "extremum", "area-integral", "function-investigation"], "summary": "מציאת פונקציה מנגזרת סינוסית, חקירתה ושטח מתחתיה", "confidence": "high", "note": ""},
+  {"id": "35482-2018-6-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "parameter", "tangent-line", "area-integral"], "summary": "מציאת פרמטר לפי שיפוע משיק, חקירה ושטח עם הצירים", "confidence": "high", "note": ""},
+  {"id": "35482-2018-6-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "asymptote", "extremum", "antiderivative"], "summary": "חקירת מנה עם ln ותחום העלייה של פונקציה קדומה", "confidence": "high", "note": ""}
+] }

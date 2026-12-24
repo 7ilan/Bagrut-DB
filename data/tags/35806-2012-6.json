@@ -1,0 +1,11 @@
+{ "schema": 1, "exam_id": "35806-2012-6", "questions": [
+  {"id": "35806-2012-6-q1", "topics": ["word-problems"], "contents": ["work-rate", "quadratic-equation", "inequality"], "summary": "צינור מזרים מים לבריכה בקצב משתנה: זמנים ותחום שעות", "confidence": "high", "note": ""},
+  {"id": "35806-2012-6-q2", "topics": ["induction"], "contents": ["proof", "recursive-sequence", "arithmetic-sequence", "sequence-sum"], "summary": "הוכחת סכום שברים של איברי שתי סדרות נסיגה", "confidence": "high", "note": ""},
+  {"id": "35806-2012-6-q3", "topics": ["probability"], "contents": ["binomial", "tree-diagram", "simple-probability"], "summary": "חלוקת כדורים בין כדים והוצאות חוזרות עם החזרה", "confidence": "high", "note": ""},
+  {"id": "35806-2012-6-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "angle-bisector", "similarity", "proof"], "summary": "מעגל המשיק לצלע בנקודת חוצה הזווית: מקבילות ודמיון", "confidence": "high", "note": ""},
+  {"id": "35806-2012-6-q5", "topics": ["plane-geometry"], "contents": ["parallelogram", "similarity", "thales", "congruence", "isosceles-triangle", "proof"], "summary": "ישר החותך מקבילית והמשכיה: חפיפה, אורכים ויחסים", "confidence": "high", "note": ""},
+  {"id": "35806-2012-6-q6", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "circle-geometry", "right-triangle-trigonometry", "ratio"], "summary": "טרפז חסום במעגל שבסיסו קוטר: יחס קטעים לפי זווית", "confidence": "high", "note": ""},
+  {"id": "35806-2012-6-q7", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "derivative-graph", "parameter"], "summary": "שרטוט פונקציה רציונלית לפי תכונות ומציאת נוסחתה", "confidence": "high", "note": ""},
+  {"id": "35806-2012-6-q8", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "area-integral", "antiderivative", "trigonometric-identity"], "summary": "חקירת מכפלת ריבועי סינוס וקוסינוס וחישוב שטח", "confidence": "high", "note": ""},
+  {"id": "35806-2012-6-q9", "topics": ["polynomial-functions"], "contents": ["optimization", "tangent-line", "parabola-graph"], "summary": "משולש מקסימלי הנוצר ממשיק לפרבולה, ציר x וישר", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35382-2019-6", "questions": [
+  {"id": "35382-2019-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "מחירי כרטיסיות בריכה לפני ואחרי הנחה", "confidence": "high", "note": ""},
+  {"id": "35382-2019-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "median-midsegment", "area-perimeter"], "summary": "משולש ישר־זווית: קודקודים, משוואת ניצב והיקף מרובע", "confidence": "high", "note": ""},
+  {"id": "35382-2019-6-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "area-perimeter"], "summary": "מעגל מתוך משיק נתון: מרכז, משוואה ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35382-2019-6-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "asymptote", "graph-matching", "number-of-solutions"], "summary": "חקירת פונקציה רציונלית: אסימפטוטה, קיצון, גרף וחיתוך עם ישר", "confidence": "high", "note": ""},
+  {"id": "35382-2019-6-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral", "linear-function-graph"], "summary": "פרבולה: חיתוך, מקסימום, משוואת ישר ושטח כלוא", "confidence": "high", "note": ""},
+  {"id": "35382-2019-6-q6", "topics": ["root-functions"], "contents": ["optimization", "area-perimeter"], "summary": "מלבן מתחת לגרף שורש: היקף מינימלי", "confidence": "high", "note": ""}
+] }

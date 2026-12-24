@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35172-2026-8", "questions": [
+  {"id": "35172-2026-8-q1", "topics": ["statistics"], "contents": ["frequency-table", "mean", "percentages"], "summary": "טבלת שעות אימון, ממוצע, אחוז ומציאת ערך שנוסף", "confidence": "high", "note": ""},
+  {"id": "35172-2026-8-q2", "topics": ["probability"], "contents": ["simple-probability"], "summary": "בחירת פתק ממוספר והסתברויות לפני ואחרי הוספת פתק", "confidence": "high", "note": ""},
+  {"id": "35172-2026-8-q3", "topics": ["plane-geometry"], "contents": ["area-perimeter", "ratio"], "summary": "היקף ושטח של שני מטבעות ומציאת רדיוס", "confidence": "high", "note": ""},
+  {"id": "35172-2026-8-q4", "topics": ["plane-geometry", "word-problems"], "contents": ["area-perimeter", "parallelogram", "percentages", "buying-selling"], "summary": "חצר מלבנית עם גינה ריבועית, שטח באחוזים ועלות גדר", "confidence": "high", "note": ""},
+  {"id": "35172-2026-8-q5", "topics": ["graph-reading", "word-problems"], "contents": ["chart", "percentages", "buying-selling", "reading-graph"], "summary": "דיאגרמת עיגול של עוגיות שנמכרו, כמויות והכנסה מול עלות", "confidence": "high", "note": ""},
+  {"id": "35172-2026-8-q6", "topics": ["financial-mathematics", "linear-functions"], "contents": ["linear-equation", "buying-selling"], "summary": "השוואת שתי חבילות נופש עם דמי הזמנה ומחיר ליום", "confidence": "high", "note": ""}
+] }

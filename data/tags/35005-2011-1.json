@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35005-2011-1", "questions": [
+  {"id": "35005-2011-1-q1", "topics": ["quadratic-functions"], "contents": ["parameter", "parabola-graph", "quadratic-equation"], "summary": "פרבולה עם פרמטר, חיתוך ציר x ומיקום הקדקוד", "confidence": "high", "note": ""},
+  {"id": "35005-2011-1-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית, מספר איברים וסכום החיוביים", "confidence": "high", "note": ""},
+  {"id": "35005-2011-1-q3", "topics": ["plane-geometry"], "contents": ["thales", "similarity", "median-midsegment", "proof"], "summary": "משולש וקו חותך עם מקביל, יחסים והוכחת הקבלה", "confidence": "high", "note": ""},
+  {"id": "35005-2011-1-q4", "topics": ["plane-geometry"], "contents": ["similarity", "congruence", "right-triangle", "proof"], "summary": "קטעים נחתכים ומכפלות שוות, דמיון, חפיפה ואורכים", "confidence": "high", "note": ""},
+  {"id": "35005-2011-1-q5", "topics": ["probability"], "contents": ["tree-diagram", "binomial"], "summary": "משחק כדורים משני כדים והעברת כדורים", "confidence": "high", "note": ""},
+  {"id": "35005-2011-1-q6", "topics": ["probability"], "contents": ["conditional-probability", "two-way-table"], "summary": "אהבת מוזיקת רוק בצפון ובדרום", "confidence": "high", "note": ""}
+] }

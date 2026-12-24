@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35182-2021-8", "questions": [
+  {"id": "35182-2021-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages"], "summary": "הכנסה, רווח ואחוז הרווח של בעל מכבסה", "confidence": "high", "note": ""},
+  {"id": "35182-2021-8-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "גרף מרחק מהבית של רוכב אופניים עם עצירות", "confidence": "high", "note": ""},
+  {"id": "35182-2021-8-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית סופית, איבר מסוים וסכום האיברים האחרונים", "confidence": "high", "note": ""},
+  {"id": "35182-2021-8-q4", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "proof"], "summary": "מרובע לפי ארבעה קדקודים, הוכחת מקבילות ובדיקת מקבילית", "confidence": "high", "note": ""},
+  {"id": "35182-2021-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "משולש ישר זווית, זווית, יתר והגובה ליתר", "confidence": "high", "note": ""},
+  {"id": "35182-2021-8-q6", "topics": ["statistics", "word-problems"], "contents": ["mean", "system-of-equations", "ratio"], "summary": "מספר בנים ובנות בכיתה וגובה ממוצע משוקלל", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35002-2009-8", "questions": [
+  {"id": "35002-2009-8-q1", "topics": ["algebra"], "contents": ["quadratic-equation"], "summary": "פתרון משוואה עם שברים אלגבריים המובילה למשוואה ריבועית", "confidence": "high", "note": ""},
+  {"id": "35002-2009-8-q2", "topics": ["financial-mathematics"], "contents": ["compound-interest", "percentages", "loan-saving"], "summary": "השוואת חיסכון בשתי תוכניות ריבית לתקופה של חמש שנים", "confidence": "high", "note": ""},
+  {"id": "35002-2009-8-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "ייצור שולחנות: אילוצי זמן ורווח מקסימלי", "confidence": "high", "note": ""},
+  {"id": "35002-2009-8-q4", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "right-triangle-trigonometry"], "summary": "משולש שווה שוקיים: אורך הגובה לשוק לפי הגובה לבסיס", "confidence": "high", "note": ""},
+  {"id": "35002-2009-8-q5", "topics": ["statistics"], "contents": ["mean", "frequency-table"], "summary": "שכיחות חסרה בטבלת גבהים לפי הממוצע והסתברות", "confidence": "high", "note": ""},
+  {"id": "35002-2009-8-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation", "percentages"], "summary": "ציוני כניסה לאוניברסיטה: שיעור הגבוהים והאם התקבלה מועמדת", "confidence": "high", "note": ""}
+] }

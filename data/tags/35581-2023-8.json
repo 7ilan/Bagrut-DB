@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35581-2023-8", "questions": [
+  {"id": "35581-2023-8-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations", "right-triangle"], "summary": "הולכים ורצים בכיוונים מאונכים: מהירויות ומרחקים", "confidence": "high", "note": ""},
+  {"id": "35581-2023-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "proof"], "summary": "סדרה חשבונית עם איברים אמצעיים, מספר האיברים וההפרש", "confidence": "high", "note": ""},
+  {"id": "35581-2023-8-q3", "topics": ["probability"], "contents": ["conditional-probability", "two-way-table", "binomial"], "summary": "סקר מנויי עיתון בשתי ערים על קבלתו בזמן", "confidence": "high", "note": ""},
+  {"id": "35581-2023-8-q4", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "circle-geometry", "similarity", "area-perimeter", "cyclic-quadrilateral"], "summary": "משיק וחותך למעגל, מיתרים מקבילים, דמיון ושטחים", "confidence": "high", "note": ""},
+  {"id": "35581-2023-8-q5", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "cyclic-quadrilateral", "sine-law", "area-perimeter", "median-midsegment", "cosine-law"], "summary": "טרפז חסום במעגל, המשכי השוקיים, זוויות וצלעות", "confidence": "high", "note": ""},
+  {"id": "35581-2023-8-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "extremum", "area-integral"], "summary": "חקירת פונקציית מנה עם פרמטר ושטח בין שני גרפים", "confidence": "high", "note": ""},
+  {"id": "35581-2023-8-q7", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote", "graph-matching", "area-integral", "derivative-graph"], "summary": "חקירת מנה עם שורש, התאמת גרף הנגזרת השנייה ושטח", "confidence": "high", "note": ""},
+  {"id": "35581-2023-8-q8", "topics": ["trigonometric-functions", "plane-trigonometry"], "contents": ["optimization", "right-triangle-trigonometry", "parallelogram", "right-triangle"], "summary": "מלבן ומשולש ישר זווית, הפרש מינימלי בין שני קטעים", "confidence": "high", "note": ""}
+] }

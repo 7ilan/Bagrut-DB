@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35002-2008-6", "questions": [
+  {"id": "35002-2008-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "parameter", "inequality"], "summary": "מציאת מקדם בפרבולה לפי הגרף ותחום השליליות", "confidence": "high", "note": ""},
+  {"id": "35002-2008-6-q2", "topics": ["financial-mathematics"], "contents": ["compound-interest", "percentages", "loan-saving"], "summary": "השוואת תוכנית חיסכון שנתית ודו־שנתית לארבע שנים", "confidence": "high", "note": ""},
+  {"id": "35002-2008-6-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "עיבוד סיבים במפעל: אילוצים וכמויות לרווח מקסימלי", "confidence": "high", "note": ""},
+  {"id": "35002-2008-6-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "sine-law", "area-perimeter", "right-triangle-trigonometry"], "summary": "טרפז עם אלכסון וזווית נתונים: שוק, גובה ושטח", "confidence": "high", "note": ""},
+  {"id": "35002-2008-6-q5", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה שבסיסה מלבן: גובה, גבהי פאות וזווית עם הבסיס", "confidence": "high", "note": ""},
+  {"id": "35002-2008-6-q6", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הטלת קובייה עם אותיות שם שלוש פעמים", "confidence": "high", "note": ""}
+] }

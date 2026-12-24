@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35004-2011-6", "questions": [
+  {"id": "35004-2011-6-q1", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "cosine-law", "inscribed-circumscribed"], "summary": "מקבילית ואלכסוניה: אורך, זווית ורדיוס מעגל חוסם", "confidence": "high", "note": ""},
+  {"id": "35004-2011-6-q2", "topics": ["trigonometric-functions"], "contents": ["tangent-line", "area-integral", "trigonometric-equation", "proof"], "summary": "ישר המשיק לגרף עם סינוס בכמה נקודות ושטח ביניהם", "confidence": "high", "note": ""},
+  {"id": "35004-2011-6-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "parameter"], "summary": "חקירת פונקציה רציונלית עם פרמטר ומיקום הקיצון ביחס לאסימפטוטה", "confidence": "high", "note": ""},
+  {"id": "35004-2011-6-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "graph-matching"], "summary": "חקירת מכפלת ריבוע בחזקת e והתאמת גרף הנגזרת", "confidence": "high", "note": ""},
+  {"id": "35004-2011-6-q5", "topics": ["rational-functions"], "contents": ["tangent-line", "area-integral"], "summary": "שטח בין היפרבולה, משיק שלה וישר אופקי", "confidence": "high", "note": ""}
+] }

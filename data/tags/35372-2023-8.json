@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35372-2023-8", "questions": [
+  {"id": "35372-2023-8-q1", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "גובה חמניות בהתפלגות נורמלית: סטיית תקן, אחוזים ומספר זרים", "confidence": "high", "note": ""},
+  {"id": "35372-2023-8-q2", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "גידול בצל וגזר: אילוצים, הכנסה מקסימלית ושינוי מחיר", "confidence": "high", "note": ""},
+  {"id": "35372-2023-8-q3", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "median-midsegment"], "summary": "מרובע במערכת צירים: משוואות ישרים, קודקודים ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35372-2023-8-q4", "topics": ["solid-trigonometry"], "contents": ["box", "volume", "surface-area", "percentages"], "summary": "קופסאות בצורת תיבה: נפחים, מציאת צלע והשוואת שטח פנים", "confidence": "high", "note": ""},
+  {"id": "35372-2023-8-q5", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "מבנה קוביות כבניין דירות: תרשים מספרים, מבטים וחלונות למזרח", "confidence": "high", "note": ""}
+] }

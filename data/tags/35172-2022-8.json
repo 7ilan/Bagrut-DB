@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35172-2022-8", "questions": [
+  {"id": "35172-2022-8-q1", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "בחירת ספרים בשלוש שפות עם החזרה וחישוב הסתברויות", "confidence": "high", "note": ""},
+  {"id": "35172-2022-8-q2", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "motion", "linear-function-graph"], "summary": "גרף מרחק-זמן של שתי סירות, שעות יציאה, מרחקים והשוואת מהירויות", "confidence": "high", "note": ""},
+  {"id": "35172-2022-8-q3", "topics": ["plane-geometry", "word-problems"], "contents": ["area-perimeter", "buying-selling"], "summary": "ריצוף אולם מלבני במרצפות בשני צבעים, מספר מרצפות ועלות", "confidence": "high", "note": ""},
+  {"id": "35172-2022-8-q4", "topics": ["plane-geometry", "word-problems"], "contents": ["area-perimeter", "ratio"], "summary": "היקפי גלגלי אופני קרקס ומספר הסיבובים לפי מרחק הרכיבה", "confidence": "high", "note": ""},
+  {"id": "35172-2022-8-q5", "topics": ["statistics", "graph-reading"], "contents": ["chart", "median-mode", "mean", "buying-selling", "reading-graph"], "summary": "דיאגרמת משקלי פירות, שכיח, עלות כוללת ומחיר ממוצע לקילוגרם", "confidence": "high", "note": ""},
+  {"id": "35172-2022-8-q6", "topics": ["financial-mathematics", "linear-functions"], "contents": ["linear-equation", "linear-function-graph", "buying-selling"], "summary": "השוואת תעריפי שתי חברות להשכרת קורקינט והתאמת ביטוי קווי", "confidence": "high", "note": ""}
+] }

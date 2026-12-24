@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35803-2012-6", "questions": [
+  {"id": "35803-2012-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "שתי הזמנות בקבוקי שמן, בשנייה הנחה: מציאת המחיר", "confidence": "high", "note": ""},
+  {"id": "35803-2012-6-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "מעגל המשיק לישר: משוואת מעגל, מיתר ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35803-2012-6-q3", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment", "isosceles-triangle", "area-perimeter"], "summary": "משולש: תיכון, גובה, הוכחת שוויון שוקיים ושטח", "confidence": "high", "note": ""},
+  {"id": "35803-2012-6-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "graph-matching"], "summary": "חקירת x-1/x: עלייה, העדר קיצון והתאמת גרף", "confidence": "high", "note": ""},
+  {"id": "35803-2012-6-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral", "graph-matching"], "summary": "זיהוי שתי פרבולות והשטח שביניהן מעל ציר x", "confidence": "high", "note": ""},
+  {"id": "35803-2012-6-q6", "topics": ["root-functions"], "contents": ["optimization", "area-perimeter"], "summary": "מלבן שקדקודו על פונקציית שורש: היקף מינימלי", "confidence": "high", "note": ""}
+] }

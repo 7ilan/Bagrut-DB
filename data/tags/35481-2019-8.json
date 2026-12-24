@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35481-2019-8", "questions": [
+  {"id": "35481-2019-8-q1", "topics": ["word-problems"], "contents": ["motion", "right-triangle", "quadratic-equation"], "summary": "רוכבים בכיוונים מאונכים ואחר כך זה לקראת זה", "confidence": "high", "note": ""},
+  {"id": "35481-2019-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "right-triangle", "inscribed-circumscribed"], "summary": "משולש במערכת צירים, ישרים מאונכים ומרכז חוסם", "confidence": "high", "note": ""},
+  {"id": "35481-2019-8-q3", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "binomial"], "summary": "כדורי זכוכית ופלסטיק בשני צבעים, שליפות עם החזרה", "confidence": "high", "note": ""},
+  {"id": "35481-2019-8-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "similarity", "isosceles-triangle", "right-triangle", "proof"], "summary": "קוטר ומיתר מאונך במעגל, דמיון ואורך קטע", "confidence": "high", "note": ""},
+  {"id": "35481-2019-8-q5", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "sine-law", "area-perimeter", "trapezoid", "inscribed-circumscribed"], "summary": "טרפז עם אלכסון, זווית, צלעות ורדיוס מעגל חוסם", "confidence": "high", "note": ""},
+  {"id": "35481-2019-8-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "derivative-graph", "area-integral"], "summary": "חקירת פונקציה רציונלית, גרף נגזרת ושטח מתחתיו", "confidence": "high", "note": ""},
+  {"id": "35481-2019-8-q7", "topics": ["polynomial-functions"], "contents": ["tangent-line", "area-integral", "extremum"], "summary": "פונקציית פולינום ממעלה רביעית, משיק ושטח", "confidence": "high", "note": ""},
+  {"id": "35481-2019-8-q8", "topics": ["root-functions"], "contents": ["optimization", "extremum", "right-triangle", "area-perimeter"], "summary": "משולש בתוך מלבן, אורך צלע מינימלי ושטח", "confidence": "high", "note": ""}
+] }

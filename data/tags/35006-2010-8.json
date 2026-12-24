@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35006-2010-8", "questions": [
+  {"id": "35006-2010-8-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations"], "summary": "רוכב אופניים בעלייה ובירידה, מהירות ואורך קטע", "confidence": "high", "note": ""},
+  {"id": "35006-2010-8-q2", "topics": ["sequences", "induction"], "contents": ["recursive-sequence", "proof"], "summary": "סדרה לפי כלל נסיגה: נוסחה, התחלקות ומציאת איברים", "confidence": "high", "note": ""},
+  {"id": "35006-2010-8-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "parameter", "derivative-graph"], "summary": "חקירת פונקציה רציונלית עם פרמטר וגרף הנגזרת", "confidence": "high", "note": ""},
+  {"id": "35006-2010-8-q4", "topics": ["trigonometric-functions"], "contents": ["area-integral", "optimization", "definite-integral"], "summary": "שטחים תחת סינוס בין שני ישרים, יחס מקסימלי", "confidence": "high", "note": ""},
+  {"id": "35006-2010-8-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "trapezoid", "area-perimeter", "proof"], "summary": "טרפז שווה־שוקיים, יחסי שטחים לפי זוויות", "confidence": "high", "note": ""}
+] }

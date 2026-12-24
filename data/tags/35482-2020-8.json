@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35482-2020-8", "questions": [
+  {"id": "35482-2020-8-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "השוואת שתי סדרות חשבוניות: איברים, היגדים והפרש סכומים", "confidence": "high", "note": ""},
+  {"id": "35482-2020-8-q2", "topics": ["solid-trigonometry"], "contents": ["prism", "angle-in-space", "volume", "isosceles-triangle"], "summary": "מנסרה שבסיסה ישר־זווית ושווה־שוקיים: זווית ונפח", "confidence": "high", "note": ""},
+  {"id": "35482-2020-8-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "area-integral"], "summary": "חקירת פונקציית סינוס, גרף הנגזרת ושטח בין הגרפים", "confidence": "high", "note": ""},
+  {"id": "35482-2020-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "parameter", "asymptote", "extremum", "graph-transformation"], "summary": "חקירת מנה מעריכית עם פרמטר לפי נקודת קיצון", "confidence": "high", "note": ""},
+  {"id": "35482-2020-8-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "asymptote", "antiderivative", "extremum"], "summary": "חקירת ln של ביטוי ריבועי וקיצון של פונקציה קדומה", "confidence": "high", "note": ""}
+] }

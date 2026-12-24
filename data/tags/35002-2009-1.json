@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35002-2009-1", "questions": [
+  {"id": "35002-2009-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "quadratic-equation", "trapezoid", "area-perimeter"], "summary": "פרבולה: חיתוך עם הצירים ושטח טרפז החסום בה", "confidence": "high", "note": ""},
+  {"id": "35002-2009-1-q2", "topics": ["sequences"], "contents": ["recursive-sequence", "geometric-sequence"], "summary": "סדרה לפי כלל נסיגה: הפיכת שלושה איברים לסדרה הנדסית", "confidence": "high", "note": ""},
+  {"id": "35002-2009-1-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "linear-function-graph", "inequality"], "summary": "סרטוט תחום אילוצים ומציאת נקודה עם ערך מטרה נתון", "confidence": "high", "note": ""},
+  {"id": "35002-2009-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "משולש ישר זווית עם נקודה על ניצב: אורכי קטעים", "confidence": "high", "note": ""},
+  {"id": "35002-2009-1-q5", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "הסתברות להתקבל למכללות לפי ציון פסיכומטרי נורמלי", "confidence": "high", "note": ""},
+  {"id": "35002-2009-1-q6", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "השוואת סיכוי להיבחר כנציג בשתי שיטות בחירה", "confidence": "high", "note": ""}
+] }

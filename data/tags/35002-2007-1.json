@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35002-2007-1", "questions": [
+  {"id": "35002-2007-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "inequality", "quadratic-equation"], "summary": "פרבולה: חיתוך עם הצירים, תחום חיוביות וערך מינימלי", "confidence": "high", "note": ""},
+  {"id": "35002-2007-1-q2", "topics": ["sequences"], "contents": ["geometric-sequence"], "summary": "סדרה הנדסית לפי שני איברים: מנה ואיבר שביעי", "confidence": "high", "note": ""},
+  {"id": "35002-2007-1-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "דיאטת מיצים: כתיבת אילוצים והשוואת עלות בין ימים", "confidence": "high", "note": ""},
+  {"id": "35002-2007-1-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry"], "summary": "מציאת הזווית החדה בטרפז שווה שוקיים לפי אורכי צלעות", "confidence": "high", "note": ""},
+  {"id": "35002-2007-1-q5", "topics": ["statistics", "word-problems"], "contents": ["mean", "linear-equation"], "summary": "מספר הנבחנים בכיתה לפי ממוצעי שתי כיתות והממוצע הכולל", "confidence": "high", "note": ""},
+  {"id": "35002-2007-1-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "ציונים בהתפלגות נורמלית: הסתברות לציון גבוה וציון לפי רבע", "confidence": "high", "note": ""}
+] }

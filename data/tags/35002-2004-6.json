@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35002-2004-6", "questions": [
+  {"id": "35002-2004-6-q1", "topics": ["algebra"], "contents": ["linear-equation"], "summary": "פתרון משוואה עם שברים שבמכנה הנעלם, ובדיקת התשובה", "confidence": "high", "note": ""},
+  {"id": "35002-2004-6-q2", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "ירידת ערך שנתית של מכונית: מחיר אחרי שנה וחמש שנים", "confidence": "high", "note": ""},
+  {"id": "35002-2004-6-q3", "topics": ["quadratic-functions", "rational-functions"], "contents": ["reciprocal-function", "parabola-graph", "asymptote"], "summary": "סרטוט פונקציה ריבועית וההופכית שלה באותה מערכת צירים", "confidence": "high", "note": ""},
+  {"id": "35002-2004-6-q4", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry", "area-perimeter"], "summary": "מעוין עם אלכסונים נתונים: חישוב הזווית החדה וההיקף", "confidence": "high", "note": ""},
+  {"id": "35002-2004-6-q5", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה ישרה שבסיסה מלבן: אלכסון הבסיס, גובה ומקצוע צדדי", "confidence": "high", "note": ""},
+  {"id": "35002-2004-6-q6", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הטלת שני מטבעות: הסתברות לאותו צד ולתמונות", "confidence": "high", "note": ""}
+] }

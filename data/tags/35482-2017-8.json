@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35482-2017-8", "questions": [
+  {"id": "35482-2017-8-q1", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "תכנית אימוני ריצה כסדרה חשבונית שקצב התוספת בה משתנה", "confidence": "high", "note": ""},
+  {"id": "35482-2017-8-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry", "median-midsegment"], "summary": "פירמידה ריבועית: גבהי פאות, זוויות ואורכי קטעים בבסיס", "confidence": "high", "note": ""},
+  {"id": "35482-2017-8-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "area-integral"], "summary": "חקירת פונקציית קוסינוס, הזזתה מטה ושטח עד ציר x", "confidence": "high", "note": ""},
+  {"id": "35482-2017-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "derivative-graph", "area-integral", "definite-integral"], "summary": "חקירת הנגזרת של פונקציה מעריכית והשטח שבינה לבין הצירים", "confidence": "high", "note": ""},
+  {"id": "35482-2017-8-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "parameter", "asymptote", "extremum", "graph-matching"], "summary": "חקירת מנה עם ln ופרמטר ובחירת הגרף המתאים", "confidence": "high", "note": ""}
+] }

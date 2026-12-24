@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35805-2016-8", "questions": [
+  {"id": "35805-2016-8-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "recursive-sequence", "sequence-sum"], "summary": "סדרה חשבונית לפי כלל נסיגה: סכום אחרונים ואיבר אמצעי", "confidence": "high", "note": ""},
+  {"id": "35805-2016-8-q2", "topics": ["solid-trigonometry"], "contents": ["prism", "angle-in-space", "area-perimeter", "isosceles-triangle"], "summary": "מנסרה ישרה שבסיסה משולש שווה־שוקיים: שטח פאה וזווית במרחב", "confidence": "high", "note": ""},
+  {"id": "35805-2016-8-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "area-integral"], "summary": "חקירת פונקציה טריגונומטרית, גרף הנגזרת והשטח שמתחתיו", "confidence": "high", "note": ""},
+  {"id": "35805-2016-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "area-integral", "graph-transformation", "exponential-equation"], "summary": "שתי פונקציות מעריכיות: חיתוך, סקיצות והשטח עד ישר אופקי", "confidence": "high", "note": ""},
+  {"id": "35805-2016-8-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "parameter", "extremum", "graph-transformation", "number-of-solutions"], "summary": "חקירת חזקה פחות ln עם מציאת המעריך וחיתוכים לאחר הזזה", "confidence": "high", "note": ""}
+] }

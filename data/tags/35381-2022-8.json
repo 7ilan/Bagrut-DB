@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35381-2022-8", "questions": [
+  {"id": "35381-2022-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "area-perimeter"], "summary": "פרבולה: חיתוכים, קדקוד, ירידה ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35381-2022-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "פרסים בתחרות רובוטיקה בסדרה חשבונית יורדת", "confidence": "high", "note": ""},
+  {"id": "35381-2022-8-q3", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "גידול אוכלוסיית עיר באחוז קבוע", "confidence": "high", "note": ""},
+  {"id": "35381-2022-8-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "מלבן עם נקודה על צלע: קטעים, זוויות והיקף", "confidence": "high", "note": ""},
+  {"id": "35381-2022-8-q5", "topics": ["probability"], "contents": ["simple-probability", "independent-events"], "summary": "גלגל מספרים: הסתברויות בסיבוב אחד ובשניים", "confidence": "high", "note": ""},
+  {"id": "35381-2022-8-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "גובה בנים נורמלי: ממוצע, סטיית תקן ואחוזים", "confidence": "high", "note": ""}
+] }

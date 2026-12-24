@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35006-2008-8", "questions": [
+  {"id": "35006-2008-8-q1", "topics": ["word-problems"], "contents": ["work-rate", "percentages", "system-of-equations"], "summary": "שתי מכונות מייצרות ברגים, קצב כל מכונה", "confidence": "high", "note": ""},
+  {"id": "35006-2008-8-q2", "topics": ["induction", "sequences"], "contents": ["proof"], "summary": "הוכחת נוסחה למכפלת איברי סדרה ומציאת n", "confidence": "high", "note": ""},
+  {"id": "35006-2008-8-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "inflection", "parameter"], "summary": "חקירת פונקציה רציונלית עם פרמטר חיובי ושלילי", "confidence": "high", "note": ""},
+  {"id": "35006-2008-8-q4", "topics": ["polynomial-functions"], "contents": ["derivative-graph", "graph-matching", "inflection", "area-integral", "tangent-line"], "summary": "זיהוי גרף הפונקציה והנגזרת, שיפוע, פיתול ושטח", "confidence": "low", "note": "פונקציה נתונה בגרף בלבד, אין משפחה"},
+  {"id": "35006-2008-8-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "area-perimeter", "circle-geometry", "ratio"], "summary": "יחס שטחי משולשים במעגל על קוטר לפי זוויות", "confidence": "high", "note": ""}
+] }

@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35371-2026-6", "questions": [
+  {"id": "35371-2026-6-q1", "topics": ["growth-decay", "graph-reading"], "contents": ["population-growth", "percentages", "reading-graph"], "summary": "גידול מעריכי של תוכים בשני צבעים לפי גרף וטבלה", "confidence": "high", "note": ""},
+  {"id": "35371-2026-6-q2", "topics": ["probability"], "contents": ["tree-diagram", "independent-events"], "summary": "הסתברויות לגובה גלים בשני ימים והסתברות לגלוש", "confidence": "high", "note": ""},
+  {"id": "35371-2026-6-q3", "topics": ["plane-geometry"], "contents": ["similarity", "isosceles-triangle", "right-triangle", "area-perimeter", "ratio"], "summary": "תמרור משני משולשים שווי-צלעות דומים, גובה ושטח צבוע", "confidence": "high", "note": ""},
+  {"id": "35371-2026-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "צלמת וציפור על עץ, גובה, מרחק וזווית ראייה", "confidence": "high", "note": ""},
+  {"id": "35371-2026-6-q5", "topics": ["statistics"], "contents": ["mean", "frequency-table", "percentages"], "summary": "מחירי תספורות במספרה, ממוצע הכנסות והשפעת לקוחות נוספים", "confidence": "high", "note": ""},
+  {"id": "35371-2026-6-q6", "topics": ["linear-functions", "financial-mathematics"], "contents": ["linear-equation", "linear-function-graph", "loan-saving"], "summary": "כספם של שני ילדים בחוג ובחיסכון, ביטויים וגרף", "confidence": "high", "note": ""}
+] }

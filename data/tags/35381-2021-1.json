@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35381-2021-1", "questions": [
+  {"id": "35381-2021-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter"], "summary": "פרבולה: חיתוכים, קדקוד, נקודה ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35381-2021-1-q2", "topics": ["growth-decay", "financial-mathematics"], "contents": ["percentages", "loan-saving"], "summary": "תוכנית חיסכון: מקדם גידול, אחוז רווח וסכום", "confidence": "high", "note": ""},
+  {"id": "35381-2021-1-q3", "topics": ["sequences", "financial-mathematics"], "contents": ["arithmetic-sequence"], "summary": "תשלומים חודשיים בסדרה חשבונית לרכישת מחשב", "confidence": "high", "note": ""},
+  {"id": "35381-2021-1-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה עם בסיס מלבן: אלכסון, גובה וזווית מקצוע", "confidence": "high", "note": ""},
+  {"id": "35381-2021-1-q5", "topics": ["probability"], "contents": ["independent-events", "tree-diagram"], "summary": "קליעות לסל של שלושה שחקנים", "confidence": "high", "note": ""},
+  {"id": "35381-2021-1-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "אורך חיי סוללות: ממוצע, סטיית תקן ואחוזים", "confidence": "high", "note": ""}
+] }

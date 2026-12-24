@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35803-2009-8", "questions": [
+  {"id": "35803-2009-8-q1", "topics": ["analytic-geometry"], "contents": ["circle", "line"], "summary": "נקודות על הישר y=-x ומעגל המשיק לשני הצירים", "confidence": "high", "note": ""},
+  {"id": "35803-2009-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle"], "summary": "אנך אמצעי לקטע, נקודה עליו והוכחת זווית ישרה", "confidence": "high", "note": ""},
+  {"id": "35803-2009-8-q3", "topics": ["word-problems"], "contents": ["buying-selling", "percentages"], "summary": "קניית שקיות במבה בהנחה: כמה נקנו ומה המחיר", "confidence": "high", "note": ""},
+  {"id": "35803-2009-8-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "area-integral"], "summary": "שטח בין פרבולה x²+5 לישר y=x בין שני אנכים", "confidence": "high", "note": ""},
+  {"id": "35803-2009-8-q5", "topics": ["rational-functions"], "contents": ["tangent-line", "function-investigation"], "summary": "משיקים מקבילים בנקודות החיתוך עם ציר x ותחום עלייה", "confidence": "high", "note": ""},
+  {"id": "35803-2009-8-q6", "topics": ["quadratic-functions"], "contents": ["optimization"], "summary": "שני מספרים שסכומם קבוע וסכום ריבועיהם מינימלי", "confidence": "high", "note": ""}
+] }

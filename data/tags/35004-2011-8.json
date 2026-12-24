@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35004-2011-8", "questions": [
+  {"id": "35004-2011-8-q1", "topics": ["plane-trigonometry"], "contents": ["right-triangle", "angle-bisector", "sine-law", "inscribed-circumscribed", "right-triangle-trigonometry"], "summary": "מפגש חוצי הזוויות במשולש ישר זווית: זוויות ואורכים", "confidence": "high", "note": ""},
+  {"id": "35004-2011-8-q2", "topics": ["trigonometric-functions"], "contents": ["tangent-line", "parameter", "extremum", "proof"], "summary": "פרמטר לפי משיק וקיצון מוחלט של פונקציה טריגונומטרית", "confidence": "high", "note": ""},
+  {"id": "35004-2011-8-q3", "topics": ["root-functions"], "contents": ["function-investigation", "proof"], "summary": "תחום, ירידה וסקיצה של מכפלת x בשורש ריבועי", "confidence": "high", "note": ""},
+  {"id": "35004-2011-8-q4", "topics": ["exponential-functions"], "contents": ["area-integral", "exponential-equation"], "summary": "קטע אנכי באורך נתון ושטח מתחת לפונקציה מעריכית", "confidence": "high", "note": ""},
+  {"id": "35004-2011-8-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "graph-matching"], "summary": "חקירת פונקציה עם ln והתאמת גרף הנגזרת", "confidence": "high", "note": ""}
+] }

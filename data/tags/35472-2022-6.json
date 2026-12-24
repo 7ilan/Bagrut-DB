@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35472-2022-6", "questions": [
+  {"id": "35472-2022-6-q1", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "box", "parallelogram", "area-perimeter"], "summary": "מרובע בתוך קובייה: וקטורים, זווית ושטח", "confidence": "high", "note": ""},
+  {"id": "35472-2022-6-q2", "topics": ["statistics"], "contents": ["regression", "standard-deviation", "mean"], "summary": "רגרסיה בין ציוני מתמטיקה ומחשב והשפעת תוספת נקודות", "confidence": "high", "note": ""},
+  {"id": "35472-2022-6-q3", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "graph-matching"], "summary": "חקירת פונקציה מעריכית והתאמת גרף לפונקציה מוזזת", "confidence": "high", "note": ""},
+  {"id": "35472-2022-6-q4", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "area-integral"], "summary": "חקירת פולינום בלוגריתם ושטח מתחת לנגזרת", "confidence": "high", "note": ""},
+  {"id": "35472-2022-6-q5", "topics": ["exponential-functions"], "contents": ["antiderivative", "extremum", "area-integral", "parameter"], "summary": "מציאת פונקציה מעריכית לפי נגזרתה ושטח", "confidence": "high", "note": ""}
+] }

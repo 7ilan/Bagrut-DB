@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35805-2015-6", "questions": [
+  {"id": "35805-2015-6-q1", "topics": ["sequences"], "contents": ["infinite-series", "geometric-sequence"], "summary": "שתי סדרות הנדסיות וסדרת המנות שלהן: סכומים אינסופיים", "confidence": "high", "note": ""},
+  {"id": "35805-2015-6-q2", "topics": ["solid-trigonometry"], "contents": ["box", "right-triangle-trigonometry", "angle-in-space", "volume"], "summary": "קובייה: זווית קטע לאמצע מקצוע עם הבסיס וזווית נוספת", "confidence": "high", "note": ""},
+  {"id": "35805-2015-6-q3", "topics": ["trigonometric-functions"], "contents": ["tangent-line", "area-integral"], "summary": "פונקציית סינוס: שני משיקים, נקודת מפגשם ושטח כלוא", "confidence": "high", "note": ""},
+  {"id": "35805-2015-6-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "asymptote", "graph-matching", "derivative-graph"], "summary": "מנה של פונקציה מעריכית בריבוע: חקירה והתאמת נגזרת", "confidence": "high", "note": ""},
+  {"id": "35805-2015-6-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "area-integral"], "summary": "מכפלת ריבוע המשתנה בריבוע לוגריתם: חקירה ושטח לנגזרת", "confidence": "high", "note": ""}
+] }

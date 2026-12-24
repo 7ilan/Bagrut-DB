@@ -1,0 +1,11 @@
+{ "schema": 1, "exam_id": "35806-2010-6", "questions": [
+  {"id": "35806-2010-6-q1", "topics": ["word-problems"], "contents": ["motion", "ratio", "quadratic-equation"], "summary": "שני רוכבי אופניים זה לקראת זה: יחס מהירויות וזמנים", "confidence": "high", "note": ""},
+  {"id": "35806-2010-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "parameter", "proof"], "summary": "השוואת סכומים של סדרות חשבוניות ומציאת ההפרש", "confidence": "high", "note": ""},
+  {"id": "35806-2010-6-q3", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability", "binomial"], "summary": "משחק שני גלגלי מזל בשלבים: הסתברות מותנית ומספר תורות", "confidence": "high", "note": ""},
+  {"id": "35806-2010-6-q4", "topics": ["plane-geometry"], "contents": ["similarity", "proof", "median-midsegment", "right-triangle"], "summary": "גבהים ואנכים אמצעיים במשולש: שוויון זוויות, דמיון ויחס", "confidence": "high", "note": ""},
+  {"id": "35806-2010-6-q5", "topics": ["plane-geometry"], "contents": ["similarity", "inscribed-circumscribed", "cyclic-quadrilateral", "circle-geometry", "proof"], "summary": "שני גבהים במשולש ואנכים להמשכם: מעגל משותף ודמיון", "confidence": "high", "note": ""},
+  {"id": "35806-2010-6-q6", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "cosine-law", "area-perimeter", "right-triangle-trigonometry", "proof"], "summary": "טרפז עם אלכסונים מאונכים: קשר בין צלעות, זווית ושטחים", "confidence": "high", "note": ""},
+  {"id": "35806-2010-6-q7", "topics": ["rational-functions"], "contents": ["area-integral", "tangent-line", "function-investigation", "absolute-value"], "summary": "פונקציה רציונלית: שטח עם משיק, תחומי עלייה וגרף הערך המוחלט", "confidence": "high", "note": ""},
+  {"id": "35806-2010-6-q8", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "parameter", "trigonometric-equation"], "summary": "חקירת פונקציה טריגונומטרית, גרף הנגזרת ופרמטר להשקה לציר", "confidence": "high", "note": ""},
+  {"id": "35806-2010-6-q9", "topics": ["root-functions"], "contents": ["derivative-graph", "extremum", "asymptote", "area-integral", "antiderivative"], "summary": "ניתוח פונקציית הנגזרת עם שורש ומציאת ערך מקסימום לפי שטח", "confidence": "high", "note": ""}
+] }

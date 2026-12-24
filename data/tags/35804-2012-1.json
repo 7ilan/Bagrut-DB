@@ -1,0 +1,11 @@
+{ "schema": 1, "exam_id": "35804-2012-1", "questions": [
+  {"id": "35804-2012-1-q1", "topics": ["word-problems"], "contents": ["motion", "right-triangle", "system-of-equations"], "summary": "מהירויות שני הולכי רגל בכיוונים מאונכים", "confidence": "high", "note": ""},
+  {"id": "35804-2012-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "circle", "area-perimeter"], "summary": "מעגל המשיק לצירים שמרכזו על ישר ושטחי משולשים", "confidence": "high", "note": ""},
+  {"id": "35804-2012-1-q3", "topics": ["probability"], "contents": ["tree-diagram", "binomial"], "summary": "בקרת איכות של מחשבים בארבע בדיקות חוזרות", "confidence": "high", "note": ""},
+  {"id": "35804-2012-1-q4", "topics": ["plane-geometry"], "contents": ["trapezoid", "similarity", "parallelogram", "angle-bisector", "proof"], "summary": "טרפז עם אלכסון חוצה זווית: דמיון, מקבילית ושטחים", "confidence": "high", "note": ""},
+  {"id": "35804-2012-1-q5", "topics": ["plane-geometry"], "contents": ["circle-geometry", "parallelogram", "area-perimeter", "proof"], "summary": "זוויות מרכזיות והיקפיות: הוכחת מעוין וחישוב שטח", "confidence": "high", "note": ""},
+  {"id": "35804-2012-1-q6", "topics": ["plane-trigonometry"], "contents": ["sine-law", "inscribed-circumscribed"], "summary": "משולש שווה־צלעות חסום בתוך משולש שווה־צלעות", "confidence": "high", "note": ""},
+  {"id": "35804-2012-1-q7", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "derivative-graph", "graph-matching"], "summary": "חקירת פונקציה רציונלית והתאמת גרף לנגזרת", "confidence": "high", "note": ""},
+  {"id": "35804-2012-1-q8", "topics": ["root-functions"], "contents": ["optimization", "right-triangle", "median-midsegment"], "summary": "תיכון ליתר מינימלי במשולש עם סכום ניצבים קבוע", "confidence": "high", "note": ""},
+  {"id": "35804-2012-1-q9", "topics": ["trigonometric-functions"], "contents": ["area-integral", "trigonometric-equation", "graph-matching"], "summary": "התאמת גרפים, נקודות חיתוך ושטח בין שתי פונקציות", "confidence": "high", "note": ""}
+] }

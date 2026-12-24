@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35001-2006-1", "questions": [
+  {"id": "35001-2006-1-q1", "topics": ["algebra"], "contents": ["system-of-equations", "linear-equation"], "summary": "פתרון מערכת של שתי משוואות ליניאריות עם שברים", "confidence": "high", "note": ""},
+  {"id": "35001-2006-1-q2", "topics": ["algebra"], "contents": ["linear-equation", "area-perimeter"], "summary": "שימוש בנוסחת שטח מרובע עם אלכסונים מאונכים", "confidence": "high", "note": ""},
+  {"id": "35001-2006-1-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "מרחק רכיבה יומי שגדל בקבוע וסכום שלושים יום", "confidence": "high", "note": ""},
+  {"id": "35001-2006-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "גובה וצלע במשולש לפי זוויות משני צדי הגובה", "confidence": "high", "note": ""},
+  {"id": "35001-2006-1-q5", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "reading-graph"], "summary": "ממוצע והסתברויות לפי דיאגרמת מקלות של ציונים", "confidence": "high", "note": ""},
+  {"id": "35001-2006-1-q6", "topics": ["probability"], "contents": ["independent-events"], "summary": "הסתברויות לסכום ולתוצאות בהטלת שתי קוביות", "confidence": "high", "note": ""}
+] }

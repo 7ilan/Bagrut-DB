@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35381-2023-6", "questions": [
+  {"id": "35381-2023-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "system-of-equations"], "summary": "פרבולה וישר: זיהוי, קדקוד, עלייה ונקודות חיתוך", "confidence": "high", "note": ""},
+  {"id": "35381-2023-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "חיסכון יומי לטלפון בסדרות חשבוניות עולה ויורדת", "confidence": "high", "note": ""},
+  {"id": "35381-2023-6-q3", "topics": ["growth-decay", "graph-reading"], "contents": ["percentages", "reading-graph"], "summary": "תפיחת שני בצקים מעריכית לפי גרפים", "confidence": "high", "note": ""},
+  {"id": "35381-2023-6-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space", "volume"], "summary": "פירמידה עם בסיס מלבן: גובה פאה, זווית ונפח", "confidence": "high", "note": ""},
+  {"id": "35381-2023-6-q5", "topics": ["statistics", "probability"], "contents": ["frequency-table", "mean", "simple-probability"], "summary": "מספר מכוניות למשפחה בטבלה: ממוצע והסתברות", "confidence": "high", "note": ""},
+  {"id": "35381-2023-6-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציונים נורמליים: אחוזים, מספר תלמידים וציון לשבח", "confidence": "high", "note": ""}
+] }

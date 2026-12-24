@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35003-2008-8", "questions": [
+  {"id": "35003-2008-8-q1", "topics": ["algebra"], "contents": ["quadratic-equation", "area-perimeter", "percentages", "isosceles-triangle", "right-triangle"], "summary": "משולש ישר זווית ושווה שוקיים המחולק לפי יחס שטחים", "confidence": "high", "note": ""},
+  {"id": "35003-2008-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram"], "summary": "קדקודי מקבילית ועקב האנך לצלע", "confidence": "high", "note": ""},
+  {"id": "35003-2008-8-q3", "topics": ["quadratic-functions"], "contents": ["parameter", "tangent-line", "area-integral", "parabola-graph"], "summary": "משיק לפרבולה עם פרמטר ושטח ליד ציר y", "confidence": "high", "note": ""},
+  {"id": "35003-2008-8-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum"], "summary": "תחום, אסימפטוטות וקיצון של סכום שתי מנות", "confidence": "high", "note": ""},
+  {"id": "35003-2008-8-q5", "topics": ["quadratic-functions"], "contents": ["optimization"], "summary": "שני מספרים בקשר קווי עם סכום ריבועים מינימלי", "confidence": "high", "note": ""},
+  {"id": "35003-2008-8-q6", "topics": ["quadratic-functions"], "contents": ["antiderivative", "tangent-line", "parameter"], "summary": "מציאת פונקציה לפי הנגזרת ומשוואת משיק", "confidence": "high", "note": ""}
+] }

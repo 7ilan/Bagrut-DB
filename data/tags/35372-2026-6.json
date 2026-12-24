@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35372-2026-6", "questions": [
+  {"id": "35372-2026-6-q1", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality", "percentages"], "summary": "מסעדה עם אילוצי מנות: תחום אפשרי ורווח מקסימלי לפני ואחרי שינוי", "confidence": "high", "note": ""},
+  {"id": "35372-2026-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "trapezoid", "right-triangle", "area-perimeter", "median-midsegment"], "summary": "טרפז ישר־זווית במערכת צירים: קודקודים, התאמת משוואות ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35372-2026-6-q3", "topics": ["statistics"], "contents": ["normal-distribution", "mean"], "summary": "חשבונות חשמל בהתפלגות נורמלית: ממוצע, אחוזים ומספר דירות", "confidence": "high", "note": ""},
+  {"id": "35372-2026-6-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "quadratic-equation"], "summary": "מסירת כדור במסלול פרבולי: גובה מקסימלי, תחום עלייה ופגיעה בקרקע", "confidence": "high", "note": ""},
+  {"id": "35372-2026-6-q5", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "מבנה קוביות: מבטים, תרשים מספרים, הוספה והורדה של קוביות", "confidence": "high", "note": ""},
+  {"id": "35372-2026-6-q6", "topics": ["solid-trigonometry"], "contents": ["cone", "cylinder", "volume", "surface-area"], "summary": "קונוסים ועמוד תמרור: קו יוצר, שטחי מעטפת ורדיוס", "confidence": "high", "note": ""}
+] }

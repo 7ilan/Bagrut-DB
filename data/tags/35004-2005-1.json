@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35004-2005-1", "questions": [
+  {"id": "35004-2005-1-q1", "topics": ["algebra"], "contents": ["exponential-equation", "logarithmic-equation", "powers-roots"], "summary": "פתרון משוואה מעריכית ומשוואה לוגריתמית עם בסיס משתנה", "confidence": "high", "note": ""},
+  {"id": "35004-2005-1-q2", "topics": ["algebra"], "contents": ["quadratic-equation", "system-of-equations", "parameter"], "summary": "משוואה עם שברים אלגבריים ומערכת משוואות עם פרמטר", "confidence": "high", "note": ""},
+  {"id": "35004-2005-1-q3", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "angle-bisector", "sine-law", "right-triangle-trigonometry", "area-perimeter"], "summary": "משולש שווה שוקיים עם גובה וחוצה זווית: אורך קטע ושטח", "confidence": "high", "note": ""},
+  {"id": "35004-2005-1-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "tangent-line", "extremum", "asymptote"], "summary": "פרמטר לפי שיפוע משיק וחקירת פונקציה רציונלית", "confidence": "high", "note": ""},
+  {"id": "35004-2005-1-q5", "topics": ["trigonometric-functions"], "contents": ["tangent-line", "area-integral"], "summary": "משיק לגרף קוסינוס ושטח בינו לבין הגרף וציר y", "confidence": "high", "note": ""},
+  {"id": "35004-2005-1-q6", "topics": ["logarithmic-functions"], "contents": ["optimization"], "summary": "המרחק האנכי הקצר ביותר בין פרבולה לגרף ln", "confidence": "high", "note": ""}
+] }

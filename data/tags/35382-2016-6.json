@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35382-2016-6", "questions": [
+  {"id": "35382-2016-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "קניית שולחנות וכיסאות ומציאת אחוז הרווח במכירה", "confidence": "high", "note": ""},
+  {"id": "35382-2016-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "right-triangle", "median-midsegment"], "summary": "משולש בין שני ישרים וציר y: תכונות, תיכון וריבוע", "confidence": "high", "note": ""},
+  {"id": "35382-2016-6-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line"], "summary": "מעגל עם נקודה נתונה: משוואה, אמצע קטע ומשיק", "confidence": "high", "note": ""},
+  {"id": "35382-2016-6-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "asymptote", "graph-matching"], "summary": "חקירת פונקציה רציונלית: תחום, קיצון, עלייה וירידה והתאמת גרף", "confidence": "high", "note": ""},
+  {"id": "35382-2016-6-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "tangent-line", "area-integral"], "summary": "משיק לפרבולה, מקבילות ושטח בין משיק לגרף", "confidence": "high", "note": ""},
+  {"id": "35382-2016-6-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "area-perimeter", "parallelogram"], "summary": "שטח משולשים בפינות מלבן ומציאת ערך המינימום", "confidence": "high", "note": ""}
+] }

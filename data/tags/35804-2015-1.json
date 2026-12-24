@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35804-2015-1", "questions": [
+  {"id": "35804-2015-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "שינוי מחירי ספה וכורסה באחוזים", "confidence": "high", "note": ""},
+  {"id": "35804-2015-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "trapezoid", "circle", "right-triangle"], "summary": "מרובע עם צלעות מקבילות: קדקוד, אמצע צלע ומעגל חוסם", "confidence": "high", "note": ""},
+  {"id": "35804-2015-1-q3", "topics": ["probability"], "contents": ["conditional-probability", "tree-diagram", "simple-probability"], "summary": "מטפחות משתי שקיות: מספר צהובות והסתברות מותנית", "confidence": "high", "note": ""},
+  {"id": "35804-2015-1-q4", "topics": ["plane-geometry"], "contents": ["cyclic-quadrilateral", "tangent-to-circle", "similarity", "angle-bisector", "proof"], "summary": "מרובע חסום ומשיק: דמיון משולשים ויחסי אורכים", "confidence": "high", "note": ""},
+  {"id": "35804-2015-1-q5", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "area-perimeter", "cosine-law", "sine-law"], "summary": "משולש שווה שוקיים ששטחו נתון: שוק, קטע וזווית", "confidence": "high", "note": ""},
+  {"id": "35804-2015-1-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "graph-transformation"], "summary": "חקירת 2/(x²-x) והזזה אנכית של הגרף", "confidence": "high", "note": ""},
+  {"id": "35804-2015-1-q7", "topics": ["root-functions"], "contents": ["function-investigation", "area-integral", "asymptote"], "summary": "סקיצה של 3/√x+2 ושטח מוגבל עם ישרים", "confidence": "high", "note": ""},
+  {"id": "35804-2015-1-q8", "topics": ["rational-functions"], "contents": ["optimization", "tangent-line", "parameter"], "summary": "משיק לגרף 4/x: סכום קטעים מינימלי", "confidence": "high", "note": ""}
+] }

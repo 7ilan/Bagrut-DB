@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35005-2013-6", "questions": [
+  {"id": "35005-2013-6-q1", "topics": ["linear-functions"], "contents": ["parameter", "linear-function-graph", "system-of-equations", "inequality"], "summary": "שני ישרים עם פרמטר, חיתוך בתוך ריבוע", "confidence": "low", "note": "אפשר גם אלגברה"},
+  {"id": "35005-2013-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית, מציאת הפרש וסכום לאחר מחיקה", "confidence": "high", "note": ""},
+  {"id": "35005-2013-6-q3", "topics": ["plane-geometry"], "contents": ["circle-geometry", "congruence", "isosceles-triangle", "proof"], "summary": "קוטר ומיתר במעגל, חפיפת משולשים ואורכים", "confidence": "high", "note": ""},
+  {"id": "35005-2013-6-q4", "topics": ["plane-geometry"], "contents": ["isosceles-triangle", "median-midsegment", "right-triangle", "similarity", "proof"], "summary": "משולש שווה־שוקיים עם תיכון וגובה, זוויות ויחס היקפים", "confidence": "high", "note": ""},
+  {"id": "35005-2013-6-q5", "topics": ["probability", "word-problems"], "contents": ["conditional-probability", "two-way-table", "percentages"], "summary": "מוצרים פגומים במפעל כובעים וצעיפים", "confidence": "high", "note": ""},
+  {"id": "35005-2013-6-q6", "topics": ["probability"], "contents": ["conditional-probability", "two-way-table", "percentages"], "summary": "מנויים לברכה ועמדתם להארכת שעות", "confidence": "high", "note": ""}
+] }

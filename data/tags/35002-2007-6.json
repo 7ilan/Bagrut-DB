@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35002-2007-6", "questions": [
+  {"id": "35002-2007-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "quadratic-equation", "trapezoid", "area-perimeter"], "summary": "פרבולה: חיתוך עם הצירים ושטח טרפז החסום בה", "confidence": "high", "note": ""},
+  {"id": "35002-2007-6-q2", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "גידול אוכלוסייה באחוז קבוע: חישוב קדימה ואחורה בזמן", "confidence": "high", "note": ""},
+  {"id": "35002-2007-6-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "תפריט דיאטה: אילוצים, פונקציית מטרה וחישוב תשלום יומי", "confidence": "high", "note": ""},
+  {"id": "35002-2007-6-q4", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "right-triangle-trigonometry"], "summary": "משולש שווה שוקיים: אורך הגובה לשוק לפי הגובה לבסיס", "confidence": "high", "note": ""},
+  {"id": "35002-2007-6-q5", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה שבסיסה מלבן: אלכסון וזוויות של מקצועות צדדיים", "confidence": "high", "note": ""},
+  {"id": "35002-2007-6-q6", "topics": ["statistics"], "contents": ["mean", "linear-equation"], "summary": "גיל ממוצע במסיבת יום הולדת ומציאת גיל הסבים", "confidence": "high", "note": ""}
+] }

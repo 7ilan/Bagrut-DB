@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35001-2005-1", "questions": [
+  {"id": "35001-2005-1-q1", "topics": ["algebra"], "contents": ["system-of-equations", "quadratic-equation"], "summary": "פתרון מערכת של משוואה ריבועית ומשוואה ליניארית", "confidence": "high", "note": ""},
+  {"id": "35001-2005-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "ניתוח גרף מהירות של מכונית לאורך זמן", "confidence": "high", "note": ""},
+  {"id": "35001-2005-1-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "מציאת הפרש ואיבר תשיעי בסדרה חשבונית לפי סכומה", "confidence": "high", "note": ""},
+  {"id": "35001-2005-1-q4", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "right-triangle-trigonometry", "area-perimeter"], "summary": "גובה וזווית ראש במשולש שווה-שוקיים לפי שטח", "confidence": "high", "note": ""},
+  {"id": "35001-2005-1-q5", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry"], "summary": "אורכי אלכסוני מעוין לבניית עפיפון", "confidence": "high", "note": ""},
+  {"id": "35001-2005-1-q6", "topics": ["probability"], "contents": ["independent-events"], "summary": "הסתברויות בסיבוב שתי רולטות עם גזרות שונות", "confidence": "high", "note": ""}
+] }
