@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "exam_id": "35002-2010-8",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה לשאלה מזכה ב–μ2 נקודות. מותר לך לענות, באופן מלא\nאו חלקי, על מספר שאלות כרצונך, אך סך הנקודות שתוכל לצבור לא יעלה על.100\nכתוב את כל החישובים והתשובות בגוף השאלון.\nשים לב! הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.",
+ "questions": [
+  {
+   "id": "35002-2010-8-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      99.52,
+      470.52
+     ],
+     "rect": [
+      96.0,
+      276.75,
+      473.52,
+      455.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2010-8-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      99.52,
+      470.52
+     ],
+     "rect": [
+      96.52,
+      132.75,
+      473.52,
+      208.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2010-8-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      99.52,
+      470.52
+     ],
+     "rect": [
+      96.52,
+      134.75,
+      473.75,
+      491.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2010-8-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 7,
+     "column": [
+      99.52,
+      470.52
+     ],
+     "rect": [
+      96.52,
+      151.25,
+      473.52,
+      307.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2010-8-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 9,
+     "column": [
+      99.52,
+      470.52
+     ],
+     "rect": [
+      96.5,
+      130.5,
+      473.52,
+      253.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2010-8-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה והסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 11,
+     "column": [
+      99.52,
+      470.52
+     ],
+     "rect": [
+      96.52,
+      149.75,
+      473.52,
+      249.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

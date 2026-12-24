@@ -1,0 +1,166 @@
+{
+ "schema": 1,
+ "exam_id": "35002-2012-8",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה לשאלה מזכה ב־25 נקודות. מותר לך לענות, באופן מלא או\nחלקי, על מספר שאלות כרצונך, אך סך הנקודות שתוכל לצבור לא יעלה על.1 00\nכתוב את כל החישובים והתשובות בגוף השאלון.\nשים לב! הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.",
+ "questions": [
+  {
+   "id": "35002-2012-8-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      35.22,
+      406.22
+     ],
+     "rect": [
+      32.22,
+      217.0,
+      409.5,
+      296.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2012-8-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      35.22,
+      406.22
+     ],
+     "rect": [
+      32.22,
+      69.25,
+      409.5,
+      149.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2012-8-q3",
+   "number": 3,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      35.22,
+      406.22
+     ],
+     "rect": [
+      32.22,
+      86.25,
+      409.5,
+      212.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2012-8-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 7,
+     "column": [
+      35.22,
+      406.22
+     ],
+     "rect": [
+      32.22,
+      63.75,
+      409.5,
+      234.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2012-8-q5",
+   "number": 5,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה והסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 9,
+     "column": [
+      35.22,
+      406.22
+     ],
+     "rect": [
+      32.22,
+      79.75,
+      409.5,
+      296.75
+     ],
+     "masks": [
+      [
+       333.03,
+       79.75,
+       409.5,
+       87.78
+      ]
+     ]
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2012-8-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה והסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 11,
+     "column": [
+      35.22,
+      406.22
+     ],
+     "rect": [
+      32.22,
+      64.25,
+      417.25,
+      306.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "content reaches right of the column"
+   ],
+   "same_as": null
+  }
+ ]
+}

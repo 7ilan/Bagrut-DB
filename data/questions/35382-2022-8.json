@@ -1,0 +1,159 @@
+{
+ "schema": 1,
+ "exam_id": "35382-2022-8",
+ "instructions": "ענו על ארבע מן השאלות 1–6 (לכל שאלה – 28 נקודות).\nאם תענו על יותר מארבע שאלות, ייבדקו רק ארבע התשובות הראשונות שבמחברתכם.\nשימו לב: הסבירו את כל פעולותיכם, כולל חישובים, בפירוט ובצורה ברורה.",
+ "questions": [
+  {
+   "id": "35382-2022-8-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      43.33,
+      501.33
+     ],
+     "rect": [
+      40.33,
+      181.5,
+      504.75,
+      367.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35382-2022-8-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      43.33,
+      501.33
+     ],
+     "rect": [
+      40.33,
+      55.5,
+      504.5,
+      262.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35372-2022-8-q3, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35382-2022-8-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      43.33,
+      501.33
+     ],
+     "rect": [
+      40.33,
+      331.75,
+      504.75,
+      597.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35382-2022-8-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      43.33,
+      501.33
+     ],
+     "rect": [
+      40.33,
+      74.75,
+      504.5,
+      463.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35382-2022-8-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 4,
+     "column": [
+      43.33,
+      501.33
+     ],
+     "rect": [
+      40.0,
+      59.0,
+      504.5,
+      270.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35382-2022-8-q6",
+   "number": 6,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 4,
+     "column": [
+      43.33,
+      501.33
+     ],
+     "rect": [
+      39.5,
+      319.25,
+      504.5,
+      569.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "exam_id": "35801-2009-1",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה לשאלה מזכה ב–μ2 נקודות. מותר לך לענות, באופן מלא או\nחלקי, על מספר שאלות כרצונך, אך סך הנקודות שתוכל לצבור לא יעלה על.100\nכתוב את כל החישובים והתשובות בגוף השאלון.\nשים לב! הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.",
+ "questions": [
+  {
+   "id": "35801-2009-1-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      99.37,
+      470.37
+     ],
+     "rect": [
+      96.37,
+      308.5,
+      473.5,
+      440.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35801-2009-1-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      99.37,
+      470.37
+     ],
+     "rect": [
+      96.37,
+      133.25,
+      473.5,
+      236.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35801-2009-1-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      99.37,
+      470.37
+     ],
+     "rect": [
+      96.37,
+      139.5,
+      473.5,
+      215.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35801-2009-1-q4",
+   "number": 4,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 7,
+     "column": [
+      99.37,
+      470.37
+     ],
+     "rect": [
+      96.37,
+      140.75,
+      473.5,
+      279.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35801-2009-1-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 9,
+     "column": [
+      99.37,
+      470.37
+     ],
+     "rect": [
+      96.37,
+      151.5,
+      473.5,
+      267.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35801-2009-1-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה",
+   "points": null,
+   "segments": [
+    {
+     "page": 11,
+     "column": [
+      99.37,
+      470.37
+     ],
+     "rect": [
+      96.37,
+      147.0,
+      473.5,
+      279.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

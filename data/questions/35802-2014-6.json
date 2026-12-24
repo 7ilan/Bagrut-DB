@@ -1,0 +1,166 @@
+{
+ "schema": 1,
+ "exam_id": "35802-2014-6",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה לשאלה מזכה ב־25 נקודות. מותר לך לענות,\nבאופן מלא או חלקי, על מספר שאלות כרצונך, אך סך הנקודות שתוכל לצבור לא יעלה על.1 00\nכתוב את כל החישובים והתשובות בגוף השאלון.\nשים לב! הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.",
+ "questions": [
+  {
+   "id": "35802-2014-6-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      85.0,
+      428.94
+     ],
+     "rect": [
+      81.5,
+      215.0,
+      431.94,
+      364.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35802-2014-6-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      85.0,
+      428.94
+     ],
+     "rect": [
+      82.0,
+      76.0,
+      432.5,
+      258.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35802-2014-6-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 7,
+     "column": [
+      85.0,
+      428.94
+     ],
+     "rect": [
+      82.0,
+      75.5,
+      432.25,
+      210.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35802-2014-6-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 9,
+     "column": [
+      85.0,
+      428.94
+     ],
+     "rect": [
+      81.5,
+      83.25,
+      432.25,
+      264.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35802-2014-6-q5",
+   "number": 5,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה והסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 11,
+     "column": [
+      85.0,
+      428.94
+     ],
+     "rect": [
+      82.0,
+      90.0,
+      432.25,
+      247.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35802-2014-6-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה והסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 13,
+     "column": [
+      85.0,
+      428.94
+     ],
+     "rect": [
+      82.0,
+      72.75,
+      455.25,
+      355.0
+     ],
+     "masks": [
+      [
+       443.8,
+       75.33,
+       452.47,
+       84.62
+      ]
+     ]
+    }
+   ],
+   "review": [
+    "content reaches right of the column"
+   ],
+   "same_as": null
+  }
+ ]
+}

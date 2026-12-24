@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "exam_id": "35002-2007-8",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה לשאלה מזכה ב–25 נקודות. מותר לך לענות, באופן מלא\nאו חלקי, על מספר שאלות כרצונך, אך סך הנקודות שתוכל לצבור לא יעלה על.100\nשים לב! הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.",
+ "questions": [
+  {
+   "id": "35002-2007-8-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      100.51,
+      471.51
+     ],
+     "rect": [
+      97.51,
+      303.75,
+      475.0,
+      449.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2007-8-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      100.51,
+      471.51
+     ],
+     "rect": [
+      97.51,
+      501.5,
+      475.0,
+      576.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2007-8-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      100.51,
+      471.51
+     ],
+     "rect": [
+      97.51,
+      140.75,
+      474.75,
+      335.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2007-8-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      100.51,
+      471.51
+     ],
+     "rect": [
+      97.51,
+      408.5,
+      474.75,
+      470.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2007-8-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      100.51,
+      471.51
+     ],
+     "rect": [
+      97.51,
+      518.5,
+      474.75,
+      702.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2007-8-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      100.51,
+      471.51
+     ],
+     "rect": [
+      97.51,
+      166.5,
+      474.75,
+      314.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

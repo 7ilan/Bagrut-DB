@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "exam_id": "35002-2007-1",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה לשאלה מזכה ב–25 נקודות. מותר לך לענות, באופן מלא\nאו חלקי, על מספר שאלות כרצונך, אך סך הנקודות שתוכל לצבור לא יעלה על.100",
+ "questions": [
+  {
+   "id": "35002-2007-1-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      100.61,
+      471.61
+     ],
+     "rect": [
+      97.61,
+      256.25,
+      475.0,
+      408.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2007-1-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      100.61,
+      471.61
+     ],
+     "rect": [
+      97.61,
+      426.25,
+      474.75,
+      482.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2007-1-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      100.61,
+      471.61
+     ],
+     "rect": [
+      97.61,
+      140.0,
+      475.0,
+      487.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2007-1-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      100.61,
+      471.61
+     ],
+     "rect": [
+      97.61,
+      529.75,
+      474.75,
+      615.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2007-1-q5",
+   "number": 5,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה והסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      100.61,
+      471.61
+     ],
+     "rect": [
+      97.61,
+      161.75,
+      475.0,
+      271.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2007-1-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה והסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      100.61,
+      471.61
+     ],
+     "rect": [
+      97.61,
+      305.75,
+      474.75,
+      393.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

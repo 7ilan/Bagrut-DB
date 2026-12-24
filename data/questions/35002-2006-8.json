@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "exam_id": "35002-2006-8",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה לשאלה מזכה ב– 2 5 נקודות. מותר לך לענות, באופן מלא\nאו חלקי, על מספר שאלות כרצו נך, אך סך הנקודות שתוכל לצבור לא יעלה על 1 0 0.",
+ "questions": [
+  {
+   "id": "35002-2006-8-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      47.5,
+      422.05
+     ],
+     "rect": [
+      44.5,
+      217.0,
+      425.05,
+      287.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2006-8-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      47.5,
+      422.05
+     ],
+     "rect": [
+      44.5,
+      315.25,
+      425.5,
+      378.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2006-8-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      47.5,
+      422.05
+     ],
+     "rect": [
+      44.5,
+      413.0,
+      425.5,
+      675.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2006-8-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגו נומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      47.5,
+      422.05
+     ],
+     "rect": [
+      44.5,
+      140.0,
+      425.25,
+      276.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2006-8-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "טריגו נומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      47.5,
+      422.05
+     ],
+     "rect": [
+      44.5,
+      304.75,
+      425.5,
+      468.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2006-8-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      47.5,
+      422.05
+     ],
+     "rect": [
+      44.5,
+      519.5,
+      425.25,
+      632.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

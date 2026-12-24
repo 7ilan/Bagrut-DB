@@ -102,7 +102,7 @@ def mark(verbose=False):
             q["same_as"] = o["same_as"] if "same_as" in o else same.get(q["id"])
             if q["id"] in maybe and "same_as" not in o:
                 q["review"].append(f"almost the same as {maybe[q['id']]}, not marked as a duplicate")
-        f.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", "utf8")
+        f.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", "utf8", newline="\n")
     return same, maybe
 
 

@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "exam_id": "35802-2015-6",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה לשאלה מזכה ב־25 נקודות. מותר לך לענות,\nבאופן מלא או חלקי, על מספר שאלות כרצונך, אך סך הנקודות שתוכל לצבור לא יעלה על.1 00\nכתוב את כל החישובים והתשובות בגוף השאלון.\nשים לב! הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.",
+ "questions": [
+  {
+   "id": "35802-2015-6-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      85.0,
+      431.78
+     ],
+     "rect": [
+      82.0,
+      207.25,
+      434.78,
+      369.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35802-2015-6-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      85.0,
+      431.78
+     ],
+     "rect": [
+      82.0,
+      74.25,
+      435.25,
+      190.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35802-2015-6-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 7,
+     "column": [
+      85.0,
+      431.78
+     ],
+     "rect": [
+      82.0,
+      68.5,
+      435.25,
+      484.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35802-2015-6-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 9,
+     "column": [
+      85.0,
+      431.78
+     ],
+     "rect": [
+      82.0,
+      83.5,
+      435.25,
+      264.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35802-2015-6-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 11,
+     "column": [
+      85.0,
+      431.78
+     ],
+     "rect": [
+      80.75,
+      75.0,
+      435.25,
+      311.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35802-2015-6-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה והסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 13,
+     "column": [
+      85.0,
+      431.78
+     ],
+     "rect": [
+      82.0,
+      85.75,
+      435.25,
+      370.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "exam_id": "35371-2023-8",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה על שאלה מזכה ב־20 נקודות. מותר לענות, באופן מלא או חלקי, על מספר\nשאלות כרצונכם, אך סך הנקודות שתוכלו לצבור לא יעלה על.1 00",
+ "questions": [
+  {
+   "id": "35371-2023-8-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אשכול חברה ומדע",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      56.95,
+      543.95
+     ],
+     "rect": [
+      53.95,
+      191.5,
+      547.25,
+      732.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35371-2023-8-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אשכול חברה ומדע",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      56.95,
+      543.95
+     ],
+     "rect": [
+      53.95,
+      98.25,
+      547.0,
+      284.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35371-2023-8-q3",
+   "number": 3,
+   "chapter": 2,
+   "chapter_title": "אשכול התמצאות במישור ובמרחב",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      56.95,
+      543.95
+     ],
+     "rect": [
+      53.95,
+      118.25,
+      547.25,
+      364.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35371-2023-8-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "אשכול התמצאות במישור ובמרחב",
+   "points": null,
+   "segments": [
+    {
+     "page": 4,
+     "column": [
+      56.95,
+      543.95
+     ],
+     "rect": [
+      53.95,
+      98.25,
+      547.25,
+      384.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35371-2023-8-q5",
+   "number": 5,
+   "chapter": 3,
+   "chapter_title": "אשכול פיננסי כלכלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 4,
+     "column": [
+      56.95,
+      543.95
+     ],
+     "rect": [
+      53.95,
+      448.25,
+      547.25,
+      769.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35371-2023-8-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "אשכול פיננסי כלכלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      56.95,
+      543.95
+     ],
+     "rect": [
+      53.95,
+      98.25,
+      547.25,
+      684.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

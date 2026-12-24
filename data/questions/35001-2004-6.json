@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "exam_id": "35001-2004-6",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה לשאלה מזכה ב–25 נקודות. מותר לך לענות באופן מלא או\nחלקי, על מספר שאלות כרצונך, אך סך הנקודות שתוכל לצבור לא יעלה על.100\nכתוב את כל החישובים והתשובות בגוף השאלון.",
+ "questions": [
+  {
+   "id": "35001-2004-6-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      35.75,
+      422.07
+     ],
+     "rect": [
+      32.75,
+      228.25,
+      425.25,
+      284.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2004-6-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      35.75,
+      422.07
+     ],
+     "rect": [
+      32.75,
+      83.0,
+      425.25,
+      571.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2004-6-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      35.75,
+      422.07
+     ],
+     "rect": [
+      31.0,
+      83.25,
+      425.25,
+      267.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2004-6-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 7,
+     "column": [
+      35.75,
+      422.07
+     ],
+     "rect": [
+      32.75,
+      100.75,
+      425.25,
+      237.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2004-6-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 9,
+     "column": [
+      35.75,
+      422.07
+     ],
+     "rect": [
+      32.75,
+      83.25,
+      425.25,
+      202.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2004-6-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה",
+   "points": null,
+   "segments": [
+    {
+     "page": 11,
+     "column": [
+      35.75,
+      422.07
+     ],
+     "rect": [
+      32.75,
+      103.0,
+      425.25,
+      220.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

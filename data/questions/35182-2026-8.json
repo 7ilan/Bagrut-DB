@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "exam_id": "35182-2026-8",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה על שאלה מזכה ב־28 נקודות. מותר לענות, באופן מלא או חלקי, על מספר שאלות כרצונכם,\nאך סך הנקודות שתוכלו לצבור בשאלון זה לא יעלה על.1 00",
+ "questions": [
+  {
+   "id": "35182-2026-8-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      42.52,
+      529.52
+     ],
+     "rect": [
+      39.52,
+      168.5,
+      533.0,
+      309.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35182-2026-8-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      42.52,
+      529.52
+     ],
+     "rect": [
+      39.52,
+      333.5,
+      533.0,
+      773.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35182-2026-8-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      42.52,
+      529.52
+     ],
+     "rect": [
+      39.52,
+      84.25,
+      533.0,
+      205.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35182-2026-8-q4",
+   "number": 4,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      42.52,
+      529.52
+     ],
+     "rect": [
+      39.52,
+      249.25,
+      533.0,
+      475.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35182-2026-8-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "טריגונומטרייה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      42.52,
+      529.52
+     ],
+     "rect": [
+      39.52,
+      559.25,
+      533.0,
+      693.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35182-2026-8-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "הסתברות וסטטיסטיקה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      42.52,
+      529.52
+     ],
+     "rect": [
+      39.52,
+      106.0,
+      533.0,
+      240.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

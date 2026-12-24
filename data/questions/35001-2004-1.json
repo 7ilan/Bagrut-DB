@@ -1,0 +1,185 @@
+{
+ "schema": 1,
+ "exam_id": "35001-2004-1",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה לשאלה מזכה ב–25 נקודות. מותר לך לענות באופן מלא או\nחלקי על מספר שאלות כרצונך, אך סך הנקודות שתוכל לצבור לא יעלה על.100\nכתוב את כל החישובים והתשובות בגוף השאלון.",
+ "questions": [
+  {
+   "id": "35001-2004-1-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      42.25,
+      422.01
+     ],
+     "rect": [
+      39.25,
+      233.75,
+      425.25,
+      282.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2004-1-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      42.25,
+      422.01
+     ],
+     "rect": [
+      31.0,
+      83.0,
+      446.5,
+      443.0
+     ],
+     "masks": [
+      [
+       437.57,
+       86.09,
+       445.47,
+       94.43
+      ]
+     ]
+    }
+   ],
+   "review": [
+    "content reaches left of the column",
+    "content reaches right of the column"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35001-2004-1-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      42.25,
+      422.01
+     ],
+     "rect": [
+      39.25,
+      84.5,
+      425.25,
+      160.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2004-1-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 7,
+     "column": [
+      42.25,
+      422.01
+     ],
+     "rect": [
+      39.25,
+      89.75,
+      425.5,
+      212.0
+     ],
+     "masks": [
+      [
+       386.49,
+       89.75,
+       425.5,
+       100.05
+      ]
+     ]
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2004-1-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 9,
+     "column": [
+      42.25,
+      422.01
+     ],
+     "rect": [
+      32.0,
+      83.25,
+      425.25,
+      162.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "content reaches left of the column"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35001-2004-1-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "הסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 11,
+     "column": [
+      42.25,
+      422.01
+     ],
+     "rect": [
+      35.75,
+      103.75,
+      439.0,
+      492.0
+     ],
+     "masks": [
+      [
+       437.57,
+       105.99,
+       439.0,
+       114.43
+      ]
+     ]
+    }
+   ],
+   "review": [
+    "content reaches right of the column"
+   ],
+   "same_as": null
+  }
+ ]
+}

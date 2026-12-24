@@ -1,0 +1,164 @@
+{
+ "schema": 1,
+ "exam_id": "35182-2025-1",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה על שאלה מזכה ב־25 נקודות. מותר לענות, באופן מלא או חלקי, על מספר שאלות כרצונכם,\nאך סך הנקודות שתוכלו לצבור בשאלון זה לא יעלה על.1 00",
+ "questions": [
+  {
+   "id": "35182-2025-1-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      42.9,
+      529.9
+     ],
+     "rect": [
+      39.9,
+      191.0,
+      533.0,
+      305.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35182-2025-1-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      42.9,
+      529.9
+     ],
+     "rect": [
+      39.9,
+      84.25,
+      533.25,
+      585.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35182-2025-1-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      42.9,
+      529.9
+     ],
+     "rect": [
+      39.9,
+      629.25,
+      533.0,
+      743.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35182-2025-1-q4",
+   "number": 4,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      42.9,
+      529.9
+     ],
+     "rect": [
+      39.9,
+      84.25,
+      533.0,
+      300.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35182-2025-1-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "טריגונומטרייה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      42.9,
+      529.9
+     ],
+     "rect": [
+      39.9,
+      349.25,
+      533.0,
+      526.5
+     ],
+     "masks": [
+      [
+       493.63,
+       349.25,
+       533.0,
+       360.05
+      ]
+     ]
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35182-2025-1-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "הסתברות וסטטיסטיקה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      42.9,
+      529.9
+     ],
+     "rect": [
+      39.9,
+      584.25,
+      533.0,
+      698.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "schema": 1,
+ "exam_id": "35803-2011-8",
+ "instructions": "שים לב! הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.\nענה על ארבע מהשאלות 1-6 (לכל שאלה — 25 נקודות).\nשים לב! אם תענה על יותר מארבע שאלות, ייבדקו רק ארבע התשובות הראשונות שבמחברתך.",
+ "questions": [
+  {
+   "id": "35803-2011-8-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": "25",
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      35.28,
+      406.28
+     ],
+     "rect": [
+      32.28,
+      199.25,
+      409.5,
+      412.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35803-2011-8-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": "25",
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      35.28,
+      406.28
+     ],
+     "rect": [
+      32.28,
+      427.5,
+      409.5,
+      609.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35003-2011-8-q1, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35803-2011-8-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": "25",
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      35.28,
+      406.28
+     ],
+     "rect": [
+      32.28,
+      63.75,
+      409.5,
+      322.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35003-2011-8-q2, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35803-2011-8-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": "25",
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      35.28,
+      406.28
+     ],
+     "rect": [
+      32.28,
+      352.5,
+      409.5,
+      595.75
+     ],
+     "masks": [
+      [
+       308.43,
+       352.5,
+       409.5,
+       367.61
+      ]
+     ]
+    }
+   ],
+   "review": [
+    "content starts well above the question number"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35803-2011-8-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": "25",
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      35.28,
+      406.28
+     ],
+     "rect": [
+      32.28,
+      63.75,
+      409.5,
+      226.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35803-2011-8-q6",
+   "number": 6,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": "25",
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      35.28,
+      406.28
+     ],
+     "rect": [
+      32.28,
+      259.5,
+      409.5,
+      411.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

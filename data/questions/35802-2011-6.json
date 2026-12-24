@@ -1,0 +1,164 @@
+{
+ "schema": 1,
+ "exam_id": "35802-2011-6",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה לשאלה מזכה ב–25 נקודות. מותר לך לענות, באופן מלא\nאו חלקי, על מספר שאלות כרצונך, אך סך הנקודות שתוכל לצבור לא יעלה על.100\nכתוב את כל החישובים והתשובות בגוף השאלון.\nשים לב! הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.",
+ "questions": [
+  {
+   "id": "35802-2011-6-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      35.39,
+      406.39
+     ],
+     "rect": [
+      32.39,
+      193.0,
+      409.5,
+      322.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35002-2011-6-q1, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35802-2011-6-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      35.39,
+      406.39
+     ],
+     "rect": [
+      32.39,
+      46.75,
+      409.75,
+      168.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35802-2011-6-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      35.39,
+      406.39
+     ],
+     "rect": [
+      32.39,
+      51.75,
+      409.75,
+      305.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35802-2011-6-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 7,
+     "column": [
+      35.39,
+      406.39
+     ],
+     "rect": [
+      32.39,
+      66.0,
+      409.5,
+      223.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35002-2011-6-q3, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35802-2011-6-q5",
+   "number": 5,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה והסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 9,
+     "column": [
+      35.39,
+      406.39
+     ],
+     "rect": [
+      32.39,
+      67.5,
+      409.75,
+      194.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35802-2011-6-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה והסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 11,
+     "column": [
+      35.39,
+      406.39
+     ],
+     "rect": [
+      32.39,
+      53.25,
+      416.25,
+      421.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "content reaches right of the column",
+    "almost the same as 35002-2011-6-q6, not marked as a duplicate"
+   ],
+   "same_as": null
+  }
+ ]
+}

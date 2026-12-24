@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "exam_id": "35002-2005-1",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה לשאלה מזכה ב– 2 5 נקודות. מותר לך לענות, באופן מלא\nאו חלקי, על מספר שאלות כרצונך, אך סך הנקודות שתוכל לצבור לא יעלה על 1 0 0.",
+ "questions": [
+  {
+   "id": "35002-2005-1-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      47.25,
+      422.13
+     ],
+     "rect": [
+      44.25,
+      221.5,
+      425.13,
+      292.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2005-1-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      47.25,
+      422.13
+     ],
+     "rect": [
+      44.25,
+      321.5,
+      425.25,
+      386.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2005-1-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      47.25,
+      422.13
+     ],
+     "rect": [
+      44.25,
+      417.25,
+      425.75,
+      467.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2005-1-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      47.25,
+      422.13
+     ],
+     "rect": [
+      44.25,
+      512.0,
+      425.5,
+      633.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2005-1-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      47.25,
+      422.13
+     ],
+     "rect": [
+      44.25,
+      127.75,
+      425.5,
+      279.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2005-1-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "הסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      47.25,
+      422.13
+     ],
+     "rect": [
+      44.25,
+      319.5,
+      425.5,
+      419.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

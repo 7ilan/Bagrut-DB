@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "exam_id": "35001-2013-1",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה לשאלה מזכה ב־25 נקודות. מותר לך לענות,באופן מלא או חלקי,\nעל מספר שאלות כרצונך, אך סך הנקודות שתוכל לצבור לא יעלה על.1 00\nכתוב את כל החישובים והתשובות בגוף השאלון.\nשים לב! הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.",
+ "questions": [
+  {
+   "id": "35001-2013-1-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      35.39,
+      406.39
+     ],
+     "rect": [
+      32.39,
+      206.0,
+      409.5,
+      302.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2013-1-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      35.39,
+      406.39
+     ],
+     "rect": [
+      32.39,
+      61.5,
+      409.5,
+      197.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2013-1-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 7,
+     "column": [
+      35.39,
+      406.39
+     ],
+     "rect": [
+      32.39,
+      65.5,
+      409.75,
+      342.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2013-1-q4",
+   "number": 4,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 9,
+     "column": [
+      35.39,
+      406.39
+     ],
+     "rect": [
+      32.39,
+      58.75,
+      409.5,
+      257.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2013-1-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 11,
+     "column": [
+      35.39,
+      406.39
+     ],
+     "rect": [
+      32.39,
+      82.0,
+      409.5,
+      217.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2013-1-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה",
+   "points": null,
+   "segments": [
+    {
+     "page": 13,
+     "column": [
+      35.39,
+      406.39
+     ],
+     "rect": [
+      32.39,
+      80.75,
+      409.75,
+      272.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "schema": 1,
+ "exam_id": "35005-2004-6",
+ "instructions": "ענה על שלוש מהשאלות 1-7, מהן מותר לענות לכל היותר על שאלה אחת מהשאלות 6-7\n(לכל שאלה — 33⅓ נקודות).\nשים לב: מותר לענות לכל היותר על אחת מהשאלות 6-7.",
+ "questions": [
+  {
+   "id": "35005-2004-6-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "הנדסת המישור",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      47.25,
+      421.99
+     ],
+     "rect": [
+      44.25,
+      242.25,
+      425.5,
+      379.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35005-2004-6-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "הנדסת המישור",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      47.25,
+      421.99
+     ],
+     "rect": [
+      44.25,
+      439.5,
+      425.5,
+      603.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35005-2004-6-q3",
+   "number": 3,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      47.25,
+      421.99
+     ],
+     "rect": [
+      44.25,
+      151.75,
+      425.5,
+      338.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35005-2004-6-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      47.25,
+      421.99
+     ],
+     "rect": [
+      44.25,
+      374.25,
+      425.5,
+      523.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35005-2004-6-q5",
+   "number": 5,
+   "chapter": 3,
+   "chapter_title": "אלגברה",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      47.25,
+      421.99
+     ],
+     "rect": [
+      44.25,
+      578.25,
+      425.25,
+      620.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35005-2004-6-q6",
+   "number": 6,
+   "chapter": 4,
+   "chapter_title": "הסתברות",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      47.25,
+      421.99
+     ],
+     "rect": [
+      42.75,
+      220.25,
+      425.5,
+      430.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35005-2004-6-q7",
+   "number": 7,
+   "chapter": 5,
+   "chapter_title": "חשיבה הסתברותית בחיי יום –יום",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 4,
+     "column": [
+      47.25,
+      421.99
+     ],
+     "rect": [
+      44.25,
+      151.75,
+      425.5,
+      388.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

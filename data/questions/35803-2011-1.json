@@ -1,0 +1,172 @@
+{
+ "schema": 1,
+ "exam_id": "35803-2011-1",
+ "instructions": "שים לב! הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.\nענה על ארבע מהשאלות 1-6 (לכל שאלה — μ2 נקודות).\nשים לב! אם תענה על יותר מארבע שאלות, ייבדקו רק ארבע התשובות הראשונות שבמחברתך.",
+ "questions": [
+  {
+   "id": "35803-2011-1-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      99.29,
+      470.29
+     ],
+     "rect": [
+      96.29,
+      256.5,
+      473.5,
+      450.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35803-2011-1-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      99.29,
+      470.29
+     ],
+     "rect": [
+      96.29,
+      474.75,
+      473.5,
+      691.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35003-2011-1-q2, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35803-2011-1-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      99.29,
+      470.29
+     ],
+     "rect": [
+      96.29,
+      122.0,
+      473.5,
+      241.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35003-2011-1-q1, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35803-2011-1-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      99.29,
+      470.29
+     ],
+     "rect": [
+      96.29,
+      275.5,
+      473.5,
+      560.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35003-2011-1-q3, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35803-2011-1-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      99.29,
+      470.29
+     ],
+     "rect": [
+      96.29,
+      123.5,
+      473.5,
+      312
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35803-2011-1-q6",
+   "number": 6,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      99.29,
+      470.29
+     ],
+     "rect": [
+      96.29,
+      332,
+      473.5,
+      389.5
+     ],
+     "masks": [
+      [
+       463,
+       335.5,
+       471,
+       345
+      ]
+     ]
+    }
+   ],
+   "review": [
+    "almost the same as 35003-2011-1-q5, not marked as a duplicate"
+   ],
+   "same_as": null
+  }
+ ]
+}

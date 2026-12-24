@@ -1,0 +1,163 @@
+{
+ "schema": 1,
+ "exam_id": "35803-2010-6",
+ "instructions": "שים לב! הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.\nענה על ארבע מהשאלות 1-6 (לכל שאלה — μ2 נקודות).\nשים לב! אם תענה על יותר מארבע שאלות, ייבדקו רק ארבע התשובות הראשונות שבמחברתך.",
+ "questions": [
+  {
+   "id": "35803-2010-6-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      99.29,
+      470.29
+     ],
+     "rect": [
+      96.29,
+      273.25,
+      473.5,
+      561.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35803-2010-6-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      99.29,
+      470.29
+     ],
+     "rect": [
+      96.29,
+      140.25,
+      473.5,
+      458.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35803-2010-6-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      99.29,
+      470.29
+     ],
+     "rect": [
+      96.29,
+      512.0,
+      473.5,
+      635.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35003-2010-6-q1, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35803-2010-6-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      99.29,
+      470.29
+     ],
+     "rect": [
+      96.29,
+      156.25,
+      473.5,
+      293.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35003-2010-6-q3, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35803-2010-6-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      99.29,
+      470.29
+     ],
+     "rect": [
+      96.29,
+      343.0,
+      473.5,
+      568.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35803-2010-6-q6",
+   "number": 6,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 4,
+     "column": [
+      99.29,
+      470.29
+     ],
+     "rect": [
+      96.29,
+      139.0,
+      476.25,
+      359.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35003-2010-6-q5, not marked as a duplicate"
+   ],
+   "same_as": null
+  }
+ ]
+}

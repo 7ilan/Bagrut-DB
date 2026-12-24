@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "exam_id": "35001-2003-6",
+ "instructions": "",
+ "questions": [
+  {
+   "id": "35001-2003-6-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "פרק ראשון)100 נקודות)",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      36.75,
+      422.09
+     ],
+     "rect": [
+      33.75,
+      245.75,
+      425.25,
+      270.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2003-6-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "פרק ראשון)100 נקודות)",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      36.75,
+      422.09
+     ],
+     "rect": [
+      33.75,
+      83.0,
+      425.25,
+      445.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2003-6-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "פרק ראשון)100 נקודות)",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      36.75,
+      422.09
+     ],
+     "rect": [
+      33.75,
+      84.0,
+      425.25,
+      137.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2003-6-q4",
+   "number": 4,
+   "chapter": 1,
+   "chapter_title": "פרק ראשון)100 נקודות)",
+   "points": null,
+   "segments": [
+    {
+     "page": 7,
+     "column": [
+      36.75,
+      422.09
+     ],
+     "rect": [
+      33.75,
+      102.0,
+      425.25,
+      219.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2003-6-q5",
+   "number": 5,
+   "chapter": 1,
+   "chapter_title": "פרק ראשון)100 נקודות)",
+   "points": null,
+   "segments": [
+    {
+     "page": 9,
+     "column": [
+      36.75,
+      422.09
+     ],
+     "rect": [
+      33.75,
+      83.25,
+      425.25,
+      183.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2003-6-q6",
+   "number": 6,
+   "chapter": 1,
+   "chapter_title": "פרק ראשון)100 נקודות)",
+   "points": null,
+   "segments": [
+    {
+     "page": 11,
+     "column": [
+      36.75,
+      422.09
+     ],
+     "rect": [
+      33.75,
+      103.0,
+      425.25,
+      217.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "schema": 1,
+ "exam_id": "35803-2009-6",
+ "instructions": "שים לב! הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.\nענה על ארבע מהשאלות 1-6 (לכל שאלה — μ2 נקודות).\nשים לב! אם תענה על יותר מארבע שאלות, ייבדקו רק ארבע התשובות הראשונות שבמחברתך.",
+ "questions": [
+  {
+   "id": "35803-2009-6-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      99.52,
+      470.52
+     ],
+     "rect": [
+      96.52,
+      262.25,
+      473.52,
+      514.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35803-2009-6-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      99.52,
+      470.52
+     ],
+     "rect": [
+      96.52,
+      549.0,
+      473.52,
+      725.25
+     ],
+     "masks": [
+      [
+       105.15,
+       720.99,
+       177.79,
+       725.25
+      ]
+     ]
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35803-2009-6-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      99.52,
+      470.52
+     ],
+     "rect": [
+      96.52,
+      131.0,
+      473.75,
+      287.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35803-2009-6-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      99.52,
+      470.52
+     ],
+     "rect": [
+      96.52,
+      334.75,
+      479.5,
+      564.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "content reaches right of the column"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35803-2009-6-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      99.52,
+      470.52
+     ],
+     "rect": [
+      96.25,
+      133.75,
+      473.52,
+      320.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35803-2009-6-q6",
+   "number": 6,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      99.52,
+      470.52
+     ],
+     "rect": [
+      96.52,
+      354.25,
+      473.52,
+      522.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

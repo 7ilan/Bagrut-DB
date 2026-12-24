@@ -1,0 +1,172 @@
+{
+ "schema": 1,
+ "exam_id": "35801-2010-1",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה לשאלה מזכה ב–μ2 נקודות. מותר לך לענות, באופן מלא או\nחלקי, על מספר שאלות כרצונך, אך סך הנקודות שתוכל לצבור לא יעלה על.100\nכתוב את כל החישובים והתשובות בגוף השאלון.\nשים לב! הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.",
+ "questions": [
+  {
+   "id": "35801-2010-1-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      99.45,
+      470.45
+     ],
+     "rect": [
+      96.45,
+      284.25,
+      473.5,
+      616.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35801-2010-1-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      99.45,
+      470.45
+     ],
+     "rect": [
+      96.45,
+      132.25,
+      473.75,
+      188.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": "35001-2010-1-q2"
+  },
+  {
+   "id": "35801-2010-1-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      99.45,
+      470.45
+     ],
+     "rect": [
+      94.5,
+      139.5,
+      473.5,
+      307.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35001-2010-1-q3, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35801-2010-1-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 7,
+     "column": [
+      99.45,
+      470.45
+     ],
+     "rect": [
+      96.45,
+      147.0,
+      473.75,
+      296.25
+     ],
+     "masks": [
+      [
+       434.92,
+       147.0,
+       473.75,
+       157.8
+      ]
+     ]
+    }
+   ],
+   "review": [
+    "almost the same as 35001-2010-1-q4, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35801-2010-1-q5",
+   "number": 5,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה והסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 9,
+     "column": [
+      99.45,
+      470.45
+     ],
+     "rect": [
+      96.45,
+      151.5,
+      473.5,
+      502.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35001-2010-1-q5, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35801-2010-1-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה והסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 11,
+     "column": [
+      99.45,
+      470.45
+     ],
+     "rect": [
+      96.45,
+      127.5,
+      473.5,
+      505.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35001-2010-1-q6, not marked as a duplicate"
+   ],
+   "same_as": null
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "schema": 1,
+ "exam_id": "35801-2013-1",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה לשאלה מזכה ב־25 נקודות. מותר לך לענות,באופן מלא או\nחלקי, על מספר שאלות כרצונך, אך סך הנקודות שתוכל לצבור לא יעלה על.1 00\nכתוב את כל החישובים והתשובות בגוף השאלון.\nשים לב! הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.",
+ "questions": [
+  {
+   "id": "35801-2013-1-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      58.75,
+      406.37
+     ],
+     "rect": [
+      55.75,
+      239.0,
+      409.5,
+      327.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35001-2013-1-q1, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35801-2013-1-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      58.75,
+      406.37
+     ],
+     "rect": [
+      55.75,
+      51.0,
+      409.5,
+      327.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35001-2013-1-q3, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35801-2013-1-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 7,
+     "column": [
+      58.75,
+      406.37
+     ],
+     "rect": [
+      55.75,
+      50.75,
+      409.5,
+      186.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35001-2013-1-q2, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35801-2013-1-q4",
+   "number": 4,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 9,
+     "column": [
+      58.75,
+      406.37
+     ],
+     "rect": [
+      55.75,
+      47.25,
+      409.5,
+      267.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35001-2013-1-q4, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35801-2013-1-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 11,
+     "column": [
+      58.75,
+      406.37
+     ],
+     "rect": [
+      55.75,
+      68.0,
+      409.5,
+      224.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35001-2013-1-q5, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35801-2013-1-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה",
+   "points": null,
+   "segments": [
+    {
+     "page": 13,
+     "column": [
+      58.75,
+      406.37
+     ],
+     "rect": [
+      55.75,
+      70.25,
+      409.75,
+      310.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

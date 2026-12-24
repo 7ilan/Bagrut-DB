@@ -1,0 +1,161 @@
+{
+ "schema": 1,
+ "exam_id": "35382-2024-6",
+ "instructions": "ענו על ארבע מן השאלות 1–6 (לכל שאלה – 28 נקודות).\nשימו לב: אם תענו על יותר מארבע שאלות, ייבדקו רק ארבע התשובות הראשונות שבמחברתכם.",
+ "questions": [
+  {
+   "id": "35382-2024-6-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      42.56,
+      529.56
+     ],
+     "rect": [
+      39.56,
+      197.5,
+      533.25,
+      443.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35382-2024-6-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      42.56,
+      529.56
+     ],
+     "rect": [
+      39.56,
+      83.25,
+      533.0,
+      354.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35372-2024-6-q1, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35382-2024-6-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      42.56,
+      529.56
+     ],
+     "rect": [
+      39.56,
+      429.25,
+      533.0,
+      693.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35382-2024-6-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      42.56,
+      529.56
+     ],
+     "rect": [
+      39.56,
+      101.5,
+      539.5,
+      382.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "content reaches right of the column"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35382-2024-6-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      42.56,
+      529.56
+     ],
+     "rect": [
+      39.56,
+      446.25,
+      533.0,
+      689.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35382-2024-6-q6",
+   "number": 6,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 4,
+     "column": [
+      42.56,
+      529.56
+     ],
+     "rect": [
+      39.56,
+      84.25,
+      533.25,
+      430.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

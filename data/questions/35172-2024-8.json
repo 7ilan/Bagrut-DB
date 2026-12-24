@@ -1,0 +1,171 @@
+{
+ "schema": 1,
+ "exam_id": "35172-2024-8",
+ "instructions": "",
+ "questions": [
+  {
+   "id": "35172-2024-8-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אשכול חברה ומדע",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      56.5,
+      520.29
+     ],
+     "rect": [
+      53.5,
+      200.5,
+      523.75,
+      375.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35172-2024-8-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אשכול חברה ומדע",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      56.5,
+      520.29
+     ],
+     "rect": [
+      53.5,
+      440.25,
+      523.5,
+      571.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35172-2024-8-q3",
+   "number": 3,
+   "chapter": 2,
+   "chapter_title": "אשכול התמצאות במישור ובמרחב",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      56.5,
+      520.29
+     ],
+     "rect": [
+      53.5,
+      119.5,
+      528.25,
+      410.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "content reaches right of the column"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35172-2024-8-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "אשכול התמצאות במישור ובמרחב",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      56.5,
+      520.29
+     ],
+     "rect": [
+      32.0,
+      492.5,
+      528.25,
+      711.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "content reaches left of the column",
+    "content reaches right of the column"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35172-2024-8-q5",
+   "number": 5,
+   "chapter": 3,
+   "chapter_title": "אשכול פיננסי כלכלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      56.5,
+      520.29
+     ],
+     "rect": [
+      53.5,
+      116.25,
+      527.0,
+      747.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35172-2024-8-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "אשכול פיננסי כלכלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 4,
+     "column": [
+      56.5,
+      520.29
+     ],
+     "rect": [
+      53.5,
+      80.5,
+      533.25,
+      737.75
+     ],
+     "masks": [
+      [
+       530.38,
+       83.65,
+       533.25,
+       92.28
+      ]
+     ]
+    }
+   ],
+   "review": [
+    "content reaches right of the column"
+   ],
+   "same_as": null
+  }
+ ]
+}

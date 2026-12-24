@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "exam_id": "35006-2004-6",
+ "instructions": "",
+ "questions": [
+  {
+   "id": "35006-2004-6-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "פרק ראשון — אלגברה",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      47.25,
+      421.93
+     ],
+     "rect": [
+      44.25,
+      215.0,
+      425.5,
+      401.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35006-2004-6-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "פרק ראשון — אלגברה",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      47.25,
+      421.93
+     ],
+     "rect": [
+      44.25,
+      436.75,
+      425.5,
+      600.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35006-2004-6-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "פרק ראשון — אלגברה",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      47.25,
+      421.93
+     ],
+     "rect": [
+      44.25,
+      127.0,
+      425.25,
+      183.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35006-2004-6-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "פרק שני — חשבון דיפרנציאלי ואינטגרלי, טריגונומטריה",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      47.25,
+      421.93
+     ],
+     "rect": [
+      44.25,
+      297.75,
+      425.5,
+      415.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35006-2004-6-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "פרק שני — חשבון דיפרנציאלי ואינטגרלי, טריגונומטריה",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      47.25,
+      421.93
+     ],
+     "rect": [
+      44.25,
+      445.5,
+      425.5,
+      637.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35006-2004-6-q6",
+   "number": 6,
+   "chapter": 2,
+   "chapter_title": "פרק שני — חשבון דיפרנציאלי ואינטגרלי, טריגונומטריה",
+   "points": "33⅓",
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      47.25,
+      421.93
+     ],
+     "rect": [
+      44.25,
+      121.75,
+      425.5,
+      291.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

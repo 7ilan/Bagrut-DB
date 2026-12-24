@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "exam_id": "35381-2019-6",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה על שאלה מזכה ב־25 נקודות. מותר לך לענות, באופן מלא או חלקי, על מספר שאלות\nכרצונך, אך סך הנקודות שתוכל לצבור בשאלון זה לא יעלה על.1 00\nכתוב את כל החישובים והתשובות בגוף השאלון.\nשים לב: הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.",
+ "questions": [
+  {
+   "id": "35381-2019-6-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      80.4,
+      538.4
+     ],
+     "rect": [
+      77.4,
+      252.25,
+      542.25,
+      440.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35381-2019-6-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      80.4,
+      538.4
+     ],
+     "rect": [
+      77.4,
+      104.0,
+      541.5,
+      304.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35381-2019-6-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 7,
+     "column": [
+      80.4,
+      538.4
+     ],
+     "rect": [
+      77.4,
+      104.0,
+      541.5,
+      483.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35381-2019-6-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 9,
+     "column": [
+      80.4,
+      538.4
+     ],
+     "rect": [
+      77.4,
+      123.75,
+      541.5,
+      270.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35381-2019-6-q5",
+   "number": 5,
+   "chapter": 3,
+   "chapter_title": "הסתברות וסטטיסטיקה",
+   "points": null,
+   "segments": [
+    {
+     "page": 11,
+     "column": [
+      80.4,
+      538.4
+     ],
+     "rect": [
+      77.4,
+      124.0,
+      541.75,
+      218.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35381-2019-6-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "הסתברות וסטטיסטיקה",
+   "points": null,
+   "segments": [
+    {
+     "page": 13,
+     "column": [
+      80.4,
+      538.4
+     ],
+     "rect": [
+      77.4,
+      103.5,
+      541.5,
+      513.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

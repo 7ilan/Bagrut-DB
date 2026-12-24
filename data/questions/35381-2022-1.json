@@ -1,0 +1,170 @@
+{
+ "schema": 1,
+ "exam_id": "35381-2022-1",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה על שאלה מזכה ב־25 נקודות. מותר לך לענות, באופן מלא או חלקי, על מספר\nשאלות כרצונך, אך סך הנקודות שתוכל לצבור לא יעלה על.1 00\nכתוב את כל החישובים והתשובות בגוף השאלון.\nשים לב: הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.",
+ "questions": [
+  {
+   "id": "35381-2022-1-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      80.04,
+      538.04
+     ],
+     "rect": [
+      77.04,
+      268.75,
+      541.5,
+      472.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35381-2022-1-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      80.04,
+      538.04
+     ],
+     "rect": [
+      77.04,
+      104.0,
+      541.5,
+      245.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35381-2022-1-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 7,
+     "column": [
+      80.04,
+      538.04
+     ],
+     "rect": [
+      77.04,
+      104.0,
+      541.75,
+      548.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35371-2022-1-q1, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35381-2022-1-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 9,
+     "column": [
+      80.04,
+      538.04
+     ],
+     "rect": [
+      77.04,
+      126.75,
+      541.04,
+      303.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35381-2022-1-q5",
+   "number": 5,
+   "chapter": 3,
+   "chapter_title": "הסתברות וסטטיסטיקה",
+   "points": null,
+   "segments": [
+    {
+     "page": 11,
+     "column": [
+      80.04,
+      538.04
+     ],
+     "rect": [
+      77.04,
+      113.25,
+      541.5,
+      365.0
+     ],
+     "masks": [
+      [
+       465.07,
+       113.25,
+       541.5,
+       121.08
+      ]
+     ]
+    }
+   ],
+   "review": [
+    "almost the same as 35371-2022-1-q2, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35381-2022-1-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "הסתברות וסטטיסטיקה",
+   "points": null,
+   "segments": [
+    {
+     "page": 13,
+     "column": [
+      80.04,
+      538.04
+     ],
+     "rect": [
+      77.04,
+      104.0,
+      546.75,
+      486.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "content reaches right of the column"
+   ],
+   "same_as": null
+  }
+ ]
+}

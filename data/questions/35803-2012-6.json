@@ -1,0 +1,163 @@
+{
+ "schema": 1,
+ "exam_id": "35803-2012-6",
+ "instructions": "שים לב! הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.\nענה על ארבע מהשאלות 1-6 (לכל שאלה — 25 נקודות).\nשים לב! אם תענה על יותר מארבע שאלות, ייבדקו רק ארבע התשובות הראשונות שבמחברתך.",
+ "questions": [
+  {
+   "id": "35803-2012-6-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": "25",
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      35.46,
+      406.46
+     ],
+     "rect": [
+      32.46,
+      192.25,
+      409.75,
+      359.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35803-2012-6-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": "25",
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      35.46,
+      406.46
+     ],
+     "rect": [
+      32.46,
+      378.5,
+      409.75,
+      562.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35003-2012-6-q2, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35803-2012-6-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": "25",
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      35.46,
+      406.46
+     ],
+     "rect": [
+      32.46,
+      56.25,
+      409.5,
+      245.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35803-2012-6-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": "25",
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      35.46,
+      406.46
+     ],
+     "rect": [
+      32.46,
+      68.25,
+      411.75,
+      519.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35803-2012-6-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": "25",
+   "segments": [
+    {
+     "page": 4,
+     "column": [
+      35.46,
+      406.46
+     ],
+     "rect": [
+      32.46,
+      55.75,
+      412.5,
+      263.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35003-2012-6-q4, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35803-2012-6-q6",
+   "number": 6,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": "25",
+   "segments": [
+    {
+     "page": 4,
+     "column": [
+      35.46,
+      406.46
+     ],
+     "rect": [
+      32.46,
+      293.75,
+      412.5,
+      496.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35003-2012-6-q5, not marked as a duplicate"
+   ],
+   "same_as": null
+  }
+ ]
+}

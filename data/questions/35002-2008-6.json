@@ -1,0 +1,164 @@
+{
+ "schema": 1,
+ "exam_id": "35002-2008-6",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה לשאלה מזכה ב–25 נקודות. מותר לך לענות, באופן מלא\nאו חלקי, על מספר שאלות כרצונך, אך סך הנקודות שתוכל לצבור לא יעלה על.100\nשים לב! הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.",
+ "questions": [
+  {
+   "id": "35002-2008-6-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      100.67,
+      471.67
+     ],
+     "rect": [
+      97.67,
+      252.25,
+      475.0,
+      356.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2008-6-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      100.67,
+      471.67
+     ],
+     "rect": [
+      97.67,
+      375.0,
+      474.75,
+      480.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2008-6-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      100.67,
+      471.67
+     ],
+     "rect": [
+      97.67,
+      506.5,
+      474.75,
+      730.0
+     ],
+     "masks": [
+      [
+       106.33,
+       723.24,
+       178.96,
+       730.0
+      ]
+     ]
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2008-6-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      100.67,
+      471.67
+     ],
+     "rect": [
+      97.67,
+      164.0,
+      475.0,
+      300.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2008-6-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      100.67,
+      471.67
+     ],
+     "rect": [
+      97.67,
+      350.0,
+      475.0,
+      516.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35002-2008-6-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "הסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      100.67,
+      471.67
+     ],
+     "rect": [
+      97.67,
+      565.0,
+      475.0,
+      661.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

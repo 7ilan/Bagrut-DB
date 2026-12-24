@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "exam_id": "35172-2024-1",
+ "instructions": "",
+ "questions": [
+  {
+   "id": "35172-2024-1-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אשכול חברה ומדע",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      48.5,
+      506.5
+     ],
+     "rect": [
+      45.5,
+      204,
+      509.5,
+      601
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35172-2024-1-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אשכול חברה ומדע",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      22,
+      480
+     ],
+     "rect": [
+      19,
+      83,
+      483,
+      353
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35172-2024-1-q3",
+   "number": 3,
+   "chapter": 2,
+   "chapter_title": "אשכול התמצאות במישור ובמרחב",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      22,
+      480
+     ],
+     "rect": [
+      19,
+      463,
+      483,
+      720
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35172-2024-1-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "אשכול התמצאות במישור ובמרחב",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      45,
+      503
+     ],
+     "rect": [
+      42,
+      80,
+      506,
+      223
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35172-2024-1-q5",
+   "number": 5,
+   "chapter": 3,
+   "chapter_title": "אשכול פיננסי כלכלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      45,
+      503
+     ],
+     "rect": [
+      42,
+      344,
+      513,
+      760
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35172-2024-1-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "אשכול פיננסי כלכלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 4,
+     "column": [
+      19,
+      477
+     ],
+     "rect": [
+      16,
+      96,
+      480,
+      321
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "schema": 1,
+ "exam_id": "35802-2010-8",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה לשאלה מזכה ב–μ2 נקודות. מותר לך לענות, באופן מלא\nאו חלקי, על מספר שאלות כרצונך, אך סך הנקודות שתוכל לצבור לא יעלה על.100\nכתוב את כל החישובים והתשובות בגוף השאלון.\nשים לב! הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.\n33⅓ AM: 59: 1 0 9/23/1 0.indd 2 6-08-(b)-N_new 035802",
+ "questions": [
+  {
+   "id": "35802-2010-8-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      101.3,
+      460.0
+     ],
+     "rect": [
+      98.3,
+      276.0,
+      465.0,
+      465.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35802-2010-8-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      111.75,
+      470.45
+     ],
+     "rect": [
+      108.75,
+      132.75,
+      473.5,
+      208.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": "35002-2010-8-q2"
+  },
+  {
+   "id": "35802-2010-8-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      111.75,
+      470.45
+     ],
+     "rect": [
+      108.75,
+      134.75,
+      473.5,
+      208.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35802-2010-8-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 7,
+     "column": [
+      111.75,
+      470.45
+     ],
+     "rect": [
+      107.5,
+      151.25,
+      473.5,
+      307.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35002-2010-8-q4, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35802-2010-8-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 9,
+     "column": [
+      111.75,
+      470.45
+     ],
+     "rect": [
+      99.5,
+      127.5,
+      473.5,
+      251.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "content reaches left of the column",
+    "almost the same as 35002-2010-8-q5, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35802-2010-8-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה והסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 11,
+     "column": [
+      111.75,
+      470.45
+     ],
+     "rect": [
+      108.75,
+      149.75,
+      473.5,
+      247.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35002-2010-8-q6, not marked as a duplicate"
+   ],
+   "same_as": null
+  }
+ ]
+}

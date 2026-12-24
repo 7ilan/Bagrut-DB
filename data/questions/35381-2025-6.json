@@ -1,0 +1,159 @@
+{
+ "schema": 1,
+ "exam_id": "35381-2025-6",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה על שאלה מזכה ב־27 נקודות. מותר לענות, באופן מלא או חלקי, על מספר שאלות כרצונכם,\nאך סך הנקודות שתוכלו לצבור לא יעלה על.1 00",
+ "questions": [
+  {
+   "id": "35381-2025-6-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      42.88,
+      529.88
+     ],
+     "rect": [
+      39.88,
+      189.5,
+      533.0,
+      398.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35381-2025-6-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      42.88,
+      529.88
+     ],
+     "rect": [
+      39.88,
+      502.25,
+      533.25,
+      638.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35381-2025-6-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      42.88,
+      529.88
+     ],
+     "rect": [
+      39.88,
+      106.75,
+      533.25,
+      544.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "almost the same as 35371-2025-6-q1, not marked as a duplicate"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35381-2025-6-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטרייה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      42.88,
+      529.88
+     ],
+     "rect": [
+      39.88,
+      103.25,
+      533.0,
+      246.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35381-2025-6-q5",
+   "number": 5,
+   "chapter": 3,
+   "chapter_title": "הסתברות וסטטיסטיקה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      42.88,
+      529.88
+     ],
+     "rect": [
+      39.88,
+      324.25,
+      533.25,
+      648.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": "35371-2025-6-q5"
+  },
+  {
+   "id": "35381-2025-6-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "הסתברות וסטטיסטיקה",
+   "points": null,
+   "segments": [
+    {
+     "page": 4,
+     "column": [
+      42.88,
+      529.88
+     ],
+     "rect": [
+      39.88,
+      88.5,
+      533.0,
+      429.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

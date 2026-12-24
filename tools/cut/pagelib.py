@@ -78,9 +78,54 @@ class Page:
         img = self.pdf.render(scale=SCALE, grayscale=True).to_numpy()
         self.gray = img[:, :, 0] if img.ndim == 3 else img
         self.ink = self.gray < INK_LEVEL
-        self.chars = [c for c in self._chars() if self._visible(c)]
+        self.erased = self._booklet()
+        self.chars = [c for c in self._chars() if self._visible(c)
+                      and not any(b[0] <= (c.x0 + c.x1) / 2 <= b[2] and b[1] <= (c.y0 + c.y1) / 2 <= b[3] for b in self.erased)]
         self.lines = self._lines()
         self.has_text = len(self.chars) > 20
+
+    def _booklet(self):
+        """The 3-unit exams are answer booklets: patterned strips at the edge and squared paper to write on.
+        Takes both out of the ink map and returns their boxes."""
+        boxes, k = [], SCALE
+        share = self.ink.mean(axis=0)
+        n = len(share)
+        for side in (1, -1):
+            v = share[::side]
+            dense = v[:int(90 * k)] > .22
+            if dense.mean() < .3: continue
+            on = np.where(dense)[0]
+            gap = np.where(np.diff(on) > 4 * k)[0]
+            end = int(on[gap[0]] if len(gap) else on[-1])           # the pattern, then two long lines beside it
+            far = [i for i in range(end, min(n, end + int(14 * k))) if v[i] > .9]
+            end = (far[-1] if far else end) + int(1.5 * k)
+            boxes.append([0, 0, end / k, self.h] if side == 1 else [(n - end) / k, 0, self.w, self.h])
+        for b in boxes: self.ink[:, int(b[0] * k):int(np.ceil(b[2] * k))] = False
+        # Squared paper: long horizontal lines at an even distance, crossed by many upright ones.
+        lines = []
+        for y in np.where(self.ink.sum(axis=1) > 150 * k)[0]:
+            xs = np.where(self.ink[y])[0]
+            cut = np.where(np.diff(xs) > 5 * k)[0]
+            a, b = max(zip(np.r_[0, cut + 1], np.r_[cut, len(xs) - 1]), key=lambda t: xs[t[1]] - xs[t[0]])
+            if xs[b] - xs[a] < 330 * k: continue
+            if lines and y - lines[-1][1] <= 3: lines[-1][1] = y; lines[-1][2] = min(lines[-1][2], xs[a]); lines[-1][3] = max(lines[-1][3], xs[b])
+            else: lines.append([y, y, xs[a], xs[b]])
+        run = []
+        def close():
+            if len(run) < 3: return
+            y0, y1, x0, x1 = run[0][0], run[-1][1], min(l[2] for l in run), max(l[3] for l in run)
+            upright = (self.ink[y0:y1, x0:x1 + 1].mean(axis=0) > .3).astype(np.int8)
+            if (np.diff(upright) == 1).sum() < 18: return
+            boxes.append([x0 / k - 2, y0 / k - 1.5, x1 / k + 2, y1 / k + 1.5])
+        for l in lines:
+            if run:
+                step = l[0] - run[-1][0]
+                if not 7 * k < step < 22 * k or len(run) > 1 and abs(step - (run[-1][0] - run[-2][0])) > 1.2 * k:
+                    close(); run = [run[-1]] if 7 * k < step < 22 * k else []
+            run.append(l)
+        close()
+        for b in boxes: self.ink[max(0, int(b[1] * k)):int(np.ceil(b[3] * k)), max(0, int(b[0] * k)):int(np.ceil(b[2] * k))] = False
+        return boxes
 
     def _chars(self):
         tp = self.pdf.get_textpage()

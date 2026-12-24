@@ -1,0 +1,166 @@
+{
+ "schema": 1,
+ "exam_id": "35182-2022-6",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה על שאלה מזכה ב־25 נקודות. מותר לענות, באופן מלא או חלקי, על מספר שאלות\nכרצונכם, אך סך הנקודות שתוכלו לצבור בשאלון זה לא יעלה על.1 00\nיש לכתוב את כל החישובים והתשובות בגוף השאלון.\nשימו לב: יש להסביר את כל הפעולות, כולל חישובים, בפירוט ובצורה ברורה.",
+ "questions": [
+  {
+   "id": "35182-2022-6-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      80.12,
+      538.12
+     ],
+     "rect": [
+      77.12,
+      261.75,
+      541.5,
+      382.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35182-2022-6-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      80.12,
+      538.12
+     ],
+     "rect": [
+      77.12,
+      104.0,
+      541.5,
+      560.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35182-2022-6-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 7,
+     "column": [
+      80.12,
+      538.12
+     ],
+     "rect": [
+      77.12,
+      105.0,
+      541.5,
+      180.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35182-2022-6-q4",
+   "number": 4,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 9,
+     "column": [
+      80.12,
+      538.12
+     ],
+     "rect": [
+      77.12,
+      103.5,
+      562.25,
+      678.75
+     ],
+     "masks": [
+      [
+       552.73,
+       106.46,
+       561.67,
+       115.85
+      ]
+     ]
+    }
+   ],
+   "review": [
+    "content reaches right of the column"
+   ],
+   "same_as": null
+  },
+  {
+   "id": "35182-2022-6-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "טריגונומטרייה",
+   "points": null,
+   "segments": [
+    {
+     "page": 11,
+     "column": [
+      80.12,
+      538.12
+     ],
+     "rect": [
+      77.12,
+      129.0,
+      541.5,
+      245.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35182-2022-6-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה והסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 13,
+     "column": [
+      80.12,
+      538.12
+     ],
+     "rect": [
+      77.12,
+      124.0,
+      541.5,
+      245.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

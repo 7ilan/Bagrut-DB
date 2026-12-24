@@ -1,0 +1,166 @@
+{
+ "schema": 1,
+ "exam_id": "35001-2005-8",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה לשאלה מזכה ב–25 נקודות. מותר לך לענות באופן מלא או\nחלקי, על מספר שאלות כרצונך, אך סך הנקודות שתוכל לצבור בשאלון זה לא יעלה על.100\nכתוב את כל החישובים והתשובות בגוף השאלון.",
+ "questions": [
+  {
+   "id": "35001-2005-8-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      37.5,
+      422.05
+     ],
+     "rect": [
+      34.5,
+      220.5,
+      425.25,
+      294.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2005-8-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      37.5,
+      422.05
+     ],
+     "rect": [
+      34.5,
+      83.0,
+      425.25,
+      184.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2005-8-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      37.5,
+      422.05
+     ],
+     "rect": [
+      34.5,
+      84.0,
+      425.25,
+      192.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2005-8-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 7,
+     "column": [
+      37.5,
+      422.05
+     ],
+     "rect": [
+      34.5,
+      106.0,
+      425.25,
+      257.0
+     ],
+     "masks": [
+      [
+       57.95,
+       106.0,
+       65.55,
+       108.05
+      ]
+     ]
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2005-8-q5",
+   "number": 5,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה והסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 9,
+     "column": [
+      37.5,
+      422.05
+     ],
+     "rect": [
+      34.5,
+      103.0,
+      425.25,
+      273.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35001-2005-8-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה והסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 11,
+     "column": [
+      37.5,
+      422.05
+     ],
+     "rect": [
+      32.5,
+      83.75,
+      437.25,
+      472.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [
+    "content reaches right of the column"
+   ],
+   "same_as": null
+  }
+ ]
+}
