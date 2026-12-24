@@ -1,5 +1,5 @@
 import { Theme } from "../theme.slint";
-import { Editing, FieldAction, FieldEdit } from "../state.slint";
+import { Editing, FieldAction, FieldEdit, UnderlinedPart } from "../state.slint";
 import { Icon, Pressable } from "basics.slint";
 
 // The only text field of the app. Slint's own fields get Hebrew wrong: arrows and Home/End are reversed and a title that
@@ -18,6 +18,10 @@ export component HebrewField inherits Rectangle {
     in property <bool> clearable;
     // No frame, fill or halo, for editing in place on a page.
     in property <bool> bare;
+    // The text may hold underlined parts, between two U+2060 (src/fields.rs), made with `run("underline")`.
+    in property <bool> underlines;
+    // All of the text is selected from the start, for a field that appears to be typed over.
+    in property <bool> start-selected;
     in property <TextHorizontalAlignment> align: TextHorizontalAlignment.right;
     in property <length> font-size: Theme.text-body;
     in property <int> font-weight: 400;
@@ -39,6 +43,21 @@ export component HebrewField inherits Rectangle {
     key(e) => { reject }
 
     public function select-all() { do("select-all"); }
+    // Like setting `text`, but at once, so that `run("to-end")` can follow.
+    public function show(t: string) {
+        text = t;
+        if (Editing.strip(input.text) != t) {
+            Editing.reset(id);
+            input.text = Editing.mark(t);
+        }
+    }
+    // A command of `Editing.command`; true if it changed the text.
+    public function run(what: string) -> bool {
+        let before = input.text;
+        do(what);
+        find-underlines();
+        return input.text != before;
+    }
 
     private property <int> id;
     private property <length> pad: bare ? 0px : 12px;
@@ -46,7 +65,9 @@ export component HebrewField inherits Rectangle {
     private property <length> left-pad: clearable && !multi-line ? 34px : pad;
     // Single line: how far the text is pushed right to show the caret at its left end.
     private property <length> shift;
+    private property <length> caret-x;
     private property <length> caret-y;
+    private property <[UnderlinedPart]> parts;
     private property <bool> probing;
     private property <int> low;
     private property <int> high;
@@ -68,16 +89,22 @@ export component HebrewField inherits Rectangle {
     accessible-enabled: enabled;
     accessible-action-set-value(v) => { text = v; edited(v); }
 
-    init => { id = Editing.new-id(); input.text = Editing.mark(text); }
+    init => {
+        id = Editing.new-id();
+        input.text = Editing.mark(text);
+        if (start-selected) { select-all(); }
+    }
     changed text => {
         if (Editing.strip(input.text) != text) {
             Editing.reset(id);
             input.text = Editing.mark(text);
+            find-underlines();
         }
     }
 
     function apply(e: FieldEdit) {
         if (e.changed) { input.text = e.text; }
+        if (e.changed) { find-underlines(); }
         input.set-selection-offsets(e.anchor, e.cursor);
         if (e.changed) {
             root.text = Editing.strip(e.text);
@@ -86,6 +113,34 @@ export component HebrewField inherits Rectangle {
     }
     function do(what: string) {
         apply(Editing.command(id, input.text, input.anchor-position-byte-offset, input.cursor-position-byte-offset, what, multi-line));
+    }
+
+    // Slint cannot underline a part of an input: ask the layout where the parts are and draw the lines. Only with the
+    // focus, because asking moves the caret and makes it blink.
+    function find-underline(i: int) {
+        if (i < parts.length) {
+            let y = height-at(parts[i].from);
+            parts[i].y = y;
+            parts[i].x0 = caret-x;
+            parts[i].shown = abs((height-at(parts[i].to) - y) / 1px) < 1;
+            parts[i].x1 = caret-x;
+        }
+    }
+    function find-underlines-from(i: int) {
+        find-underline(i); find-underline(i + 1); find-underline(i + 2); find-underline(i + 3); find-underline(i + 4);
+    }
+    function find-underlines() {
+        if (underlines && input.has-focus) {
+            parts = Editing.underlined(input.text);
+            if (parts.length > 0) {
+                let anchor = input.anchor-position-byte-offset;
+                let cursor = input.cursor-position-byte-offset;
+                probing = true;
+                find-underlines-from(0); find-underlines-from(5); find-underlines-from(10); find-underlines-from(15);
+                probing = false;
+                input.set-selection-offsets(anchor, cursor);
+            }
+        }
     }
 
     // Home and End in a wrapped paragraph: ask the layout where the visual line begins and ends, by halving.
@@ -192,6 +247,7 @@ export component HebrewField inherits Rectangle {
                 accessible-role: none;
 
                 cursor-position-changed(p) => {
+                    root.caret-x = p.x;
                     root.caret-y = p.y;
                     if (!root.multi-line && !root.probing) {
                         if (self.x + p.x < 2px) { root.shift = root.shift + 2px - (self.x + p.x); }
@@ -213,7 +269,18 @@ export component HebrewField inherits Rectangle {
                     root.apply(r);
                     accept
                 }
-                changed has-focus => { if (!self.has-focus) { root.finished(root.text); } }
+                changed has-focus => {
+                    if (!self.has-focus) { root.finished(root.text); } else { root.find-underlines(); }
+                }
+                changed width => { root.find-underlines(); }
+            }
+            for part in root.parts: Rectangle {
+                x: input.x + min(part.x0, part.x1);
+                y: input.y + part.y + root.font-size * 0.98;
+                width: abs(part.x1 - part.x0);
+                height: max(1px, root.font-size * 0.05);
+                background: root.ink;
+                visible: part.shown;
             }
         }
     }

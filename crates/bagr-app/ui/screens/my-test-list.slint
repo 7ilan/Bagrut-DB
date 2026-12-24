@@ -1,0 +1,320 @@
+// The questions of the test in order, and the settings of the page under them.
+import { Theme, Motion, Txt, Icon, Pressable, FocusRing, Btn, TextBtn, IconBtn, ScrollArea, HebrewField, Segmented } from "../components/all.slint";
+import { TestView, TestItem, ItemKind } from "my-test-view.slint";
+import { SwitchRow, StepRow } from "my-test-parts.slint";
+
+component Row inherits Rectangle {
+    in property <TestItem> item;
+    in property <bool> selected;
+    in property <bool> numbering;
+    callback number-clicked();
+    callback number-done();
+    // Its top while it is dragged.
+    out property <length> top: dragged ? drag-top : item.y;
+    out property <bool> dragged;
+    property <length> drag-top;
+    property <length> grabbed;
+    property <bool> arrived;
+
+    init => { arrived = true; }
+    y: top;
+    height: item.height;
+    z: dragged ? 1 : 0;
+    opacity: arrived ? 1 : 0;
+    animate y { duration: root.dragged ? 0ms : 160ms; easing: Motion.ease; }
+    animate opacity { duration: Theme.d-arrive; easing: Motion.ease; }
+
+    accessible-role: list-item;
+    accessible-id: "item-" + item.place;
+    accessible-label: item.kind == ItemKind.question ? item.number + " " + item.title + ", " + item.source : item.title;
+    accessible-item-selectable: true;
+    accessible-item-selected: selected;
+    accessible-item-index: item.place;
+    accessible-action-default => { TestView.select(item.uid); }
+
+    function stop() {
+        if (dragged) {
+            dragged = false;
+            TestView.drop(item.uid);
+        }
+    }
+
+    Rectangle {
+        x: 6px;
+        width: parent.width - 12px;
+        y: 1px;
+        height: parent.height - 2px;
+        border-radius: Theme.r-button;
+        background: root.dragged ? Theme.raised : root.selected ? Theme.soft : hover.has-hover ? Theme.hover : transparent;
+        animate background { duration: Theme.d-hover; }
+        drop-shadow-offset-y: 4px;
+        drop-shadow-blur: 16px;
+        drop-shadow-color: root.dragged ? Theme.sh2 : transparent;
+    }
+    hover := TouchArea {
+        mouse-cursor: root.dragged ? grabbing : self.mouse-x > parent.width - 34px ? grab : default;
+        pointer-event(e) => {
+            if (e.button == PointerEventButton.left && e.kind == PointerEventKind.down) {
+                root.grabbed = self.mouse-y;
+                TestView.select(item.uid);
+            }
+            if (e.kind == PointerEventKind.up || e.kind == PointerEventKind.cancel) { root.stop(); }
+        }
+        moved => {
+            if (self.pressed && (root.dragged || abs(self.mouse-y - root.grabbed) > 4px)) {
+                root.drag-top = root.y + self.mouse-y - root.grabbed;
+                root.dragged = true;
+                TestView.drag(item.uid, root.drag-top);
+            }
+        }
+        double-clicked => { TestView.edit-item(item.uid); }
+    }
+
+    Icon { x: parent.width - 32px; source: @image-url("../../../../design/icons/drag.svg"); tint: Theme.ctl; }
+
+    if item.kind == ItemKind.question && !root.numbering: Pressable {
+        x: parent.width - 70px;
+        width: 32px;
+        height: 32px;
+        border-radius: Theme.r-icon;
+        background: root.selected ? Theme.surface : Theme.soft;
+        border-width: self.hover ? 1px : 0px;
+        border-color: Theme.accent;
+        label: "מספר השאלה";
+        accessible-value: item.number;
+        tip: "שינוי המספר";
+        element-id: "number-" + item.place;
+        tab-stop: false;
+        clicked => { root.number-clicked(); }
+        Text { text: item.number; font-size: Theme.text-heading; font-weight: 700; color: Theme.accentink; accessible-role: none; }
+    }
+    if item.kind == ItemKind.question && root.numbering: HebrewField {
+        x: parent.width - 80px;
+        width: 48px;
+        height: 34px;
+        label: "מספר השאלה";
+        element-id: "number-field";
+        text: item.number;
+        align: center;
+        start-selected: true;
+        init => { self.focus(); }
+        accepted(t) => { TestView.set-number(item.uid, t); root.number-done(); }
+        cancelled => { self.text = item.number; root.number-done(); }
+        finished(t) => { if (root.numbering) { TestView.set-number(item.uid, t); root.number-done(); } }
+        key(e) => { e.text == Key.Escape ? accept : reject }
+    }
+    if item.kind == ItemKind.question: Txt {
+        x: 40px;
+        y: 7px;
+        width: parent.width - 122px;
+        height: 20px;
+        text: item.title;
+        overflow: elide;
+        accessible-role: none;
+    }
+    if item.kind == ItemKind.question: Txt {
+        x: 40px;
+        y: 28px;
+        width: parent.width - 122px;
+        height: 16px;
+        text: item.source;
+        font-size: Theme.text-tiny;
+        color: item.missing ? Theme.pen : Theme.ink3;
+        overflow: elide;
+        accessible-role: none;
+    }
+    if item.kind == ItemKind.chapter: Txt {
+        x: 40px;
+        width: parent.width - 80px;
+        text: item.title;
+        font-size: Theme.text-small;
+        font-weight: 700;
+        color: Theme.ink2;
+        overflow: elide;
+        accessible-role: none;
+    }
+    if item.kind == ItemKind.page-break: Rectangle {
+        x: 44px;
+        width: parent.width - 84px;
+        Rectangle { y: parent.height / 2; height: 1px; background: Theme.line2; }
+        Rectangle {
+            x: parent.width - self.width;
+            width: b.preferred-width + 8px;
+            height: 16px;
+            background: root.dragged ? Theme.raised : root.selected ? Theme.soft : hover.has-hover ? Theme.hover : Theme.side;
+            b := Text { x: 8px; text: item.title; font-size: Theme.text-tiny; color: Theme.ink3; }
+        }
+    }
+    IconBtn {
+        x: 10px;
+        icon: @image-url("../../../../design/icons/close.svg");
+        icon-size: 16px;
+        label: "הסרה מהמבחן";
+        element-id: "remove-" + item.place;
+        tab-stop: false;
+        clicked => { TestView.remove(item.uid); }
+    }
+}
+
+component PageSettings inherits VerticalLayout {
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    Segmented {
+        label: "גודל האותיות";
+        element-id: "scaling";
+        options: ["אותו גודל אות", "מילוי רוחב הדף"];
+        current: TestView.same-size ? 0 : 1;
+        selected(i) => { TestView.set-same-size(i == 0); }
+        property <bool> same: TestView.same-size;
+        changed same => { self.current = self.same ? 0 : 1; }
+    }
+    Rectangle { height: 8px; }
+    if TestView.answers > 0: StepRow {
+        text: "על כמה שאלות עונים?";
+        element-id: "answers";
+        value: TestView.answers;
+        can-less: TestView.answers > 1;
+        can-more: TestView.answers < 8;
+        step(by) => { TestView.step-answers(by); }
+    }
+    StepRow {
+        text: "שוליים במ״מ";
+        element-id: "margin";
+        value: TestView.margin;
+        can-less: TestView.margin > 10;
+        can-more: TestView.margin < 40;
+        step(by) => { TestView.step-margin(by); }
+    }
+    SwitchRow { text: "שורות לשם ולתאריך"; element-id: "option-fields"; on: TestView.fields; toggled(on) => { TestView.set-option("fields", on); } }
+    SwitchRow { text: "מאיזו בגרות כל שאלה"; element-id: "option-source"; on: TestView.source; toggled(on) => { TestView.set-option("source", on); } }
+    SwitchRow { text: "כל שאלה בעמוד חדש"; element-id: "option-question-per-page"; on: TestView.question-per-page; toggled(on) => { TestView.set-option("question-per-page", on); } }
+    SwitchRow { text: "מספרי עמודים"; element-id: "option-page-numbers"; on: TestView.page-numbers; toggled(on) => { TestView.set-option("page-numbers", on); } }
+    SwitchRow { text: "„בהצלחה!” בסוף"; element-id: "option-closing"; on: TestView.closing; toggled(on) => { TestView.set-option("closing", on); } }
+}
+
+export component TestList inherits Rectangle {
+    // Open unless the window is low.
+    in-out property <bool> settings-open: true;
+    property <int> numbering: -1;
+    property <length> foot-height: foot.preferred-height;
+    background: Theme.side;
+
+    Txt { x: 16px; y: 14px; width: parent.width - 32px; height: 24px; text: TestView.summary; font-size: Theme.text-heading; font-weight: 700; accessible-id: "summary"; }
+    Txt { x: 16px; y: 40px; width: parent.width - 32px; height: 18px; text: "גוררים כדי לשנות את הסדר"; font-size: Theme.text-small; color: Theme.ink3; }
+
+    // One stop for the Tab key; the arrows choose a row.
+    keys := FocusScope {
+        x: 0px;
+        y: 66px;
+        width: parent.width;
+        height: parent.height - self.y - foot.height;
+        focus-on-click: false;
+        property <bool> ring;
+        focus-gained(reason) => { self.ring = reason == FocusReason.tab-navigation; }
+        focus-lost => { self.ring = false; }
+        accessible-role: list;
+        accessible-label: "השאלות במבחן";
+        accessible-id: "items";
+        // Up, Down, Delete and the rest are in Rust, for the whole screen.
+        key-pressed(e) => {
+            if (e.text == Key.Return && TestView.selected >= 0) { TestView.edit-item(TestView.selected); return accept; }
+            reject
+        }
+        area := ScrollArea {
+            property <bool> dragging;
+            property <length> pointer;
+            content-height: TestView.list-height + tools.height + 12px;
+            property <int> wanted: TestView.reveal-item;
+            changed wanted => { self.reveal(TestView.reveal-y, TestView.reveal-h); }
+            for item in TestView.items: Row {
+                x: 0px;
+                width: parent.width;
+                item: item;
+                selected: TestView.selected == item.uid;
+                numbering: root.numbering == item.uid;
+                number-clicked => { TestView.select(item.uid); root.numbering = item.uid; }
+                number-done => { root.numbering = -1; }
+                changed dragged => { area.dragging = self.dragged; }
+                changed top => { if (self.dragged) { area.pointer = self.top + self.height / 2 - area.offset; } }
+            }
+            // Near an edge the list goes on by itself.
+            Timer {
+                running: area.dragging && ((area.pointer < 24px && area.offset > 0px) || (area.pointer > area.height - 24px && area.offset < area.bottom));
+                interval: 16ms;
+                triggered => { area.offset = (area.offset + (area.pointer < 24px ? -6px : 6px)).clamp(0px, area.bottom); }
+            }
+            tools := VerticalLayout {
+                x: 12px;
+                y: TestView.list-height + 6px;
+                width: parent.width - 24px;
+                height: self.preferred-height;
+                spacing: 6px;
+                animate y { duration: 160ms; easing: Motion.ease; }
+                if TestView.needs-renumbering: Btn {
+                    text: "מספור מחדש";
+                    icon: @image-url("../../../../design/icons/renumber.svg");
+                    element-id: "renumber";
+                    clicked => { TestView.renumber(); }
+                }
+                Btn {
+                    text: "הוספת שאלות";
+                    icon: @image-url("../../../../design/icons/plus.svg");
+                    element-id: "add-questions";
+                    clicked => { TestView.to-table(); }
+                }
+                HorizontalLayout {
+                    spacing: 4px;
+                    alignment: center;
+                    TextBtn {
+                        text: "מעבר עמוד";
+                        tip: "לפני השאלה שנבחרה";
+                        icon: @image-url("../../../../design/icons/plus.svg");
+                        element-id: "add-page-break";
+                        clicked => { TestView.add-page-break(); }
+                    }
+                    TextBtn {
+                        text: "כותרת פרק";
+                        tip: "לפני השאלה שנבחרה, או בסוף";
+                        icon: @image-url("../../../../design/icons/plus.svg");
+                        element-id: "add-chapter";
+                        clicked => { TestView.add-chapter(); }
+                    }
+                }
+            }
+        }
+        if keys.ring: Rectangle { x: 3px; y: 3px; width: parent.width - 6px; height: parent.height - 6px; border-radius: Theme.r-button; border-width: 2px; border-color: Theme.pen; }
+    }
+
+    foot := Rectangle {
+        property <length> open-height: 45px + settings.preferred-height;
+        y: parent.height - self.height;
+        height: root.settings-open ? open-height : 45px;
+        animate height { duration: Theme.d-view; easing: Motion.ease; }
+        background: Theme.side;
+        clip: true;
+        Rectangle { y: 0px; height: 1px; background: Theme.line; }
+        Pressable {
+            x: 8px;
+            y: 6px;
+            width: parent.width - 16px;
+            height: 34px;
+            border-radius: Theme.r-icon;
+            background: self.hover ? Theme.hover : transparent;
+            label: "עיצוב הדף";
+            element-id: "page-settings";
+            accessible-expandable: true;
+            accessible-expanded: root.settings-open;
+            clicked => { root.settings-open = !root.settings-open; }
+            Txt { x: 40px; width: parent.width - 48px; text: "עיצוב הדף"; font-size: Theme.text-small; font-weight: 700; accessible-role: none; }
+            Icon { x: 10px; source: root.settings-open ? @image-url("../../../../design/icons/chevron-down.svg") : @image-url("../../../../design/icons/chevron-up.svg"); size: 16px; }
+        }
+        if root.settings-open || foot.height > 46px: Rectangle {
+            y: 42px;
+            height: settings.preferred-height;
+            PageSettings { }
+        }
+        // Measures the height also while it is closed.
+        settings := Rectangle { visible: false; width: 0px; height: 0px; preferred-height: (TestView.answers > 0 ? 7 : 6) * 32px + 54px; }
+    }
+}

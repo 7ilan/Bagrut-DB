@@ -16,7 +16,8 @@ use crate::{clipboard, frame, theme};
 const HELP: &str = "wait MS | theme light|dark | size W H | open EXAM_ID | bg EXAM_ID | tab N | settings | close-tab | \
 search TEXT | click ID | middle-click ID | double-click ID | hover ID | click-at X Y | drag X1 Y1 X2 Y2 | scroll ID DY | \
 type TEXT | key ctrl+shift+Left | clip TEXT | expect ID TEXT | expect-clip TEXT | gone ID | hit X Y CODE | nc-click CODE | \
-frame-time COMMAND | panic N | place | ids [PART] | stats | shot FILE.png | quit";
+frame-time COMMAND | panic N | panic-export N | place | ids [PART] | stats | shot FILE.png | press X Y | move X Y | release X Y | add QUESTION_ID | \
+export FILE.pdf | latency | dialog ok|cancel | quit";
 
 thread_local!(static ASKED: std::cell::Cell<Option<Instant>> = const { std::cell::Cell::new(None) });
 
@@ -99,7 +100,7 @@ fn find(app: &App, id: &str) -> Result<ElementHandle, String> {
 
 /// Without the invisible direction marks.
 fn plain(s: &str) -> String {
-    s.chars().filter(|c| !matches!(c, '\u{200e}' | '\u{200f}' | '\u{2066}'..='\u{2069}')).collect()
+    s.chars().filter(|c| !matches!(c, '\u{200e}' | '\u{200f}' | '\u{2060}' | '\u{2066}'..='\u{2069}')).collect()
 }
 
 fn describe(e: &ElementHandle) -> String {
@@ -262,6 +263,37 @@ fn run(app: &App, command: &str, rest: &str) -> Result<u64, String> {
             send(app, WindowEvent::PointerReleased { position: at(1.0), button });
             120
         }
+        // A drag in steps, to look at it in between.
+        "press" | "move" | "release" => {
+            let [x, y] = numbers(rest)?;
+            let (position, button) = (LogicalPosition::new(x, y), PointerEventButton::Left);
+            match command {
+                "press" => send(app, WindowEvent::PointerPressed { position, button }),
+                "move" => send(app, WindowEvent::PointerMoved { position }),
+                _ => send(app, WindowEvent::PointerReleased { position, button }),
+            }
+            30
+        }
+        "add" => {
+            let q = app.library().catalog().question_by_id(rest).ok_or("no such question")?;
+            app.add_to_test(q);
+            30
+        }
+        // As after the save dialog; the message on the screen says how it went.
+        "export" => {
+            crate::screens::my_test::save_to(app, rest.into());
+            700
+        }
+        // From the last change of the test to its pages on the screen.
+        "latency" => {
+            let took = crate::screens::my_test::last_update().ok_or("the pages were not changed yet")?;
+            println!("preview {:.0} ms, {} pages", took.as_secs_f32() * 1000.0, crate::screens::my_test::pages());
+            0
+        }
+        "dialog" => {
+            frame::probe::answer_dialog(rest == "ok")?;
+            700
+        }
         "scroll" => {
             let position = centre(&find(app, first)?);
             let delta_y = tail.parse().map_err(|_| "a distance expected")?;
@@ -328,6 +360,12 @@ fn run(app: &App, command: &str, rest: &str) -> Result<u64, String> {
         "panic" => {
             let n = rest.parse().map_err(|_| "how many expected")?;
             crate::pictures::PANICS.store(n, std::sync::atomic::Ordering::Relaxed);
+            0
+        }
+        // The next exports, of the preview or to a file, fail with a panic.
+        "panic-export" => {
+            let n = rest.parse().map_err(|_| "how many expected")?;
+            crate::screens::my_test::PANICS.store(n, std::sync::atomic::Ordering::Relaxed);
             0
         }
         "place" => {

@@ -1,0 +1,295 @@
+// The pages of the test as they will be printed, on squared paper, with the texts that can be changed marked on them.
+import { Theme, Motion, Txt, Card, Btn, TextBtn, IconBtn, Pressable, ScrollArea, HebrewField, FocusRing } from "../components/all.slint";
+import { TestView, TestPage, Spot, PageEdit } from "my-test-view.slint";
+import { ToolButton } from "my-test-parts.slint";
+
+// A text that can be changed. `s` is pixels per point.
+component EditableSpot inherits Rectangle {
+    in property <Spot> spot;
+    in property <length> s;
+    in property <bool> editing;
+    property <bool> by-key: fs.has-focus && keyboard;
+    property <bool> keyboard;
+    x: spot.x * s - 5px;
+    y: spot.y * s - 3px;
+    width: spot.w * s + 10px;
+    height: spot.h * s + 6px;
+    border-radius: 5px;
+    border-width: ta.has-hover ? 1.5px : 1px;
+    border-color: ta.has-hover ? Theme.paperaccent : Theme.paperline;
+    background: ta.has-hover ? Theme.paperaccent.with-alpha(0.06) : transparent;
+    visible: !editing;
+    accessible-role: button;
+    accessible-label: spot.label;
+    accessible-id: "edit-" + spot.id;
+    accessible-action-default => { TestView.edit-spot(spot.id); }
+    ta := TouchArea { mouse-cursor: text; clicked => { TestView.edit-spot(spot.id); } }
+    fs := FocusScope {
+        width: 0px;
+        height: 0px;
+        focus-on-click: false;
+        focus-gained(reason) => { root.keyboard = reason == FocusReason.tab-navigation; }
+        key-pressed(e) => {
+            if (e.text == Key.Return || e.text == Key.Space) { TestView.edit-spot(spot.id); return accept; }
+            reject
+        }
+    }
+    if root.by-key: FocusRing { shown: true; radius: root.border-radius; }
+}
+
+component Page inherits Card {
+    in property <TestPage> page;
+    in property <int> index;
+    property <length> s: self.width / 595.276;
+    level: 2;
+    border-radius: Theme.r-paper;
+    border-width: 0px;
+    background: Theme.paper;
+    accessible-role: image;
+    accessible-label: "עמוד " + (index + 1);
+    accessible-id: "page-" + index;
+    if page.drawn: Image {
+        width: 100%;
+        height: 100%;
+        source: page.picture;
+        image-fit: fill;
+        accessible-role: none;
+    }
+    TouchArea {
+        clicked => { TestView.page-clicked(root.index, self.mouse-x / root.s, self.mouse-y / root.s); }
+        double-clicked => { TestView.edit-item(TestView.selected); }
+        scroll-event(e) => {
+            if (e.modifiers.control) { TestView.zoom-by(e.delta-y > 0px ? 1 : -1); return accept; }
+            reject
+        }
+    }
+    if page.chosen.h > 0: Rectangle {
+        x: page.chosen.x * root.s - 10px;
+        y: page.chosen.y * root.s - 6px;
+        width: page.chosen.w * root.s + 20px;
+        height: page.chosen.h * root.s + 12px;
+        border-radius: Theme.r-icon;
+        border-width: 1.5px;
+        border-color: Theme.paperaccent.with-alpha(0.55);
+        accessible-role: none;
+        accessible-id: "chosen";
+    }
+    for spot in page.spots: EditableSpot {
+        spot: spot;
+        s: root.s;
+        editing: TestView.edit.open && TestView.edit.id == spot.id;
+    }
+    // Texts that were left empty are not on the page; this brings them back. In the margin, never printed.
+    if index == 0 && TestView.absent.length > 0: HorizontalLayout {
+        x: 8px;
+        y: 6px;
+        width: parent.width - 16px;
+        height: 28px;
+        alignment: center;
+        spacing: 4px;
+        for spot in TestView.absent: ToolButton {
+            text: "+ " + spot.label;
+            element-id: "absent-" + spot.id;
+            clicked => { TestView.edit-spot(spot.id); }
+        }
+    }
+}
+
+component FractionField inherits HebrewField {
+    callback closed();
+    y: 7px;
+    width: 56px;
+    height: 34px;
+    placeholder: self.label;
+    font-size: Theme.text-small;
+    align: center;
+    key(e) => {
+        if (e.text == Key.Escape) { root.closed(); return accept; }
+        reject
+    }
+}
+
+// Whole part, above and below, from the right as they are read.
+component FractionPanel inherits Rectangle {
+    callback chosen(text: string);
+    callback closed();
+    property <bool> complete: above.text != "" && below.text != "";
+    function give() { if (complete) { chosen((whole.text != "" ? whole.text + "\u{202f}" : "") + above.text + "⁄" + below.text); } }
+    width: 292px;
+    whole := FractionField { x: 230px; label: "שלם"; element-id: "fraction-whole"; accepted => { root.give(); } closed => { root.closed(); } }
+    above := FractionField { x: 168px; label: "מונה"; element-id: "fraction-above"; accepted => { root.give(); } closed => { root.closed(); } }
+    Text { x: 156px; text: "⁄"; vertical-alignment: center; color: Theme.ink; }
+    below := FractionField { x: 92px; label: "מכנה"; element-id: "fraction-below"; accepted => { root.give(); } closed => { root.closed(); } }
+    Btn { x: 6px; y: 6px; width: 78px; text: "הוספה"; element-id: "fraction-add"; enabled: root.complete; clicked => { root.give(); } }
+    init => { whole.focus(); }
+}
+
+// The field over the text, and its tools above or below it.
+component Editor inherits Rectangle {
+    in property <length> s;
+    in property <length> page-width;
+    in property <length> desk-width;
+    // Top of what is seen of the desk, in the coordinates of the parent.
+    in property <length> seen-from;
+    property <PageEdit> e: TestView.edit;
+    property <length> size: e.size * s;
+    property <bool> fraction;
+    property <length> prefix-width: e.prefix != "" ? before.preferred-width + 0.28 * size : 0px;
+    property <bool> tools-below: root.y - 46px < root.seen-from;
+
+    width: e.w * s + 12px;
+    height: max(e.h * s, field.height) + 8px;
+    background: Theme.paper;
+    border-radius: 5px;
+    border-width: 2px;
+    border-color: Theme.paperaccent;
+
+    // Not through to the page.
+    TouchArea { }
+    before := Text {
+        x: parent.width - self.width - 6px;
+        width: self.preferred-width;
+        visible: e.prefix != "";
+        text: e.prefix;
+        font-family: Theme.page-font;
+        font-size: root.size;
+        font-weight: e.bold ? 700 : 400;
+        color: Theme.paperink;
+    }
+    field := HebrewField {
+        x: 6px;
+        y: (parent.height - self.height) / 2;
+        width: parent.width - 12px - root.prefix-width;
+        bare: true;
+        underlines: true;
+        multi-line: e.multi-line;
+        max-lines: 12;
+        label: e.label;
+        element-id: "page-field";
+        placeholder: e.label;
+        align: e.centred ? center : right;
+        font-family: Theme.page-font;
+        font-size: root.size;
+        font-weight: e.bold ? 700 : 400;
+        ink: Theme.paperink;
+        edited(t) => { TestView.edited(t); }
+        accepted => { TestView.end-edit(); }
+        cancelled => { TestView.end-edit(); }
+        finished => { TestView.end-typing(); }
+        key(k) => {
+            if (k.text == Key.Escape) { return accept; }
+            if (k.text == Key.Tab) { TestView.edit-next(true); return accept; }
+            if (k.text == Key.Backtab) { TestView.edit-next(false); return accept; }
+            if (k.modifiers.control && (k.text == "u" || k.text == "U" || k.text == "ו")) { self.run("underline"); return accept; }
+            reject
+        }
+    }
+    property <string> id: e.id;
+    property <string> text: e.text;
+    // Typing cuts a binding of the field's text, so it is set by hand.
+    changed text => { field.show(text); }
+    changed id => { root.fraction = false; begin(); }
+    init => { begin(); }
+    function begin() {
+        field.show(e.text);
+        field.focus();
+        field.run("to-end");
+    }
+
+    Card {
+        level: 3;
+        x: (root.width - self.width) / 2;
+        y: root.tools-below ? root.height + 6px : -self.height - 6px;
+        width: root.fraction ? 292px : tools.preferred-width;
+        height: root.fraction ? 88px : 40px;
+        background: Theme.raised;
+        TouchArea { }
+        tools := HorizontalLayout {
+            x: parent.width - self.width;
+            y: 0px;
+            width: self.preferred-width;
+            height: 40px;
+            padding: 5px;
+            spacing: 2px;
+            ToolButton { text: "סיום"; element-id: "edit-done"; clicked => { TestView.end-edit(); } }
+            Rectangle { width: 9px; Rectangle { width: 1px; background: Theme.line; } }
+            ToolButton {
+                text: "שבר";
+                label: "הוספת שבר";
+                element-id: "edit-fraction";
+                selected: root.fraction;
+                clicked => {
+                    // 3/7 at the caret becomes a fraction at once.
+                    if (root.fraction) { root.fraction = false; field.focus(); }
+                    else if (!field.run("fraction")) { root.fraction = true; }
+                }
+            }
+            ToolButton { text: "קו תחתון"; element-id: "edit-underline"; underlined: true; clicked => { field.run("underline"); } }
+        }
+        if root.fraction: Rectangle {
+            y: 40px;
+            height: 48px;
+            Rectangle { y: 0px; height: 1px; background: Theme.line; }
+            FractionPanel {
+                x: 0px;
+                chosen(t) => { root.fraction = false; field.run("insert:" + t); field.focus(); }
+                closed => { root.fraction = false; field.focus(); }
+            }
+        }
+    }
+}
+
+export component Desk inherits Rectangle {
+    property <length> fit: min(680px, self.width - 32px);
+    property <length> page-width: round(fit * TestView.zoom / 1px) * 1px;
+    property <length> page-height: page-width * 841.89 / 595.276;
+    property <length> s: page-width / 595.276;
+    property <length> step: page-height + 20px;
+    background: Theme.desk;
+    clip: true;
+
+    changed page-width => { report(); }
+    changed height => { report(); }
+    init => { report(); }
+    function report() { TestView.seen(page-width, area.offset, root.height); }
+
+    for i in ceil(root.width / 24px): Rectangle { x: i * 24px; width: 1px; height: root.height; background: Theme.grid; }
+    for i in ceil(root.height / 24px) + 1: Rectangle { y: i * 24px - mod(area.offset, 24px); width: root.width; height: 1px; background: Theme.grid; }
+
+    area := ScrollArea {
+        content-height: 40px + TestView.pages.length * root.step;
+        content-width: max(self.width, root.page-width + 32px);
+        offset <=> TestView.offset;
+        property <length> watched: self.offset;
+        changed watched => { root.report(); }
+        TouchArea { clicked => { TestView.page-clicked(-1, 0, 0); } }
+        property <length> left: (self.content-width - root.page-width) / 2;
+        for page[i] in TestView.pages: Page {
+            x: area.left;
+            y: 20px + i * root.step;
+            width: root.page-width;
+            height: root.page-height;
+            page: page;
+            index: i;
+        }
+        if TestView.edit.open: Editor {
+            x: area.left + TestView.edit.x * root.s - 6px;
+            y: 20px + TestView.edit.page * root.step + TestView.edit.y * root.s - 4px;
+            s: root.s;
+            page-width: root.page-width;
+            seen-from: area.offset;
+        }
+    }
+
+    Card {
+        level: 1;
+        x: 22px;
+        y: parent.height - 48px;
+        width: 124px;
+        height: 36px;
+        border-radius: 18px;
+        IconBtn { x: 90px; icon: @image-url("../../../../design/icons/zoom-out.svg"); icon-size: 18px; label: "הקטנה"; element-id: "zoom-out"; clicked => { TestView.zoom-by(-1); } }
+        ToolButton { x: 34px; width: 56px; text: round(TestView.zoom * 100) + "%"; label: "לרוחב המסך"; element-id: "zoom-reset"; clicked => { TestView.zoom-by(0); } }
+        IconBtn { x: 6px; icon: @image-url("../../../../design/icons/zoom-in.svg"); icon-size: 18px; label: "הגדלה"; element-id: "zoom-in"; clicked => { TestView.zoom-by(1); } }
+    }
+}

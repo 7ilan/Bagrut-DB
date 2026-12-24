@@ -99,7 +99,7 @@ const SAVE_AFTER: Duration = Duration::from_millis(700);
 /// Someone who keeps typing still gets saved.
 const SAVE_AT_LEAST: Duration = Duration::from_secs(5);
 /// The paper that a new test is headed with.
-const DEFAULT_CODE: &str = "35572";
+pub const DEFAULT_CODE: &str = "35572";
 
 /// Runs `f` on the UI thread, from any thread.
 pub fn on_ui(f: impl FnOnce(&App) + Send + 'static) {
@@ -171,6 +171,20 @@ fn start(store: Option<&Store>, last_test: Option<&str>) -> Start {
     }
 }
 
+/// The work on another thread broke off; the text is for the user.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Panicked;
+
+impl From<Panicked> for String {
+    fn from(_: Panicked) -> String {
+        "משהו השתבש בתוכנה. אפשר לנסות שוב.".into()
+    }
+}
+
+fn caught<T>(work: impl FnOnce() -> T) -> Result<T, Panicked> {
+    std::panic::catch_unwind(std::panic::AssertUnwindSafe(work)).map_err(|_| Panicked)
+}
+
 impl App {
     pub fn new(ui: &MainWindow, store: Option<Store>, settings: Option<Settings>) -> App {
         let folders = PdfFolders::from_env();
@@ -224,6 +238,9 @@ impl App {
         self.spawn(
             move || start(store.as_ref(), last.as_deref()),
             |app, s| {
+                let Ok(s) = s else {
+                    return app.toast("לא הצלחנו לטעון את המאגר. סגרו את התוכנה ופתחו אותה שוב.");
+                };
                 app.0.library.replace(s.library);
                 app.0.test.replace(SheetEditor::new(s.test));
                 app.0.may_save_tags.set(s.may_save_tags);
@@ -342,19 +359,50 @@ impl App {
     /// Removes the question, or an identical one, and offers to undo it.
     pub fn remove_from_test(&self, q: QuestionIx) {
         if let Some(uid) = self.in_test(q) {
-            self.remove_item(uid);
+            self.remove_item(uid, "השאלה הוסרה מהמבחן");
         }
     }
 
-    pub fn remove_item(&self, uid: u64) {
+    /// `message` says what was removed.
+    pub fn remove_item(&self, uid: u64, message: &str) {
         if self.edit_test(|test, _| test.remove(uid)) {
             let after = self.test().revision();
-            self.toast_with("השאלה הוסרה מהמבחן", "ביטול", move |app| {
+            self.toast_with(message, "ביטול", move |app| {
                 // Something else may have been changed since; then undo would take that back instead.
                 if app.test().revision() == after {
                     app.undo();
                 }
             });
+        }
+    }
+
+    /// Puts another test in the place of the one being built, which is saved first. `save` writes the new one as well.
+    pub fn open_test(&self, doc: SheetDoc, save: bool) {
+        self.save_now();
+        // Its undo would now change the wrong test.
+        self.end_toast(false);
+        self.0.test.replace(SheetEditor::new(doc));
+        self.show_test_count();
+        self.mark_dirty(|d| d.test = save);
+        self.0.settings.borrow_mut().last_sheet = Some(self.test().sheet().id.clone());
+        self.edit_settings(|_| ());
+        self.emit(Event::TestChanged);
+    }
+
+    /// Works with the saved tests on the thread that saves, after everything that was changed until now is written.
+    /// Without a folder for the user's files nothing happens.
+    pub fn with_store<T: Send + 'static>(
+        &self,
+        work: impl FnOnce(&Store) -> T + Send + 'static,
+        done: impl FnOnce(&App, T) + 'static,
+    ) {
+        self.save_now();
+        let id = self.job(done);
+        if let Some(saver) = self.0.saver.borrow().as_ref() {
+            saver.save(Job::Run(Box::new(move |store| {
+                let out = work(store);
+                on_ui(move |app| app.finish_job(id, out));
+            })));
         }
     }
 
@@ -527,12 +575,21 @@ impl App {
         (length * self.ui().window().scale_factor()).round().max(1.0) as u32
     }
 
-    /// Runs `work` on a thread of its own and hands the result to `done` on this one.
+    /// Runs `work` on a thread of its own and hands the result to `done` on this one. `done` always comes: after a panic
+    /// with [`Panicked`].
     pub fn spawn<T: Send + 'static>(
         &self,
         work: impl FnOnce() -> T + Send + 'static,
-        done: impl FnOnce(&App, T) + 'static,
+        done: impl FnOnce(&App, Result<T, Panicked>) + 'static,
     ) {
+        let id = self.job(done);
+        std::thread::spawn(move || {
+            let out = caught(work);
+            on_ui(move |app| app.finish_job(id, out));
+        });
+    }
+
+    fn job<T: 'static>(&self, done: impl FnOnce(&App, T) + 'static) -> u64 {
         let id = self.0.next_job.get();
         self.0.next_job.set(id + 1);
         let finished: Finished = Box::new(move |app, out| {
@@ -541,15 +598,14 @@ impl App {
             }
         });
         self.0.jobs.borrow_mut().insert(id, finished);
-        std::thread::spawn(move || {
-            let out = work();
-            on_ui(move |app| {
-                let finished = app.0.jobs.borrow_mut().remove(&id);
-                if let Some(f) = finished {
-                    f(app, Box::new(out));
-                }
-            });
-        });
+        id
+    }
+
+    fn finish_job<T: 'static>(&self, id: u64, out: T) {
+        let finished = self.0.jobs.borrow_mut().remove(&id);
+        if let Some(f) = finished {
+            f(self, Box::new(out));
+        }
     }
 
     /// Open PDFs, shared with the pictures; `bagr_pdf::export` wants it.

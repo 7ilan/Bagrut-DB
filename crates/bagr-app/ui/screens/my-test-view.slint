@@ -1,0 +1,134 @@
+// What src/screens/my_test.rs shows of the test being built, and what the user does with it.
+
+export enum ItemKind { question, chapter, page-break }
+
+// A row of the list. The rows keep their place in the model for as long as they exist; `y` is where they are shown, so
+// that every change of the order is a movement.
+export struct TestItem {
+    uid: int,
+    kind: ItemKind,
+    place: int,
+    y: length,
+    height: length,
+    number: int,
+    title: string,
+    source: string,
+    // The exam is not on this computer.
+    missing: bool,
+}
+
+// Places on a page are in points, as in the PDF.
+export struct Spot { id: string, label: string, x: float, y: float, w: float, h: float }
+
+export struct TestPage {
+    picture: image,
+    drawn: bool,
+    // Texts that can be changed.
+    spots: [Spot],
+    // The selected question; h = 0 if it is not here.
+    chosen: Spot,
+}
+
+// The text that is being changed on the page.
+export struct PageEdit {
+    open: bool,
+    id: string,
+    label: string,
+    page: int,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    size: float,
+    bold: bool,
+    centred: bool,
+    multi-line: bool,
+    // Printed before it: "שאלה 3:".
+    prefix: string,
+    text: string,
+}
+
+export struct SavedTest { id: string, name: string, detail: string, current: bool }
+
+export enum NoticeKind { none, busy, info, done, error }
+
+export global TestView {
+    in property <[TestItem]> items;
+    in property <int> question-count;
+    in property <string> summary;
+    in property <length> list-height;
+    in property <int> selected;
+    // Counts up when the list or the desk should scroll to something.
+    in property <int> reveal-item;
+    in property <length> reveal-y;
+    in property <length> reveal-h;
+    in property <bool> needs-renumbering;
+    // What the instructions should say about the numbers, if they do not.
+    in property <string> suggestion;
+    callback select(uid: int);
+    callback edit-item(uid: int);
+    callback drag(uid: int, y: length);
+    callback drop(uid: int);
+    callback remove(uid: int);
+    callback set-number(uid: int, text: string);
+    callback add-chapter();
+    callback add-page-break();
+    callback renumber();
+    callback take-suggestion(yes: bool);
+
+    in property <[TestPage]> pages;
+    in-out property <length> offset;
+    in-out property <float> zoom: 1;
+    in property <PageEdit> edit;
+    // How the desk is seen; Rust draws only the pages that are.
+    callback seen(page-width: length, offset: length, height: length);
+    callback page-clicked(page: int, x: float, y: float);
+    callback edit-spot(id: string);
+    callback edited(text: string);
+    callback edit-next(forward: bool);
+    callback end-typing();
+    callback end-edit();
+    callback zoom-by(steps: int);
+
+    in property <bool> same-size;
+    // Questions to answer according to the instructions; 0 if they do not say it in the usual words.
+    in property <int> answers;
+    in property <int> margin;
+    in property <bool> fields;
+    in property <bool> closing;
+    in property <bool> source;
+    in property <bool> page-numbers;
+    in property <bool> question-per-page;
+    // The heading texts that are empty, to bring them back.
+    in property <[Spot]> absent;
+    callback set-same-size(on: bool);
+    callback step-answers(by: int);
+    callback step-margin(by: int);
+    callback set-option(name: string, on: bool);
+
+    in property <bool> can-undo;
+    in property <bool> can-redo;
+    callback undo();
+    callback redo();
+    callback save();
+    callback print();
+    in property <NoticeKind> notice;
+    in property <string> notice-text;
+    in property <string> notice-a;
+    in property <string> notice-b;
+    callback notice-clicked(first: bool);
+    callback notice-closed();
+
+    in property <string> name;
+    in property <bool> saved-open;
+    in property <bool> has-saved;
+    in property <[SavedTest]> saved;
+    callback show-saved(on: bool);
+    callback new-test();
+    callback open-test(id: string);
+    callback rename-test(id: string, name: string);
+    callback duplicate-test(id: string);
+    callback delete-test(id: string);
+
+    callback to-table();
+}

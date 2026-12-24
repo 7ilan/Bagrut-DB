@@ -11,14 +11,20 @@ pub enum Job {
     Settings(Settings),
     Tags(TagOverlay),
     Sheet(Box<SheetDoc>),
+    /// Anything else with the user's files, in turn with the saves, so that it finds what was saved before it.
+    Run(Box<dyn FnOnce(&Store) + Send>),
 }
 
 impl Job {
-    fn run(&self, store: &Store) -> Result<(), StateError> {
+    fn run(self, store: &Store) -> Result<(), StateError> {
         match self {
-            Job::Settings(s) => store.save_settings(s),
-            Job::Tags(t) => store.save_tag_edits(t),
-            Job::Sheet(d) => store.save_sheet(d),
+            Job::Settings(s) => store.save_settings(&s),
+            Job::Tags(t) => store.save_tag_edits(&t),
+            Job::Sheet(d) => store.save_sheet(&d),
+            Job::Run(work) => {
+                work(store);
+                Ok(())
+            }
         }
     }
 }

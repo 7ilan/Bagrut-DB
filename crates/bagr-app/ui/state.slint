@@ -80,6 +80,9 @@ export struct FieldEdit {
     cursor: int,
 }
 
+// Part of an underlined text: offsets in the marked text, and where the layout puts it.
+export struct UnderlinedPart { from: int, to: int, x0: length, x1: length, y: length, shown: bool }
+
 // The editing model behind HebrewField, see src/fields.rs.
 export global Editing {
     callback new-id() -> int;
@@ -87,10 +90,11 @@ export global Editing {
     pure callback strip(string) -> string;
     callback reset(id: int);
     callback key(id: int, text: string, anchor: int, cursor: int, key: string, ctrl: bool, shift: bool, alt: bool, multi: bool) -> FieldEdit;
-    // `what`: cut, copy, paste, undo, redo, select-all.
+    // `what`: cut, copy, paste, undo, redo, select-all, to-end, underline, fraction (of 3/7 at the caret), insert:TEXT.
     callback command(id: int, text: string, anchor: int, cursor: int, what: string, multi: bool) -> FieldEdit;
     // The input changed by itself (an input method): put the marks back and remember it for undo.
     callback adopt(id: int, text: string, anchor: int, cursor: int, multi: bool) -> FieldEdit;
+    callback underlined(text: string) -> [UnderlinedPart];
     pure callback paragraph-start(text: string, at: int) -> int;
     pure callback paragraph-end(text: string, at: int) -> int;
 }

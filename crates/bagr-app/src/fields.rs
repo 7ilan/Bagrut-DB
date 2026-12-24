@@ -13,9 +13,12 @@ use slint::platform::Key;
 use slint::{ComponentHandle, SharedString};
 use unicode_segmentation::UnicodeSegmentation;
 
-use crate::{Editing, FieldAction, FieldEdit, MainWindow, clipboard};
+use crate::{Editing, FieldAction, FieldEdit, MainWindow, UnderlinedPart, clipboard};
 
 const RLM: char = '\u{200f}';
+/// In a field with `underlines`, stands before and after underlined text. It has no width, always comes in pairs, and
+/// the caret and the delete keys pass over it. Other fields never contain it.
+pub const UNDERLINE: char = '\u{2060}';
 const MARK: usize = RLM.len_utf8();
 const MAX_UNDO: usize = 300;
 /// Fields whose undo history is kept; the oldest is forgotten first.
@@ -76,24 +79,104 @@ impl State {
     fn replace(&mut self, range: Range<usize>, with: &str) {
         self.cursor = range.start + with.len();
         self.anchor = self.cursor;
+        // One end of an underlined part goes away: the rest of it stays underlined.
+        let odd = self.text[range.clone()].matches(UNDERLINE).count() % 2 == 1;
         self.text.replace_range(range, with);
+        if odd {
+            self.text.insert(self.cursor, UNDERLINE);
+        }
     }
+
+    /// Underlines the selection, or the word at the caret; if all of it is underlined already, takes that back.
+    fn toggle_underline(&mut self) {
+        let mut range = self.selection();
+        if range.is_empty() {
+            let (before, after) = self.text.split_at(range.start);
+            range.end += after.len() - after.trim_start_matches(is_word).len();
+            range.start = before.trim_end_matches(is_word).len();
+        }
+        let mut on = false;
+        let mut letters = Vec::new();
+        for (at, c) in self.text.char_indices() {
+            if c == UNDERLINE { on = !on } else { letters.push((c, on, range.contains(&at))) }
+        }
+        if !letters.iter().any(|l| l.2) {
+            return;
+        }
+        let set = letters.iter().any(|&(_, on, chosen)| chosen && !on);
+        let mut out = String::with_capacity(self.text.len() + 6);
+        (self.anchor, self.cursor) = (usize::MAX, 0);
+        on = false;
+        for (c, was, chosen) in letters {
+            let want = if chosen { set } else { was };
+            if want != on {
+                out.push(UNDERLINE);
+                on = want;
+            }
+            if chosen {
+                self.anchor = self.anchor.min(out.len());
+            }
+            out.push(c);
+            if chosen {
+                self.cursor = out.len();
+            }
+        }
+        if on {
+            out.push(UNDERLINE);
+        }
+        self.text = out;
+    }
+
+    /// Makes a fraction of `3/7` or `2 3/7` at the caret or in the selection.
+    fn make_fraction(&mut self) {
+        let part = |c: char| c.is_ascii_alphanumeric();
+        let range = self.selection();
+        let (start, end) = if range.is_empty() {
+            let (before, after) = self.text.split_at(range.start);
+            let slash = |c| part(c) || c == '/';
+            let start = before.trim_end_matches(slash).len();
+            let whole =
+                before[..start].strip_suffix(' ').map(|w| w.trim_end_matches(|c: char| c.is_ascii_digit()).len());
+            let start = whole.filter(|&w| w + 1 < start).unwrap_or(start);
+            (start, range.start + after.len() - after.trim_start_matches(slash).len())
+        } else {
+            (range.start, range.end)
+        };
+        let Some((left, below)) = self.text[start..end].split_once('/') else { return };
+        let (whole, above) = left.rsplit_once(' ').unwrap_or(("", left));
+        if [above, below].iter().any(|p| p.is_empty()) || ![whole, above, below].iter().all(|p| p.chars().all(part)) {
+            return;
+        }
+        let text = fraction(whole, above, below);
+        self.replace(start..end, &text);
+    }
+}
+
+/// How a stacked fraction looks in a field: `33 1⁄3` with a narrow space and a fraction slash. Both are number
+/// separators, so it is never torn apart by the direction of the text.
+pub fn fraction(whole: &str, above: &str, below: &str) -> String {
+    if whole.is_empty() { format!("{above}⁄{below}") } else { format!("{whole}\u{202f}{above}⁄{below}") }
+}
+
+fn is_word(c: char) -> bool {
+    c.is_alphanumeric() || matches!(c, UNDERLINE | '\u{591}'..='\u{5c7}' | '\'' | '"' | '׳' | '״')
 }
 
 /// One step in the text's own order: a whole letter with its points, or a word.
 fn step(text: &str, at: usize, forward: bool, word: bool) -> usize {
-    let is_word = |c: char| c.is_alphanumeric() || matches!(c, '\u{591}'..='\u{5c7}' | '\'' | '"' | '׳' | '״');
     if forward {
         let rest = &text[at..];
         if !word {
-            return at + rest.graphemes(true).next().map_or(0, str::len);
+            let letters = rest.trim_start_matches(UNDERLINE);
+            return text.len() - letters.len() + letters.graphemes(true).next().map_or(0, str::len);
         }
         let after_word = rest.trim_start_matches(is_word);
         text.len() - after_word.trim_start_matches(|c| !is_word(c)).len()
     } else {
         let rest = &text[..at];
         if !word {
-            return at - rest.graphemes(true).next_back().map_or(0, str::len);
+            let letters = rest.trim_end_matches(UNDERLINE);
+            return letters.len() - letters.graphemes(true).next_back().map_or(0, str::len);
         }
         rest.trim_end_matches(|c| !is_word(c)).trim_end_matches(is_word).len()
     }
@@ -161,7 +244,7 @@ enum Outcome {
 /// Text as it may enter the field: one kind of line break, or none.
 fn clean(s: &str, multi: bool) -> String {
     let s = strip(&s.replace("\r\n", "\n").replace('\r', "\n"));
-    let s: String = s.chars().filter(|&c| !c.is_control() || c == '\n' || c == '\t').collect();
+    let s: String = s.chars().filter(|&c| c != UNDERLINE && (!c.is_control() || c == '\n' || c == '\t')).collect();
     if multi { s } else { s.trim_matches('\n').replace(['\n', '\t'], " ") }
 }
 
@@ -204,13 +287,12 @@ fn press(h: &mut History, now: &State, key: &str, m: Mods, multi: bool) -> Outco
         if !selection.is_empty() {
             return removed(selection);
         }
-        let start = if m.ctrl {
-            step(&now.text, now.cursor, false, true)
-        } else {
-            // One code point, so that a vowel point can be removed without its letter.
-            now.cursor - now.text[..now.cursor].chars().next_back().map_or(0, char::len_utf8)
-        };
-        return removed(start..now.cursor);
+        if m.ctrl {
+            return removed(step(&now.text, now.cursor, false, true)..now.cursor);
+        }
+        // One code point, so that a vowel point can be removed without its letter.
+        let before = now.text[..now.cursor].trim_end_matches(UNDERLINE);
+        return removed(before.len() - before.chars().next_back().map_or(0, char::len_utf8)..before.len());
     }
     if is(Key::Delete) {
         if !selection.is_empty() {
@@ -264,13 +346,13 @@ fn command(h: &mut History, now: &State, what: &str, multi: bool) -> Outcome {
         }
         "copy" => {
             if !selection.is_empty() {
-                clipboard::set(&now.text[selection]);
+                clipboard::set(&now.text[selection].replace(UNDERLINE, ""));
             }
             Outcome::To(s, None)
         }
         "cut" | "cut-silent" if !selection.is_empty() => {
             if what == "cut" {
-                clipboard::set(&now.text[selection.clone()]);
+                clipboard::set(&now.text[selection.clone()].replace(UNDERLINE, ""));
             }
             s.replace(selection, "");
             Outcome::To(s, Some(Kind::Other))
@@ -282,9 +364,49 @@ fn command(h: &mut History, now: &State, what: &str, multi: bool) -> Outcome {
             }
             None => Outcome::To(s, None),
         },
+        "to-end" => {
+            (s.anchor, s.cursor) = (s.text.len(), s.text.len());
+            Outcome::To(s, None)
+        }
+        "underline" => {
+            s.toggle_underline();
+            Outcome::To(s, Some(Kind::Other))
+        }
+        "fraction" => {
+            s.make_fraction();
+            Outcome::To(s, Some(Kind::Other))
+        }
         "undo" | "redo" => Outcome::To(h.travel(now, what == "redo").unwrap_or(s), None),
-        _ => Outcome::To(s, None),
+        _ => match what.strip_prefix("insert:") {
+            Some(text) => {
+                s.replace(selection, &clean(text, multi));
+                Outcome::To(s, Some(Kind::Other))
+            }
+            None => Outcome::To(s, None),
+        },
     }
+}
+
+/// The underlined words of a marked text and the spaces between them, each a stretch that cannot be broken between
+/// two lines. `HebrewField` asks the layout where they are.
+fn underlined(marked: &str) -> Vec<UnderlinedPart> {
+    let mut out: Vec<UnderlinedPart> = Vec::new();
+    let (mut on, mut last) = (false, None);
+    for (at, c) in marked.char_indices() {
+        if c == UNDERLINE {
+            (on, last) = (!on, None);
+        } else if on && !is_control(c) && c != '\n' {
+            let end = (at + c.len_utf8()) as i32;
+            match out.last_mut().filter(|_| last == Some(c.is_whitespace())) {
+                Some(part) => part.to = end,
+                None => out.push(UnderlinedPart { from: at as i32, to: end, ..Default::default() }),
+            }
+            last = Some(c.is_whitespace());
+        } else {
+            last = None;
+        }
+    }
+    out
 }
 
 #[derive(Default)]
@@ -342,6 +464,7 @@ pub fn wire(ui: &MainWindow) {
     });
     e.on_strip(|t| strip(&t).into());
     e.on_mark(|t| mark(&t).into());
+    e.on_underlined(|t| slint::VecModel::from_slice(&underlined(&t)));
     e.on_reset(|id| FIELDS.with_borrow_mut(|f| f.histories.retain(|h| h.id != id)));
     e.on_key(|id, text, anchor, cursor, key, ctrl, shift, alt, multi| {
         let now = State::from_marked(&text, anchor, cursor);
@@ -509,6 +632,51 @@ mod tests {
         f.multi = true;
         f.ctrl("a").ctrl("v");
         assert_eq!(f.show(), "א\nב\n|");
+    }
+
+    #[test]
+    fn underlining() {
+        clipboard::use_fake();
+        let show = |f: &Field| f.show().replace(UNDERLINE, "_");
+        let mut f = Field::new("על שלוש מן");
+        let run = |f: &mut Field, what: &str| {
+            if let Outcome::To(s, _) = command(&mut f.h, &f.s, what, true) {
+                f.s = s;
+            }
+        };
+        (f.s.anchor, f.s.cursor) = (9, 9);
+        run(&mut f, "underline");
+        assert_eq!(show(&f), "על _[שלוש|_ מן", "the word at the caret");
+        assert_eq!(underlined(&mark(&f.s.text)).iter().map(|u| (u.from, u.to)).collect::<Vec<_>>(), [(11, 19)]);
+        f.key(Key::LeftArrow).typed("ה");
+        assert_eq!(show(&f), "על _שלושה|_ מן", "typing at its end goes on");
+        f.key(Key::Backspace).key(Key::LeftArrow).key(Key::Backspace);
+        assert_eq!(show(&f), "על _שלוש_|מן");
+        f.key(Key::Backspace);
+        assert_eq!(show(&f), "על _שלו|_מן", "the letter goes, not the mark");
+        f.shift(Key::LeftArrow).shift(Key::LeftArrow).typed("x");
+        assert_eq!(show(&f), "על _שלוx|_", "marks stay in pairs");
+        f.ctrl("a").ctrl("c");
+        assert_eq!(clipboard::get().unwrap(), "על שלוx");
+        run(&mut f, "underline");
+        assert_eq!(show(&f), "_[על שלוx|_");
+        run(&mut f, "underline");
+        assert_eq!(show(&f), "[על שלוx|");
+        assert_eq!(underlined("\u{200f}א\u{2060}ב גד\u{2060}ה").len(), 3);
+    }
+
+    #[test]
+    fn fractions() {
+        let make = |text: &str, at: usize| {
+            let mut s = State { text: text.into(), anchor: at, cursor: at };
+            s.make_fraction();
+            s.text
+        };
+        assert_eq!(make("א 33 1/3 ב", 9), "א 33\u{202f}1⁄3 ב");
+        assert_eq!(make("1/3", 0), "1⁄3");
+        assert_eq!(make("x 1/n", 5), "x 1⁄n");
+        assert_eq!(make("א/ב", 2), "א/ב");
+        assert_eq!(make("12", 2), "12");
     }
 
     #[test]
