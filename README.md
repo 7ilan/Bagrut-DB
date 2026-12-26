@@ -6,7 +6,7 @@ It has all the 5, 4 and 3 unit papers that could be found on the Ministry's site
 
 ## Run it
 
-Double-click `dist/bagrut-db.exe`. There is nothing to install.
+Run the installer, `dist/Bagrut-DB-Setup-….exe`, or double-click `dist/bagrut-db.exe`, which works without installing.
 
 1. In the table, click a bagrut, or first search for something such as `אליפסה`.
 2. Click `הוספה למבחן` beside any question you want.
@@ -36,6 +36,18 @@ mkdir -p dist && cp target/release/bagrut-db.exe dist/
 cargo test
 ```
 
+### Make the installer
+
+Needs [Inno Setup 6](https://jrsoftware.org/isinfo.php). It packs `dist/bagrut-db.exe` and takes its version from it
+(`version` in `Cargo.toml`):
+
+```sh
+"$LOCALAPPDATA/Programs/Inno Setup 6/ISCC.exe" installer/bagrut-db.iss
+```
+
+It installs for the current user, without an administrator password. The exam PDFs are not inside. Uninstalling keeps your
+tests and settings and asks about the downloaded exams.
+
 ## Get the PDFs again
 
 They are not in git. Either use the settings screen of the program, or, with Python 3 (`pip install pypdfium2`):
@@ -47,8 +59,8 @@ python -I tools/fetch_solutions.py
 
 ## Before you share it
 
-- The exams and solutions belong to the Ministry of Education. That is why the PDFs are kept out of git. Check the
-  Ministry's terms before you give anyone the PDFs, or a program with them inside.
+- The exams and solutions belong to the State of Israel. Do not give out the PDFs, or a program with them inside, without
+  the Ministry's written permission. What may go on GitHub: `docs/legal.md`.
 - The window is made with [Slint](https://slint.dev) under its royalty-free licence, which asks for the Slint badge in the
   settings screen. Leave it there.
 - The fonts Rubik and David Libre are under the SIL Open Font License; its text is in `design/fonts/OFL.txt` and must go
