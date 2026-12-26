@@ -3,27 +3,35 @@
 // cells that are not made yet.
 import { Theme, Motion } from "../theme.slint";
 import { Txt, FocusRing, ScrollArea, Overlay } from "../components/all.slint";
-import { TableView, ExamCell, CellLook, Sitting } from "table-view.slint";
+import { TableView, ExamCell, CellLook, CellFace, TableSize, Sitting } from "table-view.slint";
 
 component Cell inherits Rectangle {
     in property <ExamCell> cell;
+    in property <TableSize> m;
     in property <bool> focused;
     in property <float> sweep: 1;
     property <bool> hot: ta.has-hover || focused;
     property <bool> hit: cell.look == CellLook.match;
-    property <bool> stacked: self.width < 136px;
-    // Both texts, in one line or in two.
-    property <bool> two-lines: stacked && cell.solution;
-    property <length> marker-pad: hit ? ((self.width - 10px - count.preferred-width) / 2).clamp(2px, 10px) : 0px;
+    // What there is room for: all of it in words, or the number and a check.
+    property <bool> words: m.face == CellFace.line || m.face == CellFace.stack || m.face == CellFace.check;
+    property <bool> checked: m.face == CellFace.check || m.face == CellFace.chip;
+    property <bool> two-lines: cell.solution && (m.face == CellFace.stack || m.face == CellFace.word);
+    property <bool> invites: hot && self.width > 3.3 * m.text;
+    property <length> marker-pad: hit ? ((self.width - 10px - count.preferred-width - (two-lines ? 0px : second-width)) / 2).clamp(2px, 10px) : 0px;
     property <length> text-width: count.preferred-width + 2 * marker-pad;
-    property <length> line-width: text-width + (cell.solution ? solution.preferred-width + 8px : 0px);
+    property <length> second-width: !cell.solution ? 0px : checked ? m.small + 2px : solution.preferred-width + 0.57 * m.text;
+    property <length> line-width: text-width + second-width;
     property <length> count-right: two-lines ? (self.width + text-width) / 2 : (self.width + line-width) / 2;
+    property <length> first-line: round(1.57 * m.text / 1px) * 1px;
+    property <length> second-line: round(1.25 * m.small / 1px) * 1px;
+    property <length> first-y: two-lines ? round((self.height - first-line - second-line) / 2px) * 1px : (self.height - first-line) / 2;
+    property <color> on: hot ? Theme.on : Theme.ink2;
     property <bool> with-ctrl;
 
-    border-radius: Theme.r-button;
+    border-radius: min(Theme.r-button, self.height / 4);
     border-width: 1px;
-    border-color: hot ? Theme.accent : hit ? Theme.markline : cell.look == CellLook.faded ? Theme.line : Theme.line2;
-    background: hot ? Theme.accent : Theme.surface;
+    border-color: hot ? Theme.accent : hit ? Theme.cellmarkline : cell.look == CellLook.faded ? Theme.ctl : Theme.cellline;
+    background: hot ? Theme.accent : hit ? Theme.cellmark : cell.look == CellLook.faded ? Theme.side : Theme.cell;
     transform-scale: ta.pressed ? 0.98 : 1;
     animate background, border-color, transform-scale { duration: Theme.d-hover; }
     accessible-role: button;
@@ -33,6 +41,14 @@ component Cell inherits Rectangle {
 
     ta := TouchArea {
         mouse-cursor: pointer;
+        // A small button does not say everything.
+        changed has-hover => {
+            if (self.has-hover && !root.words) {
+                Overlay.tip-for(root.cell.name, root.absolute-position.x, root.absolute-position.y, root.width, root.height);
+            } else {
+                Overlay.tip-text = "";
+            }
+        }
         pointer-event(e) => {
             if (e.kind == PointerEventKind.down) { root.with-ctrl = e.modifiers.control; }
             if (e.kind == PointerEventKind.up && e.button == PointerEventButton.middle && self.has-hover) {
@@ -46,41 +62,54 @@ component Cell inherits Rectangle {
         x: root.count-right - self.width;
         y: count.y + (count.height - self.height) / 2;
         width: self.full * (root.cell.fresh ? root.sweep : 1);
-        height: root.two-lines ? 24px : 26px;
+        height: min(root.first-line + (root.two-lines ? 2px : 4px), root.height - 4px);
         clip: true;
         Rectangle {
             x: parent.width - self.width;
             width: parent.full;
-            border-radius: Theme.r-tag;
+            border-radius: min(Theme.r-tag, self.height / 3);
             background: Theme.mark;
         }
     }
     count := Text {
-        visible: !root.hot;
+        visible: !root.invites;
         x: root.count-right - self.width - root.marker-pad;
-        y: root.two-lines ? 3px : (parent.height - self.height) / 2;
+        y: root.first-y;
         width: self.preferred-width;
-        height: 22px;
-        text: root.cell.text;
-        font-size: Theme.text-body;
-        font-weight: root.hit ? 700 : 400;
-        color: root.hit ? Theme.onmark : root.cell.look == CellLook.faded ? Theme.ink3 : Theme.ink;
+        height: root.first-line;
+        text: root.words ? root.cell.text : root.cell.short;
+        font-size: root.m.text;
+        font-weight: root.hit || !root.words ? 700 : 400;
+        color: root.hot ? Theme.on : root.hit ? Theme.onmark : root.cell.look == CellLook.faded ? Theme.ink3 : Theme.ink;
         vertical-alignment: center;
     }
     solution := Text {
-        visible: !root.hot && root.cell.solution;
+        visible: !root.invites && root.cell.solution && !root.checked;
         x: root.two-lines ? (parent.width - self.width) / 2 : (parent.width - root.line-width) / 2;
-        y: root.two-lines ? 26px : (parent.height - self.height) / 2 + 1px;
+        y: root.two-lines ? root.first-y + root.first-line + 1px : (parent.height - self.height) / 2 + 1px;
         width: self.preferred-width;
-        height: 15px;
-        text: "יש פתרון";
-        font-size: Theme.text-tiny;
-        color: Theme.ink3;
+        height: root.second-line;
+        text: root.words ? "יש פתרון" : "פתרון";
+        font-size: root.m.small;
+        color: root.cell.look == CellLook.faded && !root.hot ? Theme.ink3 : root.on;
         vertical-alignment: center;
     }
-    if root.hot: Text {
+    // design/icons/check.svg as lines: for a coloured picture every button would keep a texture.
+    if root.checked && root.cell.solution && !root.invites: Path {
+        x: (parent.width - root.line-width) / 2;
+        width: root.m.small;
+        height: root.m.small;
+        viewbox-width: 20;
+        viewbox-height: 20;
+        commands: "m4.5 10.5 3.7 3.7 7.3-8";
+        stroke: root.cell.look == CellLook.faded && !root.hot ? Theme.ink3 : root.on;
+        stroke-width: 0.1 * root.m.small;
+        stroke-line-cap: round;
+        stroke-line-join: round;
+    }
+    if root.invites: Text {
         text: "פתיחה";
-        font-size: Theme.text-body;
+        font-size: root.m.text;
         font-weight: 700;
         color: Theme.on;
     }
@@ -89,7 +118,7 @@ component Cell inherits Rectangle {
         y: 1px;
         width: parent.width - 2px;
         height: parent.height - 2px;
-        border-radius: Theme.r-button - 1px;
+        border-radius: root.border-radius - 1px;
         clip: true;
         Rectangle { y: parent.height - 3px; height: 3px; background: Theme.line; }
         Rectangle {
@@ -104,22 +133,41 @@ component Cell inherits Rectangle {
 }
 
 export component Grid inherits Rectangle {
-    property <length> labels: 172px;
-    property <length> left-edge: 12px;
     property <int> count: max(1, TableView.papers.length);
-    property <length> column: ((self.width - labels - left-edge) / count).clamp(96px, 360px);
+    // Every measure follows the zoom; the columns also share the width.
+    property <TableSize> m: TableView.size(self.width, count, TableView.zoom, Theme.scale);
+    property <length> labels: m.year + m.sitting;
+    property <length> left-edge: 12px;
+    property <length> column: m.column;
     property <length> content-width: max(self.width, count * column + labels + left-edge);
     property <bool> banded: TableView.bands.length > 0;
-    property <length> header: banded ? 92px : 62px;
+    property <length> header: m.head + (banded ? m.band : 0px);
     // The right end is where the table begins, and it stays there when the width changes.
-    property <length> from-right;
-    property <length> hidden-width: content-width - self.width;
-    changed hidden-width => { area.offset-x = max(0px, hidden-width - from-right); from-right = hidden-width - area.offset-x; }
-    init => { area.offset-x = hidden-width; }
+    property <length> from-right <=> TableView.from-right;
+    property <length> hidden-width: max(0px, content-width - self.width);
+    function follow() { area.offset-x = max(0px, hidden-width - from-right); }
+    changed hidden-width => { from-right = min(from-right, hidden-width); follow(); }
+    changed from-right => { follow(); }
+    init => { follow(); report(); }
+    changed width => { report(); }
+    property <length> area-x: grid.absolute-position.x;
+    property <length> area-y: grid.absolute-position.y;
+    changed area-x => { report(); }
+    changed area-y => { report(); }
+    function report() {
+        TableView.area-x = area-x;
+        TableView.area-y = area-y;
+        if (TableView.area-width != root.width) {
+            TableView.area-width = root.width;
+            TableView.resized();
+        }
+        // Last, because the headings may just have changed with the zoom.
+        TableView.area-height = area.height;
+    }
 
     // An answer is read from its beginning.
     property <bool> filtered: TableView.filtered;
-    changed filtered => { area.offset-x = hidden-width; from-right = 0px; }
+    changed filtered => { from-right = 0px; follow(); }
 
     // One animation for all fresh markers. It ends in 1, so cells that scroll into view later are complete.
     property <bool> sweep-runs: true;
@@ -129,11 +177,12 @@ export component Grid inherits Rectangle {
     changed sweeps => { sweep-runs = false; again.running = true; }
     again := Timer { running: false; interval: 1ms; triggered => { self.running = false; root.sweep-runs = true; } }
 
-    pure function right-of(index: int) -> length { return content-width - labels - index * column; }
+    // In whole pixels, for sharp edges.
+    pure function right-of(index: int) -> length { return round((content-width - labels - index * column) / 1px) * 1px; }
 
     property <int> moves: TableView.moves;
     changed moves => {
-        area.reveal(TableView.current-y, hidden-width > 0px ? 64px : 52px);
+        area.reveal(TableView.current-place * m.row, m.row + (hidden-width > 0px ? 12px : 0px));
         let left = right-of(TableView.current-column + 1) - 6px;
         if (left - left-edge < area.offset-x) { area.offset-x = max(0px, left - left-edge); }
         let right = right-of(TableView.current-column) + labels + 6px;
@@ -154,21 +203,21 @@ export component Grid inherits Rectangle {
                 x: root.right-of(band.from + band.count) + 6px;
                 y: 0px;
                 width: band.count * root.column - 12px;
-                height: 30px;
+                height: root.m.band;
                 // Over the first column, where it is seen however wide the group is.
-                Text { x: parent.width - (root.column - 12px + self.width) / 2; y: 8px; height: 16px; text: band.text; font-size: Theme.text-tiny; color: Theme.ink2; vertical-alignment: center; }
-                Rectangle { y: 28px; height: 2px; background: Theme.line2; }
+                Text { x: parent.width - max(self.width, (root.column - 12px + self.width) / 2); y: parent.height - 6px - self.height; height: 1.35 * root.m.small; text: band.text; font-size: root.m.small; color: Theme.ink2; vertical-alignment: center; }
+                Rectangle { y: parent.height - 2px; height: 2px; background: Theme.line2; }
             }
             for paper[i] in TableView.papers: Rectangle {
                 x: root.right-of(i + 1);
-                y: root.header - 62px;
+                y: root.header - root.m.head;
                 width: root.column;
-                height: 62px;
+                height: root.m.head;
                 accessible-role: AccessibleRole.text;
                 accessible-label: paper.tip;
                 accessible-id: "paper-" + paper.code;
-                Text { y: 9px; height: 24px; text: paper.short; font-size: Theme.text-title; font-weight: 700; color: Theme.ink; vertical-alignment: center; }
-                Text { y: 35px; height: 16px; text: paper.years; font-size: Theme.text-tiny; color: Theme.ink3; vertical-alignment: center; }
+                code := Text { y: root.m.pad; height: 1.2 * root.m.title; text: paper.short; font-size: root.m.title; font-weight: 700; color: Theme.ink; vertical-alignment: center; }
+                Text { y: code.y + code.height + 2px; height: 1.35 * root.m.small; text: root.m.no-years ? "" : root.m.brief-years ? paper.brief-years : paper.years; font-size: root.m.small; color: Theme.ink3; vertical-alignment: center; }
                 TouchArea {
                     changed has-hover => {
                         if (self.has-hover) {
@@ -214,29 +263,34 @@ export component Grid inherits Rectangle {
             reject
         }
         area := ScrollArea {
-            content-height: TableView.body-height + 12px;
+            content-height: TableView.rows * root.m.row + 12px;
             content-width: root.content-width;
             offset <=> TableView.offset;
             scrolled => { root.from-right = root.hidden-width - self.offset-x; }
-            changed height => { TableView.page = max(1, floor(self.height / 52px) - 1); }
+            property <int> a-page: max(1, floor(self.height / root.m.row) - 1);
+            changed a-page => { TableView.page = self.a-page; }
+            changed height => { root.report(); }
             for row in TableView.sittings: Rectangle {
-                y: row.y;
-                height: 52px;
-                if row.shown && row.y + 104px > area.offset && row.y - 52px < area.offset + area.height: Rectangle {
+                y: row.place * root.m.row;
+                height: root.m.row;
+                if row.shown && self.y + 2 * root.m.row > area.offset && self.y - root.m.row < area.offset + area.height: Rectangle {
                     // From the cells, too, because they are inside.
                     over := TouchArea {
                         Rectangle {
                             x: area.offset-x + root.left-edge;
-                            width: area.width - 86px - root.left-edge;
+                            width: area.width - root.m.year - root.left-edge;
                             background: Theme.hover;
                             opacity: over.has-hover ? 1 : 0;
                             animate opacity { duration: Theme.d-hover; }
                         }
                         for cell in row.cells: Cell {
-                            x: root.right-of(cell.column + 1) + 5px;
-                            y: 4px;
-                            width: root.column - 10px;
-                            height: 44px;
+                            // In the middle of its column. One paper alone does not get a button as wide as the window.
+                            property <length> place: root.right-of(cell.column) - root.right-of(cell.column + 1) - 2 * root.m.gap-x;
+                            x: root.right-of(cell.column + 1) + root.m.gap-x + round((self.place - self.width) / 2px) * 1px;
+                            y: root.m.gap-y;
+                            width: min(self.place, round(24 * root.m.text / 1px) * 1px);
+                            height: root.m.row - 2 * root.m.gap-y;
+                            m: root.m;
                             cell: cell;
                             focused: grid.has-focus && cell.exam == TableView.current;
                             sweep: root.sweep;
@@ -249,18 +303,21 @@ export component Grid inherits Rectangle {
                             background: Theme.surface;
                             Rectangle {
                                 x: 0px;
-                                width: 86px;
+                                width: root.m.sitting;
                                 border-top-right-radius: Theme.r-button;
                                 border-bottom-right-radius: Theme.r-button;
                                 background: Theme.hover;
                                 opacity: over.has-hover ? 1 : 0;
                                 animate opacity { duration: Theme.d-hover; }
                             }
-                            Txt { x: 86px; y: 14px; width: 66px; height: 24px; text: row.year; font-size: Theme.text-title; font-weight: 700; }
-                            Txt { x: 0px; y: row.second == "" ? 17px : 9px; width: 86px; height: 18px; text: row.season; }
-                            if row.second != "": Txt { x: 0px; y: 27px; width: 86px; height: 14px; text: row.second; font-size: Theme.text-tiny; color: Theme.ink3; }
+                            property <bool> two: row.second != "" && !root.m.brief-sittings;
+                            property <length> first: 1.29 * root.m.text;
+                            property <length> second: 1.17 * root.m.small;
+                            Txt { x: root.m.sitting; width: root.m.year - max(4px, min(20px, root.m.year - 2.8 * root.m.title)); text: row.year; font-size: root.m.title; font-weight: 700; }
+                            Txt { x: 0px; y: parent.two ? (parent.height - parent.first - parent.second) / 2 - 1px : (parent.height - self.height) / 2; width: root.m.sitting - 2px; height: parent.first; text: root.m.brief-sittings ? row.brief : row.season; font-size: root.m.text; }
+                            if self.two: Txt { x: 0px; y: (parent.height + parent.first - parent.second) / 2; width: root.m.sitting - 2px; height: parent.second; text: row.second; font-size: root.m.small; color: Theme.ink3; }
                         }
-                        if row.year != "" && row.y > 0px: Rectangle {
+                        if row.year != "" && row.place > 0: Rectangle {
                             x: area.offset-x + root.left-edge;
                             y: 0px;
                             width: area.width - root.left-edge;

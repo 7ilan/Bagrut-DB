@@ -8,7 +8,9 @@ import { SideList } from "exam-side.slint";
 export { ExamView }
 
 export component ExamScreen inherits Rectangle {
-    property <length> side-width: self.width < 1174px ? 224px : 280px;
+    property <length> side-least: self.width < 1174px ? 224px : 280px;
+    // Larger text widens the list only as far as the questions keep their size.
+    property <length> side-width: Theme.u(side-least).min(self.width - 913px).max(side-least);
     property <length> box-width: min(860px, desk.width - 52px);
     property <float> pixels: 1px / 1phx;
     changed box-width => { ExamView.resized(box-width); }
@@ -20,12 +22,15 @@ export component ExamScreen inherits Rectangle {
         x: root.side-width + 1px;
         y: 0px;
         width: parent.width - self.x;
-        height: 76px;
+        // With large text the buttons go under the title.
+        property <bool> stacked: Theme.scale > 1 && actions.preferred-width > 0px && actions.preferred-width + Theme.u(300px) > self.width;
+        property <length> text-from: stacked ? Theme.u(20px) : actions.x + actions.width + Theme.u(16px);
+        height: stacked ? Theme.u(114px) : Theme.u(76px);
         Txt {
-            x: actions.x + actions.width + 16px;
-            y: 14px;
-            width: parent.width - self.x - 20px;
-            height: 28px;
+            x: header.text-from;
+            y: Theme.u(14px);
+            width: parent.width - self.x - Theme.u(20px);
+            height: Theme.u(28px);
             text: ExamView.title;
             font-size: Theme.text-title;
             font-weight: 700;
@@ -33,10 +38,10 @@ export component ExamScreen inherits Rectangle {
             accessible-id: "exam-title";
         }
         Txt {
-            x: actions.x + actions.width + 16px;
-            y: 42px;
-            width: parent.width - self.x - 20px;
-            height: 20px;
+            x: header.text-from;
+            y: Theme.u(42px);
+            width: parent.width - self.x - Theme.u(20px);
+            height: Theme.u(20px);
             text: ExamView.subtitle;
             font-size: Theme.text-small;
             color: Theme.ink3;
@@ -44,16 +49,16 @@ export component ExamScreen inherits Rectangle {
             accessible-id: "exam-subtitle";
         }
         actions := HorizontalLayout {
-            x: 20px;
-            y: 20px;
+            x: Theme.u(20px);
+            y: header.stacked ? Theme.u(66px) : Theme.u(20px);
             width: self.preferred-width;
-            height: 36px;
-            spacing: 10px;
+            height: Theme.u(36px);
+            spacing: Theme.u(10px);
             alignment: start;
             if ExamView.found != "": Rectangle {
                 border-radius: Theme.r-button;
                 background: Theme.mark;
-                width: found.preferred-width + 24px;
+                width: found.preferred-width + Theme.u(24px);
                 found := Text {
                     text: ExamView.found;
                     font-size: Theme.text-small;
@@ -75,14 +80,14 @@ export component ExamScreen inherits Rectangle {
         x: header.x;
         y: header.height;
         width: header.width;
-        height: 52px;
+        height: Theme.u(52px);
         FileLine { notice: ExamView.notice; element-id: "exam-file"; action => { ExamView.file-action(-2); } }
         Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
     }
 
     desk := ScrollArea {
         x: header.x;
-        y: header.height + (ExamView.notice.file != ExamFile.here ? 52px : 0px);
+        y: header.height + (ExamView.notice.file != ExamFile.here ? Theme.u(52px) : 0px);
         width: header.width;
         height: parent.height - self.y;
         background: Theme.desk;
@@ -94,8 +99,8 @@ export component ExamScreen inherits Rectangle {
         init => { ExamView.page = self.height; ExamView.bottom = self.bottom; }
 
         function show(y: length, h: length) {
-            if (h + 32px > desk.height) { desk.jump(y - 48px); }
-            else { desk.reveal(y - 16px, h + 32px); }
+            if (h + Theme.u(32px) > desk.height) { desk.jump(y - Theme.u(48px)); }
+            else { desk.reveal(y - Theme.u(16px), h + Theme.u(32px)); }
         }
 
         Image {
@@ -114,9 +119,9 @@ export component ExamScreen inherits Rectangle {
             y: 0px;
             width: root.box-width;
             height: self.preferred-height;
-            padding-top: 20px;
-            padding-bottom: 40px;
-            spacing: 18px;
+            padding-top: Theme.u(20px);
+            padding-bottom: Theme.u(40px);
+            spacing: Theme.u(18px);
             if ExamView.whole.shown: whole := Rectangle {
                 height: panel.height + 2px;
                 border-radius: Theme.r-box;
@@ -136,7 +141,7 @@ export component ExamScreen inherits Rectangle {
                 nr: i;
                 box: q;
                 show(y, h) => { desk.show(card.y + y, h); }
-                top => { desk.jump(card.y - 20px); }
+                top => { desk.jump(card.y - Theme.u(20px)); }
                 flown(x, y) => { root.fly(x - root.absolute-position.x, y - root.absolute-position.y, q.number); }
             }
         }
@@ -162,11 +167,11 @@ export component ExamScreen inherits Rectangle {
         way = 1;
     }
     if root.way < 1: Rectangle {
-        property <length> to-y: min(root.height - 110px, 72px + ExamView.side.length * 50px);
-        x: root.from-x + (root.side-width / 2 - 60px - root.from-x) * root.way;
+        property <length> to-y: min(root.height - Theme.u(110px), Theme.u(72px) + ExamView.side.length * Theme.u(50px));
+        x: root.from-x + (root.side-width / 2 - Theme.u(60px) - root.from-x) * root.way;
         y: root.from-y + (self.to-y - root.from-y) * root.way;
-        width: 120px;
-        height: 32px;
+        width: Theme.u(120px);
+        height: Theme.u(32px);
         border-radius: Theme.r-button;
         background: Theme.accent;
         opacity: 1 - root.way * root.way;

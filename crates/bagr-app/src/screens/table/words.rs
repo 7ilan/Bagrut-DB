@@ -17,6 +17,12 @@ pub fn span(from: u16, to: u16) -> String {
     if from == to { num(from) } else { num(format!("{from}–{to}")) }
 }
 
+/// `04–13`, where there is little room.
+pub fn brief_span(from: u16, to: u16) -> String {
+    let short = |y: u16| format!("{:02}", y % 100);
+    if from == to { num(from) } else { num(format!("{}–{}", short(from), short(to))) }
+}
+
 /// What a screen reader says for a cell.
 pub fn cell(label: &str, code: &str, count: &str, look: CellLook, solution: bool) -> String {
     let found = match look {
@@ -95,6 +101,7 @@ mod tests {
             ..f
         };
         assert_eq!(plain(answer(&f, &lib, 2, 1)), "אליפסה, „sin”, שאלון 007, משנת 2010: 2 שאלות בבגרות אחת");
+        assert_eq!((plain(brief_span(2004, 2013)), plain(brief_span(2020, 2020))), ("04–13".into(), "2020".into()));
         assert_eq!((plain(span(2004, 2013)), plain(span(2020, 2020))), ("2004–2013".into(), "2020".into()));
     }
 }

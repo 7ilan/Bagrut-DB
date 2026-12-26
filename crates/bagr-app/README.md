@@ -62,6 +62,10 @@ app.edit_settings(|s| s.export_dir = Some(dir));  // saved
 - Slint does not mirror layouts. Place things from the right with `x: parent.width - …`, and declare them in reading order,
   because the Tab key follows the declaration. A `HorizontalLayout` runs from left to right.
 - Colours, radii, sizes and durations come from `Theme`, easing from `Motion`.
+- Text size: write every length that holds or surrounds interface text as `Theme.u(12px)`; the `Theme.text-*` sizes already grow.
+  Leave pages, question pictures and the title bar in plain px.
+- Table zoom: `src/screens/table/zoom.rs` decides every size (`TableSize`) and holds the fit and anchor maths; the grid only
+  draws it. Ctrl+wheel is caught in `src/frame.rs` while the table is on show.
 - Everything clickable is a `Pressable`, which brings keyboard, focus ring, tooltip and accessibility. Give it a `label` and
   an `element-id`.
 - A property with a binding that changes for ever (`animation-tick`) costs CPU while idle: put it behind an `if`.
@@ -99,6 +103,9 @@ For the test tab: `add QUESTION_ID`, `press|move|release X Y` for dragging, `lat
 `export FILE.pdf` without the dialog, and `dialog ok|cancel` for an open dialog of this process. **`dialog ok` in the
 save dialog writes a real file**, to `export_dir` of settings.json or else the user's Documents: put `export_dir` in
 the state folder first. Windows 11 shows the print dialog from another process, so `dialog` cannot reach it.
+
+`text-size PERCENT`, `zoom PERCENT|fit`, `ctrl-wheel X Y NOTCHES`, `view` (prints the table's zoom and sizes) and
+`paint-time table|zoom` are for the table and the text size.
 
 `click ID` presses at the middle of the element, but **inside a popup the positions are relative to the popup**, so it
 misses: use `click-at X Y` there, with the place read from a screenshot. `smallest` prints the smallest window size.

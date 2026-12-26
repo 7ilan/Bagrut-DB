@@ -11,7 +11,7 @@ export global SettingsView {
 
 component Section inherits VerticalLayout {
     in property <string> title;
-    spacing: 8px;
+    spacing: Theme.u(8px);
     Txt { text: root.title; font-size: Theme.text-heading; font-weight: 700; }
     @children
 }
@@ -27,11 +27,11 @@ export component SettingsScreen inherits Rectangle {
         list := VerticalLayout {
             x: (parent.width - self.width) / 2;
             y: 0px;
-            width: min(640px, parent.width - 60px);
+            width: min(Theme.u(640px), parent.width - Theme.u(60px));
             height: self.preferred-height;
-            padding-top: 28px;
-            padding-bottom: 28px;
-            spacing: 20px;
+            padding-top: Theme.u(28px);
+            padding-bottom: Theme.u(28px);
+            spacing: Theme.u(20px);
 
             Txt { text: "הגדרות ואודות"; font-size: Theme.text-title; font-weight: 700; }
             Section {
@@ -43,6 +43,17 @@ export component SettingsScreen inherits Rectangle {
                     current: AppState.theme-choice;
                     selected(i) => { AppState.choose-theme(i); }
                 }
+            }
+            Section {
+                title: "גודל הטקסט";
+                Segmented {
+                    label: "גודל הטקסט";
+                    element-id: "text-size";
+                    options: AppState.text-sizes;
+                    current: AppState.text-size;
+                    selected(i) => { AppState.choose-text-size(i); }
+                }
+                Para { text: "משנה את הכפתורים, התפריטים והכיתובים. הבגרויות, דפי המבחן וההדפסה נשארים כמו שהם."; }
             }
             Line { }
             Section {
@@ -63,13 +74,13 @@ export component SettingsScreen inherits Rectangle {
                 title: "אודות";
                 HorizontalLayout {
                     alignment: end;
-                    spacing: 12px;
+                    spacing: Theme.u(12px);
                     VerticalLayout {
                         alignment: center;
                         Text { text: "Bagrut DB"; font-size: Theme.text-empty; font-weight: 700; color: Theme.ink; }
                         Text { text: AppState.version; font-size: Theme.text-tiny; color: Theme.ink3; }
                     }
-                    Image { source: @image-url("../../../../design/logo/bagrut-db.svg"); width: 56px; height: 56px; accessible-role: none; }
+                    Image { source: @image-url("../../../../design/logo/bagrut-db.svg"); width: Theme.u(56px); height: Theme.u(56px); accessible-role: none; }
                 }
                 Para { text: "הבגרויות והפתרונות הרשמיים הם חומר של משרד החינוך, וכל הזכויות עליהם שמורות לו. התוכנה אינה מטעם המשרד."; }
                 HorizontalLayout {
@@ -80,7 +91,7 @@ export component SettingsScreen inherits Rectangle {
             Section {
                 title: "רכיבים ורישיונות";
                 Para { text: "הממשק נבנה ב־Slint, ברישיון ללא תמלוגים (Royalty-free 2.0)."; }
-                HorizontalLayout { alignment: end; AboutSlint { width: 280px; height: 110px; } }
+                HorizontalLayout { alignment: end; AboutSlint { width: Theme.u(280px); height: Theme.u(110px); } }
                 Para { text: "הגופנים Rubik ו־David Libre: רישיון SIL Open Font License 1.1. הסמלים והלוגו צוירו עבור Bagrut DB."; }
                 HorizontalLayout {
                     alignment: end;

@@ -1,8 +1,39 @@
 // What the table screen shows and asks for. Filled by src/screens/table.rs.
 
-export struct Paper { code: string, short: string, years: string, tip: string }
+export struct Paper { code: string, short: string, years: string, brief-years: string, tip: string }
 // Neighbouring columns with the same number of units.
 export struct UnitBand { text: string, from: int, count: int }
+
+// What a cell of the table has room for:
+// `line`   "5 שאלות  יש פתרון"
+// `stack`  the same in two lines
+// `check`  "5 שאלות" and a check for the solution
+// `word`   "5" over "פתרון"
+// `chip`   "5" and a check
+export enum CellFace { line, stack, check, word, chip }
+
+// Every measure of the table at one zoom and text size, see src/screens/table/zoom.rs.
+export struct TableSize {
+    row: length,
+    // Between two papers, and to the sides of a button in it. The columns share the width if there is room.
+    column: length,
+    gap-x: length,
+    gap-y: length,
+    // The two labels of a row, at the right.
+    year: length,
+    sitting: length,
+    band: length,
+    head: length,
+    pad: length,
+    text: length,
+    small: length,
+    title: length,
+    face: CellFace,
+    // "22–26" and not "2022–2026" under a paper; "קיץ ב׳" in one line.
+    brief-years: bool,
+    no-years: bool,
+    brief-sittings: bool,
+}
 
 export enum CellLook { plain, match, faded }
 
@@ -11,6 +42,8 @@ export struct ExamCell {
     // Counted from the right.
     column: int,
     text: string,
+    // The number alone, for a small table.
+    short: string,
     // For screen readers.
     name: string,
     solution: bool,
@@ -26,7 +59,10 @@ export struct Sitting {
     year: string,
     season: string,
     second: string,
-    y: length,
+    // Both in one line.
+    brief: string,
+    // Among the rows that are shown.
+    place: int,
     // False when the search leaves the row out.
     shown: bool,
     cells: [ExamCell],
@@ -40,7 +76,27 @@ export global TableView {
     in property <[Paper]> papers;
     in property <[UnitBand]> bands;
     in property <[Sitting]> sittings;
-    in property <length> body-height;
+    // Rows that are shown.
+    in property <int> rows;
+
+    // 1 = 100%. `fitted`: as large as lets all papers fit, whatever happens to the window.
+    in property <float> zoom: 1;
+    in property <bool> fitted;
+    in property <bool> can-grow: true;
+    in property <bool> can-shrink: true;
+    // `text` is the text size of the settings; it is on top of the zoom.
+    pure callback size(width: length, papers: int, zoom: float, text: float) -> TableSize;
+    // Steps up or down; 0 = back to 100%.
+    callback zoom-by(steps: int);
+    callback zoom-fit();
+    // Where the rows are in the window, for the wheel, and how much of the table is seen.
+    in-out property <length> area-x;
+    in-out property <length> area-y;
+    in-out property <length> area-width;
+    in-out property <length> area-height;
+    callback resized();
+    // How far the table is scrolled sideways, from its beginning at the right.
+    in-out property <length> from-right;
     in property <string> title;
     in property <string> hint;
     in property <bool> filtered;
@@ -55,7 +111,7 @@ export global TableView {
     // The cell with the keyboard. Counting `moves` up takes the focus there and scrolls to it.
     in property <string> current;
     in property <int> current-column;
-    in property <length> current-y;
+    in property <int> current-place;
     in property <int> moves;
     // Rows in one page.
     in-out property <int> page: 10;

@@ -28,7 +28,7 @@ export component HebrewField inherits Rectangle {
     in property <string> font-family: Theme.ui-font;
     in property <color> ink: Theme.ink;
     out property <bool> has-focus: input.has-focus;
-    out property <length> natural-height: input.preferred-height + (bare ? 0px : 18px);
+    out property <length> natural-height: input.preferred-height + (bare ? 0px : Theme.u(18px));
 
     // By the user, on every change.
     callback edited(text: string);
@@ -60,9 +60,9 @@ export component HebrewField inherits Rectangle {
     }
 
     private property <int> id;
-    private property <length> pad: bare ? 0px : 12px;
-    private property <length> right-pad: icon.width > 0 ? 40px : pad;
-    private property <length> left-pad: clearable && !multi-line ? 34px : pad;
+    private property <length> pad: bare ? 0px : Theme.u(12px);
+    private property <length> right-pad: icon.width > 0 ? Theme.u(40px) : pad;
+    private property <length> left-pad: clearable && !multi-line ? Theme.u(34px) : pad;
     // Single line: how far the text is pushed right to show the caret at its left end.
     private property <length> shift;
     private property <length> caret-x;
@@ -72,7 +72,7 @@ export component HebrewField inherits Rectangle {
     private property <int> low;
     private property <int> high;
 
-    height: multi-line ? min(natural-height, max-lines * font-size * 1.45 + (bare ? 0px : 18px)) : (bare ? input.preferred-height : 40px);
+    height: multi-line ? min(natural-height, max-lines * font-size * 1.45 + (bare ? 0px : Theme.u(18px))) : (bare ? input.preferred-height : Theme.u(40px));
     vertical-stretch: 0;
     border-radius: bare ? 3px : Theme.r-field;
     border-width: bare ? 0px : 1px;
@@ -189,12 +189,12 @@ export component HebrewField inherits Rectangle {
         clicked => { input.focus(); }
     }
 
-    if root.icon.width > 0: Icon { x: parent.width - 30px; source: root.icon; size: 18px; }
+    if root.icon.width > 0: Icon { x: parent.width - Theme.u(30px); source: root.icon; size: Theme.u(18px); }
 
     if root.text == "" && input.preedit-text == "": Text {
         x: root.left-pad;
         width: parent.width - root.left-pad - root.right-pad;
-        y: root.multi-line && !root.bare ? 9px : 0px;
+        y: root.multi-line && !root.bare ? Theme.u(9px) : 0px;
         height: root.multi-line ? self.preferred-height : parent.height;
         text: root.placeholder;
         color: Theme.ink3;
@@ -219,7 +219,7 @@ export component HebrewField inherits Rectangle {
 
         clip-area := Flickable {
             x: root.left-pad;
-            y: root.multi-line && !root.bare ? 9px : 0px;
+            y: root.multi-line && !root.bare ? Theme.u(9px) : 0px;
             width: parent.width - root.left-pad - root.right-pad;
             height: parent.height - 2 * self.y;
             interactive: root.multi-line;
@@ -286,9 +286,9 @@ export component HebrewField inherits Rectangle {
     }
 
     if root.clearable && root.text != "" && !root.multi-line: Pressable {
-        x: 6px;
-        width: 26px;
-        height: 26px;
+        x: Theme.u(6px);
+        width: Theme.u(26px);
+        height: Theme.u(26px);
         border-radius: Theme.r-icon;
         background: self.hover ? Theme.line : transparent;
         label: "ניקוי";
@@ -299,6 +299,6 @@ export component HebrewField inherits Rectangle {
             root.do("cut-silent");
             input.focus();
         }
-        Icon { source: @image-url("../../../../design/icons/close.svg"); size: 14px; }
+        Icon { source: @image-url("../../../../design/icons/close.svg"); size: Theme.u(14px); }
     }
 }

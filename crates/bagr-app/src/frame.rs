@@ -22,7 +22,7 @@ use windows_sys::Win32::UI::Shell::{DefSubclassProc, RemoveWindowSubclass, SetWi
 use windows_sys::Win32::UI::WindowsAndMessaging::*;
 
 use crate::app::{App, on_ui};
-use crate::{Frame, MainWindow, theme};
+use crate::{Frame, MainWindow, screens, theme};
 
 /// Heights and places in the bar, in logical pixels, as in ui/components/tabs.slint.
 const BAR: i32 = 52;
@@ -30,6 +30,8 @@ const BUTTON: i32 = 40;
 /// Above the tabs everything right of the buttons drags the window.
 const ABOVE_TABS: i32 = 12;
 const BUTTONS_END: i32 = 192;
+/// Set in a wheel message while Ctrl is down, or for a pinch.
+const MK_CONTROL: usize = 8;
 
 static WINDOW: AtomicIsize = AtomicIsize::new(0);
 static CUSTOM: AtomicBool = AtomicBool::new(true);
@@ -38,6 +40,7 @@ static DRAG_TO: AtomicI32 = AtomicI32::new(0);
 static LOGO_FROM: AtomicI32 = AtomicI32::new(i32::MAX);
 static MAX_DOWN: AtomicBool = AtomicBool::new(false);
 static MAX_HOVER: AtomicBool = AtomicBool::new(false);
+static TABLE: AtomicBool = AtomicBool::new(true);
 
 fn hwnd() -> HWND {
     WINDOW.load(Relaxed) as HWND
@@ -206,6 +209,11 @@ fn set_hover(hover: bool, down: bool) {
     }
 }
 
+/// Whether the table of all exams is on show: there Ctrl and the wheel zoom.
+pub fn set_table(shown: bool) {
+    TABLE.store(shown, Relaxed);
+}
+
 /// Which part of the frame a point of the client area is, in logical pixels from its top left; `None` = ours.
 fn hit(x: i32, y: i32, width: i32, maximized: bool) -> Option<u32> {
     if !maximized && y < 5 {
@@ -234,6 +242,17 @@ unsafe extern "system" fn procedure(h: HWND, msg: u32, w: WPARAM, l: LPARAM, id:
         }
         WM_SETTINGCHANGE | WM_THEMECHANGED => on_ui(theme::apply),
         WM_EXITSIZEMOVE => on_ui(remember),
+        // Taken here because a list that is still gliding would keep the wheel for itself, and because a pinch on a
+        // touchpad comes as this message without any key.
+        WM_MOUSEWHEEL if w & MK_CONTROL != 0 && TABLE.load(Relaxed) => {
+            let mut at = POINT { x: l as i16 as i32, y: (l >> 16) as i16 as i32 };
+            // SAFETY: our own window and a valid point.
+            unsafe { ScreenToClient(h, &mut at) };
+            let notches = (w >> 16) as i16 as f32 / WHEEL_DELTA as f32;
+            let s = scale();
+            on_ui(move |app| screens::table::wheel(app, notches, at.x as f32 / s, at.y as f32 / s));
+            return 0;
+        }
         WM_SIZE => {
             let maximized = w == SIZE_MAXIMIZED as usize;
             if w != SIZE_MINIMIZED as usize {
@@ -419,6 +438,16 @@ pub mod probe {
         unsafe {
             ClientToScreen(hwnd(), &mut at);
             SendMessageW(hwnd(), WM_NCHITTEST, 0, (at.y << 16 | at.x & 0xffff) as isize)
+        }
+    }
+    /// Ctrl and the wheel at a logical point of the client area; parts of a notch are what a pinch sends.
+    pub fn ctrl_wheel(x: f32, y: f32, notches: f32) {
+        let mut at = POINT { x: (x * scale()) as i32, y: (y * scale()) as i32 };
+        let delta = (notches * WHEEL_DELTA as f32) as i16 as u16 as usize;
+        // SAFETY: our own window; the message carries screen coordinates.
+        unsafe {
+            ClientToScreen(hwnd(), &mut at);
+            SendMessageW(hwnd(), WM_MOUSEWHEEL, delta << 16 | MK_CONTROL, (at.y << 16 | at.x & 0xffff) as isize);
         }
     }
     pub fn nc_click(code: u32) {

@@ -84,7 +84,7 @@ component Page inherits Card {
         x: 8px;
         y: 6px;
         width: parent.width - 16px;
-        height: 28px;
+        height: Theme.u(28px);
         alignment: center;
         spacing: 4px;
         for spot in TestView.absent: ToolButton {
@@ -97,9 +97,9 @@ component Page inherits Card {
 
 component FractionField inherits HebrewField {
     callback closed();
-    y: 7px;
-    width: 56px;
-    height: 34px;
+    y: Theme.u(7px);
+    width: Theme.u(56px);
+    height: Theme.u(34px);
     placeholder: self.label;
     font-size: Theme.text-small;
     align: center;
@@ -115,12 +115,12 @@ component FractionPanel inherits Rectangle {
     callback closed();
     property <bool> complete: above.text != "" && below.text != "";
     function give() { if (complete) { chosen((whole.text != "" ? whole.text + "\u{202f}" : "") + above.text + "⁄" + below.text); } }
-    width: 292px;
-    whole := FractionField { x: 230px; label: "שלם"; element-id: "fraction-whole"; accepted => { root.give(); } closed => { root.closed(); } }
-    above := FractionField { x: 168px; label: "מונה"; element-id: "fraction-above"; accepted => { root.give(); } closed => { root.closed(); } }
-    Text { x: 156px; text: "⁄"; vertical-alignment: center; color: Theme.ink; }
-    below := FractionField { x: 92px; label: "מכנה"; element-id: "fraction-below"; accepted => { root.give(); } closed => { root.closed(); } }
-    Btn { x: 6px; y: 6px; width: 78px; text: "הוספה"; element-id: "fraction-add"; enabled: root.complete; clicked => { root.give(); } }
+    width: Theme.u(292px);
+    whole := FractionField { x: Theme.u(230px); label: "שלם"; element-id: "fraction-whole"; accepted => { root.give(); } closed => { root.closed(); } }
+    above := FractionField { x: Theme.u(168px); label: "מונה"; element-id: "fraction-above"; accepted => { root.give(); } closed => { root.closed(); } }
+    Text { x: Theme.u(156px); text: "⁄"; vertical-alignment: center; color: Theme.ink; }
+    below := FractionField { x: Theme.u(92px); label: "מכנה"; element-id: "fraction-below"; accepted => { root.give(); } closed => { root.closed(); } }
+    Btn { x: Theme.u(6px); y: Theme.u(6px); width: Theme.u(78px); text: "הוספה"; element-id: "fraction-add"; enabled: root.complete; clicked => { root.give(); } }
     init => { whole.focus(); }
 }
 
@@ -135,7 +135,7 @@ component Editor inherits Rectangle {
     property <length> size: e.size * s;
     property <bool> fraction;
     property <length> prefix-width: e.prefix != "" ? before.preferred-width + 0.28 * size : 0px;
-    property <bool> tools-below: root.y - 46px < root.seen-from;
+    property <bool> tools-below: root.y - (fraction ? Theme.u(88px) : Theme.u(40px)) - 6px < root.seen-from;
 
     width: e.w * s + 12px;
     height: max(e.h * s, field.height) + 8px;
@@ -200,16 +200,16 @@ component Editor inherits Rectangle {
         level: 3;
         x: (root.width - self.width) / 2;
         y: root.tools-below ? root.height + 6px : -self.height - 6px;
-        width: root.fraction ? 292px : tools.preferred-width;
-        height: root.fraction ? 88px : 40px;
+        width: root.fraction ? Theme.u(292px) : tools.preferred-width;
+        height: root.fraction ? Theme.u(88px) : Theme.u(40px);
         background: Theme.raised;
         TouchArea { }
         tools := HorizontalLayout {
             x: parent.width - self.width;
             y: 0px;
             width: self.preferred-width;
-            height: 40px;
-            padding: 5px;
+            height: Theme.u(40px);
+            padding: Theme.u(5px);
             spacing: 2px;
             ToolButton { text: "סיום"; element-id: "edit-done"; clicked => { TestView.end-edit(); } }
             Rectangle { width: 9px; Rectangle { width: 1px; background: Theme.line; } }
@@ -227,8 +227,8 @@ component Editor inherits Rectangle {
             ToolButton { text: "קו תחתון"; element-id: "edit-underline"; underlined: true; clicked => { field.run("underline"); } }
         }
         if root.fraction: Rectangle {
-            y: 40px;
-            height: 48px;
+            y: Theme.u(40px);
+            height: Theme.u(48px);
             Rectangle { y: 0px; height: 1px; background: Theme.line; }
             FractionPanel {
                 x: 0px;
@@ -284,12 +284,12 @@ export component Desk inherits Rectangle {
     Card {
         level: 1;
         x: 22px;
-        y: parent.height - 48px;
-        width: 124px;
-        height: 36px;
-        border-radius: 18px;
-        IconBtn { x: 90px; icon: @image-url("../../../../design/icons/zoom-out.svg"); icon-size: 18px; label: "הקטנה"; element-id: "zoom-out"; clicked => { TestView.zoom-by(-1); } }
-        ToolButton { x: 34px; width: 56px; text: round(TestView.zoom * 100) + "%"; label: "לרוחב המסך"; element-id: "zoom-reset"; clicked => { TestView.zoom-by(0); } }
-        IconBtn { x: 6px; icon: @image-url("../../../../design/icons/zoom-in.svg"); icon-size: 18px; label: "הגדלה"; element-id: "zoom-in"; clicked => { TestView.zoom-by(1); } }
+        y: parent.height - self.height - 12px;
+        width: Theme.u(124px);
+        height: Theme.u(36px);
+        border-radius: self.height / 2;
+        IconBtn { x: Theme.u(90px); icon: @image-url("../../../../design/icons/zoom-out.svg"); icon-size: Theme.u(18px); label: "הקטנה"; element-id: "zoom-out"; clicked => { TestView.zoom-by(-1); } }
+        ToolButton { x: Theme.u(34px); width: Theme.u(56px); text: round(TestView.zoom * 100) + "%"; label: "לרוחב המסך"; element-id: "zoom-reset"; clicked => { TestView.zoom-by(0); } }
+        IconBtn { x: Theme.u(6px); icon: @image-url("../../../../design/icons/zoom-in.svg"); icon-size: Theme.u(18px); label: "הגדלה"; element-id: "zoom-in"; clicked => { TestView.zoom-by(1); } }
     }
 }

@@ -25,6 +25,12 @@ pub fn on_event(app: &App, event: &Event) {
     settings::on_event(app, event);
 }
 
+/// For what is measured in Rust; the rest follows `Theme.scale` by itself.
+pub fn text_size_changed(app: &App) {
+    table::refit(app);
+    my_test::text_size_changed(app);
+}
+
 /// A key that no field, button or window shortcut wanted, for the screen on show. True = used.
 pub fn on_key(app: &App, text: &SharedString, ctrl: bool, shift: bool, alt: bool) -> bool {
     let content = app.tabs().active().content;

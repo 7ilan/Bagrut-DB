@@ -47,8 +47,8 @@ export component Broken inherits Rectangle {
     callback retry();
     VerticalLayout {
         alignment: center;
-        spacing: 10px;
-        padding: 12px;
+        spacing: Theme.u(10px);
+        padding: Theme.u(12px);
         Text {
             text: root.text;
             color: Theme.paperink;
@@ -73,17 +73,17 @@ export component FileLine inherits Rectangle {
     callback action();
     property <bool> coming: notice.file == ExamFile.coming;
     property <bool> failed: notice.file == ExamFile.failed;
-    height: 52px;
+    height: Theme.u(52px);
     Rectangle {
-        x: parent.width - 20px - self.width;
-        width: 8px;
-        height: 8px;
+        x: parent.width - Theme.u(20px) - self.width;
+        width: Theme.u(8px);
+        height: Theme.u(8px);
         border-radius: 4px;
         background: root.failed ? Theme.danger : root.coming ? Theme.accent : Theme.ctl;
     }
     Txt {
-        x: button.x + button.width + (root.coming ? 184px : 12px);
-        width: parent.width - 40px - self.x;
+        x: button.x + button.width + (root.coming ? Theme.u(184px) : Theme.u(12px));
+        width: parent.width - Theme.u(40px) - self.x;
         text: root.notice.text;
         font-size: Theme.text-small;
         color: root.failed ? Theme.danger : Theme.ink;
@@ -91,9 +91,9 @@ export component FileLine inherits Rectangle {
         accessible-id: root.element-id;
     }
     if root.coming: Rectangle {
-        x: button.x + button.width + 12px;
-        width: 160px;
-        height: 5px;
+        x: button.x + button.width + Theme.u(12px);
+        width: Theme.u(160px);
+        height: Theme.u(5px);
         border-radius: 3px;
         background: Theme.line;
         accessible-role: progress-indicator;
@@ -106,7 +106,7 @@ export component FileLine inherits Rectangle {
         }
     }
     button := Btn {
-        x: 16px;
+        x: Theme.u(16px);
         width: self.preferred-width;
         text: root.coming ? "עצירה" : root.failed ? "ניסיון נוסף" : "הורדה";
         element-id: root.element-id + "-action";
@@ -169,9 +169,10 @@ export component SolutionPanel inherits Rectangle {
     list := VerticalLayout {
         y: 0px;
         height: self.preferred-height;
+        // Not with the text size, which must not make the pages smaller.
         padding: 16px;
-        padding-top: 14px;
-        spacing: 10px;
+        padding-top: Theme.u(14px);
+        spacing: Theme.u(10px);
         Txt { text: root.solution.heading; font-size: Theme.text-small; font-weight: 700; accessible-id: "solution-heading-" + root.nr; }
         if root.solution.twin != "": Txt {
             text: root.solution.twin;
@@ -181,7 +182,7 @@ export component SolutionPanel inherits Rectangle {
             accessible-id: "solution-twin-" + root.nr;
         }
         if root.solution.notice.file != ExamFile.here: Rectangle {
-            height: 52px;
+            height: Theme.u(52px);
             background: Theme.surface;
             border-width: 1px;
             border-color: Theme.line;

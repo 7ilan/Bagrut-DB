@@ -9,7 +9,7 @@ component Face inherits HorizontalLayout {
     in property <bool> bold;
     in property <length> size: Theme.text-body;
     alignment: center;
-    spacing: 8px;
+    spacing: Theme.u(8px);
     Text {
         text: root.text;
         color: root.ink;
@@ -18,7 +18,7 @@ component Face inherits HorizontalLayout {
         vertical-alignment: center;
         overflow: elide;
     }
-    if root.icon.width > 0: VerticalLayout { alignment: center; Icon { source: root.icon; size: 16px; tint: root.ink; } }
+    if root.icon.width > 0: VerticalLayout { alignment: center; Icon { source: root.icon; size: Theme.u(16px); tint: root.ink; } }
 }
 
 // Primary, secondary and "already added" (soft) button, 36 high.
@@ -29,9 +29,9 @@ export component Btn inherits Pressable {
     in property <image> icon;
     in property <ButtonKind> kind: secondary;
     label: text;
-    height: 36px;
-    min-width: face.min-width + 28px;
-    preferred-width: face.preferred-width + 28px;
+    height: Theme.u(36px);
+    min-width: face.min-width + Theme.u(28px);
+    preferred-width: face.preferred-width + Theme.u(28px);
     horizontal-stretch: 0;
     border-radius: Theme.r-button;
     opacity: self.enabled ? 1 : 0.55;
@@ -60,9 +60,9 @@ export component TextBtn inherits Pressable {
     // Blue, for "someone should check this".
     in property <bool> pen;
     label: text;
-    height: 28px;
-    min-width: face.min-width + 12px;
-    preferred-width: face.preferred-width + 12px;
+    height: Theme.u(28px);
+    min-width: face.min-width + Theme.u(12px);
+    preferred-width: face.preferred-width + Theme.u(12px);
     horizontal-stretch: 0;
     border-radius: Theme.r-tag;
     background: self.down || self.hover ? (pen ? Theme.pensoft : Theme.soft) : transparent;
@@ -78,11 +78,11 @@ export component TextBtn inherits Pressable {
 // Icon only: `label` is required, and doubles as the tooltip.
 export component IconBtn inherits Pressable {
     in property <image> icon;
-    in property <length> icon-size: 20px;
+    in property <length> icon-size: Theme.u(20px);
     in property <bool> selected;
     tip: self.label;
-    width: 28px;
-    height: 28px;
+    width: Theme.u(28px);
+    height: Theme.u(28px);
     border-radius: Theme.r-icon;
     background: self.down || selected ? Theme.soft : self.hover ? Theme.line : transparent;
     animate background { duration: Theme.d-hover; }

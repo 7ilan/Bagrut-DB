@@ -40,8 +40,8 @@ component Row inherits Rectangle {
     }
 
     Rectangle {
-        x: 6px;
-        width: parent.width - 12px;
+        x: Theme.u(6px);
+        width: parent.width - Theme.u(12px);
         y: 1px;
         height: parent.height - 2px;
         border-radius: Theme.r-button;
@@ -52,7 +52,7 @@ component Row inherits Rectangle {
         drop-shadow-color: root.dragged ? Theme.sh2 : transparent;
     }
     hover := TouchArea {
-        mouse-cursor: root.dragged ? grabbing : self.mouse-x > parent.width - 34px ? grab : default;
+        mouse-cursor: root.dragged ? grabbing : self.mouse-x > parent.width - Theme.u(34px) ? grab : default;
         pointer-event(e) => {
             if (e.button == PointerEventButton.left && e.kind == PointerEventKind.down) {
                 root.grabbed = self.mouse-y;
@@ -61,7 +61,7 @@ component Row inherits Rectangle {
             if (e.kind == PointerEventKind.up || e.kind == PointerEventKind.cancel) { root.stop(); }
         }
         moved => {
-            if (self.pressed && (root.dragged || abs(self.mouse-y - root.grabbed) > 4px)) {
+            if (self.pressed && (root.dragged || abs(self.mouse-y - root.grabbed) > Theme.u(4px))) {
                 root.drag-top = root.y + self.mouse-y - root.grabbed;
                 root.dragged = true;
                 TestView.drag(item.uid, root.drag-top);
@@ -70,12 +70,12 @@ component Row inherits Rectangle {
         double-clicked => { TestView.edit-item(item.uid); }
     }
 
-    Icon { x: parent.width - 32px; source: @image-url("../../../../design/icons/drag.svg"); tint: Theme.ctl; }
+    Icon { x: parent.width - Theme.u(32px); source: @image-url("../../../../design/icons/drag.svg"); tint: Theme.ctl; }
 
     if item.kind == ItemKind.question && !root.numbering: Pressable {
-        x: parent.width - 70px;
-        width: 32px;
-        height: 32px;
+        x: parent.width - Theme.u(70px);
+        width: Theme.u(32px);
+        height: Theme.u(32px);
         border-radius: Theme.r-icon;
         background: root.selected ? Theme.surface : Theme.soft;
         border-width: self.hover ? 1px : 0px;
@@ -89,9 +89,9 @@ component Row inherits Rectangle {
         Text { text: item.number; font-size: Theme.text-heading; font-weight: 700; color: Theme.accentink; accessible-role: none; }
     }
     if item.kind == ItemKind.question && root.numbering: HebrewField {
-        x: parent.width - 80px;
-        width: 48px;
-        height: 34px;
+        x: parent.width - Theme.u(80px);
+        width: Theme.u(48px);
+        height: Theme.u(34px);
         label: "מספר השאלה";
         element-id: "number-field";
         text: item.number;
@@ -105,27 +105,26 @@ component Row inherits Rectangle {
         key(e) => { e.text == Key.Escape ? accept : reject }
     }
     if item.kind == ItemKind.question: FitTxt {
-        x: 40px;
-        y: 7px;
-        width: parent.width - 122px;
-        height: 20px;
+        x: Theme.u(40px);
+        y: Theme.u(7px);
+        width: parent.width - Theme.u(122px);
+        height: Theme.u(20px);
         text: item.title;
         accessible-role: none;
     }
-    if item.kind == ItemKind.question: Txt {
-        x: 40px;
-        y: 28px;
-        width: parent.width - 122px;
-        height: 16px;
+    if item.kind == ItemKind.question: FitTxt {
+        x: Theme.u(40px);
+        y: Theme.u(28px);
+        width: parent.width - Theme.u(122px);
+        height: Theme.u(16px);
         text: item.source;
         font-size: Theme.text-tiny;
-        color: item.missing ? Theme.pen : Theme.ink3;
-        overflow: elide;
+        ink: item.missing ? Theme.pen : Theme.ink3;
         accessible-role: none;
     }
     if item.kind == ItemKind.chapter: FitTxt {
-        x: 40px;
-        width: parent.width - 80px;
+        x: Theme.u(40px);
+        width: parent.width - Theme.u(80px);
         text: item.title;
         font-size: Theme.text-small;
         font-weight: 700;
@@ -133,21 +132,21 @@ component Row inherits Rectangle {
         accessible-role: none;
     }
     if item.kind == ItemKind.page-break: Rectangle {
-        x: 44px;
-        width: parent.width - 84px;
+        x: Theme.u(44px);
+        width: parent.width - Theme.u(84px);
         Rectangle { y: parent.height / 2; height: 1px; background: Theme.line2; }
         Rectangle {
             x: parent.width - self.width;
-            width: b.preferred-width + 8px;
-            height: 16px;
+            width: b.preferred-width + Theme.u(8px);
+            height: Theme.u(16px);
             background: root.dragged ? Theme.raised : root.selected ? Theme.soft : hover.has-hover ? Theme.hover : Theme.side;
-            b := Text { x: 8px; text: item.title; font-size: Theme.text-tiny; color: Theme.ink3; }
+            b := Text { x: Theme.u(8px); text: item.title; font-size: Theme.text-tiny; color: Theme.ink3; }
         }
     }
     IconBtn {
-        x: 10px;
+        x: Theme.u(10px);
         icon: @image-url("../../../../design/icons/close.svg");
-        icon-size: 16px;
+        icon-size: Theme.u(16px);
         label: "הסרה מהמבחן";
         element-id: "remove-" + item.place;
         tab-stop: false;
@@ -156,9 +155,9 @@ component Row inherits Rectangle {
 }
 
 component PageSettings inherits VerticalLayout {
-    padding-left: 10px;
-    padding-right: 10px;
-    padding-bottom: 10px;
+    padding-left: Theme.u(10px);
+    padding-right: Theme.u(10px);
+    padding-bottom: Theme.u(10px);
     Segmented {
         label: "גודל האותיות";
         element-id: "scaling";
@@ -168,7 +167,7 @@ component PageSettings inherits VerticalLayout {
         property <bool> same: TestView.same-size;
         changed same => { self.current = self.same ? 0 : 1; }
     }
-    Rectangle { height: 8px; }
+    Rectangle { height: Theme.u(8px); }
     if TestView.answers > 0: StepRow {
         text: "על כמה שאלות עונים?";
         element-id: "answers";
@@ -199,13 +198,13 @@ export component TestList inherits Rectangle {
     property <length> foot-height: foot.preferred-height;
     background: Theme.side;
 
-    Txt { x: 16px; y: 14px; width: parent.width - 32px; height: 24px; text: TestView.summary; font-size: Theme.text-heading; font-weight: 700; accessible-id: "summary"; }
-    Txt { x: 16px; y: 40px; width: parent.width - 32px; height: 18px; text: "גוררים כדי לשנות את הסדר"; font-size: Theme.text-small; color: Theme.ink3; }
+    Txt { x: Theme.u(16px); y: Theme.u(14px); width: parent.width - Theme.u(32px); height: Theme.u(24px); text: TestView.summary; font-size: Theme.text-heading; font-weight: 700; accessible-id: "summary"; }
+    Txt { x: Theme.u(16px); y: Theme.u(40px); width: parent.width - Theme.u(32px); height: Theme.u(18px); text: "גוררים כדי לשנות את הסדר"; font-size: Theme.text-small; color: Theme.ink3; }
 
     // One stop for the Tab key; the arrows choose a row.
     keys := FocusScope {
         x: 0px;
-        y: 66px;
+        y: Theme.u(66px);
         width: parent.width;
         height: parent.height - self.y - foot.height;
         focus-on-click: false;
@@ -223,7 +222,7 @@ export component TestList inherits Rectangle {
         area := ScrollArea {
             property <bool> dragging;
             property <length> pointer;
-            content-height: TestView.list-height + tools.height + 12px;
+            content-height: TestView.list-height + tools.height + Theme.u(12px);
             property <int> wanted: TestView.reveal-item;
             changed wanted => { self.reveal(TestView.reveal-y, TestView.reveal-h); }
             for item in TestView.items: Row {
@@ -239,16 +238,16 @@ export component TestList inherits Rectangle {
             }
             // Near an edge the list goes on by itself.
             Timer {
-                running: area.dragging && ((area.pointer < 24px && area.offset > 0px) || (area.pointer > area.height - 24px && area.offset < area.bottom));
+                running: area.dragging && ((area.pointer < Theme.u(24px) && area.offset > 0px) || (area.pointer > area.height - Theme.u(24px) && area.offset < area.bottom));
                 interval: 16ms;
-                triggered => { area.offset = (area.offset + (area.pointer < 24px ? -6px : 6px)).clamp(0px, area.bottom); }
+                triggered => { area.offset = (area.offset + (area.pointer < Theme.u(24px) ? -Theme.u(6px) : Theme.u(6px))).clamp(0px, area.bottom); }
             }
             tools := VerticalLayout {
-                x: 12px;
-                y: TestView.list-height + 6px;
-                width: parent.width - 24px;
+                x: Theme.u(12px);
+                y: TestView.list-height + Theme.u(6px);
+                width: parent.width - Theme.u(24px);
                 height: self.preferred-height;
-                spacing: 6px;
+                spacing: Theme.u(6px);
                 animate y { duration: 160ms; easing: Motion.ease; }
                 if TestView.needs-renumbering: Btn {
                     text: "מספור מחדש";
@@ -263,7 +262,7 @@ export component TestList inherits Rectangle {
                     clicked => { TestView.to-table(); }
                 }
                 HorizontalLayout {
-                    spacing: 4px;
+                    spacing: Theme.u(4px);
                     alignment: center;
                     TextBtn {
                         text: "מעבר עמוד";
@@ -286,18 +285,18 @@ export component TestList inherits Rectangle {
     }
 
     foot := Rectangle {
-        property <length> open-height: 45px + settings.preferred-height;
+        property <length> open-height: Theme.u(45px) + settings.preferred-height;
         y: parent.height - self.height;
-        height: root.settings-open ? open-height : 45px;
+        height: root.settings-open ? open-height : Theme.u(45px);
         animate height { duration: Theme.d-view; easing: Motion.ease; }
         background: Theme.side;
         clip: true;
         Rectangle { y: 0px; height: 1px; background: Theme.line; }
         Pressable {
-            x: 8px;
-            y: 6px;
-            width: parent.width - 16px;
-            height: 34px;
+            x: Theme.u(8px);
+            y: Theme.u(6px);
+            width: parent.width - Theme.u(16px);
+            height: Theme.u(34px);
             border-radius: Theme.r-icon;
             background: self.hover ? Theme.hover : transparent;
             label: "עיצוב הדף";
@@ -305,15 +304,15 @@ export component TestList inherits Rectangle {
             accessible-expandable: true;
             accessible-expanded: root.settings-open;
             clicked => { root.settings-open = !root.settings-open; }
-            Txt { x: 40px; width: parent.width - 48px; text: "עיצוב הדף"; font-size: Theme.text-small; font-weight: 700; accessible-role: none; }
-            Icon { x: 10px; source: root.settings-open ? @image-url("../../../../design/icons/chevron-down.svg") : @image-url("../../../../design/icons/chevron-up.svg"); size: 16px; }
+            Txt { x: Theme.u(40px); width: parent.width - Theme.u(48px); text: "עיצוב הדף"; font-size: Theme.text-small; font-weight: 700; accessible-role: none; }
+            Icon { x: Theme.u(10px); source: root.settings-open ? @image-url("../../../../design/icons/chevron-down.svg") : @image-url("../../../../design/icons/chevron-up.svg"); size: Theme.u(16px); }
         }
-        if root.settings-open || foot.height > 46px: Rectangle {
-            y: 42px;
+        if root.settings-open || foot.height > Theme.u(46px): Rectangle {
+            y: Theme.u(42px);
             height: settings.preferred-height;
             PageSettings { }
         }
         // Measures the height also while it is closed.
-        settings := Rectangle { visible: false; width: 0px; height: 0px; preferred-height: (TestView.answers > 0 ? 7 : 6) * 32px + 54px; }
+        settings := Rectangle { visible: false; width: 0px; height: 0px; preferred-height: (TestView.answers > 0 ? 7 : 6) * Theme.u(32px) + Theme.u(54px); }
     }
 }

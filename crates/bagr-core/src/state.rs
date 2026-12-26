@@ -30,6 +30,12 @@ pub struct Settings {
     /// The sheet to reopen at the next start.
     pub last_sheet: Option<String>,
     pub export_dir: Option<PathBuf>,
+    /// Of the interface, in percent. Pages, exams and what is printed do not follow it.
+    pub text_size: u32,
+    /// Of the table of all exams, 1 = 100%.
+    pub table_zoom: f32,
+    /// The table is as large as lets every paper fit the window, instead of `table_zoom`.
+    pub table_fit: bool,
     /// Anything else the window wants to remember; keys from other versions are kept too.
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -37,7 +43,26 @@ pub struct Settings {
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { schema: 1, theme: Theme::default(), last_sheet: None, export_dir: None, extra: Default::default() }
+        Settings {
+            schema: 1,
+            theme: Theme::default(),
+            last_sheet: None,
+            export_dir: None,
+            text_size: 100,
+            table_zoom: 1.0,
+            table_fit: false,
+            extra: Default::default(),
+        }
+    }
+}
+
+impl Settings {
+    /// What the settings screen offers, in percent.
+    pub const TEXT_SIZES: [u32; 4] = [100, 115, 130, 150];
+
+    /// 1 = 100%. A number written into the file by hand cannot make the window unusable.
+    pub fn text_scale(&self) -> f32 {
+        self.text_size.clamp(100, 150) as f32 / 100.0
     }
 }
 
@@ -278,6 +303,7 @@ mod tests {
         assert!(!s.dir().exists(), "reading creates nothing");
         let mut settings = Settings { theme: Theme::Dark, last_sheet: Some("a".into()), ..Default::default() };
         settings.extra.insert("window".into(), serde_json::json!([800, 600]));
+        (settings.text_size, settings.table_zoom, settings.table_fit) = (130, 0.35, true);
         s.save_settings(&settings).unwrap();
         s.save_settings(&settings).unwrap();
         assert_eq!(s.load_settings().unwrap().value, settings);
@@ -288,6 +314,22 @@ mod tests {
         assert_eq!(s.load_tag_edits().unwrap().value, edits);
         let names: Vec<_> = fs::read_dir(s.dir()).unwrap().map(|e| e.unwrap().file_name()).collect();
         assert_eq!(names.len(), 2, "no temporary files left: {names:?}");
+    }
+
+    /// What the first version wrote has no sizes in it.
+    #[test]
+    fn settings_of_an_older_version() {
+        let (_t, s) = store();
+        fs::create_dir_all(s.dir()).unwrap();
+        let old =
+            r#"{"schema":1,"theme":"dark","last_sheet":"a","export_dir":null,"tabs":[1],"window":{"rect":[0,0,9,9]}}"#;
+        fs::write(s.dir().join("settings.json"), old).unwrap();
+        let l = s.load_settings().unwrap();
+        assert_eq!((l.set_aside, l.value.theme, l.value.extra.len()), (None, Theme::Dark, 2));
+        assert_eq!((l.value.text_size, l.value.table_zoom, l.value.table_fit), (100, 1.0, false));
+        assert_eq!(l.value.text_scale(), 1.0);
+        let wild = |text_size| Settings { text_size, ..Default::default() }.text_scale();
+        assert_eq!((wild(0), wild(115), wild(9000)), (1.0, 1.15, 1.5));
     }
 
     #[test]

@@ -5,8 +5,8 @@ import { TableView } from "table-view.slint";
 
 component Section inherits VerticalLayout {
     in property <string> title;
-    spacing: 8px;
-    Txt { text: root.title; font-size: Theme.text-small; font-weight: 700; height: 18px; }
+    spacing: Theme.u(8px);
+    Txt { text: root.title; font-size: Theme.text-small; font-weight: 700; height: Theme.u(18px); }
     @children
 }
 
@@ -14,10 +14,10 @@ component More inherits Rectangle {
     in property <bool> open;
     in property <string> element-id;
     callback toggled(open: bool);
-    height: 28px;
+    height: Theme.u(28px);
     TextBtn {
         // The words, not the button, stand in line with the rest.
-        x: parent.width - self.width + 6px;
+        x: parent.width - self.width + Theme.u(6px);
         width: self.preferred-width;
         text: root.open ? "פחות" : "עוד…";
         element-id: root.element-id;
@@ -35,14 +35,14 @@ export component Filters inherits Rectangle {
             y: 0px;
             width: parent.width;
             height: self.preferred-height;
-            padding: 16px;
-            padding-top: 18px;
-            padding-bottom: 20px;
-            spacing: 22px;
+            padding: Theme.u(16px);
+            padding-top: Theme.u(18px);
+            padding-bottom: Theme.u(20px);
+            spacing: Theme.u(22px);
 
             VerticalLayout {
-                spacing: 10px;
-                Txt { text: "מה מחפשים?"; font-size: Theme.text-heading; font-weight: 700; height: 24px; }
+                spacing: Theme.u(10px);
+                Txt { text: "מה מחפשים?"; font-size: Theme.text-heading; font-weight: 700; height: Theme.u(24px); }
                 search := HebrewField {
                     label: "חיפוש";
                     element-id: "search";
@@ -73,11 +73,11 @@ export component Filters inherits Rectangle {
             Section {
                 title: "מה יש בשאלה";
                 for group in TableView.contents: VerticalLayout {
-                    spacing: 6px;
-                    if group.title != "": Txt { text: group.title; font-size: Theme.text-tiny; color: Theme.ink2; height: 22px; vertical-alignment: bottom; }
+                    spacing: Theme.u(6px);
+                    if group.title != "": Txt { text: group.title; font-size: Theme.text-tiny; color: Theme.ink2; height: Theme.u(22px); vertical-alignment: bottom; }
                     FlexboxLayout {
                         flex-direction: row-reverse;
-                        spacing: 6px;
+                        spacing: Theme.u(6px);
                         for pill in group.pills: Chip {
                             text: pill.text;
                             selected: pill.on;

@@ -6,38 +6,38 @@ component SideRow inherits Rectangle {
     in property <ExamSideItem> item;
     property <bool> settled: !item.fresh;
     init => { settled = true; }
-    height: 50px;
+    height: Theme.u(50px);
     opacity: settled ? 1 : 0;
     accessible-role: list-item;
     accessible-label: item.number + ", " + item.title + ", " + item.source;
     accessible-id: "side-" + item.uid;
     animate opacity { duration: Theme.d-arrive; easing: Motion.ease; }
     Rectangle {
-        y: root.settled ? 0px : -6px;
-        height: 50px;
+        y: root.settled ? 0px : -Theme.u(6px);
+        height: Theme.u(50px);
         animate y { duration: Theme.d-arrive; easing: Motion.ease; }
         tile := Rectangle {
-            x: parent.width - 16px - self.width;
-            width: max(28px, digits.preferred-width + 10px);
-            height: 28px;
+            x: parent.width - Theme.u(16px) - self.width;
+            width: max(Theme.u(28px), digits.preferred-width + Theme.u(10px));
+            height: Theme.u(28px);
             border-radius: Theme.r-icon;
             background: Theme.soft;
             digits := Text { text: root.item.number; font-size: Theme.text-body; font-weight: 700; color: Theme.accentink; }
         }
-        FitTxt { x: 16px; y: 6px; width: tile.x - 24px; height: 20px; text: root.item.title; accessible-role: none; }
-        Txt { x: 16px; y: 26px; width: tile.x - 24px; height: 16px; text: root.item.source; font-size: Theme.text-tiny; color: Theme.ink3; overflow: elide; accessible-role: none; }
+        FitTxt { x: Theme.u(16px); y: Theme.u(6px); width: tile.x - Theme.u(24px); height: Theme.u(20px); text: root.item.title; accessible-role: none; }
+        FitTxt { x: Theme.u(16px); y: Theme.u(26px); width: tile.x - Theme.u(24px); height: Theme.u(16px); text: root.item.source; font-size: Theme.text-tiny; ink: Theme.ink3; accessible-role: none; }
     }
 }
 
 export component SideList inherits Rectangle {
     property <bool> empty: ExamView.side.length == 0;
     background: Theme.side;
-    Txt { x: 16px; y: 16px; width: parent.width - 32px; height: 24px; text: "המבחן שלי"; font-size: Theme.text-heading; font-weight: 700; }
-    Txt { x: 16px; y: 40px; width: parent.width - 32px; height: 20px; text: ExamView.side-count; font-size: Theme.text-small; color: Theme.ink3; accessible-id: "side-count"; }
+    Txt { x: Theme.u(16px); y: Theme.u(16px); width: parent.width - Theme.u(32px); height: Theme.u(24px); text: "המבחן שלי"; font-size: Theme.text-heading; font-weight: 700; }
+    Txt { x: Theme.u(16px); y: Theme.u(40px); width: parent.width - Theme.u(32px); height: Theme.u(20px); text: ExamView.side-count; font-size: Theme.text-small; color: Theme.ink3; accessible-id: "side-count"; }
     if root.empty: Txt {
-        x: 16px;
-        y: 72px;
-        width: parent.width - 32px;
+        x: Theme.u(16px);
+        y: Theme.u(72px);
+        width: parent.width - Theme.u(32px);
         height: self.preferred-height;
         text: "לוחצים על „הוספה למבחן” ליד שאלה, והיא תופיע כאן.";
         font-size: Theme.text-small;
@@ -45,21 +45,21 @@ export component SideList inherits Rectangle {
         wrap: word-wrap;
     }
     if !root.empty: list := ScrollArea {
-        y: 72px;
-        height: parent.height - self.y - 61px;
-        content-height: ExamView.side.length * 50px;
+        y: Theme.u(72px);
+        height: parent.height - self.y - Theme.u(61px);
+        content-height: ExamView.side.length * Theme.u(50px);
         // The newest is at the end, and that is what the user wants to see.
         changed content-height => { self.offset = self.bottom; }
-        for item[i] in ExamView.side: SideRow { y: i * 50px; item: item; }
+        for item[i] in ExamView.side: SideRow { y: i * Theme.u(50px); item: item; }
     }
     if !root.empty: Rectangle {
         y: parent.height - self.height;
-        height: 61px;
+        height: Theme.u(61px);
         Rectangle { y: 0px; height: 1px; background: Theme.line; }
         Btn {
-            x: 12px;
-            y: 13px;
-            width: parent.width - 24px;
+            x: Theme.u(12px);
+            y: Theme.u(13px);
+            width: parent.width - Theme.u(24px);
             kind: ButtonKind.primary;
             text: "מעבר למבחן שלי";
             element-id: "to-test";

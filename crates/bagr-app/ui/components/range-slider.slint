@@ -13,9 +13,9 @@ component Thumb inherits Rectangle {
     public function take-focus() { by-mouse = true; keys.focus(); by-mouse = false; }
     property <bool> by-mouse;
     property <bool> ring;
-    width: 18px;
-    height: 18px;
-    border-radius: 9px;
+    width: Theme.u(18px);
+    height: Theme.u(18px);
+    border-radius: self.height / 2;
     border-width: 2px;
     border-color: hot ? Theme.accent2 : Theme.accent;
     background: hot ? Theme.soft : Theme.surface;
@@ -43,7 +43,7 @@ component Thumb inherits Rectangle {
             reject
         }
     }
-    if keys.has-focus && root.ring: FocusRing { shown: true; radius: 9px; }
+    if keys.has-focus && root.ring: FocusRing { shown: true; radius: Theme.u(9px); }
 }
 
 // From one whole number to another, the lowest at the right. `from` and `to` are changed by the user only while
@@ -58,13 +58,13 @@ export component RangeSlider inherits Rectangle {
     in property <string> element-id;
     callback picked(from: int, to: int);
 
-    property <length> track: max(1px, self.width - 18px);
+    property <length> track: max(1px, self.width - Theme.u(18px));
     property <int> span: max(1, highest - lowest);
     property <bool> upper;
-    height: 48px;
+    height: Theme.u(48px);
 
-    pure function middle(value: int) -> length { return self.width - 9px - (value - lowest) / span * track; }
-    pure function value-at(x: length) -> int { return lowest + round(((self.width - 9px - x) / track).clamp(0, 1) * span); }
+    pure function middle(value: int) -> length { return self.width - Theme.u(9px) - (value - lowest) / span * track; }
+    pure function value-at(x: length) -> int { return lowest + round(((self.width - Theme.u(9px) - x) / track).clamp(0, 1) * span); }
     function choose(is-upper: bool, value: int) {
         let new-from = is-upper ? from : value.clamp(lowest, to);
         let new-to = is-upper ? value.clamp(from, highest) : to;
@@ -76,23 +76,23 @@ export component RangeSlider inherits Rectangle {
     }
 
     Rectangle {
-        x: 9px;
-        y: 9px;
+        x: Theme.u(9px);
+        y: Theme.u(9px);
         width: root.track;
-        height: 4px;
+        height: Theme.u(4px);
         border-radius: 2px;
         background: Theme.line2;
     }
     Rectangle {
-        x: high.x + 9px;
-        y: 9px;
+        x: high.x + Theme.u(9px);
+        y: Theme.u(9px);
         width: max(0px, low.x - high.x);
-        height: 4px;
+        height: Theme.u(4px);
         background: Theme.accent;
     }
     ta := TouchArea {
         y: 0px;
-        height: 24px;
+        height: Theme.u(24px);
         mouse-cursor: pointer;
         pointer-event(e) => {
             if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) {
@@ -109,7 +109,7 @@ export component RangeSlider inherits Rectangle {
         moved => { if (self.pressed) { root.choose(root.upper, root.value-at(self.mouse-x)); } }
     }
     low := Thumb {
-        x: root.middle(root.from) - 9px;
+        x: root.middle(root.from) - Theme.u(9px);
         y: 2px;
         label: root.from-label;
         element-id: root.element-id + "-from";
@@ -121,7 +121,7 @@ export component RangeSlider inherits Rectangle {
         animate x { duration: Theme.d-hover; }
     }
     high := Thumb {
-        x: root.middle(root.to) - 9px;
+        x: root.middle(root.to) - Theme.u(9px);
         y: 2px;
         label: root.to-label;
         element-id: root.element-id + "-to";
@@ -132,6 +132,6 @@ export component RangeSlider inherits Rectangle {
         step(by) => { root.choose(true, root.to + by); }
         animate x { duration: Theme.d-hover; }
     }
-    Text { x: parent.width - self.width; y: 28px; text: root.from; font-size: Theme.text-small; color: Theme.ink2; }
-    Text { x: 0px; y: 28px; text: root.to; font-size: Theme.text-small; color: Theme.ink2; }
+    Text { x: parent.width - self.width; y: Theme.u(28px); text: root.from; font-size: Theme.text-small; color: Theme.ink2; }
+    Text { x: 0px; y: Theme.u(28px); text: root.to; font-size: Theme.text-small; color: Theme.ink2; }
 }

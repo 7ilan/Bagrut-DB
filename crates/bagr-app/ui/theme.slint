@@ -33,6 +33,11 @@ export global Theme {
     out property <color> onmark: #2A2300.mix(#332B00, t); // text on a match
     out property <color> markline: #D6BC3A.mix(#D9B400, t); // outline of a match
     out property <color> bars: #3F7365.mix(#8FB8AC, t); // reserve: quiet green
+    // The buttons of the table: edges reach 3:1 on the surface and on a hovered row, texts 4.5:1 on the fill.
+    out property <color> cell: #24493F.mix(#CDE6DD, t); // an exam
+    out property <color> cellline: #56957F.mix(#4B8A79, t);
+    out property <color> cellmark: #3B3617.mix(#FFF4BF, t); // an exam with matches
+    out property <color> cellmarkline: #B79F2E.mix(#9A7D00, t);
     out property <color> pen: #8DB4F0.mix(#2B5CA8, t); // doubtful, focus ring
     out property <color> pensoft: #1A2738.mix(#EDF3FC, t); // doubtful note fill
     out property <color> penline: #35507A.mix(#BCD0EE, t); // doubtful note border
@@ -53,12 +58,17 @@ export global Theme {
     // Type: sizes in px, weights 400 and 700 only.
     out property <string> ui-font: "Rubik";
     out property <string> page-font: "David Libre";
-    out property <length> text-title: 20px;
-    out property <length> text-empty: 18px;
-    out property <length> text-heading: 16px;
-    out property <length> text-body: 14px;
-    out property <length> text-small: 13px;
-    out property <length> text-tiny: 12px;
+    out property <length> text-title: 20px * scale;
+    out property <length> text-empty: 18px * scale;
+    out property <length> text-heading: 16px * scale;
+    out property <length> text-body: 14px * scale;
+    out property <length> text-small: 13px * scale;
+    out property <length> text-tiny: 12px * scale;
+    // The text size of the settings, 1 = 100%. For the interface only: pages, exams and what is printed ignore it.
+    in property <float> scale: 1;
+    // A length of the interface at this text size, in whole pixels. Everything that has text in it, or stands beside
+    // text, goes through it: heights, paddings, columns, icons. Lines, radii and shadows do not.
+    public pure function u(l: length) -> length { return round(l / 1px * scale) * 1px; }
 
     out property <length> r-surface: 16px;
     out property <length> r-box: 14px;

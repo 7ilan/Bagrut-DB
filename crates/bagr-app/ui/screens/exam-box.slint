@@ -12,7 +12,7 @@ export component QuestionCard inherits Rectangle {
     callback top();
     callback flown(x: length, y: length);
 
-    property <length> chapter-h: box.chapter != "" ? 34px : 0px;
+    property <length> chapter-h: box.chapter != "" ? Theme.u(34px) : 0px;
     property <bool> placed;
     property <bool> wanted: placed && ExamView.wanted == nr;
     changed wanted => {
@@ -31,11 +31,11 @@ export component QuestionCard inherits Rectangle {
     height: chapter-h + card.height;
 
     if root.box.chapter != "": HorizontalLayout {
-        x: 4px;
+        x: Theme.u(4px);
         y: 0px;
-        width: parent.width - 8px;
-        height: 24px;
-        spacing: 8px;
+        width: parent.width - Theme.u(8px);
+        height: Theme.u(24px);
+        spacing: Theme.u(8px);
         Txt { horizontal-stretch: 1; text: root.box.chapter-about; font-size: Theme.text-body; color: Theme.ink2; overflow: elide; }
         Txt { horizontal-stretch: 0; text: root.box.chapter; font-size: Theme.text-body; font-weight: 700; color: Theme.ink2; accessible-id: "chapter-" + root.nr; }
     }
@@ -75,11 +75,11 @@ export component QuestionCard inherits Rectangle {
             height: self.preferred-height;
 
             head := Rectangle {
-                height: max(90px, tags.y + tags.preferred-height + 14px);
+                height: max(Theme.u(90px), tags.y + tags.preferred-height + Theme.u(14px));
                 number := Txt {
-                    x: parent.width - 16px - self.width;
-                    y: 14px;
-                    height: 36px;
+                    x: parent.width - Theme.u(16px) - self.width;
+                    y: Theme.u(14px);
+                    height: Theme.u(36px);
                     width: self.preferred-width;
                     text: root.box.number;
                     font-size: Theme.text-heading;
@@ -87,14 +87,14 @@ export component QuestionCard inherits Rectangle {
                     accessible-id: "question-" + root.nr;
                 }
                 Rectangle {
-                    x: number.x - 14px - self.width + (root.box.topic-match ? 6px : 0px);
-                    y: 20px;
-                    width: min(topic.preferred-width + (root.box.topic-match ? 12px : 0px), number.x - 14px - tags.x);
-                    height: 24px;
+                    x: number.x - Theme.u(14px) - self.width + (root.box.topic-match ? Theme.u(6px) : 0px);
+                    y: Theme.u(20px);
+                    width: min(topic.preferred-width + (root.box.topic-match ? Theme.u(12px) : 0px), number.x - Theme.u(14px) - tags.x);
+                    height: Theme.u(24px);
                     border-radius: Theme.r-tag;
                     background: root.box.topic-match ? Theme.mark : transparent;
                     topic := Txt {
-                        x: root.box.topic-match ? 6px : 0px;
+                        x: root.box.topic-match ? Theme.u(6px) : 0px;
                         width: parent.width - 2 * self.x;
                         text: root.box.topic;
                         font-size: Theme.text-heading;
@@ -104,25 +104,25 @@ export component QuestionCard inherits Rectangle {
                     }
                 }
                 tags := FlexboxLayout {
-                    x: 182px;
-                    y: 50px;
-                    width: number.x - 14px - self.x;
+                    x: Theme.u(182px);
+                    y: Theme.u(50px);
+                    width: number.x - Theme.u(14px) - self.x;
                     height: self.preferred-height;
                     flex-direction: row-reverse;
                     alignment: start;
-                    spacing: 5px;
+                    spacing: Theme.u(5px);
                     for tag[i] in root.box.tags: Tag { text: tag.text; match: tag.match; accessible-id: "tag-" + root.nr + "-" + i; }
                     if root.box.hidden-tags > 0: TextBtn {
-                        height: 24px;
+                        height: Theme.u(24px);
                         text: root.box.hidden-tags == 1 ? "ועוד אחת" : "ועוד \u{2066}" + root.box.hidden-tags + "\u{2069}";
                         element-id: "more-tags-" + root.nr;
                         clicked => { ExamView.more-tags(root.nr); }
                     }
                 }
                 add := Btn {
-                    x: 16px;
-                    y: 14px;
-                    width: 150px;
+                    x: Theme.u(16px);
+                    y: Theme.u(14px);
+                    width: Theme.u(150px);
                     text: root.box.added ? "נוסף ✓" : "הוספה למבחן";
                     kind: root.box.added ? ButtonKind.soft : ButtonKind.primary;
                     element-id: "add-" + root.nr;
@@ -135,9 +135,9 @@ export component QuestionCard inherits Rectangle {
                     changed keyboard-focus => { if (self.keyboard-focus) { root.show(card.y, head.height); } }
                 }
                 if root.box.added: TextBtn {
-                    x: 16px + (150px - self.width) / 2;
+                    x: Theme.u(16px) + (Theme.u(150px) - self.width) / 2;
                     width: self.preferred-width;
-                    y: 54px;
+                    y: Theme.u(54px);
                     text: "ביטול";
                     label: "ביטול ההוספה";
                     element-id: "undo-" + root.nr;
@@ -195,16 +195,16 @@ export component QuestionCard inherits Rectangle {
 
             Rectangle {
                 // Nothing is left in it while the tags of a question without a solution are edited.
-                height: root.box.editing && root.box.solution-label == "" ? 14px : 44px;
+                height: root.box.editing && root.box.solution-label == "" ? Theme.u(14px) : Theme.u(44px);
                 if root.box.editing || root.box.solution.shown: Rectangle { y: 0px; height: 1px; background: Theme.line; }
                 FlexboxLayout {
-                    x: 10px;
-                    y: 8px;
-                    width: parent.width - 20px;
-                    height: 28px;
+                    x: Theme.u(10px);
+                    y: Theme.u(8px);
+                    width: parent.width - Theme.u(20px);
+                    height: Theme.u(28px);
                     flex-direction: row-reverse;
                     alignment: start;
-                    spacing: 6px;
+                    spacing: Theme.u(6px);
                     if root.box.solution-label != "": TextBtn {
                         text: root.box.solution-label;
                         element-id: "solution-" + root.nr;
@@ -217,8 +217,8 @@ export component QuestionCard inherits Rectangle {
                     }
                 }
                 if root.box.doubtful && !root.box.editing: TextBtn {
-                    x: 10px;
-                    y: 8px;
+                    x: Theme.u(10px);
+                    y: Theme.u(8px);
                     width: self.preferred-width;
                     pen: true;
                     text: "תיוג לא ודאי, כדאי לבדוק";

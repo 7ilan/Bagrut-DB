@@ -28,6 +28,7 @@ export component FitTxt inherits Rectangle {
     changed text => { fit(); }
     changed width => { fit(); }
     changed font-weight => { fit(); }
+    changed font-size => { fit(); }
 
     // Halving, like `narrow` in hebrew-field.slint.
     function narrow() {
@@ -63,7 +64,7 @@ export component FitTxt inherits Rectangle {
 
 // A one-colour icon from design/icons.
 export component Icon inherits Image {
-    in property <length> size: 20px;
+    in property <length> size: Theme.u(20px);
     in property <color> tint: Theme.ink2;
     width: size;
     height: size;
@@ -211,11 +212,11 @@ export component EmptyState inherits Rectangle {
     in property <string> body;
     VerticalLayout {
         alignment: center;
-        spacing: 8px;
-        padding: 24px;
-        HorizontalLayout { alignment: center; Icon { source: root.icon; size: 40px; tint: Theme.ink3; } }
+        spacing: Theme.u(8px);
+        padding: Theme.u(24px);
+        HorizontalLayout { alignment: center; Icon { source: root.icon; size: Theme.u(40px); tint: Theme.ink3; } }
         Txt { text: root.title; font-size: Theme.text-empty; font-weight: 700; horizontal-alignment: center; }
         Txt { text: root.body; color: Theme.ink2; horizontal-alignment: center; wrap: word-wrap; }
-        HorizontalLayout { alignment: center; padding-top: 8px; spacing: 8px; @children }
+        HorizontalLayout { alignment: center; padding-top: Theme.u(8px); spacing: Theme.u(8px); @children }
     }
 }

@@ -3,7 +3,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use bagr_core::state::{Store, Theme as Choice};
+use bagr_core::state::{Settings, Store, Theme as Choice};
 use slint::winit_030::WinitWindowAccessor;
 use slint::{ComponentHandle, PlatformError, SharedString};
 
@@ -48,6 +48,7 @@ pub fn run() -> Result<(), PlatformError> {
     fields::wire(&ui);
     screens::wire(&app);
     theme::apply(&app);
+    theme::apply_text_size(&app);
 
     let failure = Rc::new(RefCell::new(None));
     let (start, failed, weak) = (app.clone(), failure.clone(), ui.as_weak());
@@ -104,6 +105,11 @@ fn wire(app: &App, ui: &MainWindow) {
             },
         )
     });
+    let sizes: Vec<SharedString> =
+        Settings::TEXT_SIZES.iter().map(|s| crate::words::num(format!("{s}%")).into()).collect();
+    state.set_text_sizes(slint::ModelRc::new(slint::VecModel::from(sizes)));
+    let a = app.clone();
+    state.on_choose_text_size(move |i| theme::choose_text_size(&a, i.max(0) as usize));
     let a = app.clone();
     state.on_toggle_theme(move || theme::toggle(&a));
     let a = app.clone();

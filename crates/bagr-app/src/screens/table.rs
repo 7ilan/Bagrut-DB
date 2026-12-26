@@ -1,7 +1,9 @@
-//! The table of all exams and its filters. `table/words.rs` has the sentences, `table/walk.rs` the arrow keys.
+//! The table of all exams and its filters. `table/words.rs` has the sentences, `table/walk.rs` the arrow keys,
+//! `table/zoom.rs` every measure of the table.
 
 mod walk;
 mod words;
+mod zoom;
 
 use std::cell::RefCell;
 use std::collections::BTreeSet;
@@ -16,9 +18,8 @@ use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 
 use crate::app::{App, Event};
 use crate::words::{num, questions};
-use crate::{CellLook, Choice, ExamCell, Paper, Pill, PillGroup, Sitting, TableView, UnitBand};
+use crate::{CellLook, Choice, ExamCell, Paper, Pill, PillGroup, Sitting, TableSize, TableView, UnitBand};
 
-const ROW: f32 = 52.0;
 /// The contents that are offered at first.
 const COMMON: [&str; 10] = [
     "ellipse",
@@ -75,6 +76,20 @@ pub fn wire(app: &App) {
         view.set_topics(s.topics.clone().into());
         view.set_codes(s.codes.clone().into());
     });
+
+    view.on_size(|width, papers, zoom, text| zoom::size(width, papers.max(1) as usize, zoom, text));
+    let a = app.clone();
+    view.on_resized(move || refit(&a));
+    let a = app.clone();
+    view.on_zoom_by(move |steps| zoom_by(&a, steps));
+    let a = app.clone();
+    view.on_zoom_fit(move || {
+        let fitted = !a.settings().table_fit;
+        a.edit_settings(|s| s.table_fit = fitted);
+        refit(&a);
+    });
+    view.set_zoom(app.settings().table_zoom);
+    refit(app);
 
     let a = app.clone();
     view.on_open(move |id, background| {
@@ -158,12 +173,22 @@ pub fn on_event(app: &App, event: &Event) {
         // Before the start is complete there is nothing to show.
         Event::FilterChanged if app.is_ready() => refresh(app),
         Event::DownloadsChanged => show_download(app),
+        Event::TabActivated(tab) => crate::frame::set_table(*tab == crate::tabs::TABLE),
         _ => {}
     }
 }
 
 pub fn on_key(app: &App, text: &SharedString, ctrl: bool, _shift: bool, alt: bool) -> bool {
     let is = |k: Key| *text == SharedString::from(k);
+    if ctrl && !alt {
+        match crate::shortcuts::latin(text) {
+            Some('+' | '=') => zoom_by(app, 1),
+            Some('-') => zoom_by(app, -1),
+            Some('0') => zoom_by(app, 0),
+            _ => return false,
+        }
+        return true;
+    }
     if ctrl || alt {
         return false;
     }
@@ -180,6 +205,121 @@ pub fn on_key(app: &App, text: &SharedString, ctrl: bool, _shift: bool, alt: boo
         go(app, "here");
     }
     arrow
+}
+
+fn view_of(view: &TableView) -> zoom::View {
+    zoom::View {
+        width: view.get_area_width(),
+        height: view.get_area_height(),
+        offset: view.get_offset(),
+        from_right: view.get_from_right(),
+    }
+}
+
+/// A function of its own, so that the settings are not borrowed while something changes them.
+fn text_scale(app: &App) -> f32 {
+    app.settings().text_scale()
+}
+
+fn size_now(view: &TableView, text: f32) -> TableSize {
+    zoom::size(view.get_area_width(), view.get_papers().row_count(), view.get_zoom(), text)
+}
+
+/// Shows the table at another zoom; the point `at` of what is seen stays where it is.
+fn show_zoom(app: &App, to: f32, at: (f32, f32)) {
+    let ui = app.ui();
+    let view = ui.global::<TableView>();
+    let text = text_scale(app);
+    let to = zoom::clamp(to, text);
+    view.set_can_grow(to < zoom::clamp(f32::MAX, text));
+    view.set_can_shrink(to > zoom::clamp(0.0, text));
+    view.set_fitted(app.settings().table_fit);
+    if to == view.get_zoom() {
+        return;
+    }
+    let from = size_now(&view, text);
+    view.set_zoom(to);
+    let new = zoom::anchored(
+        view_of(&view),
+        view.get_papers().row_count(),
+        view.get_rows() as usize,
+        &from,
+        &size_now(&view, text),
+        at,
+    );
+    view.set_from_right(new.from_right);
+    view.set_offset(new.offset);
+}
+
+/// A zoom that the user chose: from now on the table does not fit itself to the window.
+fn choose_zoom(app: &App, to: f32, at: (f32, f32)) {
+    let to = zoom::clamp(to, text_scale(app));
+    let same = app.settings().table_zoom == to && !app.settings().table_fit;
+    if !same {
+        app.edit_settings(|s| (s.table_zoom, s.table_fit) = (to, false));
+    }
+    show_zoom(app, to, at);
+}
+
+/// With the buttons and the keys the beginning of what is seen stays: the right end and the top.
+fn beginning(app: &App) -> (f32, f32) {
+    (app.ui().global::<TableView>().get_area_width(), 0.0)
+}
+
+fn zoom_by(app: &App, steps: i32) {
+    let now = app.ui().global::<TableView>().get_zoom();
+    choose_zoom(app, zoom::step(now, text_scale(app), steps), beginning(app));
+}
+
+/// Ctrl and the wheel, or two fingers on a touchpad, at a point of the window.
+pub fn wheel(app: &App, notches: f32, x: f32, y: f32) {
+    let ui = app.ui();
+    let view = ui.global::<TableView>();
+    let at = (x - view.get_area_x(), y - view.get_area_y());
+    let headings = 100.0 * text_scale(app) * view.get_zoom().max(1.0);
+    let over = (0.0..view.get_area_width()).contains(&at.0) && (-headings..view.get_area_height()).contains(&at.1);
+    if app.is_ready() && !view.get_empty() && over {
+        choose_zoom(app, zoom::wheel(view.get_zoom(), text_scale(app), notches), at);
+    }
+}
+
+/// For the harness: at a zoom, or fitted.
+#[cfg(feature = "harness")]
+pub fn set_zoom(app: &App, to: Option<f32>) {
+    match to {
+        Some(to) => choose_zoom(app, to, beginning(app)),
+        None => {
+            app.edit_settings(|s| s.table_fit = true);
+            refit(app);
+        }
+    }
+}
+
+#[cfg(feature = "harness")]
+pub fn describe_view(app: &App) -> String {
+    let ui = app.ui();
+    let view = ui.global::<TableView>();
+    let size = size_now(&view, text_scale(app));
+    format!("zoom {} fitted {} {:?} {size:?}", view.get_zoom(), view.get_fitted(), view_of(&view))
+}
+
+/// After a change of the window, the papers or the text size.
+pub fn refit(app: &App) {
+    let ui = app.ui();
+    let view = ui.global::<TableView>();
+    let (fit, chosen, text) = {
+        let s = app.settings();
+        (s.table_fit, s.table_zoom, s.text_scale())
+    };
+    let width = view.get_area_width();
+    let to = if !fit {
+        chosen
+    } else if width > 0.0 {
+        zoom::fit(width, view.get_papers().row_count().max(1), text)
+    } else {
+        view.get_zoom()
+    };
+    show_zoom(app, to, beginning(app));
 }
 
 fn nothing() -> Filter {
@@ -296,7 +436,7 @@ fn refresh(app: &App) {
             view.set_sweeps(view.get_sweeps() + 1);
         }
         let shown = s.sittings.iter().filter(|r| r.shown).count();
-        view.set_body_height(shown as f32 * ROW);
+        view.set_rows(shown as i32);
         view.set_empty(shown == 0);
 
         let hits = results.exams.iter().filter(|h| h.matched > 0);
@@ -339,6 +479,8 @@ fn refresh(app: &App) {
             s.current = None;
         }
     });
+    drop((lib, filter, results));
+    refit(app);
     show_current(app, false);
     show_download(app);
 }
@@ -365,11 +507,12 @@ impl State {
         let paper = |&i: &usize| {
             let col = &table.columns[i];
             let years = || c.exams().iter().filter(|e| e.code == col.code).map(|e| e.year);
-            let span = words::span(years().min().unwrap_or_default(), years().max().unwrap_or_default());
+            let (from, to) = (years().min().unwrap_or_default(), years().max().unwrap_or_default());
             Paper {
                 code: col.code.as_str().into(),
                 short: col.short.as_str().into(),
-                years: span.into(),
+                years: words::span(from, to).into(),
+                brief_years: words::brief_span(from, to).into(),
                 tip: format!("שאלון {}, {}", num(&col.code), units_label(col.units)).into(),
             }
         };
@@ -385,7 +528,7 @@ impl State {
     fn show_rows(&mut self, c: &Catalog, cells: &[Vec<Option<Cell>>], ask: bool) -> bool {
         let mut any_fresh = false;
         let mut rows = Vec::with_capacity(self.table.rows.len());
-        let (mut y, mut last_year) = (0.0, None);
+        let (mut place, mut last_year) = (0, None);
         for ((row, cells), model) in self.table.rows.iter().zip(cells).zip(&self.cells) {
             let mut shown = false;
             let new: Vec<ExamCell> = (self.columns.iter().enumerate())
@@ -400,6 +543,7 @@ impl State {
                     };
                     let count = if look == CellLook::Match { cell.matched } else { cell.total };
                     let text = if cell.total == 0 { "בגרות".into() } else { questions(count as usize) };
+                    let short = if cell.total == 0 { "–".into() } else { count.to_string() };
                     let solution = c.exam_solution(cell.exam).is_some();
                     let old = model.iter().find(|m| m.exam == exam.id.as_str());
                     let fresh = look == CellLook::Match && old.as_ref().is_some_and(|o| o.look != CellLook::Match);
@@ -409,6 +553,7 @@ impl State {
                         exam: exam.id.as_str().into(),
                         column: at as i32,
                         text: text.into(),
+                        short: short.into(),
                         name: name.into(),
                         solution,
                         look,
@@ -424,12 +569,18 @@ impl State {
                 year: if first { row.year.to_string() } else { String::new() }.into(),
                 season: if row.sitting == Season::Winter { "חורף" } else { "קיץ" }.into(),
                 second: if row.sitting == Season::SummerB { "מועד ב׳" } else { "" }.into(),
-                y,
+                brief: match row.sitting {
+                    Season::Winter => "חורף",
+                    Season::SummerA => "קיץ",
+                    Season::SummerB => "קיץ ב׳",
+                }
+                .into(),
+                place,
                 shown,
                 cells: model.clone().into(),
             });
             if shown {
-                y += ROW;
+                place += 1;
             }
         }
         sync(&self.sittings, rows);
@@ -482,8 +633,8 @@ impl State {
             && self.table.rows[row].exams[column].is_some()
     }
 
-    /// `top` is how far the table is scrolled: without a current cell the walk begins at what can be seen.
-    fn walk(&self, what: &str, page: usize, top: f32) -> Option<(usize, usize)> {
+    /// `top` is the first row that can be seen, where the walk begins without a current cell.
+    fn walk(&self, what: &str, page: usize, top: usize) -> Option<(usize, usize)> {
         let rows: Vec<usize> =
             (0..self.table.rows.len()).filter(|&r| self.sittings.row_data(r).is_some_and(|r| r.shown)).collect();
         let grid: Vec<Vec<bool>> = (rows.iter())
@@ -499,7 +650,7 @@ impl State {
         let to = match what {
             "match" => matching(0).or_else(|| walk::step(&grid, None, "here", page)),
             _ if from.is_none() => {
-                let seen = ((top / ROW).ceil() as usize).min(rows.len().saturating_sub(1));
+                let seen = top.min(rows.len().saturating_sub(1));
                 matching(seen).or_else(|| walk::step(&grid, Some((seen, 0)), "home", page))
             }
             _ => walk::step(&grid, from, what, page),
@@ -512,7 +663,8 @@ fn go(app: &App, what: &str) {
     let (page, top) = {
         let ui = app.ui();
         let view = ui.global::<TableView>();
-        (view.get_page(), view.get_offset())
+        let row = size_now(&view, text_scale(app)).row;
+        (view.get_page(), (view.get_offset() / row).ceil() as usize)
     };
     let found = STATE.with_borrow_mut(|s| {
         s.current = s.walk(what, page.max(1) as usize, top).or(s.current);
@@ -531,12 +683,12 @@ fn show_current(app: &App, focus: bool) {
         let cell = s.current.and_then(|(row, column)| {
             let at = s.columns.iter().position(|&c| c == column)?;
             let exam = s.cells.get(row)?.iter().find(|c| c.column == at as i32)?.exam;
-            Some((exam, at, s.sittings.row_data(row)?.y))
+            Some((exam, at, s.sittings.row_data(row)?.place))
         });
-        let (exam, at, y) = cell.unwrap_or_default();
+        let (exam, at, place) = cell.unwrap_or_default();
         view.set_current(exam);
         view.set_current_column(at as i32);
-        view.set_current_y(y);
+        view.set_current_place(place);
     });
     if focus {
         view.set_moves(view.get_moves() + 1);
@@ -586,14 +738,14 @@ mod tests {
         let all = shown(&s);
         assert!(all.iter().flat_map(|r| r.cells.iter()).all(|c| c.look == CellLook::Plain));
         let labelled = all.iter().filter(|r| !r.year.is_empty()).count();
-        assert_eq!(labelled, all.iter().filter(|r| r.y == 0.0).count() + labelled - 1, "one first row");
+        assert_eq!(labelled, all.iter().filter(|r| r.place == 0).count() + labelled - 1, "one first row");
 
         let f = Filter { contents: ["ellipse".to_owned()].into(), contents_match: Match::All, ..nothing() };
         assert!(search(&mut s, &lib, &f), "the marker is drawn");
         let rows = shown(&s);
         assert!(!rows.is_empty() && rows.len() < all.len());
         for (i, r) in rows.iter().enumerate() {
-            assert_eq!(r.y, i as f32 * ROW);
+            assert_eq!(r.place, i as i32);
             assert!(r.cells.iter().any(|c| c.look == CellLook::Match));
         }
         let faded = rows.iter().flat_map(|r| r.cells.iter().collect::<Vec<_>>()).find(|c| c.look == CellLook::Faded);

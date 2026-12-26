@@ -10,8 +10,11 @@ component Tab inherits Pressable {
     in property <bool> active;
     in property <bool> closable;
     in property <int> badge: -1;
-    out property <length> natural: words.preferred-width + (icon.width > 0 ? 24px : 0px) + (badge >= 0 ? 30px : 0px) + 28px;
+    out property <length> natural: words.preferred-width + (icon.width > 0 ? icon-room : 0px) + (badge >= 0 ? badge-size + 8px : 0px) + 28px;
     callback closed();
+    // The bar keeps its height, so these grow only as far as they fit in it.
+    property <length> icon-room: min(20px, Theme.u(16px)) + 8px;
+    property <length> badge-size: min(30px, Theme.u(22px));
     // Smaller type, so that a title such as "582 • קיץ 2018 ב׳" fits in the least width.
     in property <bool> tight;
     property <bool> shown;
@@ -55,16 +58,16 @@ component Tab inherits Pressable {
         border-color: Theme.pen;
     }
     if root.icon.width > 0: Icon {
-        x: parent.width - 14px - 16px;
-        y: 12px;
-        size: 16px;
+        x: parent.width - 14px - self.size;
+        y: (40px - self.size) / 2;
+        size: root.icon-room - 8px;
         source: root.icon;
         tint: words.color;
     }
     words := Txt {
-        x: (root.tight ? 30px : root.closable ? 32px : 14px) + (root.badge >= 0 ? 30px : 0px);
+        x: (root.tight ? 30px : root.closable ? 32px : 14px) + (root.badge >= 0 ? root.badge-size + 8px : 0px);
         y: 0px;
-        width: parent.width - self.x - (root.tight ? 9px : 14px) - (root.icon.width > 0 ? 24px : 0px);
+        width: parent.width - self.x - (root.tight ? 9px : 14px) - (root.icon.width > 0 ? root.icon-room : 0px);
         height: 40px;
         text: root.text;
         font-size: root.tight ? Theme.text-small : Theme.text-body;
@@ -75,10 +78,10 @@ component Tab inherits Pressable {
     }
     if root.badge >= 0: Rectangle {
         x: 14px;
-        y: 9px;
-        width: 22px;
-        height: 22px;
-        border-radius: 11px;
+        y: (40px - self.height) / 2;
+        width: root.badge-size;
+        height: root.badge-size;
+        border-radius: self.height / 2;
         background: root.badge > 0 ? Theme.accent : Theme.line;
         Text {
             text: root.badge;
@@ -126,7 +129,7 @@ component WindowButton inherits Rectangle {
 // The 52 px bar: name, tabs, window buttons. Declared from right to left, which is also the order of the Tab key.
 export component TitleBar inherits Rectangle {
     height: 53px;
-    property <bool> compact: self.width < 1200px;
+    property <bool> compact: self.width < Theme.u(1200px);
     property <length> brand-width: compact ? 26px : 36px + name.preferred-width;
     property <length> buttons-end: Frame.custom ? 120px : 8px;
 
@@ -135,7 +138,7 @@ export component TitleBar inherits Rectangle {
     property <length> room-to: table.x - 2px;
     property <length> room: max(0px, room-to - room-from - 48px);
     property <int> count: Tabs.open.length;
-    property <length> tab-width: (room / max(1, count) - 2px).clamp(150px, 190px);
+    property <length> tab-width: (room / max(1, count) - 2px).clamp(Theme.u(150px), Theme.u(190px));
     property <length> total: count * (tab-width + 2px);
     property <bool> overflow: total > room + 1px;
     property <length> window: overflow ? room - 32px : total;
@@ -176,8 +179,8 @@ export component TitleBar inherits Rectangle {
         width: self.preferred-width;
         height: 26px;
         spacing: 4px;
-        Text { text: "Bagrut"; color: Theme.ink; font-size: 16px; font-weight: 700; vertical-alignment: center; }
-        Text { text: "DB"; color: Theme.accentink; font-size: 16px; font-weight: 700; vertical-alignment: center; }
+        Text { text: "Bagrut"; color: Theme.ink; font-size: Theme.text-heading; font-weight: 700; vertical-alignment: center; }
+        Text { text: "DB"; color: Theme.accentink; font-size: Theme.text-heading; font-weight: 700; vertical-alignment: center; }
     }
 
     table := Tab {
@@ -211,7 +214,7 @@ export component TitleBar inherits Rectangle {
                 tip: tab.tip;
                 element-id: "tab-" + tab.id;
                 closable: true;
-                tight: root.tab-width < 165px;
+                tight: root.tab-width < Theme.u(165px);
                 active: current;
                 clicked => { Tabs.activate(tab.id); }
                 closed => { Tabs.close(tab.id); }
@@ -229,6 +232,8 @@ export component TitleBar inherits Rectangle {
         tab-stop: root.overflow;
         x: root.room-to - root.window - 30px;
         y: 18px;
+        width: 28px;
+        height: 28px;
         icon: @image-url("../../../../design/icons/chevron-down.svg");
         icon-size: 16px;
         label: "כל הבגרויות הפתוחות";
@@ -241,13 +246,13 @@ export component TitleBar inherits Rectangle {
         all := Popover {
             x: -24px;
             y: 26px;
-            width: 288px;
-            height: min(10, root.count) * 34px + 64px;
+            width: Theme.u(240px) + 48px;
+            height: min(10, root.count) * Theme.u(34px) + 64px;
             Flickable {
-                content-height: root.count * 34px;
+                content-height: root.count * Theme.u(34px);
                 for tab[i] in Tabs.open: Pressable {
-                    y: i * 34px;
-                    height: 34px;
+                    y: i * Theme.u(34px);
+                    height: Theme.u(34px);
                     border-radius: Theme.r-icon;
                     label: tab.title;
                     element-id: "tabs-all-" + tab.id;
@@ -281,6 +286,9 @@ export component TitleBar inherits Rectangle {
     IconBtn {
         x: root.buttons-end + 36px;
         y: 6px;
+        width: 28px;
+        height: 28px;
+        icon-size: 20px;
         icon: @image-url("../../../../design/icons/settings.svg");
         label: "הגדרות ואודות";
         element-id: "open-settings";
@@ -289,6 +297,9 @@ export component TitleBar inherits Rectangle {
     IconBtn {
         x: root.buttons-end + 4px;
         y: 6px;
+        width: 28px;
+        height: 28px;
+        icon-size: 20px;
         icon: Theme.dark ? @image-url("../../../../design/icons/sun.svg") : @image-url("../../../../design/icons/moon.svg");
         label: Theme.dark ? "מצב בהיר" : "מצב כהה";
         element-id: "toggle-theme";

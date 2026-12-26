@@ -11,19 +11,19 @@ export component Chip inherits Pressable {
     accessible-role: checkbox;
     accessible-checkable: true;
     accessible-checked: selected;
-    height: 30px;
-    min-width: row.min-width + 24px;
-    preferred-width: row.preferred-width + 24px;
+    height: Theme.u(30px);
+    min-width: row.min-width + Theme.u(24px);
+    preferred-width: row.preferred-width + Theme.u(24px);
     horizontal-stretch: 0;
-    border-radius: 15px;
+    border-radius: self.height / 2;
     border-width: selected ? 0px : 1px;
     border-color: Theme.line2;
     background: selected ? Theme.mark : self.hover ? Theme.hover : Theme.surface;
     animate background { duration: Theme.d-hover; }
     row := HorizontalLayout {
         alignment: center;
-        spacing: 6px;
-        if root.selected: VerticalLayout { alignment: center; Icon { source: @image-url("../../../../design/icons/close.svg"); size: 14px; tint: Theme.onmark; } }
+        spacing: Theme.u(6px);
+        if root.selected: VerticalLayout { alignment: center; Icon { source: @image-url("../../../../design/icons/close.svg"); size: Theme.u(14px); tint: Theme.onmark; } }
         Text {
             text: root.text;
             font-size: Theme.text-small;
@@ -38,8 +38,8 @@ export component Chip inherits Pressable {
 export component Tag inherits Rectangle {
     in property <string> text;
     in property <bool> match;
-    height: 24px;
-    min-width: t.preferred-width + 16px;
+    height: Theme.u(24px);
+    min-width: t.preferred-width + Theme.u(16px);
     preferred-width: self.min-width;
     horizontal-stretch: 0;
     border-radius: Theme.r-tag;
@@ -68,7 +68,7 @@ export component CheckRow inherits Pressable {
     accessible-role: checkbox;
     accessible-checkable: true;
     accessible-checked: checked;
-    height: 32px;
+    height: Theme.u(32px);
     border-radius: Theme.r-icon;
     background: self.hover ? Theme.hover : transparent;
     animate background { duration: Theme.d-hover; }
@@ -77,22 +77,22 @@ export component CheckRow inherits Pressable {
         root.toggled(root.checked);
     }
     box := Rectangle {
-        x: parent.width - self.width - 6px;
-        width: 16px;
-        height: 16px;
+        x: parent.width - self.width - Theme.u(6px);
+        width: Theme.u(16px);
+        height: Theme.u(16px);
         border-radius: Theme.r-check;
         border-width: root.checked ? 0px : 1.5px;
         border-color: Theme.ctl;
         background: root.checked ? (root.filter ? Theme.mark : Theme.accent) : Theme.surface;
         if root.checked: Icon {
             source: @image-url("../../../../design/icons/check.svg");
-            size: 14px;
+            size: Theme.u(14px);
             tint: root.filter ? Theme.onmark : Theme.on;
         }
     }
     Txt {
-        x: number.width + 12px;
-        width: box.x - self.x - 8px;
+        x: number.width + Theme.u(12px);
+        width: box.x - self.x - Theme.u(8px);
         text: root.text;
         font-size: Theme.text-small;
         color: root.dim && !root.checked ? Theme.ink3 : Theme.ink;
@@ -100,7 +100,7 @@ export component CheckRow inherits Pressable {
         accessible-role: none;
     }
     number := Text {
-        x: 6px;
+        x: Theme.u(6px);
         text: root.count;
         font-size: Theme.text-tiny;
         color: Theme.ink3;
@@ -117,8 +117,8 @@ export component Segmented inherits Rectangle {
     callback selected(index: int);
     property <int> n: options.length;
     property <length> cell: (self.width - 6px) / max(1, n);
-    height: 36px;
-    min-width: n * 56px;
+    height: Theme.u(36px);
+    min-width: n * Theme.u(56px);
     border-radius: Theme.r-field;
     background: Theme.well;
     opacity: enabled ? 1 : 0.55;
@@ -202,8 +202,8 @@ export component Dropdown inherits Pressable {
     ring: !by-mouse;
     changed keyboard-focus => { if (!self.keyboard-focus) { by-mouse = false; } }
     property <string> shown: current >= 0 && current < options.length ? options[current] : placeholder;
-    height: 36px;
-    min-width: 120px;
+    height: Theme.u(36px);
+    min-width: Theme.u(120px);
     border-radius: Theme.r-field;
     border-width: 1px;
     border-color: self.hover ? Theme.ctl : Theme.line2;
@@ -226,19 +226,19 @@ export component Dropdown inherits Pressable {
         reject
     }
     Txt {
-        x: 34px;
-        width: parent.width - 46px;
+        x: Theme.u(34px);
+        width: parent.width - Theme.u(46px);
         text: root.shown;
         color: root.current >= 0 ? Theme.ink : Theme.ink3;
         overflow: elide;
         accessible-role: none;
     }
-    Icon { x: 10px; source: @image-url("../../../../design/icons/chevron-down.svg"); size: 16px; }
+    Icon { x: Theme.u(10px); source: @image-url("../../../../design/icons/chevron-down.svg"); size: Theme.u(16px); }
     menu := Popover {
         x: -24px;
-        y: root.height - 4px;
+        y: root.height - Theme.u(4px);
         width: root.width + 48px;
-        height: min(8, root.options.length) * 34px + 64px;
+        height: min(8, root.options.length) * Theme.u(34px) + 64px;
         keys := FocusScope {
             init => { self.focus(); }
             key-pressed(e) => {
@@ -248,10 +248,10 @@ export component Dropdown inherits Pressable {
                 reject
             }
             Flickable {
-                content-height: root.options.length * 34px;
+                content-height: root.options.length * Theme.u(34px);
                 for text[i] in root.options: Pressable {
-                    y: i * 34px;
-                    height: 34px;
+                    y: i * Theme.u(34px);
+                    height: Theme.u(34px);
                     border-radius: Theme.r-icon;
                     tab-stop: false;
                     label: text;
@@ -261,8 +261,8 @@ export component Dropdown inherits Pressable {
                     background: self.hover || i == root.marked ? Theme.hover : transparent;
                     clicked => { root.choose(i); }
                     Txt {
-                        x: 10px;
-                        width: parent.width - 20px;
+                        x: Theme.u(10px);
+                        width: parent.width - Theme.u(20px);
                         text: text;
                         font-weight: i == root.current ? 700 : 400;
                         color: i == root.current ? Theme.accentink : Theme.ink;

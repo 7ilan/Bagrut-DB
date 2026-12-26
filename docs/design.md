@@ -42,6 +42,10 @@ code. Do not use "דף", "ארכיון" or "גיליון" in the interface. Pref
 | `line` | `#DBE4DF` | `#2A3832` | dividing rules |
 | `line2` | `#BFCDC6` | `#42534C` | button and cell outlines, year rules |
 | `hair` | `#EAF0ED` | `#222E29` | reserve: very light rule |
+| `cell` | `#CDE6DD` | `#24493F` | exam button in the table |
+| `cellline` | `#4B8A79` | `#56957F` | its outline |
+| `cellmark` | `#FFF4BF` | `#3B3617` | exam button with a match |
+| `cellmarkline` | `#9A7D00` | `#B79F2E` | its outline |
 | `ctl` | `#7F9189` | `#74867E` | checkbox outline, switch off, grips |
 | `ink` | `#17231E` | `#E9F0EC` | text |
 | `ink2` | `#465650` | `#B4C2BB` | secondary text, icons |
@@ -95,6 +99,12 @@ Text needs 4.5, control outlines need 3.
 | `tact` on `tbg` | 10.2 | 5.7 |
 | `ctl` on `surface` | 3.3 | 4.2 |
 | `accent` on `surface` | 6.6 | 8.1 |
+| `cellline` on `surface` | 4.0 | 4.7 |
+| `cellline` on `hover` | 3.7 | 4.1 |
+| `ink` on `cell` | 12.3 | 8.6 |
+| `ink2` on `cell` | 5.9 | 5.4 |
+| `cellmarkline` on `surface` | 4.0 | 6.2 |
+| `ink2` on `cellmark` | 7.0 | 6.6 |
 | `mark` on `accent` | 5.1 | 1.4 |
 
 `mark` on `accent` is only 1.4 in dark, so never put one on the other. `line`, `line2` and `hair` are decorative. State is never
@@ -117,6 +127,12 @@ No other weights: do not fake a semibold. Fallback: Segoe UI, then David.
 | Secondary, counts, tags | 12 / 16 | 400 |
 
 Nothing below 12. Sheet page at A4: title 23, chapter 17, question title 14.5, body 13.5, `בהצלחה!` 26 (units: page width / 600).
+
+### Text size
+
+A setting: 100, 115, 130 or 150%. It enlarges the text of the interface and, with it, buttons, fields, paddings and side panes.
+It never touches exam and question pictures, the pages of the test, the PDF or the print. The title bar keeps its height.
+The sizes in this document are those at 100%.
 
 ## Space, shape, depth
 
@@ -162,16 +178,28 @@ Filters at the right (256; 232 below 1200), table in the rest.
 - Columns share the width, at least 96 each, then the table scrolls sideways. Header, year and sitting stay in place.
 - A paper that did not exist in that sitting is blank: no box, no dash.
 
+### Zoom
+
+The table is laid out again at every zoom; it is not a magnified picture. Rows, columns, buttons and text get new sizes, and
+the columns still share the full width. As it shrinks, words give way: two lines, then one line, then a number with a check for
+an official solution, and years become `22–26`. The full wording is then in the tooltip. Text never goes below 12.
+
+- Control at the left of the title: `התאמה לרוחב`, minus, percent (a click returns to 100%), plus.
+- `התאמה לרוחב` stays on and follows the window, the filters and the text size. It goes up to 150%, and down only as far as
+  the text and a 36 wide column allow; past that the table scrolls sideways.
+- Ctrl+wheel keeps the exam under the pointer in place. No animation: a frame of the full table takes about 30 ms.
+- Zoom and fit are saved. Zoom multiplies the text size.
+
 ### Exam cell
 
-The whole cell is one button. Rest: `line2` outline, `5 שאלות`, and `יש פתרון` in small text if there is an official solution. Nothing is shown when there is none.
+The whole cell is one button. Rest: `cell` fill, `cellline` outline, `5 שאלות`, and `יש פתרון` in small text if there is an official solution. Nothing is shown when there is none.
 Hover or keyboard focus: filled `accent` with the single word `פתיחה`. Click opens the tab. Ctrl+click or middle click opens it in the background.
 Below 136 wide the two texts stack.
 
 | With a search on | Cell |
 |---|---|
-| Matches | `markline` outline, count on a marker: `2 שאלות` |
-| No match, same row as one | no outline, `אין` in `ink3`; still opens |
+| Matches | `cellmark` fill, `cellmarkline` outline, count on a marker: `2 שאלות` |
+| No match, same row as one | `side` fill, `ctl` outline, its number of questions in `ink3`; still opens |
 | Row with no match at all | hidden |
 
 While an exam is downloading, a 3 px bar runs along the bottom of its cell. A cell that is not downloaded yet looks normal; opening it fetches it first.
@@ -270,6 +298,7 @@ Curve `cubic-bezier(0.2, 0.8, 0.2, 1)` unless noted. Animate position, size and 
 |---|---|
 | Ctrl+F or Ctrl+K | go to the table and search |
 | Arrows | move between exam cells |
+| Ctrl+plus / Ctrl+minus / Ctrl+0, Ctrl+wheel | zoom the table (in my test: its preview) |
 | Enter | open the exam; in an exam, press the focused button |
 | Ctrl+Tab / Ctrl+Shift+Tab | next / previous tab |
 | Ctrl+W | close the exam tab |

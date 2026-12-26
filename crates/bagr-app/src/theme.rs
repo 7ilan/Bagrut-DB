@@ -1,10 +1,10 @@
-//! Light, dark, or as in Windows.
+//! Light, dark, or as in Windows, and the size of the text.
 
-use bagr_core::state::Theme as Choice;
+use bagr_core::state::{Settings, Theme as Choice};
 use slint::ComponentHandle;
 
 use crate::app::App;
-use crate::{AppState, Theme, frame};
+use crate::{AppState, Theme, frame, screens};
 
 pub fn apply(app: &App) {
     let choice = app.settings().theme;
@@ -21,6 +21,23 @@ pub fn apply(app: &App) {
         Choice::Dark => 2,
     });
     frame::set_dark(&ui, dark);
+}
+
+/// The text size of the interface.
+pub fn apply_text_size(app: &App) {
+    let (scale, percent) = (app.settings().text_scale(), app.settings().text_size);
+    let ui = app.ui();
+    ui.global::<Theme>().set_scale(scale);
+    let at = Settings::TEXT_SIZES.iter().rposition(|s| *s <= percent).unwrap_or(0);
+    ui.global::<AppState>().set_text_size(at as i32);
+}
+
+/// `index` in [`Settings::TEXT_SIZES`].
+pub fn choose_text_size(app: &App, index: usize) {
+    let size = Settings::TEXT_SIZES[index.min(Settings::TEXT_SIZES.len() - 1)];
+    app.edit_settings(|s| s.text_size = size);
+    apply_text_size(app);
+    screens::text_size_changed(app);
 }
 
 pub fn choose(app: &App, choice: Choice) {

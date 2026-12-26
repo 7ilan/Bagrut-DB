@@ -3,12 +3,14 @@ import { Theme, Txt, Btn, TextBtn, Spinner, EmptyState, AppState } from "../comp
 import { TableView } from "table-view.slint";
 import { Filters } from "table-filters.slint";
 import { Grid } from "table-grid.slint";
+import { ZoomTools } from "table-zoom.slint";
 
 export { TableView }
 
 export component TableScreen inherits Rectangle {
     public function focus-search() { filters.focus-search(); }
-    property <length> panel: self.width < 1170px ? 232px : 256px;
+    // With large text on a small window the table keeps two thirds.
+    property <length> panel: Theme.u(self.width < 1170px ? 232px : 256px).min(max(232px, self.width * 0.34));
 
     filters := Filters {
         x: parent.width - self.width;
@@ -21,12 +23,19 @@ export component TableScreen inherits Rectangle {
         width: filters.x - 1px;
 
         // The answer in words.
-        Rectangle {
+        band := Rectangle {
+            // With large text the buttons go under the title.
+            property <bool> stacked: tools.preferred-width + clear.preferred-width + Theme.u(360px) > self.width;
+            property <length> middle: stacked ? Theme.u(82px) : self.height / 2;
+            property <length> text-from: stacked ? 20px : tools.x + tools.width + 16px;
             y: 0px;
-            height: 64px;
+            height: stacked ? Theme.u(110px) : Theme.u(64px);
             title := Txt {
-                x: TableView.hint != "" ? parent.width - 20px - self.width : clear.width + 32px;
-                width: TableView.hint != "" ? self.preferred-width : parent.width - clear.width - 52px;
+                x: parent.width - 20px - self.width;
+                y: band.stacked ? Theme.u(12px) : 0px;
+                height: band.stacked ? Theme.u(44px) : parent.height;
+                width: TableView.hint != "" ? self.preferred-width
+                    : parent.width - 20px - (band.stacked ? 20px : clear.x + clear.width + 16px);
                 text: TableView.title;
                 font-size: Theme.text-title;
                 font-weight: 700;
@@ -35,14 +44,22 @@ export component TableScreen inherits Rectangle {
                 accessible-live-region: polite;
             }
             Txt {
-                x: 20px;
-                width: title.x - 28px;
+                x: band.text-from;
+                y: title.y;
+                height: title.height;
+                width: max(0px, title.x - 16px - self.x);
                 text: TableView.hint;
                 color: Theme.ink3;
                 overflow: elide;
             }
-            clear := Btn {
+            tools := ZoomTools {
                 x: 20px;
+                y: band.middle - self.height / 2;
+                width: self.preferred-width;
+            }
+            clear := Btn {
+                x: tools.x + tools.width + 10px;
+                y: band.middle - self.height / 2;
                 width: self.preferred-width;
                 visible: TableView.filtered;
                 enabled: TableView.filtered;
@@ -54,11 +71,11 @@ export component TableScreen inherits Rectangle {
             Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
         }
         if AppState.ready && !TableView.empty: Grid {
-            y: 64px;
+            y: band.height;
             height: parent.height - self.y - footer.height;
         }
         if TableView.empty: EmptyState {
-            y: 64px;
+            y: band.height;
             height: parent.height - self.y - footer.height;
             icon: @image-url("../../../../design/icons/search.svg");
             title: "לא נמצאו שאלות";
@@ -74,7 +91,7 @@ export component TableScreen inherits Rectangle {
 
         footer := Rectangle {
             y: parent.height - self.height;
-            height: AppState.downloading ? 46px : 0px;
+            height: AppState.downloading ? Theme.u(46px) : 0px;
             clip: true;
             if AppState.downloading: Rectangle {
                 Rectangle { y: 0px; height: 1px; background: Theme.line; }

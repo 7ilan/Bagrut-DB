@@ -4,7 +4,7 @@
 use std::collections::VecDeque;
 use std::time::{Duration, Instant};
 
-use bagr_core::state::Theme as Choice;
+use bagr_core::state::{Settings, Theme as Choice};
 use i_slint_backend_testing::{ElementHandle, ElementQuery};
 use slint::platform::{Key, PointerEventButton, WindowEvent};
 use slint::{ComponentHandle, LogicalPosition, SharedString, Timer};
@@ -17,7 +17,7 @@ const HELP: &str = "wait MS | theme light|dark | size W H | open EXAM_ID | bg EX
 search TEXT | click ID | middle-click ID | double-click ID | hover ID | click-at X Y | drag X1 Y1 X2 Y2 | scroll ID DY | \
 type TEXT | key ctrl+shift+Left | clip TEXT | expect ID TEXT | expect-clip TEXT | gone ID | hit X Y CODE | nc-click CODE | \
 frame-time COMMAND | panic N | panic-export N | place | smallest | ids [PART] | stats | shot FILE.png | press X Y | move X Y | release X Y | add QUESTION_ID | \
-export FILE.pdf | latency | dialog ok|cancel | quit";
+export FILE.pdf | latency | dialog ok|cancel | text-size PERCENT | zoom PERCENT|fit | ctrl-wheel X Y NOTCHES | paint-time table|zoom | view | quit";
 
 thread_local!(static ASKED: std::cell::Cell<Option<Instant>> = const { std::cell::Cell::new(None) });
 
@@ -208,6 +208,49 @@ fn run(app: &App, command: &str, rest: &str) -> Result<u64, String> {
         "theme" => {
             theme::choose(app, if rest == "dark" { Choice::Dark } else { Choice::Light });
             250
+        }
+        "text-size" => {
+            let at = Settings::TEXT_SIZES.iter().position(|s| s.to_string() == rest);
+            theme::choose_text_size(app, at.ok_or("no such text size")?);
+            250
+        }
+        // The table, as its buttons do it, or at any percentage.
+        "zoom" => {
+            let percent = if rest == "fit" { None } else { Some(rest.parse::<f32>().map_err(|_| "percent or fit")?) };
+            crate::screens::table::set_zoom(app, percent.map(|p| p / 100.0));
+            250
+        }
+        "ctrl-wheel" => {
+            let [x, y, notches] = numbers(rest)?;
+            frame::probe::ctrl_wheel(x, y, notches);
+            30
+        }
+        // Milliseconds to lay out and draw the table, on average, while it scrolls by a part of a row or zooms a little.
+        "paint-time" => {
+            let ui = app.ui();
+            let view = ui.global::<crate::TableView>();
+            let mut times = Vec::new();
+            for i in 0..40 {
+                let asked = Instant::now();
+                if first == "zoom" {
+                    crate::screens::table::set_zoom(
+                        app,
+                        Some(view.get_zoom() * if i < 20 { 1.01 } else { 1.0 / 1.01 }),
+                    );
+                } else {
+                    view.set_offset(37.0 * (i + 1) as f32);
+                }
+                app.ui().window().take_snapshot().map_err(|e| e.to_string())?;
+                times.push(asked.elapsed().as_secs_f32() * 1000.0);
+            }
+            times.sort_by(f32::total_cmp);
+            println!("paint-time {first}: median {:.1} ms, worst {:.1} ms", times[20], times[39]);
+            100
+        }
+        // Zoom and scroll of the table.
+        "view" => {
+            println!("{}", crate::screens::table::describe_view(app));
+            0
         }
         "size" => {
             let [w, h] = numbers(rest)?;

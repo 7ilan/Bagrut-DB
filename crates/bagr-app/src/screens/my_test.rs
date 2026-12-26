@@ -186,6 +186,13 @@ pub fn on_event(app: &App, event: &Event) {
     }
 }
 
+/// The rows of the list are as high as the text needs.
+pub fn text_size_changed(app: &App) {
+    if app.is_ready() {
+        show_items(app);
+    }
+}
+
 pub fn on_key(app: &App, text: &SharedString, ctrl: bool, shift: bool, alt: bool) -> bool {
     let is = |k: Key| *text == SharedString::from(k);
     let ui = app.ui();
@@ -311,7 +318,7 @@ fn sync<T: Clone + PartialEq + 'static>(model: &VecModel<T>, rows: Vec<T>) {
 
 fn describe(app: &App, item: &Item, number: Option<u32>) -> TestItem {
     let uid = item_uid(item) as i32;
-    let mut row = TestItem { uid, height: list::height(item), ..Default::default() };
+    let mut row = TestItem { uid, height: list::height(item, app.settings().text_scale()), ..Default::default() };
     match item {
         Item::Chapter { text, .. } => {
             row.kind = ItemKind::Chapter;
@@ -461,7 +468,7 @@ fn select(app: &App, uid: Option<u64>, scroll: bool) {
 }
 
 fn drag(app: &App, uid: u64, y: f32) {
-    let to = list::target(&app.test().sheet().items, uid, y);
+    let to = list::target(&app.test().sheet().items, uid, y, app.settings().text_scale());
     if with(|s| s.drag.replace((uid, to))) != Some((uid, to)) {
         show_items(app);
     }

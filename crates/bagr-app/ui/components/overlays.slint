@@ -5,8 +5,8 @@ import { Pressable, Txt } from "basics.slint";
 component Toast inherits Rectangle {
     out property <bool> shown: Overlay.toast-shown;
     property <bool> pause: ta.has-hover;
-    width: 360px;
-    height: max(48px, message.preferred-height + 24px);
+    width: Theme.u(360px);
+    height: max(Theme.u(48px), message.preferred-height + Theme.u(24px));
     opacity: shown ? 1 : 0;
     visible: self.opacity > 0;
     animate opacity { duration: Theme.d-toast; easing: Motion.ease; }
@@ -26,8 +26,8 @@ component Toast inherits Rectangle {
     }
     ta := TouchArea { }
     message := Txt {
-        x: (action.visible ? action.width + 12px : 0px) + 16px;
-        width: parent.width - self.x - 16px;
+        x: (action.visible ? action.width + Theme.u(12px) : 0px) + Theme.u(16px);
+        width: parent.width - self.x - Theme.u(16px);
         text: Overlay.toast-text;
         color: Theme.tink;
         wrap: word-wrap;
@@ -35,9 +35,9 @@ component Toast inherits Rectangle {
     }
     action := Pressable {
         visible: Overlay.toast-action != "";
-        x: 10px;
-        width: action-text.preferred-width + 20px;
-        height: 32px;
+        x: Theme.u(10px);
+        width: action-text.preferred-width + Theme.u(20px);
+        height: Theme.u(32px);
         border-radius: Theme.r-icon;
         label: Overlay.toast-action;
         element-id: "toast-action";
@@ -73,8 +73,8 @@ export component TooltipLayer inherits Rectangle {
     }
     if root.shown && root.text != "": Rectangle {
         property <length> under: Overlay.tip-y + Overlay.tip-h + 6px;
-        width: min(320px, t.preferred-width + 20px);
-        height: 28px;
+        width: min(Theme.u(320px), t.preferred-width + Theme.u(20px));
+        height: Theme.u(28px);
         x: (Overlay.tip-x + Overlay.tip-w / 2 - self.width / 2).clamp(8px, root.width - self.width - 8px);
         y: self.under + self.height > root.height - 4px ? Overlay.tip-y - self.height - 6px : self.under;
         border-radius: Theme.r-icon;

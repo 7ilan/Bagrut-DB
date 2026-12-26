@@ -10,24 +10,24 @@ export component SwitchRow inherits Pressable {
     accessible-role: switch;
     accessible-checkable: true;
     accessible-checked: on;
-    height: 32px;
+    height: Theme.u(32px);
     border-radius: Theme.r-icon;
     background: self.hover ? Theme.hover : transparent;
     animate background { duration: Theme.d-hover; }
     clicked => { root.toggled(!root.on); }
-    Txt { x: 46px; width: parent.width - 52px; text: root.text; font-size: Theme.text-small; overflow: elide; accessible-role: none; }
+    Txt { x: Theme.u(46px); width: parent.width - Theme.u(52px); text: root.text; font-size: Theme.text-small; overflow: elide; accessible-role: none; }
     Rectangle {
-        x: 6px;
-        width: 32px;
-        height: 18px;
-        border-radius: 9px;
+        x: Theme.u(6px);
+        width: Theme.u(32px);
+        height: Theme.u(18px);
+        border-radius: self.height / 2;
         background: root.on ? Theme.accent : Theme.ctl;
         animate background { duration: Theme.d-switch; }
         Rectangle {
-            x: root.on ? 2px : 16px;
-            width: 14px;
-            height: 14px;
-            border-radius: 7px;
+            x: root.on ? 2px : Theme.u(16px);
+            width: Theme.u(14px);
+            height: Theme.u(14px);
+            border-radius: self.height / 2;
             background: Theme.surface;
             animate x { duration: Theme.d-switch; easing: Motion.ease; }
         }
@@ -42,29 +42,29 @@ export component StepRow inherits Rectangle {
     in property <bool> can-less: true;
     in property <bool> can-more: true;
     callback step(by: int);
-    height: 32px;
+    height: Theme.u(32px);
     accessible-role: spinbox;
     accessible-label: text;
     accessible-value: value;
     accessible-id: element-id;
     accessible-action-increment => { step(1); }
     accessible-action-decrement => { step(-1); }
-    Txt { x: 116px; width: parent.width - 122px; text: root.text; font-size: Theme.text-small; overflow: elide; accessible-role: none; }
+    Txt { x: Theme.u(116px); width: parent.width - Theme.u(122px); text: root.text; font-size: Theme.text-small; overflow: elide; accessible-role: none; }
     IconBtn {
-        x: 82px;
+        x: Theme.u(82px);
         icon: @image-url("../../../../design/icons/minimize.svg");
-        icon-size: 16px;
+        icon-size: Theme.u(16px);
         label: "פחות";
         element-id: root.element-id + "-less";
         enabled: root.can-less;
         opacity: self.enabled ? 1 : 0.4;
         clicked => { root.step(-1); }
     }
-    Txt { x: 32px; width: 50px; text: root.value; font-size: Theme.text-small; font-weight: 700; horizontal-alignment: center; accessible-role: none; }
+    Txt { x: Theme.u(32px); width: Theme.u(50px); text: root.value; font-size: Theme.text-small; font-weight: 700; horizontal-alignment: center; accessible-role: none; }
     IconBtn {
-        x: 4px;
+        x: Theme.u(4px);
         icon: @image-url("../../../../design/icons/plus.svg");
-        icon-size: 16px;
+        icon-size: Theme.u(16px);
         label: "יותר";
         element-id: root.element-id + "-more";
         enabled: root.can-more;
@@ -81,8 +81,8 @@ export component ToolButton inherits Rectangle {
     in property <bool> underlined;
     in property <bool> selected;
     callback clicked();
-    width: max(30px, t.preferred-width + 18px);
-    height: 30px;
+    width: max(Theme.u(30px), t.preferred-width + Theme.u(18px));
+    height: Theme.u(30px);
     border-radius: Theme.r-icon;
     background: ta.pressed || selected ? Theme.soft : ta.has-hover ? Theme.hover : transparent;
     accessible-role: button;
@@ -94,7 +94,7 @@ export component ToolButton inherits Rectangle {
         font-size: Theme.text-small;
         color: root.selected ? Theme.accentink : Theme.ink;
     }
-    if root.underlined: Rectangle { y: parent.height / 2 + 8px; width: t.preferred-width; height: 1px; background: Theme.ink; }
+    if root.underlined: Rectangle { y: parent.height / 2 + Theme.u(8px); width: t.preferred-width; height: 1px; background: Theme.ink; }
     ta := TouchArea { mouse-cursor: pointer; clicked => { root.clicked(); } }
 }
 
@@ -108,30 +108,30 @@ export component Notice inherits Card {
     callback closed();
     level: 3;
     background: Theme.raised;
-    height: max(52px, message.preferred-height + 24px);
+    height: max(Theme.u(52px), message.preferred-height + Theme.u(24px));
     accessible-role: AccessibleRole.text;
     accessible-id: "notice";
     accessible-label: text;
     accessible-live-region: polite;
     // Nothing under it can be clicked through it.
     TouchArea { }
-    if kind == NoticeKind.busy: Spinner { x: parent.width - 34px; size: 18px; }
-    if kind == NoticeKind.info: Icon { x: parent.width - 34px; source: @image-url("../../../../design/icons/download.svg"); tint: Theme.accentink; }
-    if kind == NoticeKind.done: Icon { x: parent.width - 34px; source: @image-url("../../../../design/icons/check.svg"); tint: Theme.accentink; }
-    if kind == NoticeKind.error: Icon { x: parent.width - 34px; source: @image-url("../../../../design/icons/alert.svg"); tint: Theme.danger; }
+    if kind == NoticeKind.busy: Spinner { x: parent.width - Theme.u(34px); size: Theme.u(18px); }
+    if kind == NoticeKind.info: Icon { x: parent.width - Theme.u(34px); source: @image-url("../../../../design/icons/download.svg"); tint: Theme.accentink; }
+    if kind == NoticeKind.done: Icon { x: parent.width - Theme.u(34px); source: @image-url("../../../../design/icons/check.svg"); tint: Theme.accentink; }
+    if kind == NoticeKind.error: Icon { x: parent.width - Theme.u(34px); source: @image-url("../../../../design/icons/alert.svg"); tint: Theme.danger; }
     message := Txt {
-        x: buttons.x + buttons.width + 12px;
-        width: parent.width - self.x - 46px;
+        x: buttons.x + buttons.width + Theme.u(12px);
+        width: parent.width - self.x - Theme.u(46px);
         text: root.text;
         wrap: word-wrap;
         accessible-role: none;
     }
     buttons := HorizontalLayout {
-        x: 10px;
+        x: Theme.u(10px);
         width: self.preferred-width;
-        height: 28px;
-        spacing: 4px;
-        IconBtn { icon: @image-url("../../../../design/icons/close.svg"); icon-size: 16px; label: "סגירה"; element-id: "notice-close"; clicked => { root.closed(); } }
+        height: Theme.u(28px);
+        spacing: Theme.u(4px);
+        IconBtn { icon: @image-url("../../../../design/icons/close.svg"); icon-size: Theme.u(16px); label: "סגירה"; element-id: "notice-close"; clicked => { root.closed(); } }
         if root.second != "": TextBtn { text: root.second; element-id: "notice-b"; clicked => { root.answered(false); } }
         if root.first != "": TextBtn { text: root.first; element-id: "notice-a"; clicked => { root.answered(true); } }
     }

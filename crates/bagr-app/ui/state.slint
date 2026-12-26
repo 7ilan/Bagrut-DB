@@ -30,6 +30,10 @@ export global AppState {
     in property <int> theme-choice;
     callback choose-theme(choice: int);
     callback toggle-theme();
+    // Of the interface: a place in `text-sizes`.
+    in property <[string]> text-sizes;
+    in property <int> text-size;
+    callback choose-text-size(index: int);
     callback open-link(url: string);
     // Every key press no field or button wanted. Rust matches shortcuts, see src/shortcuts.rs.
     callback shortcut(text: string, ctrl: bool, shift: bool, alt: bool) -> bool;

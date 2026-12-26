@@ -5,27 +5,27 @@ import { TestView } from "my-test-view.slint";
 export component SavedTests inherits Rectangle {
     property <string> renaming;
     background: Theme.side;
-    Txt { x: 44px; y: 14px; width: parent.width - 60px; height: 24px; text: "המבחנים שלי"; font-size: Theme.text-heading; font-weight: 700; }
-    IconBtn { x: 10px; y: 12px; icon: @image-url("../../../../design/icons/close.svg"); icon-size: 16px; label: "חזרה למבחן"; element-id: "saved-close"; clicked => { TestView.show-saved(false); } }
+    Txt { x: Theme.u(44px); y: Theme.u(14px); width: parent.width - Theme.u(60px); height: Theme.u(24px); text: "המבחנים שלי"; font-size: Theme.text-heading; font-weight: 700; }
+    IconBtn { x: Theme.u(10px); y: Theme.u(12px); icon: @image-url("../../../../design/icons/close.svg"); icon-size: Theme.u(16px); label: "חזרה למבחן"; element-id: "saved-close"; clicked => { TestView.show-saved(false); } }
     Btn {
-        x: 12px;
-        y: 50px;
-        width: parent.width - 24px;
+        x: Theme.u(12px);
+        y: Theme.u(50px);
+        width: parent.width - Theme.u(24px);
         text: "מבחן חדש";
         icon: @image-url("../../../../design/icons/plus.svg");
         element-id: "new-test";
         clicked => { TestView.new-test(); }
     }
     ScrollArea {
-        y: 98px;
+        y: Theme.u(98px);
         height: parent.height - self.y;
-        content-height: TestView.saved.length * 62px + 12px;
+        content-height: TestView.saved.length * Theme.u(62px) + Theme.u(12px);
         for test[i] in TestView.saved: Rectangle {
             property <bool> rename: root.renaming == test.id;
-            x: 8px;
-            y: i * 62px;
-            width: parent.width - 16px;
-            height: 60px;
+            x: Theme.u(8px);
+            y: i * Theme.u(62px);
+            width: parent.width - Theme.u(16px);
+            height: Theme.u(60px);
             open := Pressable {
                 border-radius: Theme.r-button;
                 background: test.current ? Theme.soft : self.hover ? Theme.hover : transparent;
@@ -34,14 +34,14 @@ export component SavedTests inherits Rectangle {
                 element-id: "saved-" + i;
                 clicked => { TestView.open-test(test.id); }
             }
-            if !rename: FitTxt { x: 100px; y: 9px; width: parent.width - 110px; height: 22px; text: test.name; font-weight: test.current ? 700 : 400; accessible-role: none; }
-            if !rename: Txt { x: 100px; y: 32px; width: parent.width - 110px; height: 16px; text: test.detail; font-size: Theme.text-tiny; color: Theme.ink3; overflow: elide; accessible-role: none; }
-            if !rename: IconBtn { x: 66px; icon: @image-url("../../../../design/icons/edit.svg"); icon-size: 16px; label: "שינוי שם"; element-id: "rename-" + i; clicked => { root.renaming = test.id; } }
-            if !rename: IconBtn { x: 36px; icon: @image-url("my-test-copy.svg"); icon-size: 16px; label: "שכפול"; element-id: "duplicate-" + i; clicked => { TestView.duplicate-test(test.id); } }
-            if !rename: IconBtn { x: 6px; icon: @image-url("../../../../design/icons/trash.svg"); icon-size: 16px; label: "מחיקה"; element-id: "delete-" + i; clicked => { TestView.delete-test(test.id); } }
+            if !rename: FitTxt { x: Theme.u(100px); y: Theme.u(9px); width: parent.width - Theme.u(110px); height: Theme.u(22px); text: test.name; font-weight: test.current ? 700 : 400; accessible-role: none; }
+            if !rename: Txt { x: Theme.u(100px); y: Theme.u(32px); width: parent.width - Theme.u(110px); height: Theme.u(16px); text: test.detail; font-size: Theme.text-tiny; color: Theme.ink3; overflow: elide; accessible-role: none; }
+            if !rename: IconBtn { x: Theme.u(66px); icon: @image-url("../../../../design/icons/edit.svg"); icon-size: Theme.u(16px); label: "שינוי שם"; element-id: "rename-" + i; clicked => { root.renaming = test.id; } }
+            if !rename: IconBtn { x: Theme.u(36px); icon: @image-url("my-test-copy.svg"); icon-size: Theme.u(16px); label: "שכפול"; element-id: "duplicate-" + i; clicked => { TestView.duplicate-test(test.id); } }
+            if !rename: IconBtn { x: Theme.u(6px); icon: @image-url("../../../../design/icons/trash.svg"); icon-size: Theme.u(16px); label: "מחיקה"; element-id: "delete-" + i; clicked => { TestView.delete-test(test.id); } }
             if rename: HebrewField {
-                x: 8px;
-                width: parent.width - 16px;
+                x: Theme.u(8px);
+                width: parent.width - Theme.u(16px);
                 label: "שם המבחן";
                 element-id: "name-field";
                 text: test.name;

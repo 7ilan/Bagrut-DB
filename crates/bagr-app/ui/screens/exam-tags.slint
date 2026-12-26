@@ -11,8 +11,8 @@ component EditTag inherits Rectangle {
     in property <string> tip;
     callback chosen();
     callback removed();
-    height: 28px;
-    min-width: name.preferred-width + (removable ? 38px : 20px);
+    height: Theme.u(28px);
+    min-width: name.preferred-width + (removable ? Theme.u(38px) : Theme.u(20px));
     preferred-width: self.min-width;
     horizontal-stretch: 0;
     border-radius: Theme.r-tag;
@@ -26,7 +26,7 @@ component EditTag inherits Rectangle {
         clicked => { root.chosen(); }
     }
     name := Text {
-        x: parent.width - self.width - 10px;
+        x: parent.width - self.width - Theme.u(10px);
         width: self.preferred-width;
         text: root.text;
         font-size: Theme.text-small;
@@ -37,22 +37,22 @@ component EditTag inherits Rectangle {
         accessible-id: root.element-id;
     }
     if root.removable: Pressable {
-        x: 4px;
-        width: 20px;
-        height: 20px;
+        x: Theme.u(4px);
+        width: Theme.u(20px);
+        height: Theme.u(20px);
         border-radius: 5px;
         label: "הסרת " + root.text;
         element-id: root.element-id + "-remove";
         background: self.hover ? Theme.line2 : transparent;
         clicked => { root.removed(); }
-        Icon { source: @image-url("../../../../design/icons/close.svg"); size: 14px; }
+        Icon { source: @image-url("../../../../design/icons/close.svg"); size: Theme.u(14px); }
     }
 }
 
 component Label inherits Txt {
     y: 0px;
-    width: 96px;
-    height: 28px;
+    width: Theme.u(96px);
+    height: Theme.u(28px);
     font-size: Theme.text-small;
     font-weight: 700;
 }
@@ -64,17 +64,17 @@ component TagRow inherits Rectangle {
     in property <string> placeholder;
     in property <[ExamTag]> tags;
     property <string> kind: topic ? "topic" : "content";
-    property <length> field-y: tags.length > 0 ? chips.preferred-height + 8px : 0px;
-    height: field-y + max(40px, found.preferred-height);
-    Label { x: parent.width - 96px; text: root.label; }
+    property <length> field-y: tags.length > 0 ? chips.preferred-height + Theme.u(8px) : 0px;
+    height: field-y + max(Theme.u(40px), found.preferred-height);
+    Label { x: parent.width - Theme.u(96px); text: root.label; }
     chips := FlexboxLayout {
         x: 0px;
         y: 0px;
-        width: parent.width - 108px;
+        width: parent.width - Theme.u(108px);
         height: self.preferred-height;
         flex-direction: row-reverse;
         alignment: start;
-        spacing: 6px;
+        spacing: Theme.u(6px);
         for tag[i] in root.tags: EditTag {
             text: tag.text;
             strong: root.topic && i == 0 && root.tags.length > 1;
@@ -88,9 +88,9 @@ component TagRow inherits Rectangle {
     }
     field := HebrewField {
         property <[ExamTag]> list: ExamView.suggest(root.nr, root.topic, self.text, root.tags);
-        x: parent.width - 108px - self.width;
+        x: parent.width - Theme.u(108px) - self.width;
         y: root.field-y;
-        width: 220px;
+        width: Theme.u(220px);
         label: root.placeholder;
         placeholder: root.placeholder;
         element-id: "add-" + root.kind + "-" + root.nr;
@@ -105,18 +105,18 @@ component TagRow inherits Rectangle {
     found := FlexboxLayout {
         x: 0px;
         y: root.field-y;
-        width: parent.width - 108px - field.width - 10px;
+        width: parent.width - Theme.u(108px) - field.width - Theme.u(10px);
         height: self.preferred-height;
-        padding-top: 6px;
+        padding-top: Theme.u(6px);
         flex-direction: row-reverse;
         alignment: start;
-        spacing: 4px;
+        spacing: Theme.u(4px);
         for tag[i] in field.list: TextBtn {
             text: tag.text;
             element-id: "suggest-" + root.kind + "-" + root.nr + "-" + i;
             clicked => { root.take(tag.id); field.focus(); }
         }
-        if field.text != "" && field.list.length == 0: Txt { height: 28px; text: "אין תגית כזאת ברשימה"; font-size: Theme.text-small; color: Theme.ink3; }
+        if field.text != "" && field.list.length == 0: Txt { height: Theme.u(28px); text: "אין תגית כזאת ברשימה"; font-size: Theme.text-small; color: Theme.ink3; }
     }
 }
 
@@ -146,32 +146,32 @@ export component TagEditor inherits Rectangle {
     list := VerticalLayout {
         y: 0px;
         height: self.preferred-height;
-        padding: 16px;
-        spacing: 14px;
+        padding: Theme.u(16px);
+        spacing: Theme.u(14px);
         if root.doubtful: Rectangle {
-            height: max(56px, why.preferred-height + 20px);
+            height: max(Theme.u(56px), why.preferred-height + Theme.u(20px));
             border-radius: Theme.r-button;
             border-width: 1px;
             border-color: Theme.penline;
             background: Theme.pensoft;
             why := Txt {
-                x: ok.width + 24px;
-                width: parent.width - self.x - 12px;
+                x: ok.width + Theme.u(24px);
+                width: parent.width - self.x - Theme.u(12px);
                 text: root.note;
                 font-size: Theme.text-small;
                 wrap: word-wrap;
                 accessible-id: "note-" + root.nr;
             }
-            ok := Btn { x: 10px; width: self.preferred-width; text: "התיוג נכון"; element-id: "confirm-" + root.nr; clicked => { ExamView.confirm(root.nr); } }
+            ok := Btn { x: Theme.u(10px); width: self.preferred-width; text: "התיוג נכון"; element-id: "confirm-" + root.nr; clicked => { ExamView.confirm(root.nr); } }
         }
         TagRow { nr: root.nr; topic: true; label: "נושא"; placeholder: "הוספת נושא…"; tags: root.topics; }
         TagRow { nr: root.nr; topic: false; label: "מה יש בשאלה"; placeholder: "הוספת תגית…"; tags: root.contents; }
         Rectangle {
-            height: 40px;
-            Label { x: parent.width - 96px; height: 40px; text: "תקציר"; }
+            height: Theme.u(40px);
+            Label { x: parent.width - Theme.u(96px); height: Theme.u(40px); text: "תקציר"; }
             about := HebrewField {
                 x: 0px;
-                width: parent.width - 108px;
+                width: parent.width - Theme.u(108px);
                 label: "תקציר, גם בו מחפשים";
                 placeholder: "במילים שלך, גם בהן מחפשים";
                 element-id: "summary-" + root.nr;
@@ -182,7 +182,7 @@ export component TagEditor inherits Rectangle {
             }
         }
         Rectangle {
-            height: 36px;
+            height: Theme.u(36px);
             if root.edited: TextBtn {
                 x: parent.width - self.width;
                 width: self.preferred-width;

@@ -1,0 +1,74 @@
+// How large the table is shown: closer, further, and as large as fits. Beside the title, so that it covers no exam.
+import { Theme } from "../theme.slint";
+import { Txt, Icon, Pressable, IconBtn } from "../components/all.slint";
+import { TableView } from "table-view.slint";
+
+component Words inherits Pressable {
+    in property <string> text;
+    in property <bool> on;
+    height: Theme.u(28px);
+    width: words.preferred-width + Theme.u(16px);
+    border-radius: Theme.r-icon;
+    background: self.down || on ? Theme.soft : self.hover ? Theme.line : transparent;
+    animate background { duration: Theme.d-hover; }
+    words := Text {
+        text: root.text;
+        font-size: Theme.text-small;
+        font-weight: root.on ? 700 : 400;
+        color: root.on ? Theme.accentink : Theme.ink;
+    }
+}
+
+export component ZoomTools inherits Rectangle {
+    preferred-width: fit.x + fit.width + Theme.u(4px);
+    height: Theme.u(36px);
+    border-radius: self.height / 2;
+    border-width: 1px;
+    border-color: Theme.line2;
+    background: Theme.surface;
+    // From the right, as they are read.
+    fit := Words {
+        x: out.x + out.width + Theme.u(5px);
+        text: "התאמה לרוחב";
+        label: "התאמה לרוחב";
+        tip: "כל השאלונים שמוצגים, ברוחב המסך";
+        on: TableView.fitted;
+        accessible-checkable: true;
+        accessible-checked: TableView.fitted;
+        border-radius: self.height / 2;
+        element-id: "table-zoom-fit";
+        clicked => { TableView.zoom-fit(); }
+    }
+    out := IconBtn {
+        x: percent.x + percent.width;
+        icon: @image-url("../../../../design/icons/zoom-out.svg");
+        icon-size: Theme.u(18px);
+        label: "הקטנה";
+        tip: "הקטנה (Ctrl ומינוס)";
+        element-id: "table-zoom-out";
+        enabled: TableView.can-shrink;
+        opacity: self.enabled ? 1 : 0.4;
+        clicked => { TableView.zoom-by(-1); }
+    }
+    percent := Words {
+        x: closer.x + closer.width;
+        width: Theme.u(50px);
+        text: "\u{2066}" + round(TableView.zoom * 100) + "%\u{2069}";
+        label: "גודל הטבלה";
+        accessible-value: round(TableView.zoom * 100) + "%";
+        tip: "חזרה ל־\u{2066}100%\u{2069} (Ctrl ואפס)";
+        element-id: "table-zoom";
+        clicked => { TableView.zoom-by(0); }
+    }
+    closer := IconBtn {
+        x: Theme.u(5px);
+        icon: @image-url("../../../../design/icons/zoom-in.svg");
+        icon-size: Theme.u(18px);
+        label: "הגדלה";
+        tip: "הגדלה (Ctrl ופלוס, או Ctrl וגלגלת)";
+        element-id: "table-zoom-in";
+        enabled: TableView.can-grow;
+        opacity: self.enabled ? 1 : 0.4;
+        clicked => { TableView.zoom-by(1); }
+    }
+}
