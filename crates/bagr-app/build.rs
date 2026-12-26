@@ -16,7 +16,7 @@ fn main() {
             .set("FileDescription", "Bagrut DB")
             .set("OriginalFilename", "bagrut-db.exe")
             .set("InternalName", "bagrut-db")
-            .set("LegalCopyright", "")
+            .set("LegalCopyright", "© 2026 7ilan. All rights reserved.")
             .set_language(0x040D)
             .set_manifest(MANIFEST);
         res.compile().expect("Windows resources (needs rc.exe from the Windows SDK)");

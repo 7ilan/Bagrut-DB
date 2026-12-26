@@ -1,4 +1,4 @@
-; Bagrut DB installer, for Inno Setup 6. Build: README.md, "Make the installer".
+; Bagrut DB installer, for Inno Setup 6. Build: docs/BUILDING.md, "Make the installer".
 ; Installs for the current user only, so it needs no administrator password.
 ; The exam PDFs are not inside: they belong to the Ministry of Education, and the program downloads them from its site.
 
@@ -15,6 +15,9 @@
 AppId={{6E0B4B0C-5F0D-4C0E-9A53-7C1B2D8E4F61}
 AppName={#Name}
 AppVersion={#Version}
+AppPublisher=7ilan
+AppPublisherURL=https://github.com/7ilan/Bagrut-DB
+AppCopyright=(c) 2026 7ilan. All rights reserved.
 AppVerName={#Name} {#Version}
 VersionInfoVersion={#Version}
 PrivilegesRequired=lowest
@@ -33,7 +36,7 @@ SolidCompression=yes
 CloseApplications=yes
 RestartApplications=no
 OutputDir=..\dist
-OutputBaseFilename=Bagrut-DB-Setup-{#Version}
+OutputBaseFilename=Bagrut-DB-Setup
 
 [Languages]
 Name: "hebrew"; MessagesFile: "compiler:Languages\Hebrew.isl"
@@ -48,7 +51,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"
 
 [Files]
 Source: "{#Source}"; DestDir: "{app}"; DestName: "{#Exe}"; Flags: ignoreversion
-Source: "..\design\fonts\OFL.txt"; DestDir: "{app}"; DestName: "Fonts-license-OFL.txt"; Flags: ignoreversion
+Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
+Source: "..\THIRD-PARTY-LICENSES.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\{#Name}"; Filename: "{app}\{#Exe}"

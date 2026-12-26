@@ -1,6 +1,6 @@
 # Plan and contracts, version 1
 
-`BRIEF.md` says what is wanted. This file says how it is split and what formats the pieces share.
+This file says how it is split and what formats the pieces share.
 Change a contract only through the coordinator, and update this file in the same commit.
 
 ## Folder layout and ownership

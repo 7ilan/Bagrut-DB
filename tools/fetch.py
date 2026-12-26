@@ -38,7 +38,7 @@ PAPERS = {
 }
 CODES = {c: {"units": u, "paper": p} for c, (u, p, _, _) in PAPERS.items()}
 MONTHS = (1, 6, 8)
-# Probed by hand before this tool existed (BRIEF.md).
+# Probed by hand before this tool existed.
 KNOWN_MISSING = {"35007-2003-1", "35007-2003-6", "35007-2003-8", "35007-2004-1", "35007-2004-8",
                  "35807-2018-6", "35807-2018-8", "35807-2019-1", "35807-2019-6", "35807-2019-8"}
 

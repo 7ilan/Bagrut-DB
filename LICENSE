@@ -1,0 +1,21 @@
+Copyright (c) 2026 7ilan (https://github.com/7ilan). All rights reserved.
+
+This covers the Bagrut DB program, its source code, design, logo, and the topic tags and summaries in this repository.
+
+You may:
+  - download, install and use the program for free, for yourself and for teaching;
+  - use, print and give out the tests you make with it, as far as the rights in the exam questions allow (see below);
+  - read the source code here, and share a link to this page.
+
+You may not, without written permission from the copyright holder:
+  - copy, change or publish the source code, the design, the logo or the tags, except as GitHub's Terms of Service allow;
+  - sell the program, or offer it as your own or from another place.
+
+What this does not cover:
+  - The bagrut exams and the official answers. They belong to the State of Israel (Ministry of Education), are not part of
+    this repository or the installer, and may not be copied or published without the Ministry's permission.
+  - The open source libraries and fonts inside the program. They stay under their own licences, listed in
+    THIRD-PARTY-LICENSES.txt.
+
+The program comes as it is, without any warranty. The copyright holder is not liable for damage caused by its use.
+Bagrut DB is an independent project. It is not made, approved or supported by the Ministry of Education.

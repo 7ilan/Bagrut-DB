@@ -1,69 +1,101 @@
-# Bagrut DB
+<p align="center"><img src="docs/images/hero.png" alt="Bagrut DB: every maths bagrut, your own test in minutes"></p>
 
-A Windows program for browsing Israeli maths bagrut exams and building your own tests out of their questions.
-It has all the 5, 4 and 3 unit papers that could be found on the Ministry's site: 722 exams from 2003 to 2026 (205, 205 and
-312), 4423 questions, each tagged by topic and content, and the official answers of 316 of the exams.
+<p align="center"><b>English</b> · <a href="README.he.md">עברית</a></p>
 
-## Run it
+<p align="center"><a href="https://github.com/7ilan/Bagrut-DB/releases/latest/download/Bagrut-DB-Setup.exe"><img src="docs/images/download.png" alt="Download for Windows" height="64"></a></p>
+<p align="center"><sub>Free · Windows 10 and 11 · 12 MB · no administrator password</sub></p>
 
-Run the installer, `dist/Bagrut-DB-Setup-….exe`, or double-click `dist/bagrut-db.exe`, which works without installing.
+## Install
 
-1. In the table, click a bagrut, or first search for something such as `אליפסה`.
-2. Click `הוספה למבחן` beside any question you want.
-3. In the tab `המבחן שלי`, change titles by clicking them on the page, drag questions to reorder them, click a number to
-   change it, and save as PDF or print.
+1. **[Download Bagrut-DB-Setup.exe](https://github.com/7ilan/Bagrut-DB/releases/latest/download/Bagrut-DB-Setup.exe)**
+2. Open the file and follow the steps. That's it.
 
-Everything is saved by itself, and Ctrl+Z undoes.
+> [!NOTE]
+> The installer is not signed, so Windows may say it protected your PC. Click **More info**, then **Run anyway**.
+> Exams are downloaded from the Ministry of Education's site when you open them, so the first time needs internet.
 
-## Where things are
+## What it does
 
-| What | Where |
+Bagrut DB puts 722 Israeli maths bagrut exams (3, 4 and 5 units, 2003 to 2026) in one table, and lets you build your own
+test out of their questions. The program is in Hebrew.
+
+### All the exams in one table
+
+Years down the side, papers across the top. Zoom out to see everything at once.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/fit-dark.png">
+  <img src="docs/images/fit-light.png" alt="The table of all the exams, zoomed to fit the window">
+</picture>
+
+### Search by what is in the question
+
+Type "אליפסה" and every exam with an ellipse question lights up, even if the word itself is never written in it.
+4,423 questions are tagged by topic and content.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/search-dark.png">
+  <img src="docs/images/search-light.png" alt="Searching for ellipse questions">
+</picture>
+
+### Pick questions with a click
+
+Every question sits in its own box, with its topics. Where the Ministry published answers, they are one click away.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-dark.png">
+  <img src="docs/images/exam-light.png" alt="An open exam with a button on each question">
+</picture>
+
+### Get a finished test
+
+Questions line up in one style. Click any title to change it, drag to reorder, then save as PDF or print.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/test-dark.png">
+  <img src="docs/images/test-light.png" alt="The test page">
+</picture>
+
+<sub>The questions in these pictures were written for this page. They are not from a real exam.</sub>
+
+## Also inside
+
+| | |
 |---|---|
-| Your tests, your tag changes, settings | `%APPDATA%\Bagrut DB`. Copy this folder to back them up. |
-| Exam and solution PDFs | `data/pdf` and `data/solutions` in this folder. The program finds them as long as it is somewhere inside this folder. |
-| PDFs it downloads by itself | `%LOCALAPPDATA%\Bagrut DB` |
+| **Light and dark** | Follows Windows, or choose yourself |
+| **Bigger text** | Up to 150% for all buttons and menus |
+| **Works offline** | Exams you opened stay on your PC, or download them all in the settings |
+| **Nothing gets lost** | Saves by itself, and Ctrl+Z undoes |
+| **Official answers** | For 316 of the exams; most are final answers only |
 
-If you move only the exe elsewhere, it still works: it downloads each exam from the Ministry's site when you open it,
-or all of them from the settings screen.
+<details>
+<summary><b>Questions and answers</b></summary>
 
-## Build it
+**Where are my tests saved?** On your PC only, in `%APPDATA%\Bagrut DB`. Copy that folder to back them up.
 
-Needs Rust (MSVC) and the Visual Studio Build Tools.
+**How do I update?** Download the installer again and run it. Your tests stay.
 
-```sh
-cargo build --release
-mkdir -p dist && cp target/release/bagrut-db.exe dist/
-cargo test
-```
+**How do I remove it?** Windows Settings → Apps → Bagrut DB → Uninstall. Your tests are kept.
 
-### Make the installer
+**A tag is wrong. Can I fix it?** Yes, with "עריכת תגיות" under the question.
 
-Needs [Inno Setup 6](https://jrsoftware.org/isinfo.php). It packs `dist/bagrut-db.exe` and takes its version from it
-(`version` in `Cargo.toml`):
+</details>
 
-```sh
-"$LOCALAPPDATA/Programs/Inno Setup 6/ISCC.exe" installer/bagrut-db.iss
-```
+## Build it yourself
 
-It installs for the current user, without an administrator password. The exam PDFs are not inside. Uninstalling keeps your
-tests and settings and asks about the downloaded exams.
+It is written in Rust with [Slint](https://slint.dev). See [docs/BUILDING.md](docs/BUILDING.md).
 
-## Get the PDFs again
+## Copyright
 
-They are not in git. Either use the settings screen of the program, or, with Python 3 (`pip install pypdfium2`):
+© 2026 [7ilan](https://github.com/7ilan). All rights reserved. The program is free to use; the code may be read but not
+copied or republished. See [LICENSE](LICENSE).
 
-```sh
-python -I tools/fetch.py
-python -I tools/fetch_solutions.py
-```
+The exams and official answers belong to the State of Israel, Ministry of Education. They are not in this repository or in
+the installer. Bagrut DB is an independent project, not made or approved by the Ministry.
 
-## Before you share it
+Libraries and fonts: [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt).
 
-- The exams and solutions belong to the State of Israel. Do not give out the PDFs, or a program with them inside, without
-  the Ministry's written permission. What may go on GitHub: `docs/legal.md`.
-- The window is made with [Slint](https://slint.dev) under its royalty-free licence, which asks for the Slint badge in the
-  settings screen. Leave it there.
-- The fonts Rubik and David Libre are under the SIL Open Font License; its text is in `design/fonts/OFL.txt` and must go
-  with the fonts.
-
-For developers: `BRIEF.md` (what was asked), `STATUS.md` (where things stand), `docs/design.md`, `crates/*/README.md`.
+<a href="https://slint.dev"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/slint-ui/slint/master/logo/MadeWithSlint-logo-dark.svg">
+  <img src="https://raw.githubusercontent.com/slint-ui/slint/master/logo/MadeWithSlint-logo-light.svg" alt="Made with Slint" height="60">
+</picture></a>
