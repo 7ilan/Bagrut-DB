@@ -4,6 +4,8 @@
 //! [`editor::SheetEditor`] (the open sheet) and a [`state::Store`] (what is saved on disk).
 
 pub mod catalog;
+pub mod changelog;
+pub mod clock;
 pub mod data;
 pub mod download;
 pub mod editor;
@@ -14,9 +16,13 @@ pub mod pdfs;
 pub mod search;
 pub mod sheet;
 pub mod state;
+pub mod supplement;
 pub mod table;
 pub mod text;
+pub mod update;
 pub mod validate;
+pub mod watch;
+pub mod web;
 
 #[cfg(test)]
 mod testutil;

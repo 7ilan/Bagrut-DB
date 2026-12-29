@@ -13,9 +13,12 @@ import { ExamScreen, ExamView } from "screens/exam.slint";
 import { TestScreen, TestView } from "screens/my-test.slint";
 import { PrintView } from "screens/my-test-print.slint";
 import { SettingsScreen, SettingsView } from "screens/settings.slint";
+import { ChangelogScreen, ChangelogView } from "screens/changelog.slint";
 
 // What Rust can reach.
-export { Theme, Tabs, AppState, Overlay, Frame, Editing, TableView, ExamView, TestView, PrintView, SettingsView }
+export {
+    Theme, Tabs, AppState, Overlay, Frame, Editing, TableView, ExamView, TestView, PrintView, SettingsView, ChangelogView
+}
 
 // A screen fades in and rises 6 px. Hidden screens are not drawn.
 component Stage inherits Rectangle {
@@ -74,6 +77,7 @@ export component MainWindow inherits Window {
             Stage { active: Tabs.active-kind == TabKind.test; TestScreen { } }
             if Tabs.active-kind == TabKind.exam: Stage { active: true; ExamScreen { } }
             if Tabs.active-kind == TabKind.settings: Stage { active: true; SettingsScreen { } }
+            if Tabs.active-kind == TabKind.changelog: Stage { active: true; ChangelogScreen { } }
         }
         TitleBar { x: 0px; y: 0px; width: parent.width; }
         ToastLayer { }

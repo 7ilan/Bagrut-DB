@@ -13,7 +13,7 @@ use crate::app::App;
 use crate::tabs::Content;
 use crate::{clipboard, frame, theme};
 
-const HELP: &str = "wait MS | theme light|dark | size W H | open EXAM_ID | bg EXAM_ID | tab N | settings | close-tab | \
+const HELP: &str = "wait MS | theme light|dark | size W H | open EXAM_ID | bg EXAM_ID | tab N | settings | changelog | close-tab | \
 search TEXT | click ID | middle-click ID | double-click ID | hover ID | click-at X Y | drag X1 Y1 X2 Y2 | scroll ID DY | \
 type TEXT | key ctrl+shift+Left | clip TEXT | expect ID TEXT | expect-clip TEXT | gone ID | hit X Y CODE | nc-click CODE | \
 frame-time COMMAND | frames MS COMMAND | panic N | panic-export N | place | smallest | ids [PART] | stats | shot FILE.png | press X Y | move X Y | release X Y | add QUESTION_ID | \
@@ -312,6 +312,10 @@ fn run(app: &App, command: &str, rest: &str) -> Result<u64, String> {
         }
         "settings" => {
             app.show(Content::Settings, false);
+            250
+        }
+        "changelog" => {
+            app.show(Content::Changelog, false);
             250
         }
         "close-tab" => {

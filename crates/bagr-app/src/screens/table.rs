@@ -165,7 +165,8 @@ pub fn wire(app: &App) {
 
 pub fn on_event(app: &App, event: &Event) {
     match event {
-        Event::Ready => rebuild(app),
+        // The new archive and its results are in `App` already. `FilterChanged` follows and finds nothing to do.
+        Event::Ready | Event::ArchiveChanged(_) => rebuild(app),
         Event::TagsChanged(_) => find_used(app),
         // Before the start is complete there is nothing to show.
         Event::FilterChanged if app.is_ready() => refresh(app),
@@ -607,6 +608,9 @@ impl State {
                         (true, _) => CellLook::Match,
                     };
                     let count = if look == CellLook::Match { cell.matched } else { cell.total };
+                    // An exam that was not divided into questions has pages instead.
+                    let pages = c.questions_of(cell.exam).next().is_some_and(|q| c.question(q).is_page());
+                    let cell = if pages { Cell { total: 0, ..cell } } else { cell };
                     let text = if cell.total == 0 { "בגרות".into() } else { questions(count as usize) };
                     let short = if cell.total == 0 { "–".into() } else { count.to_string() };
                     let solution = c.exam_solution(cell.exam).is_some();

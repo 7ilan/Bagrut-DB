@@ -10,10 +10,11 @@ path = "src/main.rs"
 
 [features]
 # Scripted runs of the real app, see README.md. Never part of a build for users.
-harness = ["dep:i-slint-backend-testing", "dep:png"]
+harness = ["bagr-core/harness", "dep:i-slint-backend-testing", "dep:png"]
 
 [dependencies]
 bagr-core = { path = "../bagr-core" }
+bagr-cut = { path = "../bagr-cut" }
 bagr-pdf = { path = "../bagr-pdf" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

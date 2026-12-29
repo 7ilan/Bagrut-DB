@@ -7,6 +7,7 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::{Duration, Instant};
 
 use bagr_pdf::print::{self, Abilities, Choice, PrintError, PrintJob, Printer, Sides, Step, Trouble};
 use bagr_pdf::{Exported, PdfFile};
@@ -627,6 +628,11 @@ fn start(app: &App) {
     if !makes_pdf {
         return send(app, None);
     }
+    // A script cannot answer that window, and must not.
+    #[cfg(feature = "harness")]
+    if let Some(path) = std::env::var_os("BAGRUT_DB_PRINT_TO") {
+        return send(app, Some(path.into()));
+    }
     // Else Windows asks for the name in a window that may open behind this one.
     let session = with(|s| {
         s.print.dialog = true;
@@ -733,6 +739,24 @@ fn send(app: &App, target: Option<PathBuf>) {
         }
         show(app);
     });
+}
+
+/// The window is gone and the program is about to end: what is on its way to the printer gets there first, so that no half
+/// of a test comes out. A printer that does not react is given up in the end.
+pub fn finish() {
+    let Some(stop) = with(|s| s.print.sending.take()) else { return };
+    // The thread that prints holds the other one until it is done.
+    let printing = |most: Duration| {
+        let start = Instant::now();
+        while Arc::strong_count(&stop) > 1 && start.elapsed() < most {
+            std::thread::sleep(Duration::from_millis(50));
+        }
+        Arc::strong_count(&stop) > 1
+    };
+    if printing(Duration::from_secs(60)) {
+        stop.store(true, Ordering::Relaxed);
+        printing(Duration::from_secs(5));
+    }
 }
 
 fn progress(app: &App, session: u64, done: usize, all: usize) {

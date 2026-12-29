@@ -8,7 +8,7 @@ mod files;
 mod list;
 mod output;
 mod preview;
-mod print;
+pub mod print;
 mod saved;
 mod wording;
 
@@ -172,6 +172,11 @@ pub fn on_event(app: &App, event: &Event) {
         Event::Ready => {
             fill(app);
             saved::look(app);
+        }
+        // A question of the test may have been unknown until now.
+        Event::ArchiveChanged(_) => {
+            output::archive_changed();
+            fill(app);
         }
         Event::TestChanged => fill(app),
         Event::TabActivated(TEST) => preview::refresh(app),

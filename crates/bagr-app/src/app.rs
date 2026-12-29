@@ -7,11 +7,12 @@
 use std::any::Any;
 use std::cell::{Cell, Ref, RefCell};
 use std::collections::{HashMap, VecDeque};
+use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use bagr_core::catalog::{Catalog, ExamIx, QuestionIx};
+use bagr_core::catalog::{Bundle, Catalog, ExamIx, QuestionIx, embedded_bundle};
 use bagr_core::download::{DownloadError, Request};
 use bagr_core::editor::{Placement, SheetDoc, SheetEditor};
 use bagr_core::labels::{exam_label, short_code};
@@ -20,6 +21,7 @@ use bagr_core::pdfs::{PdfFolders, PdfKind};
 use bagr_core::search::{Filter, SearchResults};
 use bagr_core::sheet::Item;
 use bagr_core::state::{Loaded, Settings, StateError, Store};
+use bagr_core::supplement::{Entry, Supplement, merge};
 use bagr_pdf::{AnswerSource, PdfStore, QuestionSource, Resolver};
 use slint::{ComponentHandle, Model, Timer, TimerMode, VecModel};
 
@@ -47,8 +49,32 @@ pub enum Event {
     TagsChanged(QuestionIx),
     PdfArrived(PdfKind, ExamIx),
     PdfFailed(PdfKind, ExamIx, DownloadError),
+    /// Exams or solutions were added, and exams and questions have new numbers. `FilterChanged` follows.
+    ArchiveChanged(Rc<Renumbered>),
     /// A download started, moved on or ended: `App::downloads` has the details. At most four times a second.
     DownloadsChanged,
+}
+
+/// The new number of each old one, `None` = no longer there.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Renumbered {
+    exams: Vec<Option<ExamIx>>,
+    questions: Vec<Option<QuestionIx>>,
+}
+
+impl Renumbered {
+    fn new(old: &Catalog, new: &Catalog) -> Renumbered {
+        Renumbered {
+            exams: old.exams().iter().map(|e| new.exam_by_id(&e.id)).collect(),
+            questions: old.questions().iter().map(|q| new.question_by_id(&q.id)).collect(),
+        }
+    }
+    pub fn exam(&self, old: ExamIx) -> Option<ExamIx> {
+        self.exams[old.0 as usize]
+    }
+    pub fn question(&self, old: QuestionIx) -> Option<QuestionIx> {
+        self.questions[old.0 as usize]
+    }
 }
 
 type Undo = Box<dyn FnOnce(&App)>;
@@ -88,6 +114,18 @@ pub struct Inner {
     delivering: Cell<bool>,
     jobs: RefCell<HashMap<u64, Finished>>,
     next_job: Cell<u64>,
+    /// What came after this version of the program and is part of `library`.
+    supplement: RefCell<Vec<Entry>>,
+    reload: Cell<Reload>,
+}
+
+#[derive(Clone, Copy, Default, PartialEq)]
+enum Reload {
+    #[default]
+    No,
+    Running,
+    /// Something was added after it had begun.
+    Again,
 }
 
 #[derive(Clone)]
@@ -111,9 +149,26 @@ pub fn on_ui(f: impl FnOnce(&App) + Send + 'static) {
     });
 }
 
+/// The archive of the program with what was added to it since.
+pub struct Archive {
+    pub catalog: Catalog,
+    pub supplement: Vec<Entry>,
+}
+
+impl Archive {
+    /// Takes about a tenth of a second.
+    pub fn read(root: Option<&Path>) -> Archive {
+        let mut bundle = bundle();
+        let supplement = root.map(|r| Supplement::at(r).load(&bundle.taxonomy)).unwrap_or_default();
+        merge(&mut bundle, &supplement);
+        Archive { catalog: Catalog::new(bundle), supplement }
+    }
+}
+
 /// What is read from disk after the window is up.
 struct Start {
     library: Library,
+    supplement: Vec<Entry>,
     test: SheetDoc,
     may_save_tags: bool,
     /// Something to tell the user.
@@ -122,17 +177,17 @@ struct Start {
 
 /// `BAGRUT_DB_BUNDLE` is an archive to test with instead of the real one, in the format of bagr-core's build.rs.
 #[cfg(feature = "harness")]
-fn catalog() -> Catalog {
-    let Some(file) = std::env::var_os("BAGRUT_DB_BUNDLE") else { return Catalog::embedded() };
+fn bundle() -> Bundle {
+    let Some(file) = std::env::var_os("BAGRUT_DB_BUNDLE") else { return embedded_bundle() };
     let text = std::fs::read_to_string(file).expect("BAGRUT_DB_BUNDLE");
-    Catalog::new(serde_json::from_str(&text).expect("BAGRUT_DB_BUNDLE"))
+    serde_json::from_str(&text).expect("BAGRUT_DB_BUNDLE")
 }
 #[cfg(not(feature = "harness"))]
-fn catalog() -> Catalog {
-    Catalog::embedded()
+fn bundle() -> Bundle {
+    embedded_bundle()
 }
 
-fn start(store: Option<&Store>, last_test: Option<&str>) -> Start {
+fn start(store: Option<&Store>, root: Option<&Path>, last_test: Option<&str>) -> Start {
     let mut notes = Vec::new();
     let mut may_save_tags = true;
     let overlay = match store.map(Store::load_tag_edits) {
@@ -163,8 +218,10 @@ fn start(store: Option<&Store>, last_test: Option<&str>) -> Start {
         },
         _ => None,
     };
+    let archive = Archive::read(root);
     Start {
-        library: Library::new(catalog(), overlay),
+        library: Library::new(archive.catalog, overlay),
+        supplement: archive.supplement,
         test: test.unwrap_or_else(|| SheetDoc::new(5, DEFAULT_CODE)),
         may_save_tags,
         note: (!notes.is_empty()).then(|| notes.join(" ")),
@@ -240,6 +297,8 @@ impl App {
             delivering: Cell::new(false),
             jobs: Default::default(),
             next_job: Cell::new(0),
+            supplement: Default::default(),
+            reload: Default::default(),
         }));
         APP.set(Some(app.clone()));
         ui.global::<crate::Tabs>().set_open(app.0.tab_model.clone().into());
@@ -250,13 +309,15 @@ impl App {
     pub fn load(&self) {
         let store = self.0.store.clone();
         let last = self.settings().last_sheet.clone();
+        let root = self.root();
         self.spawn(
-            move || start(store.as_ref(), last.as_deref()),
+            move || start(store.as_ref(), root.as_deref(), last.as_deref()),
             |app, s| {
                 let Ok(s) = s else {
                     return app.toast("לא הצלחנו לטעון את המאגר. סגרו את התוכנה ופתחו אותה שוב.");
                 };
                 app.0.library.replace(s.library);
+                app.0.supplement.replace(s.supplement);
                 app.0.test.replace(SheetEditor::new(s.test));
                 app.0.may_save_tags.set(s.may_save_tags);
                 app.0.ready.set(true);
@@ -273,18 +334,52 @@ impl App {
         );
     }
 
-    /// For the harness: other exams while the program runs, as far as the table goes. Open exam tabs are closed, because
-    /// they hold numbers of the old archive.
+    /// For the harness: other exams while the program runs.
     #[cfg(feature = "harness")]
     pub fn swap_archive(&self, bundle: bagr_core::data::Bundle) {
-        for tab in self.tabs().open().to_vec() {
+        let overlay = self.library().overlay().clone();
+        self.replace_library(Library::new(Catalog::new(bundle), overlay));
+    }
+
+    /// Reads the archive again, after something was added to the supplement, and puts it in the place of the old one.
+    pub fn reload_archive(&self) {
+        if !self.is_ready() || self.0.reload.get() != Reload::No {
+            // Before the start is complete everything is read anyway.
+            return self.0.reload.set(if self.is_ready() { Reload::Again } else { Reload::No });
+        }
+        self.0.reload.set(Reload::Running);
+        let (root, overlay) = (self.root(), self.library().overlay().clone());
+        self.spawn(
+            move || {
+                let archive = Archive::read(root.as_deref());
+                (Library::new(archive.catalog, overlay), archive.supplement)
+            },
+            |app, new| {
+                let again = app.0.reload.take() == Reload::Again;
+                let Ok((library, supplement)) = new else { return };
+                // The user changed tags in the meantime, or more was added.
+                if again || library.overlay() != app.library().overlay() {
+                    return app.reload_archive();
+                }
+                app.0.supplement.replace(supplement);
+                app.replace_library(library);
+            },
+        );
+    }
+
+    fn replace_library(&self, new: Library) {
+        let moved = Rc::new(Renumbered::new(self.library().catalog(), new.catalog()));
+        let gone = |t: &crate::tabs::Tab| matches!(t.content, Content::Exam(ix) if moved.exam(ix).is_none());
+        for tab in self.tabs().open().iter().filter(|t| gone(t)) {
             self.close_tab(tab.id);
         }
-        let overlay = self.library().overlay().clone();
-        self.0.library.replace(Library::new(Catalog::new(bundle), overlay));
+        self.0.tabs.borrow_mut().renumber(|ix| moved.exam(ix));
+        self.0.library.replace(new);
+        self.0.pictures.renumbered();
         let results = self.library().search(&self.filter());
         self.0.results.replace(results);
-        screens::table::rebuild(self);
+        self.emit(Event::ArchiveChanged(moved));
+        self.emit(Event::FilterChanged);
     }
 
     pub fn ui(&self) -> MainWindow {
@@ -303,6 +398,14 @@ impl App {
     /// Of the current filter.
     pub fn results(&self) -> Ref<'_, SearchResults> {
         self.0.results.borrow()
+    }
+    /// Exams and solutions that are newer than the program, as they were added.
+    pub fn supplement(&self) -> Ref<'_, Vec<Entry>> {
+        self.0.supplement.borrow()
+    }
+    /// `%LOCALAPPDATA%\Bagrut DB`
+    pub fn root(&self) -> Option<PathBuf> {
+        self.0.folders.download_root().map(Into::into)
     }
     /// The test being built.
     pub fn test(&self) -> Ref<'_, SheetEditor> {
@@ -504,6 +607,9 @@ impl App {
                     tip: format!("{}, שאלון {}", exam_label(exam), num(&exam.code)).into(),
                 }
             }
+            Content::Changelog => {
+                TabInfo { id: tab.id, kind: TabKind::Changelog, title: "מה חדש".into(), tip: "".into() }
+            }
             _ => TabInfo { id: tab.id, kind: TabKind::Settings, title: "הגדרות".into(), tip: "".into() },
         }
     }
@@ -537,6 +643,7 @@ impl App {
             Content::Exam(_) => TabKind::Exam,
             Content::Test => TabKind::Test,
             Content::Settings => TabKind::Settings,
+            Content::Changelog => TabKind::Changelog,
         });
         ui.global::<Overlay>().set_tip_text("".into());
         if changed || removed {
@@ -724,6 +831,10 @@ impl App {
                 }
             }
             News::Failed(kind, id, error) => {
+                if error == DownloadError::Mismatch {
+                    // The Ministry replaced the file: a new exam can be read again.
+                    crate::updates::read_again(self, &id);
+                }
                 let ix = self.library().catalog().exam_by_id(&id);
                 if let Some(ix) = ix {
                     self.emit(Event::PdfFailed(kind, ix, error));
@@ -842,12 +953,12 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("bagrut-db-start-{}", std::process::id()));
         std::fs::create_dir_all(dir.join("sheets")).unwrap();
         let store = Store::at(&dir);
-        let fresh = start(Some(&store), Some("gone"));
+        let fresh = start(Some(&store), None, Some("gone"));
         assert!(fresh.note.is_none() && fresh.may_save_tags && fresh.library.catalog().exams().len() > 50);
 
         std::fs::write(dir.join("tag-edits.json"), "{ no").unwrap();
         std::fs::write(dir.join("sheets/x.json"), "[]").unwrap();
-        let s = start(Some(&store), Some("x"));
+        let s = start(Some(&store), None, Some("x"));
         assert!(s.note.is_some() && s.may_save_tags, "the damaged files were set aside, so saving is safe");
         assert_ne!(s.test.sheet.id, "x");
         assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 2);
@@ -855,7 +966,7 @@ mod tests {
         // Something that cannot be read at all is left alone.
         let _ = std::fs::remove_file(dir.join("tag-edits.json"));
         std::fs::create_dir(dir.join("tag-edits.json")).unwrap();
-        assert!(!start(Some(&store), None).may_save_tags);
+        assert!(!start(Some(&store), None, None).may_save_tags);
         let _ = std::fs::remove_dir_all(dir);
     }
 }

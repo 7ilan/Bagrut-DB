@@ -93,6 +93,11 @@ pub fn answers_wanted(app: &App, on: bool) {
     }
 }
 
+/// The exams have new numbers, and an answer may have come out.
+pub fn archive_changed() {
+    with(|s| s.output.tried.clear());
+}
+
 /// Answers that are not here come by themselves, as they do in the tab of an exam.
 fn fetch_answers(app: &App) {
     for (kind, exam) in missing(app) {

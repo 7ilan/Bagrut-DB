@@ -1,8 +1,8 @@
 // What the shell shares with every screen. A screen keeps its own data in a global in its own file.
 
-export enum TabKind { table, exam, test, settings }
+export enum TabKind { table, exam, test, settings, changelog }
 
-// A closable tab: an exam, or the settings.
+// A closable tab: an exam, the settings, or what is new.
 export struct TabInfo { id: int, kind: TabKind, title: string, tip: string }
 
 export global Tabs {

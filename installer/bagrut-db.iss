@@ -2,7 +2,9 @@
 ; Installs for the current user only, so it needs no administrator password.
 ; The exam PDFs are not inside: they belong to the Ministry of Education, and the program downloads them from its site.
 
-#define Name "Bagrut DB"
+#ifndef Name
+  #define Name "Bagrut DB"
+#endif
 #define Exe "bagrut-db.exe"
 #ifndef Source
   #define Source "..\dist\" + Exe
@@ -10,9 +12,14 @@
 #define Version GetVersionNumbersString(Source)
 #define Version Copy(Version, 1, RPos(".", Version) - 1)
 
+; Tests of the update use their own name and id, so that they never touch a real installation.
+#ifndef Id
+  #define Id "{{6E0B4B0C-5F0D-4C0E-9A53-7C1B2D8E4F61}"
+#endif
+
 [Setup]
-; Never change AppId: it is how a newer installer finds and replaces the older version.
-AppId={{6E0B4B0C-5F0D-4C0E-9A53-7C1B2D8E4F61}
+; Never change the id: it is how a newer installer finds and replaces the older version, and src/updates.rs knows it.
+AppId={#Id}
 AppName={#Name}
 AppVersion={#Version}
 AppPublisher=7ilan
@@ -35,6 +42,8 @@ Compression=lzma2/max
 SolidCompression=yes
 CloseApplications=yes
 RestartApplications=no
+; Two updates at once.
+SetupMutex=BagrutDBSetup
 OutputDir=..\dist
 OutputBaseFilename=Bagrut-DB-Setup
 
@@ -56,12 +65,53 @@ Source: "..\THIRD-PARTY-LICENSES.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\{#Name}"; Filename: "{app}\{#Exe}"
-Name: "{autodesktop}\{#Name}"; Filename: "{app}\{#Exe}"; Tasks: desktopicon
+Name: "{autodesktop}\{#Name}"; Filename: "{app}\{#Exe}"; Tasks: desktopicon; Check: WantsDesktopIcon
 
 [Run]
 Filename: "{app}\{#Exe}"; Description: "{cm:LaunchProgram,{#Name}}"; Flags: nowait postinstall skipifsilent
 
 [Code]
+// The program updates itself with /AUTOUPDATE=1 when it closes, see crates/bagr-app/src/updates.rs.
+function IsAutoUpdate: Boolean;
+begin
+  Result := ExpandConstant('{param:AUTOUPDATE|0}') = '1';
+end;
+
+// An icon that the user has deleted since does not come back by itself.
+function WantsDesktopIcon: Boolean;
+begin
+  Result := not IsAutoUpdate or FileExists(ExpandConstant('{autodesktop}\{#Name}.lnk'));
+end;
+
+function IsInUse(FileName: String): Boolean;
+var
+  Stream: TFileStream;
+begin
+  Result := False;
+  if not FileExists(FileName) then Exit;
+  try
+    Stream := TFileStream.Create(FileName, fmOpenReadWrite or fmShareExclusive);
+    Stream.Free;
+  except
+    Result := True;
+  end;
+end;
+
+// Waits for the program to end. If it was opened again in the meantime, nothing is changed; it is tried another time.
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Tries: Integer;
+begin
+  Result := '';
+  if not IsAutoUpdate then Exit;
+  for Tries := 1 to 60 do
+  begin
+    if not IsInUse(ExpandConstant('{app}\{#Exe}')) then Exit;
+    Sleep(250);
+  end;
+  Result := '{#Name} is open.';
+end;
+
 // Downloads can be fetched again, so removing them is offered. The user's tests, in %APPDATA%\Bagrut DB, are never touched.
 procedure CurUninstallStepChanged(Step: TUninstallStep);
 var
@@ -69,8 +119,12 @@ var
 begin
   if Step <> usPostUninstall then Exit;
   Root := ExpandConstant('{localappdata}\{#Name}');
+  // Installers that were waiting.
+  DelTree(Root + '\update', True, True, True);
   if not (DirExists(Root + '\pdf') or DirExists(Root + '\solutions')) then Exit;
   if SuppressibleMsgBox(CustomMessage('DeletePdfs'), mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDNO) <> IDYES then Exit;
+  DelTree(Root + '\supplement', True, True, True);
+  DeleteFile(Root + '\updates.lock');
   DelTree(Root + '\pdf', True, True, True);
   DelTree(Root + '\solutions', True, True, True);
   RemoveDir(Root);

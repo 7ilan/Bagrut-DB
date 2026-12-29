@@ -432,9 +432,10 @@ checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
 
 [[package]]
 name = "bagr-app"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "bagr-core",
+ "bagr-cut",
  "bagr-pdf",
  "i-slint-backend-testing",
  "png",
@@ -449,7 +450,7 @@ dependencies = [
 
 [[package]]
 name = "bagr-core"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "memchr",
  "serde",
@@ -460,7 +461,7 @@ dependencies = [
 
 [[package]]
 name = "bagr-cut"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "bagr-core",
  "hayro",
@@ -470,7 +471,7 @@ dependencies = [
 
 [[package]]
 name = "bagr-pdf"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "bagr-core",
  "hayro",

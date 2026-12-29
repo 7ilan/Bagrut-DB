@@ -15,6 +15,7 @@ Change a contract only through the coordinator, and update this file in the same
 | `tools/cut/`, `data/questions/{exam_id}.json` | 3 cutting | yes |
 | `data/cuts/{exam_id}-q{n}.png` (review previews) | 3 cutting | NO |
 | `data/taxonomy.json` | coordinator | yes |
+| `data/changelog.json` | every release | yes |
 | `data/tags/{exam_id}.json`, `tools/tags/` | 4 tagging | yes |
 | `crates/bagr-core/` model, loading, filtering, sheet model, user state | 5a | yes |
 | `crates/bagr-pdf/` page/region rendering, sheet layout, PDF export | 5b | yes |
@@ -94,6 +95,17 @@ contains). Ids are stable ASCII slugs; `he` is the label.
 - PDFs: first existing of `$BAGRUT_DB_DATA/pdf`, `data/pdf` beside the exe or in any parent folder of it,
   `%LOCALAPPDATA%\Bagrut DB\pdf`. The app can download missing PDFs from the manifest URL into that folder
   and must check the sha256.
+- Newer exams and solutions: `%LOCALAPPDATA%\Bagrut DB\supplement\{exam_id}.json`, one file per exam (`bagr-core/src/supplement.rs`:
+  the exam's manifest entry, its question, tag and solution entries in the formats above, and when it was added). Merged with the
+  embedded data on load and while running; what is embedded wins for the same exam. A file that fails the checks of `validate`
+  is deleted and fetched again. `rounds.json` beside them remembers when to look next.
+- An exam that could not be cut has `whole_pages`: one entry per page with ids `{exam_id}-p{n}`, never `-q{n}`.
+- `bagr-core/src/watch.rs` looks for them: one request to the list of the Ministry's archive page (`/bagmgr/Ajax.ashx`, newest
+  first, which also shows new paper codes and solutions), then papers that ought to exist but are not listed. Once a day,
+  every hour in the 90 days after a sitting begins while papers are missing. Addresses are always made from the id.
+- `bagr-core/src/update.rs`: new versions of the program from the latest GitHub release, kept in `%LOCALAPPDATA%\Bagrut DB\update`,
+  installed after the window closes. Only an installed copy does this (`bagr-app/src/updates.rs`).
+- `data/changelog.json`: what is new in each version, newest first. The page `מה חדש` adds the exams of the supplement to it.
 - User state (tag edits, saved sheets, theme) is JSON in `%APPDATA%\Bagrut DB\`, override with `$BAGRUT_DB_STATE`.
   Tag edits are an overlay; the shipped tags are never modified.
 

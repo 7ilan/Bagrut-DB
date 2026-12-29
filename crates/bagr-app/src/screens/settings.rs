@@ -13,14 +13,23 @@ pub fn wire(app: &App) {
     view.set_font_licence(include_str!("../../../../design/fonts/OFL.txt").replace("\r\n", "\n").into());
     let a = app.clone();
     view.on_download_all(move || a.fetch_missing());
+    let a = app.clone();
+    view.on_open_changelog(move || a.show(Content::Changelog, false));
+    view.set_automatic(app.settings().automatic_updates);
+    let a = app.clone();
+    view.on_set_automatic(move |on| {
+        a.edit_settings(|s| s.automatic_updates = on);
+        crate::updates::switched(&a);
+    });
 }
 
 pub fn on_event(app: &App, event: &Event) {
-    let relevant = matches!(event, Event::TabActivated(_) | Event::PdfArrived(..));
+    let relevant = matches!(event, Event::TabActivated(_) | Event::PdfArrived(..) | Event::ArchiveChanged(_));
     // Looking for the files takes a moment, so only while somebody looks.
     if !relevant || app.tabs().active().content != Content::Settings {
         return;
     }
+    crate::updates::describe(app);
     let missing = app.missing();
     let megabytes = missing.iter().map(|r| r.bytes()).sum::<u64>() as f64 / 1e6;
     let ui = app.ui();

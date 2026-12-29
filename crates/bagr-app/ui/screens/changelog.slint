@@ -1,0 +1,59 @@
+import { Theme, Txt, Btn, ScrollArea } from "../components/all.slint";
+
+export struct NewExam { id: string, code: string, tip: string }
+
+// A version of the program, or exams that were added by themselves.
+export struct NewsItem { title: string, date: string, lines: [string], exams: [[NewExam]] }
+
+export global ChangelogView {
+    in property <[NewsItem]> items;
+    callback open(id: string);
+}
+
+export component ChangelogScreen inherits Rectangle {
+    ScrollArea {
+        content-height: list.preferred-height;
+        list := VerticalLayout {
+            x: (parent.width - self.width) / 2;
+            y: 0px;
+            width: min(Theme.u(640px), parent.width - Theme.u(60px));
+            height: self.preferred-height;
+            padding-top: Theme.u(28px);
+            padding-bottom: Theme.u(28px);
+            spacing: Theme.u(20px);
+
+            Txt { text: "מה חדש"; font-size: Theme.text-title; font-weight: 700; }
+            for item[i] in ChangelogView.items: VerticalLayout {
+                spacing: Theme.u(8px);
+                if i > 0: Rectangle { height: Theme.u(13px); Rectangle { y: 0px; height: 1px; background: Theme.line; } }
+                HorizontalLayout {
+                    alignment: end;
+                    spacing: Theme.u(10px);
+                    Text { text: item.date; font-size: Theme.text-tiny; color: Theme.ink3; vertical-alignment: center; }
+                    Text { text: item.title; font-size: Theme.text-heading; font-weight: 700; color: Theme.ink; vertical-alignment: center; }
+                }
+                for line in item.lines: HorizontalLayout {
+                    spacing: Theme.u(8px);
+                    Txt { text: line; wrap: word-wrap; color: Theme.ink2; horizontal-stretch: 1; }
+                    if item.exams.length == 0: VerticalLayout {
+                        padding-top: Theme.u(8px);
+                        alignment: start;
+                        Rectangle { width: Theme.u(5px); height: self.width; border-radius: self.width / 2; background: Theme.ink3; }
+                    }
+                }
+                for row in item.exams: HorizontalLayout {
+                    alignment: end;
+                    spacing: Theme.u(8px);
+                    // From the right.
+                    for n in row.length: Btn {
+                        property <NewExam> exam: row[row.length - 1 - n];
+                        text: exam.code;
+                        label: exam.code + ", " + exam.tip;
+                        element-id: "new-" + exam.id;
+                        clicked => { ChangelogView.open(exam.id); }
+                    }
+                }
+            }
+        }
+    }
+}
