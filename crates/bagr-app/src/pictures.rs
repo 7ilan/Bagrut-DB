@@ -354,7 +354,7 @@ mod tests {
         Pixels::new(&QuestionBitmap { bitmap, column_x: 0, column_width: w }, h)
     }
     fn key(of: u32) -> Key {
-        Key { kind: 0, of, page: 0, width: 10 }
+        Key { archive: 0, kind: 0, of, page: 0, width: 10 }
     }
 
     #[test]

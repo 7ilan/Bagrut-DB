@@ -48,6 +48,9 @@ pub struct Options {
     pub margin_mm: f32,
     #[serde(default)]
     pub scaling: Scaling,
+    /// Extra pages at the end with the official answer to every question.
+    #[serde(default)]
+    pub answers: bool,
 }
 
 /// Exams of different eras have text columns of 371 to 487 pt set in the same type size, so a sheet mixing them

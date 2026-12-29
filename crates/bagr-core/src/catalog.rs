@@ -98,6 +98,19 @@ impl Solution {
     pub fn answer(&self, number: u32) -> Option<&[Segment]> {
         self.entry.parts.get(&number).map(Vec::as_slice)
     }
+    /// [`Self::answer`] without the number printed beside it, for a test in which the question has another number.
+    pub fn answer_without_number(&self, number: u32) -> Option<Vec<Segment>> {
+        /// The number stands alone in a strip at the right edge, 6 to 12 points wide; the answer starts at 16.
+        const STRIP: f32 = 13.5;
+        let mut parts = self.answer(number)?.to_vec();
+        // Full solutions are cut without the question, and so without its number.
+        if self.kind() == SolutionKind::FinalAnswers {
+            for p in &mut parts {
+                p.rect[2] -= STRIP;
+            }
+        }
+        Some(parts)
+    }
     pub(crate) fn entry(&self) -> &SolutionEntry {
         &self.entry
     }

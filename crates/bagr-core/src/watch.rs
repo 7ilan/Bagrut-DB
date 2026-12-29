@@ -791,7 +791,8 @@ mod tests {
         let robot = || Answer::Page(200, "text/html", "<html>are you a robot?".into());
         let b = Bench::new(Date::new(2024, 3, 20));
         b.site.put(list_url(SITE, 1), robot());
-        b.site.put(exam_url(SITE, "35582-2024-1"), robot());
+        // The one that is asked for first on that day.
+        b.site.put(exam_url(SITE, "35572-2024-1"), robot());
         let found = b.round();
         assert_eq!((found.stopped, b.site.asked().len()), (Some(DownloadError::Status(200)), 2));
         assert_eq!((b.rounds().next, b.rounds().checked), (b.now + 6 * HOUR, None));

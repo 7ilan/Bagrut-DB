@@ -2,19 +2,26 @@
 
 Interactive reference: `design/mockup.html` (open in a browser; URL options are listed at the top of the file).
 Screenshots of every state: `design/screenshots/`. Where this file and the mockup disagree, this file wins.
+The mockup and its screenshots still have the green colours of versions 1.0 and 1.1.
 The mockup uses the project's real exams, tags and solution coverage. Question pictures load from `data/cuts` when it
 exists; without it, grey lines stand in. The 3 and 4 unit papers in `all=1` are invented, to test many columns.
 
 ## Idea
 
-A maths notebook and a school board. Light theme = squared paper with green ink. Dark theme = green board with chalk.
+Paper, ink and coloured pencils. Light theme = cream squared paper, blue ink and pencils. Dark theme = slate, chalk, and a
+blackboard behind the pages. The hues come from Oliver Byrne's coloured Euclid of 1847 (Prussian blue, yellow, red, cream),
+with green, orange and plum pencils beside them. The neutrals have no green in them any more. In light they are warm, in dark they are
+a cool slate with warm chalk text; neither pure white behind text nor pure black is used, apart from the exam pages.
 Every accent colour has one job, everywhere:
 
 | Colour | Means | Never used for |
 |---|---|---|
-| Green ink (`accent`) | things you do, and "already in my test" | decoration |
+| Blue ink (`accent`) | things you do, what is selected, and "already in my test" | decoration |
+| Green pencil (`u5`) | 5 units | "fine", "done" |
+| Orange pencil (`u4`) | 4 units | warnings |
+| Plum pencil (`u3`) | 3 units | errors |
 | Marker yellow (`mark`) | "this matches your filter" | warnings, buttons |
-| Blue pen (`pen`) | "someone should check this" (doubtful tag), keyboard focus | links |
+| Violet pen (`pen`) | "someone should check this" (doubtful tag), keyboard focus | links |
 | Red (`danger`) | window close hover, errors, destructive confirm | anything else |
 
 The signature element is the **marker**: a search draws marker yellow behind the answer, in the table, on the question box and on the tag.
@@ -31,84 +38,108 @@ code. Do not use "דף", "ארכיון" or "גיליון" in the interface. Pref
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `bg` | `#EDF2EF` | `#0F1714` | window and tab bar |
-| `side` | `#F7FAF8` | `#151E1A` | filters, side lists, opened parts of a box |
-| `surface` | `#FFFFFF` | `#18221E` | main surface, table, boxes |
-| `raised` | `#FFFFFF` | `#212E29` | dragged row |
-| `well` | `#E2EAE6` | `#0B120F` | segmented control, tags, exam tabs |
-| `hover` | `#F0F5F2` | `#212D28` | hover fill |
-| `desk` | `#E4EBE7` | `#111A16` | behind pages |
-| `grid` | `#D8E2DD` | `#18231F` | squares on the desk |
-| `line` | `#DBE4DF` | `#2A3832` | dividing rules |
-| `line2` | `#BFCDC6` | `#42534C` | button and cell outlines, year rules |
-| `hair` | `#EAF0ED` | `#222E29` | reserve: very light rule |
-| `cell` | `#CDE6DD` | `#24493F` | exam button in the table |
-| `cellline` | `#4B8A79` | `#56957F` | its outline |
-| `cellmark` | `#FFF4BF` | `#3B3617` | exam button with a match |
-| `cellmarkline` | `#9A7D00` | `#B79F2E` | its outline |
-| `ctl` | `#7F9189` | `#74867E` | checkbox outline, switch off, grips |
-| `ink` | `#17231E` | `#E9F0EC` | text |
-| `ink2` | `#465650` | `#B4C2BB` | secondary text, icons |
-| `ink3` | `#5F6F68` | `#8FA098` | counts, hints, no match |
-| `accent` | `#14695A` | `#6CC7AE` | primary buttons, hovered exam |
-| `accent2` | `#0E5548` | `#86D6C0` | primary hover |
-| `accentink` | `#14695A` | `#7FD3BC` | green text and links |
-| `on` | `#FFFFFF` | `#06201A` | text on accent |
-| `soft` | `#DCEEE8` | `#1D3D34` | selected fill, input halo |
-| `mark` | `#FFE24A` | `#F3DA55` | search match |
-| `onmark` | `#332B00` | `#2A2300` | text on a match |
-| `markline` | `#D9B400` | `#D6BC3A` | outline of a match |
-| `bars` | `#8FB8AC` | `#3F7365` | reserve: quiet green |
-| `pen` | `#2B5CA8` | `#8DB4F0` | doubtful, focus ring |
-| `pensoft` | `#EDF3FC` | `#1A2738` | doubtful note fill |
-| `penline` | `#BCD0EE` | `#35507A` | doubtful note border |
-| `danger` | `#B3363B` | `#F08A8C` | errors, close hover |
-| `ondanger` | `#FFFFFF` | `#2B0A0B` | text on danger |
-| `skel` | `#DDE5E1` | `#33433C` | placeholder lines |
-| `tbg` | `#17231E` | `#E9F0EC` | toast fill |
-| `tink` | `#F2F7F4` | `#17231E` | toast text |
-| `tact` | `#8FDCC6` | `#14695A` | toast action |
+| `bg` | `#E6DDCD` | `#10151D` | window and tab bar |
+| `side` | `#F9F5EE` | `#1C222B` | filters, side lists, opened parts of a box |
+| `surface` | `#FFFEFB` | `#232A34` | main surface, table, boxes |
+| `raised` | `#FFFFFF` | `#313A47` | dragged row |
+| `well` | `#EBE4D9` | `#141A22` | segmented control, tags, exam tabs |
+| `hover` | `#F4F0E7` | `#2D3643` | hover fill |
+| `desk` | `#EDE6DA` | `#13221F` | behind pages |
+| `grid` | `#BAD4DF` | `#1F322E` | squares on the desk |
+| `line` | `#E0DBD1` | `#3A424D` | dividing rules |
+| `line2` | `#C1B9AD` | `#545D6A` | button outlines |
+| `hair` | `#F0ECE5` | `#2D333D` | reserve: very light rule |
+| `u5` | `#036B49` | `#88DCB5` | 5 units: heading, its rule |
+| `u5soft` | `#D1EFDF` | `#264939` | exam button in the table |
+| `u5line` | `#338F69` | `#5DA182` | its outline |
+| `u4` | `#924B02` | `#FEAE74` | 4 units |
+| `u4soft` | `#FDE0CC` | `#593820` | exam button |
+| `u4line` | `#B56B31` | `#BE7D4E` | its outline |
+| `u3` | `#6B2456` | `#E090C4` | 3 units |
+| `u3soft` | `#FADCEE` | `#56344A` | exam button |
+| `u3line` | `#954F7E` | `#AD6C96` | its outline |
+| `yearline` | `#7C8795` | `#76818F` | table: rule between years |
+| `sittingline` | `#D3CBBE` | `#46505C` | table: rule between the sittings of a year |
+| `cellmark` | `#FFF2A6` | `#524815` | exam button with a match |
+| `cellmarkline` | `#8E7005` | `#CDAE3A` | its outline |
+| `ctl` | `#857C6F` | `#848D9A` | checkbox outline, switch off, grips |
+| `ink` | `#19202A` | `#F1ECE3` | text |
+| `ink2` | `#444B57` | `#C6C0B6` | secondary text, icons |
+| `ink3` | `#595F6B` | `#ABA69B` | counts, hints, no match |
+| `accent` | `#0C5788` | `#76BEE9` | primary buttons, hovered exam |
+| `accent2` | `#06426F` | `#93D1F4` | primary hover |
+| `accentink` | `#0C5788` | `#83C7F0` | blue text and links |
+| `on` | `#FFFFFF` | `#0B1C2C` | text on accent |
+| `soft` | `#CEE8F9` | `#27445C` | selected fill, input halo |
+| `mark` | `#FFDE3B` | `#F6D34A` | search match |
+| `onmark` | `#332A00` | `#2A2100` | text on a match |
+| `markline` | `#DDB100` | `#D9B52E` | outline of a match |
+| `bars` | `#83AAC7` | `#426882` | reserve: quiet blue |
+| `pen` | `#6E54B1` | `#A690EA` | doubtful, focus ring |
+| `pensoft` | `#F0EEFD` | `#312C45` | doubtful note fill |
+| `penline` | `#C9C1E8` | `#605584` | doubtful note border |
+| `danger` | `#B3202F` | `#FB8C8E` | errors, close hover |
+| `ondanger` | `#FFFFFF` | `#2B0A08` | text on danger |
+| `skel` | `#E0DBD1` | `#3A424D` | placeholder lines |
+| `tbg` | `#19202A` | `#F1ECE3` | toast fill |
+| `tink` | `#FFFEFB` | `#232A34` | toast text |
+| `tact` | `#83C7F0` | `#0C5788` | toast action |
 
-Exam and sheet pages are white paper (`#FFFFFF`, ink `#16201C`) in both themes, because they show what will be printed.
+Exam and sheet pages are white paper (`#FFFFFF`, ink `#16181C`) in both themes, because they show what will be printed.
+`cell` and `cellline` are the same as `u5soft` and `u5line`, for a table without levels.
 
-### Contrast (WCAG ratio, measured)
+### Contrast and colour blindness
 
-Text needs 4.5, control outlines need 3.
+`python design/colours/check.py` reads `ui/theme.slint` and checks every pair that is used (text 4.5, control outlines 3), and that
+colours with different meanings are told apart, also with protan, deutan and tritan vision. It must pass after every change
+of a colour. The three levels differ in lightness as well as in hue, because green and plum are one hue to a deutan eye.
 
 | Pair | Light | Dark |
 |---|---|---|
-| `ink` on `surface` | 16.2 | 14.1 |
-| `ink2` on `surface` | 7.8 | 8.8 |
-| `ink2` on `hover` | 7.0 | 7.7 |
-| `ink2` on `well` | 6.3 | 10.3 |
-| `ink3` on `surface` | 5.3 | 5.9 |
-| `ink3` on `hover` | 4.8 | 5.2 |
-| `ink3` on `bg` | 4.7 | 6.6 |
-| `ink3` on `side` | 5.0 | 6.2 |
-| `accentink` on `side` | 6.2 | 9.7 |
-| `on` on `accent` | 6.6 | 8.5 |
-| `on` on `accent2` | 8.7 | 10.1 |
-| `accentink` on `surface` | 6.6 | 9.3 |
-| `accentink` on `soft` | 5.5 | 6.8 |
-| `accentink` on `hover` | 6.0 | 8.1 |
-| `onmark` on `mark` | 10.9 | 11.2 |
-| `pen` on `surface` | 6.6 | 7.7 |
-| `pen` on `pensoft` | 5.9 | 7.1 |
-| `ink` on `pensoft` | 14.5 | 13.0 |
-| `ondanger` on `danger` | 6.0 | 7.6 |
-| `tact` on `tbg` | 10.2 | 5.7 |
-| `ctl` on `surface` | 3.3 | 4.2 |
-| `accent` on `surface` | 6.6 | 8.1 |
-| `cellline` on `surface` | 4.0 | 4.7 |
-| `cellline` on `hover` | 3.7 | 4.1 |
-| `ink` on `cell` | 12.3 | 8.6 |
-| `ink2` on `cell` | 5.9 | 5.4 |
-| `cellmarkline` on `surface` | 4.0 | 6.2 |
-| `ink2` on `cellmark` | 7.0 | 6.6 |
-| `mark` on `accent` | 5.1 | 1.4 |
+| `ink` on `surface` | 16.2 | 12.3 |
+| `ink2` on `surface` | 8.7 | 8.0 |
+| `ink2` on `bg` | 6.5 | 10.1 |
+| `ink2` on `well` | 7.0 | 9.7 |
+| `ink2` on `cellmark` | 7.7 | 5.1 |
+| `ink3` on `surface` | 6.4 | 6.0 |
+| `ink3` on `side` | 5.9 | 6.6 |
+| `ink3` on `bg` | 4.8 | 7.5 |
+| `ink3` on `hover` | 5.6 | 5.0 |
+| `accentink` on `surface` | 7.6 | 7.8 |
+| `accentink` on `side` | 7.1 | 8.7 |
+| `accentink` on `soft` | 6.0 | 5.5 |
+| `on` on `accent` | 7.7 | 8.5 |
+| `on` on `accent2` | 10.4 | 10.4 |
+| `onmark` on `mark` | 10.7 | 10.9 |
+| `pen` on `surface` | 5.8 | 5.4 |
+| `pen` on `pensoft` | 5.1 | 4.9 |
+| `danger` on `surface` | 6.6 | 6.4 |
+| `ondanger` on `danger` | 6.6 | 8.0 |
+| `tact` on `tbg` | 8.9 | 6.5 |
+| `u5` on `surface` | 6.5 | 8.9 |
+| `u5` on `u5soft` | 5.3 | 6.2 |
+| `u4` on `surface` | 6.4 | 7.9 |
+| `u4` on `u4soft` | 5.2 | 5.7 |
+| `u3` on `surface` | 10.3 | 6.2 |
+| `u3` on `u3soft` | 8.2 | 4.5 |
+| `ink` on `u5soft` | 13.4 | 8.5 |
+| `ink2` on `u5soft` | 7.2 | 5.5 |
+| `ink2` on `u4soft` | 7.0 | 5.8 |
+| `ink2` on `u3soft` | 6.9 | 5.8 |
+| `ctl` on `surface` | 4.1 | 4.3 |
+| `ctl` on `hover` | 3.6 | 3.6 |
+| `accent` on `bg` | 5.7 | 9.0 |
+| `cellmarkline` on `surface` | 4.7 | 6.7 |
+| `u5line` on `surface` | 3.9 | 4.7 |
+| `u5line` on `hover` | 3.5 | 4.0 |
+| `u4line` on `surface` | 4.1 | 4.3 |
+| `u4line` on `hover` | 3.6 | 3.6 |
+| `u3line` on `surface` | 5.6 | 3.7 |
+| `u3line` on `hover` | 5.0 | 3.1 |
 
-`mark` on `accent` is only 1.4 in dark, so never put one on the other. `line`, `line2` and `hair` are decorative. State is never
-shown by colour alone: a match says how many questions, an added question says `נוסף` with a check, a doubtful tag says so in words.
+Never put `mark` on `accent`: in dark they are equally light. `line`, `line2`, `sittingline` and `hair` are decorative. State is never
+shown by colour alone: a match says how many questions, an added question says `נוסף` with a check, a doubtful tag says so in words,
+and a level stands in words over its papers.
 
 ## Type
 
@@ -142,12 +173,12 @@ The sizes in this document are those at 100%.
 
 | Shadow | Light | Dark | Used by |
 |---|---|---|---|
-| sh0 | 0 1 2, 6% | none | main surface |
 | sh1 | 0 1 3, 18% | 0 1 3, 53% | question box, hovered exam cell, selected segment |
-| sh2 | 0 4 16, 14% | 0 4 16, 47% | paper, dragged row |
+| sh2 | 0 4 16, 22% | the same | paper, dragged row |
 | sh3 | 0 12 36, 22% | 0 12 36, 67% | toast |
 
-Values are x, y, blur, opacity. Shadow colour is `#173028` in light and `#000000` in dark.
+Values are x, y, blur, opacity. Shadow colour is `#1C2430` in light and `#000000` in dark, and `#10151E` for sh2.
+The main surface has a border and no shadow: the picture of it would be as large as the window.
 
 ## Window and tabs
 
@@ -187,7 +218,7 @@ an official solution, and years become `22–26`. The full wording is then in th
 - Control at the left of the title: `התאמה לרוחב`, minus, percent (a click returns to 100%), plus.
 - `התאמה לרוחב` stays on and follows the window, the filters and the text size. It goes up to 150%, and down only as far as
   the text and a 36 wide column allow; past that the table scrolls sideways.
-- Ctrl+wheel keeps the exam under the pointer in place. No animation: a frame of the full table takes about 30 ms.
+- Ctrl+wheel keeps the exam under the pointer in place. No animation: every size changes, so each step draws the full table again.
 - Zoom and fit are saved. Zoom multiplies the text size.
 
 ### Exam cell
@@ -222,7 +253,7 @@ Under it, a squared desk (24 px grid, `grid` on `desk`) with one column of quest
 
 1. **Head**: `שאלה 1`, the topic, up to five tags with `ועוד 3`, and at the left the button.
 2. **The question** on white, in both themes. Scale by the text column width, never by the question's own ink.
-3. **Foot**: small text buttons. `הצגת הפתרון` or `הצגת התשובה` (when only final answers exist) opens the official solution inside the box. `עריכת תגיות`. A doubtful tag adds `תיוג לא ודאי, כדאי לבדוק` in blue at the far side. With no solution there is simply no button.
+3. **Foot**: small text buttons. `הצגת הפתרון` or `הצגת התשובה` (when only final answers exist) opens the official solution inside the box. `עריכת תגיות`. A doubtful tag adds `תיוג לא ודאי, כדאי לבדוק` in violet at the far side. With no solution there is simply no button.
 
 **The button** is 150 x 36, primary: `הוספה למבחן`. After a click it becomes `נוסף ✓` in `soft` with `ביטול` under it, in the same place. An identical question from another paper shows as added too.
 
@@ -236,7 +267,7 @@ Under it, a squared desk (24 px grid, `grid` on `desk`) with one column of quest
 
 The A4 preview at the left of centre, the list and the options beside it (320; 288 below 1200). `הדפסה` and `שמירה כ־PDF` in the header.
 
-- Titles are edited on the page. Editable text has a thin green outline at all times, so it is clear what can be changed; the outline is never printed.
+- Titles are edited on the page. Editable text has a thin blue outline at all times, so it is clear what can be changed; the outline is never printed.
 - Drag a question by its grip. The numbers stay in place while the questions move, so a deliberate gap (1, 3, 4) survives. Click a number to change it; the questions right after it move on if their numbers would collide (3 instead of 2 in 1, 2, 3, 4 gives 1, 3, 4, 5). A question dropped into another chapter joins it.
 - A new question goes to the end of its chapter with the next number; later numbers move only when they would collide. `מספור מחדש` appears only when the numbers are not 1, 2, 3.
 - Options: how many questions to answer, name and date lines, source beside each question, `בהצלחה!`. The instruction line follows the numbers and the choice.
@@ -252,8 +283,8 @@ The A4 preview at the left of centre, the list and the options beside it (320; 2
 | Exam cell | `line2` outline | `accent`, `פתיחה` | scale 0.98 | | |
 | Text button | `accentink` | `soft` | | | not shown |
 | Icon button | no fill, `ink2` | `line`, `ink` | `soft` | | not shown |
-| Tab | exam: `well`; fixed: no fill | `ink` | | `surface`, bold, `line` border | |
-| Segment | `ink2` on `well` | `ink` | | `surface`, bold, sh1 | 55% opacity |
+| Tab | exam: `well`; fixed: no fill | `ink` | | `surface`, bold, `line` border, 3 px `accent` along the top | |
+| Segment | `ink2` on `well` | `ink` | | `surface`, `accentink`, bold, sh1 | 55% opacity |
 | Filter pill | `line2` border | `hover` | | `mark`, `onmark` | |
 | Checkbox row | `ctl` box | row `hover` | | `mark` box, check | |
 | Input | `line2` border | `ctl` | | focus: `accent` border, 3 px `soft` halo | |
@@ -279,6 +310,11 @@ Curve `cubic-bezier(0.2, 0.8, 0.2, 1)` unless noted. Animate position, size and 
 | Rows making way while dragging | 160 |
 | Toast in | 200 |
 
+- **The theme changes in one frame**, without a fade: a click gives the new colours at once, and Windows' own frame changes with them.
+  `Theme.still` holds the hover animations meanwhile. Never animate a colour that comes straight from `Theme`
+  with anything but `d-hover`.
+- What makes a frame slow is making textures. So icons are lines (`design/icons/paths.py`), large shadows do not change with the
+  theme, and each row of the table is kept as a picture (`cache-rendering-hint`), so that a hover or a scroll draws only what changed.
 - Request frames only while something is moving. At rest there are **zero** timers and zero redraws: no pulsing, no spinner loops, no shimmer. The caret blink is the only exception.
 - Download bars redraw when the value changes, at most 4 times a second.
 - Only rows on screen animate. Scrolling cancels the marker sweep.
@@ -314,7 +350,7 @@ The mockup implements only Ctrl+F, Ctrl+Tab, Ctrl+W and Enter, and a browser may
 
 ## Logo
 
-A ב, the first letter of בגרות, sitting on rows of data. The yellow square inside it is the dagesh that turns the letter into a B, and also one marked question. "Bagrut" is in ink, "DB" in green.
+A ב, the first letter of בגרות, sitting on rows of data. The yellow square inside it is the dagesh that turns the letter into a B, and also one marked question. "Bagrut" is in ink, "DB" in blue.
 
 | File in `design/logo` | Use |
 |---|---|
@@ -326,7 +362,7 @@ A ב, the first letter of בגרות, sitting on rows of data. The yellow square
 | `bagrut-db.ico` | 16, 20, 24, 32, 40, 48, 64, 128, 256; for the exe, window and taskbar |
 
 48 and 64 are the 24 and 32 drawings doubled. Keep clear space of one yellow square around it. Do not recolour the square.
-UI icons: `design/icons`, own drawings, 20 px grid, 1.6 stroke, `currentColor`.
+UI icons: `design/icons`, own drawings, 20 px grid, 1.6 stroke, `currentColor`. After a change run `python design/icons/paths.py`.
 
 ## Hard to do natively
 

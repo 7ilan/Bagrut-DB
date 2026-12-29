@@ -31,9 +31,10 @@ pub fn free_name(dir: Option<&Path>, name: &str) -> String {
 pub fn ask_where(owner: isize, dir: Option<&Path>, name: &str) -> Result<Option<PathBuf>, String> {
     let filter = wide("קובץ PDF\0*.pdf\0");
     let (title, extension) = (wide("שמירת המבחן כ־PDF"), wide("pdf"));
-    // With slashes the dialog ignores the folder and opens the user's documents.
-    let dir = dir.map(|d| wide(&d.to_string_lossy().replace('/', "\\")));
-    let mut file = wide(name);
+    // The folder goes in with the name: `lpstrInitialDir` gives way to the last folder that Windows remembers for a program
+    // of this name. Slashes are not understood.
+    let path = dir.map_or(name.into(), |d| d.join(name));
+    let mut file = wide(&path.to_string_lossy().replace('/', "\\"));
     file.resize(2048, 0);
     // SAFETY: the structure is plain data for which zero is valid; every pointer in it outlives the call.
     unsafe {
@@ -43,7 +44,6 @@ pub fn ask_where(owner: isize, dir: Option<&Path>, name: &str) -> Result<Option<
         o.lpstrFilter = filter.as_ptr();
         o.lpstrFile = file.as_mut_ptr();
         o.nMaxFile = file.len() as u32;
-        o.lpstrInitialDir = dir.as_ref().map_or(null(), |d| d.as_ptr());
         o.lpstrTitle = title.as_ptr();
         o.lpstrDefExt = extension.as_ptr();
         o.Flags = OFN_EXPLORER | OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST | OFN_HIDEREADONLY | OFN_NOCHANGEDIR;

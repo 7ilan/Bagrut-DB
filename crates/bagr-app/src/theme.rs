@@ -1,10 +1,23 @@
 //! Light, dark, or as in Windows, and the size of the text.
 
+use std::time::Duration;
+
 use bagr_core::state::{Settings, Theme as Choice};
-use slint::ComponentHandle;
+use slint::{ComponentHandle, Timer, TimerMode};
 
 use crate::app::App;
 use crate::{AppState, Theme, frame, screens};
+
+thread_local!(static STILL: Timer = Timer::default());
+
+/// The next frame shows all colours at once, without the short animations of hovered things. Otherwise every button would
+/// start one when the theme changes, and one on a hidden screen would do it later, when that screen is shown again.
+pub fn hold_still(app: &App) {
+    app.ui().global::<Theme>().set_still(true);
+    let app = app.clone();
+    let end = move || app.ui().global::<Theme>().set_still(false);
+    STILL.with(|t| t.start(TimerMode::SingleShot, Duration::from_millis(150), end));
+}
 
 pub fn apply(app: &App) {
     let choice = app.settings().theme;
@@ -14,6 +27,9 @@ pub fn apply(app: &App) {
         Choice::System => frame::system_is_dark(),
     };
     let ui = app.ui();
+    if ui.global::<Theme>().get_dark() != dark {
+        hold_still(app);
+    }
     ui.global::<Theme>().set_dark(dark);
     ui.global::<AppState>().set_theme_choice(match choice {
         Choice::System => 0,

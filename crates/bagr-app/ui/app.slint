@@ -11,11 +11,14 @@ import { Card } from "components/basics.slint";
 import { TableScreen, TableView } from "screens/table.slint";
 import { ExamScreen, ExamView } from "screens/exam.slint";
 import { TestScreen, TestView } from "screens/my-test.slint";
+import { PrintView } from "screens/my-test-print.slint";
 import { SettingsScreen, SettingsView } from "screens/settings.slint";
 import { ChangelogScreen, ChangelogView } from "screens/changelog.slint";
 
 // What Rust can reach.
-export { Theme, Tabs, AppState, Overlay, Frame, Editing, TableView, ExamView, TestView, SettingsView, ChangelogView }
+export {
+    Theme, Tabs, AppState, Overlay, Frame, Editing, TableView, ExamView, TestView, PrintView, SettingsView, ChangelogView
+}
 
 // A screen fades in and rises 6 px. Hidden screens are not drawn.
 component Stage inherits Rectangle {
@@ -47,11 +50,8 @@ export component MainWindow inherits Window {
 
     // Slint's own widgets (menus, the Slint badge) follow the theme.
     property <bool> dark: Theme.dark;
-    property <float> shade: Theme.dark ? 1 : 0;
-    animate shade { duration: Theme.fades ? Theme.d-switch : 0ms; easing: ease-out; }
-    changed shade => { Theme.t = shade; }
     changed dark => { Palette.color-scheme = dark ? ColorScheme.dark : ColorScheme.light; }
-    init => { Theme.t = shade; Palette.color-scheme = dark ? ColorScheme.dark : ColorScheme.light; }
+    init => { Palette.color-scheme = dark ? ColorScheme.dark : ColorScheme.light; }
 
     keys := FocusScope {
         key-pressed(e) => {

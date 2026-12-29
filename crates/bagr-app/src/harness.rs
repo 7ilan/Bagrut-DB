@@ -16,14 +16,49 @@ use crate::{clipboard, frame, theme};
 const HELP: &str = "wait MS | theme light|dark | size W H | open EXAM_ID | bg EXAM_ID | tab N | settings | changelog | close-tab | \
 search TEXT | click ID | middle-click ID | double-click ID | hover ID | click-at X Y | drag X1 Y1 X2 Y2 | scroll ID DY | \
 type TEXT | key ctrl+shift+Left | clip TEXT | expect ID TEXT | expect-clip TEXT | gone ID | hit X Y CODE | nc-click CODE | \
-frame-time COMMAND | panic N | panic-export N | place | smallest | ids [PART] | stats | shot FILE.png | press X Y | move X Y | release X Y | add QUESTION_ID | \
+frame-time COMMAND | frames MS COMMAND | panic N | panic-export N | place | smallest | ids [PART] | stats | shot FILE.png | press X Y | move X Y | release X Y | add QUESTION_ID | \
 export FILE.pdf | latency | dialog ok|cancel | text-size PERCENT | zoom PERCENT|fit | ctrl-wheel X Y NOTCHES | paint-time table|zoom | view | quit";
 
+/// The start and the end of every frame since a command, for `frames`.
+struct Watch {
+    from: Instant,
+    handled: Duration,
+    started: Option<Instant>,
+    drawn: Vec<(Instant, Instant)>,
+}
+
+impl Watch {
+    fn report(&self) -> String {
+        let ms = |d: Duration| d.as_secs_f64() * 1000.0;
+        let list = |v: Vec<f64>| v.iter().map(|t| format!("{t:.0}")).collect::<Vec<_>>().join(" ");
+        let draw: Vec<f64> = self.drawn.iter().map(|(a, b)| ms(*b - *a)).collect();
+        let gaps = self.drawn.windows(2).map(|w| ms(w[1].0 - w[0].0)).collect();
+        format!(
+            "handled {:.1} ms, first frame ready after {:.1}, {} frames, worst {:.1}, all done after {:.1}\n       draw {}\n       apart {}",
+            ms(self.handled),
+            self.drawn.first().map_or(0.0, |f| ms(f.1 - self.from)),
+            draw.len(),
+            draw.iter().copied().fold(0.0, f64::max),
+            self.drawn.last().map_or(0.0, |f| ms(f.1 - self.from)),
+            list(draw),
+            list(gaps),
+        )
+    }
+}
+
+thread_local!(static WATCH: std::cell::RefCell<Option<Watch>> = const { std::cell::RefCell::new(None) });
 thread_local!(static ASKED: std::cell::Cell<Option<Instant>> = const { std::cell::Cell::new(None) });
 
 /// Prints how long it took from the input to the end of the next frame, for `frame-time`.
 fn watch_frames(app: &App) {
     let notifier = |state: slint::RenderingState, _: &slint::GraphicsAPI| {
+        WATCH.with_borrow_mut(|w| match (w, &state) {
+            (Some(w), slint::RenderingState::BeforeRendering) => w.started = Some(Instant::now()),
+            (Some(w), slint::RenderingState::AfterRendering) => {
+                w.drawn.extend(w.started.take().map(|from| (from, Instant::now())));
+            }
+            _ => {}
+        });
         if !matches!(state, slint::RenderingState::AfterRendering) {
             return;
         }
@@ -58,6 +93,9 @@ fn next(app: App, mut lines: VecDeque<String>, failed: u32) {
     if !app.is_ready() {
         Timer::single_shot(Duration::from_millis(10), move || next(app, lines, failed));
         return;
+    }
+    if let Some(w) = WATCH.take() {
+        println!("       {}", w.report());
     }
     let Some(line) = lines.pop_front() else { return finish(app, failed) };
     if line == "quit" {
@@ -402,6 +440,18 @@ fn run(app: &App, command: &str, rest: &str) -> Result<u64, String> {
             ASKED.set(Some(asked));
             app.ui().window().request_redraw();
             wait.max(100)
+        }
+        // Every frame that a command causes within so many milliseconds. "draw" is the time on the processor, "apart"
+        // the time from one frame to the next as it reaches the screen.
+        "frames" => {
+            let wait = first.parse().map_err(|_| "milliseconds expected")?;
+            let (command, rest) = tail.split_once(' ').unwrap_or((tail, ""));
+            println!("frames {tail}");
+            let from = Instant::now();
+            WATCH.set(Some(Watch { from, handled: Duration::ZERO, started: None, drawn: Vec::new() }));
+            run(app, command, rest)?;
+            WATCH.with_borrow_mut(|w| w.iter_mut().for_each(|w| w.handled = from.elapsed()));
+            wait
         }
         // The next pictures that are drawn fail with a panic.
         "panic" => {

@@ -1,17 +1,16 @@
 //! What leaves the program: the PDF and the printed pages. Nothing goes out while a question is missing.
 
+use std::collections::HashSet;
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, Ordering};
 
 use bagr_core::catalog::ExamIx;
 use bagr_core::pdfs::PdfKind;
 use bagr_core::sheet::Item;
-use bagr_pdf::Exported;
+use bagr_pdf::{Exported, Part};
 use slint::ComponentHandle;
 
-use super::{end_edit, files, notice, with, wording};
-use crate::app::{App, on_ui};
+use super::{end_edit, files, notice, preview, print, with, wording};
+use crate::app::App;
 use crate::tabs::TEST;
 use crate::words::num;
 use crate::{NoticeKind, TestView, frame};
@@ -41,30 +40,40 @@ pub struct Output {
     waiting: Option<Goal>,
     /// A dialog of Windows is open.
     dialog: bool,
-    stop: Arc<AtomicBool>,
+    /// Answers that were asked for once by themselves; again only when the user says so.
+    tried: HashSet<ExamIx>,
     /// The user closed the message about missing files.
     told: bool,
 }
 
-/// The exams that the questions of the test come from.
-pub fn exams(app: &App) -> Vec<ExamIx> {
+/// The files that the pages of the test are made from.
+pub fn files(app: &App) -> Vec<(PdfKind, ExamIx)> {
     let (test, lib) = (app.test(), app.library());
     let mut out = Vec::new();
     for item in &test.sheet().items {
         if let Item::Question { question_id, .. } = item
             && let Some(q) = lib.catalog().question_by_id(question_id)
         {
-            let exam = lib.catalog().question(q).exam;
-            if !out.contains(&exam) {
-                out.push(exam);
+            let exam = Some((PdfKind::Exam, lib.catalog().question(q).exam));
+            let answer = lib.catalog().question_solution(q).filter(|_| test.sheet().options.answers);
+            for file in exam.into_iter().chain(answer.map(|a| (PdfKind::Solution, a.exam))) {
+                if !out.contains(&file) {
+                    out.push(file);
+                }
             }
         }
     }
     out
 }
 
-fn missing(app: &App) -> Vec<ExamIx> {
-    exams(app).into_iter().filter(|&e| !app.has_pdf(PdfKind::Exam, e)).collect()
+fn missing(app: &App) -> Vec<(PdfKind, ExamIx)> {
+    files(app).into_iter().filter(|&(kind, e)| !app.has_pdf(kind, e)).collect()
+}
+
+/// How many exams and how many solutions.
+fn count(missing: &[(PdfKind, ExamIx)]) -> (usize, usize) {
+    let exams = missing.iter().filter(|f| f.0 == PdfKind::Exam).count();
+    (exams, missing.len() - exams)
 }
 
 fn files_of(n: usize) -> String {
@@ -75,14 +84,38 @@ fn files_of(n: usize) -> String {
     }
 }
 
+/// The user turned the pages of answers on or off.
+pub fn answers_wanted(app: &App, on: bool) {
+    with(|s| s.output.tried.clear());
+    if on {
+        preview::reveal_next(Part::AnswersTitle);
+        fetch_answers(app);
+    }
+}
+
+/// The exams have new numbers, and an answer may have come out.
+pub fn archive_changed() {
+    with(|s| s.output.tried.clear());
+}
+
+/// Answers that are not here come by themselves, as they do in the tab of an exam.
+fn fetch_answers(app: &App) {
+    for (kind, exam) in missing(app) {
+        if kind == PdfKind::Solution && with(|s| s.output.tried.insert(exam)) {
+            app.fetch(kind, exam);
+        }
+    }
+}
+
 /// After the pages were made: say so if something is missing on them.
 pub fn look(app: &App) {
-    let n = missing(app).len();
+    fetch_answers(app);
+    let (n, _) = count(&missing(app));
     let quiet = with(|s| s.output.told || s.output.waiting.is_some());
     let free = app.ui().global::<TestView>().get_notice() == NoticeKind::None;
     if n == 0 {
         with(|s| s.output.told = false);
-        if with(|s| matches!(s.output.asked, Asked::Download(_))) {
+        if missing(app).is_empty() && with(|s| matches!(s.output.asked, Asked::Download(_))) {
             notice_closed(app);
         }
     } else if !quiet && free {
@@ -103,9 +136,14 @@ fn complete(app: &App, goal: Goal) -> bool {
     if app.ui().global::<TestView>().get_question_count() == 0 {
         return false;
     }
-    let n = missing(app).len();
-    if n == 0 {
+    let (n, answers) = count(&missing(app));
+    if n + answers == 0 {
         return true;
+    }
+    if n == 0 {
+        // The pages of answers were asked for, so there is nothing more to ask.
+        download(app, goal);
+        return false;
     }
     with(|s| s.output.asked = Asked::Download(goal));
     let (what, button) = match goal {
@@ -118,9 +156,15 @@ fn complete(app: &App, goal: Goal) -> bool {
 
 fn download(app: &App, goal: Goal) {
     with(|s| (s.output.waiting, s.output.asked) = (Some(goal), Asked::Nothing));
-    notice(app, NoticeKind::Busy, "מורידים את הבגרויות החסרות…", "", "ביטול");
-    for exam in missing(app) {
-        app.fetch(PdfKind::Exam, exam);
+    let missing = missing(app);
+    let what = if count(&missing).0 == 0 {
+        "מורידים את התשובות החסרות…"
+    } else {
+        "מורידים את הבגרויות החסרות…"
+    };
+    notice(app, NoticeKind::Busy, what, "", "ביטול");
+    for (kind, exam) in missing {
+        app.fetch(kind, exam);
     }
     arrived(app);
 }
@@ -141,10 +185,16 @@ pub fn arrived(app: &App) {
     }
 }
 
-pub fn failed(app: &App) {
-    if let Some(goal) = with(|s| s.output.waiting.take()) {
-        with(|s| s.output.asked = Asked::Download(goal));
-        notice(app, NoticeKind::Error, "ההורדה נכשלה. בדקו את החיבור לאינטרנט.", "ניסיון נוסף", "");
+pub fn failed(app: &App, kind: PdfKind) {
+    let waiting = with(|s| s.output.waiting.take());
+    let free = app.ui().global::<TestView>().get_notice() == NoticeKind::None && app.tabs().active().id == TEST;
+    let text = match kind {
+        PdfKind::Solution => "הורדת התשובות נכשלה. בדקו את החיבור לאינטרנט.",
+        PdfKind::Exam => "ההורדה נכשלה. בדקו את החיבור לאינטרנט.",
+    };
+    if waiting.is_some() || (kind == PdfKind::Solution && free) {
+        with(|s| s.output.asked = Asked::Download(waiting.unwrap_or(Goal::See)));
+        notice(app, NoticeKind::Error, text, "ניסיון נוסף", "");
     }
 }
 
@@ -172,13 +222,11 @@ pub fn notice_clicked(app: &App, first: bool) {
     }
 }
 
-/// Also stops what is under way.
 pub fn notice_closed(app: &App) {
     with(|s| {
         let o = &mut s.output;
         o.told |= matches!(o.asked, Asked::Download(_));
         (o.asked, o.waiting) = (Asked::Nothing, None);
-        o.stop.store(true, Ordering::Relaxed);
     });
     app.ui().global::<TestView>().set_notice(NoticeKind::None);
 }
@@ -197,6 +245,13 @@ fn maker(app: &App) -> impl FnOnce() -> Result<Exported, String> + Send + use<> 
                 _ => None,
             })
             .collect();
+        let unread = (sheet.items.iter()).find_map(|i| match i {
+            Item::Question { uid, number, .. } if out.layout.missing_answers.contains(uid) => Some(num(number)),
+            _ => None,
+        });
+        if let (true, Some(n)) = (gone.is_empty(), unread) {
+            return Err(format!("אי אפשר לקרוא את הקובץ של התשובה לשאלה {n}. אפשר לכבות את התשובות בסוף ולנסות שוב."));
+        }
         match gone.len() {
             0 => Ok(out),
             1 => Err(format!("אי אפשר לקרוא את הקובץ של שאלה {}. הסירו אותה או החליפו את הקובץ.", gone[0])),
@@ -233,6 +288,15 @@ fn fail(app: &App, text: &str, asked: Asked) {
     notice(app, NoticeKind::Error, text, button, "");
 }
 
+/// Says that the test is in this file now.
+pub fn saved(app: &App, path: PathBuf) {
+    let name = path.file_name().unwrap_or_default().to_string_lossy().into_owned();
+    app.edit_settings(|s| s.export_dir = path.parent().map(Path::to_owned));
+    with(|s| s.output.asked = Asked::Saved(path));
+    let text = format!("המבחן נשמר: \u{2068}{name}\u{2069}");
+    notice(app, NoticeKind::Done, &text, "פתיחת הקובץ", "הצגה בתיקייה");
+}
+
 pub fn save_to(app: &App, path: PathBuf) {
     if !complete(app, Goal::Save) {
         return;
@@ -242,13 +306,7 @@ pub fn save_to(app: &App, path: PathBuf) {
     app.spawn(
         move || make().map_err(|e| (e, false)).and_then(|e| files::write(&target, e.pdf()).map_err(|e| (e, true))),
         move |app, result| match result.unwrap_or_else(|p| Err((p.into(), false))) {
-            Ok(()) => {
-                let name = path.file_name().unwrap_or_default().to_string_lossy().into_owned();
-                app.edit_settings(|s| s.export_dir = path.parent().map(Path::to_owned));
-                with(|s| s.output.asked = Asked::Saved(path));
-                let text = format!("המבחן נשמר: \u{2068}{name}\u{2069}");
-                notice(app, NoticeKind::Done, &text, "פתיחת הקובץ", "הצגה בתיקייה");
-            }
+            Ok(()) => saved(app, path),
             Err((e, elsewhere)) => fail(app, &e, if elsewhere { Asked::SaveAgain } else { Asked::Nothing }),
         },
     );
@@ -256,44 +314,22 @@ pub fn save_to(app: &App, path: PathBuf) {
 
 pub fn print(app: &App) {
     end_edit(app);
-    if with(|s| s.output.dialog) || !complete(app, Goal::Print) {
+    if with(|s| s.output.dialog) || print::is_open() || !complete(app, Goal::Print) {
         return;
     }
-    let stop = Arc::new(AtomicBool::new(false));
-    with(|s| (s.output.dialog, s.output.stop) = (true, stop.clone()));
-    let make = maker(app);
     let title = wording::file_name(app.test().doc().display_name());
-    let owner = frame::handle();
-    let work = move || -> Result<Option<usize>, String> {
-        let file = make()?;
-        let job = bagr_pdf::print::dialog(owner, file.page_count()).map_err(|e| format!("ההדפסה לא התחילה: {e}"))?;
-        let Some(job) = job else { return Ok(None) };
-        let all = job.len();
-        let mut progress = |done: usize| {
-            on_ui(move |app| {
-                if with(|s| s.output.dialog && !s.output.stop.load(Ordering::Relaxed)) && done < all {
-                    let text = format!("שולחים למדפסת עמוד {} מתוך {}", num(done + 1), num(all));
-                    notice(app, NoticeKind::Busy, &text, "", "עצירה");
-                }
-            });
-            !stop.load(Ordering::Relaxed)
-        };
-        let sent = job.run(file.pdf(), &title, None, &mut progress).map_err(|e| format!("ההדפסה נכשלה: {e}"))?;
-        Ok(sent.then_some(all))
-    };
-    app.spawn(work, |app, result| {
-        with(|s| s.output.dialog = false);
-        match result.unwrap_or_else(|p| Err(p.into())) {
-            Ok(Some(n)) => {
-                let text = if n == 1 {
-                    "עמוד אחד נשלח למדפסת.".into()
-                } else {
-                    format!("{} עמודים נשלחו למדפסת.", num(n))
-                };
-                notice(app, NoticeKind::Done, &text, "", "");
-            }
-            Ok(None) => {}
-            Err(e) => fail(app, &e, Asked::Nothing),
-        }
-    });
+    print::open(app, title, maker(app));
+}
+
+/// For the print screen, when it is closed.
+pub fn printed(app: &App, printer: &str, pages: usize, copies: usize) {
+    let sent =
+        if pages == 1 { "עמוד אחד נשלח".into() } else { format!("{} עמודים נשלחו", num(pages)) };
+    let copies = if copies > 1 { format!(", {} עותקים", num(copies)) } else { String::new() };
+    with(|s| s.output.asked = Asked::Nothing);
+    notice(app, NoticeKind::Done, &format!("{sent} למדפסת \u{2068}{printer}\u{2069}{copies}."), "", "");
+}
+
+pub fn cannot(app: &App, text: &str) {
+    fail(app, text, Asked::Nothing);
 }

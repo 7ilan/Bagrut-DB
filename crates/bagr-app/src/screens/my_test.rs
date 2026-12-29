@@ -2,12 +2,13 @@
 //! every change; a text is changed in a field that lies over its place on the page.
 //!
 //! `my_test/list.rs` has the geometry of the list, `wording.rs` the texts, `preview.rs` the pages, `files.rs` saving and
-//! opening, `output.rs` what goes out (PDF, printer) and `saved.rs` the list of saved tests.
+//! opening, `output.rs` what goes out, `print.rs` the print screen and `saved.rs` the list of saved tests.
 
 mod files;
 mod list;
 mod output;
 mod preview;
+pub mod print;
 mod saved;
 mod wording;
 
@@ -52,6 +53,7 @@ struct State {
     suggestion_refused: bool,
     preview: preview::Preview,
     output: output::Output,
+    print: print::Print,
 }
 
 thread_local!(static STATE: RefCell<State> = RefCell::default());
@@ -61,6 +63,7 @@ fn with<T>(f: impl FnOnce(&mut State) -> T) -> T {
 }
 
 pub fn wire(app: &App) {
+    print::wire(app);
     let ui = app.ui();
     let view = ui.global::<TestView>();
     with(|s| {
@@ -171,18 +174,23 @@ pub fn on_event(app: &App, event: &Event) {
             saved::look(app);
         }
         // A question of the test may have been unknown until now.
-        Event::TestChanged | Event::ArchiveChanged(_) => fill(app),
+        Event::ArchiveChanged(_) => {
+            output::archive_changed();
+            fill(app);
+        }
+        Event::TestChanged => fill(app),
         Event::TabActivated(TEST) => preview::refresh(app),
         Event::TabActivated(_) => {
             end_edit(app);
             app.ui().global::<TestView>().invoke_show_saved(false);
+            print::left(app);
         }
-        Event::PdfArrived(PdfKind::Exam, exam) if output::exams(app).contains(exam) => {
+        Event::PdfArrived(kind, exam) if output::files(app).contains(&(*kind, *exam)) => {
             show_items(app);
             preview::refresh(app);
             output::arrived(app);
         }
-        Event::PdfFailed(PdfKind::Exam, exam, _) if output::exams(app).contains(exam) => output::failed(app),
+        Event::PdfFailed(kind, exam, _) if output::files(app).contains(&(*kind, *exam)) => output::failed(app, *kind),
         _ => {}
     }
 }
@@ -198,6 +206,9 @@ pub fn on_key(app: &App, text: &SharedString, ctrl: bool, shift: bool, alt: bool
     let is = |k: Key| *text == SharedString::from(k);
     let ui = app.ui();
     let view = ui.global::<TestView>();
+    if print::is_open() {
+        return !ctrl && !alt && print::on_key(app, text);
+    }
     if view.get_question_count() == 0 {
         return false;
     }
@@ -421,6 +432,7 @@ fn show_options(app: &App) {
     view.set_question_per_page(o.question_per_page);
     view.set_fields(!sheet.fields.is_empty());
     view.set_closing(!sheet.closing.trim().is_empty());
+    view.set_answer_pages(o.answers);
 
     let numbers =
         || sheet.items.iter().filter_map(|i| if let Item::Question { number, .. } = i { Some(*number) } else { None });
@@ -440,6 +452,7 @@ fn set_option(app: &App, name: &str, on: bool) {
             "source" => o.show_source = on,
             "page-numbers" => o.page_numbers = on,
             "question-per-page" => o.question_per_page = on,
+            "answers" => o.answers = on,
             "fields" => test.set_fields(if on { vec!["שם:".into(), "תאריך:".into()] } else { Vec::new() }),
             "closing" => test.set_closing(if on { "בהצלחה!" } else { "" }),
             _ => {}
@@ -447,6 +460,9 @@ fn set_option(app: &App, name: &str, on: bool) {
         test.set_options(o);
         test.end_typing();
     });
+    if name == "answers" {
+        output::answers_wanted(app, on);
+    }
 }
 
 // ---- the list ----
@@ -521,6 +537,8 @@ fn id_of(part: Part) -> String {
         Part::Field(i) => format!("field-{i}"),
         Part::Chapter(uid) => format!("chapter-{uid}"),
         Part::QuestionTitle(uid) | Part::Question(uid) => format!("question-{uid}"),
+        Part::Answer(uid) => format!("answer-{uid}"),
+        Part::AnswersTitle => "answers-title".into(),
         Part::PageNumber => "page-number".into(),
     }
 }
@@ -553,6 +571,7 @@ fn label_of(part: Part) -> &'static str {
         Part::Chapter(_) => "כותרת פרק",
         Part::QuestionTitle(_) | Part::Question(_) => "כותרת השאלה",
         Part::Closing => "סיום",
+        Part::Answer(_) | Part::AnswersTitle => "תשובות",
         Part::PageNumber => "מספר עמוד",
     }
 }
@@ -572,7 +591,7 @@ fn text_of(sheet: &Sheet, part: Part) -> Option<String> {
         Part::Closing => Some(sheet.closing.clone()),
         Part::Field(i) => sheet.fields.get(i).cloned(),
         Part::Chapter(uid) | Part::QuestionTitle(uid) => item(uid),
-        Part::Question(_) | Part::PageNumber => None,
+        Part::Question(_) | Part::Answer(_) | Part::AnswersTitle | Part::PageNumber => None,
     }
 }
 
@@ -685,7 +704,7 @@ fn edited(app: &App, text: &str) {
             test.set_fields(fields);
         }
         Part::Chapter(uid) | Part::QuestionTitle(uid) => test.set_item_text(uid, markup),
-        Part::Question(_) | Part::PageNumber => {}
+        Part::Question(_) | Part::Answer(_) | Part::AnswersTitle | Part::PageNumber => {}
     });
 }
 
@@ -726,7 +745,7 @@ fn page_clicked(app: &App, page: i32, x: f32, y: f32) {
     end_edit(app);
     app.ui().invoke_drop_focus();
     let uid = match usize::try_from(page).ok().and_then(|p| preview::hit(p, x, y)) {
-        Some(Part::Question(uid) | Part::QuestionTitle(uid) | Part::Chapter(uid)) => Some(uid),
+        Some(Part::Question(uid) | Part::QuestionTitle(uid) | Part::Answer(uid) | Part::Chapter(uid)) => Some(uid),
         _ => None,
     };
     select(app, uid, false);

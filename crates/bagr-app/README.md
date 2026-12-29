@@ -49,7 +49,7 @@ app.edit_settings(|s| s.export_dir = Some(dir));  // saved
   that keeps one must take the new one from the event. `updates.rs` looks for new exams and versions, `cutter.rs` reads their PDFs.
 - Slow work: `spawn(|| work, |app, result| …)`. For the preview and export move `test_sources()`, a clone of
   `test().sheet()` and `pdf_files()` into it, call `bagr_pdf::export`, and show pages with `Subject::TestPage`.
-  `frame::handle()` is the window for the print dialog.
+  `frame::handle()` is the window that owns the dialogs of Windows.
 - Messages: `toast(text)`, `toast_with(text, "ביטול", |app| …)`.
 - Numbers in Hebrew text: `words::num`, `words::questions`, `words::exams`.
 
@@ -105,7 +105,9 @@ shot table.png
 For the test tab: `add QUESTION_ID`, `press|move|release X Y` for dragging, `latency` (last change to updated pages),
 `export FILE.pdf` without the dialog, and `dialog ok|cancel` for an open dialog of this process. **`dialog ok` in the
 save dialog writes a real file**, to `export_dir` of settings.json or else the user's Documents: put `export_dir` in
-the state folder first. Windows 11 shows the print dialog from another process, so `dialog` cannot reach it.
+the state folder first. In a harness build the print screen sends only to a "printer" that makes a PDF, never to paper;
+`BAGRUT_DB_PRINTERS=none|slow|fail` shows what cannot be had on every computer. With `BAGRUT_DB_PRINT_TO=file.pdf` Microsoft Print
+to PDF writes there without asking.
 
 `text-size PERCENT`, `zoom PERCENT|fit`, `ctrl-wheel X Y NOTCHES`, `view` (prints the table's zoom and sizes) and
 `paint-time table|zoom` are for the table and the text size.
@@ -121,7 +123,7 @@ are kept there, and `BAGRUT_DB_TODAY=2027-03-22` for a day on which new exams ca
 installer with `ISCC /DId=... /DName=... /DSource=...`, never with the real id. `changelog` opens the page `מה חדש`.
 
 The exit code is 1 if a line failed. `ids` lists what can be clicked; an unknown command prints all of them, and
-`src/harness.rs` explains them. `frame-time COMMAND` prints how long an input takes to reach the screen. `expect` compares the value, or the label if there is none, with a part of the text;
+`src/harness.rs` explains them. `frames MS COMMAND` lists every frame that a command causes, `frame-time COMMAND` prints how long an input takes to reach the screen. `expect` compares the value, or the label if there is none, with a part of the text;
 `exact` the whole value. The window opens behind the others.
 
 | Variable | |

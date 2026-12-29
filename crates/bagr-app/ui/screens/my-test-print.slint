@@ -1,0 +1,328 @@
+// Printing, in the place of the whole screen of the test: the pages as they will come out, and beside them the settings.
+import { Theme, Motion, Txt, FitTxt, Icon, Pressable, Card, Btn, ButtonKind, TextBtn, IconBtn, Spinner, EmptyState, ScrollArea, HebrewField, Segmented, Dropdown } from "../components/all.slint";
+
+export enum PrinterState { looking, none, failed, checking, ready }
+
+export struct PrintPage {
+    picture: image,
+    drawn: bool,
+    // The empty back of a sheet.
+    blank: bool,
+    caption: string,
+}
+
+export global PrintView {
+    in property <bool> open;
+    in property <PrinterState> state;
+    in property <[string]> printers;
+    in property <int> printer: -1;
+    // About the printer: that it is offline, that it makes a PDF.
+    in property <string> note;
+    in property <bool> trouble;
+    in property <bool> two-sided;
+    in property <bool> color;
+
+    in property <string> copies;
+    in property <bool> copies-wrong;
+    in property <bool> has-answers;
+    // 0 = all, 1 = the test, 2 = the answers.
+    in property <int> what;
+    in property <bool> some-pages;
+    in property <string> range;
+    in property <string> range-wrong;
+    // 0 = one, 1 = like a book, 2 = like a notepad.
+    in property <int> sides;
+    in property <bool> gray;
+
+    // False while the pages are being made.
+    in property <bool> made;
+    in property <[PrintPage]> pages;
+    // Height of the paper for a width of 1, and how much of it the page takes.
+    in property <float> paper-ratio: 1.4143;
+    in property <float> page-w: 1;
+    in property <float> page-h: 1;
+    in property <string> summary;
+    in property <bool> can-print;
+    in property <bool> sending;
+    in property <bool> stopping;
+    in property <float> sent;
+    in property <string> message;
+    in property <bool> error;
+
+    callback choose-printer(index: int);
+    callback look-again();
+    callback set-copies(text: string);
+    callback step-copies(by: int);
+    callback choose-what(what: int);
+    callback choose-some(some: bool);
+    callback set-range(text: string);
+    callback choose-sides(sides: int);
+    callback choose-gray(gray: bool);
+    callback more();
+    callback print();
+    callback cancel();
+    callback save-instead();
+    callback leave-field();
+    // Rust draws only the pages that are seen.
+    callback seen(first: int, last: int, page-width: length);
+}
+
+component Label inherits Txt {
+    height: Theme.u(24px);
+    font-size: Theme.text-small;
+    font-weight: 700;
+    color: Theme.ink2;
+}
+
+component Sheets inherits Rectangle {
+    property <int> columns: PrintView.pages.length > 1 && self.width >= 620px ? 2 : 1;
+    property <length> gap: 28px;
+    property <length> cell: floor(min(460px, (self.width - 24px - gap * (columns + 1)) / columns) / 1px) * 1px;
+    property <length> cell-height: cell * PrintView.paper-ratio;
+    property <length> step: cell-height + Theme.u(28px) + 16px;
+    property <int> rows: ceil(PrintView.pages.length / columns);
+    property <length> left: (self.width - columns * cell - (columns - 1) * gap) / 2;
+    background: Theme.desk;
+    clip: true;
+    for i in ceil(root.width / 24px): Rectangle { x: i * 24px; width: 1px; height: root.height; background: Theme.grid; }
+    for i in ceil(root.height / 24px) + 1: Rectangle { y: i * 24px - mod(area.offset, 24px); width: root.width; height: 1px; background: Theme.grid; }
+
+    property <int> first: max(0, floor((area.offset - 20px) / step) * columns);
+    property <int> last: (floor((area.offset + self.height - 20px) / step) + 1) * columns - 1;
+    changed first => { report(); }
+    changed last => { report(); }
+    changed cell => { report(); }
+    init => { report(); }
+    function report() { PrintView.seen(first, last, cell); }
+
+    area := ScrollArea {
+        content-height: 24px + root.rows * root.step;
+        for page[i] in PrintView.pages: Rectangle {
+            // The first at the right.
+            x: root.left + (root.columns - 1 - mod(i, root.columns)) * (root.cell + root.gap);
+            y: 20px + floor(i / root.columns) * root.step;
+            width: root.cell;
+            height: root.step;
+            Card {
+                level: 2;
+                y: 0px;
+                height: root.cell-height;
+                border-radius: Theme.r-paper;
+                border-width: 0px;
+                background: Theme.paper;
+                accessible-role: image;
+                accessible-label: page.caption;
+                accessible-id: "print-page-" + i;
+                if page.drawn: Image {
+                    width: parent.width * PrintView.page-w;
+                    height: parent.height * PrintView.page-h;
+                    source: page.picture;
+                    image-fit: fill;
+                    accessible-role: none;
+                }
+            }
+            Txt { y: root.cell-height + 6px; height: Theme.u(22px); horizontal-alignment: center; text: page.caption; font-size: Theme.text-small; color: Theme.ink2; accessible-role: none; }
+        }
+    }
+    if !PrintView.made: Spinner { }
+}
+
+component Settings inherits VerticalLayout {
+    property <bool> ready: PrintView.state == PrinterState.ready;
+    padding-left: Theme.u(16px);
+    padding-right: Theme.u(16px);
+    padding-bottom: Theme.u(12px);
+    alignment: start;
+
+    Label { text: "מדפסת"; }
+    if PrintView.state == PrinterState.looking: HorizontalLayout {
+        height: Theme.u(36px);
+        spacing: Theme.u(10px);
+        Txt { horizontal-stretch: 1; text: "מחפשים מדפסות…"; color: Theme.ink2; accessible-id: "print-looking"; }
+        VerticalLayout { alignment: center; Spinner { size: Theme.u(18px); } }
+    }
+    if PrintView.printers.length > 0: Dropdown {
+        options: PrintView.printers;
+        current: PrintView.printer;
+        property <int> chosen: PrintView.printer;
+        changed chosen => { self.current = self.chosen; }
+        label: "מדפסת";
+        element-id: "printer";
+        selected(i) => { PrintView.choose-printer(i); }
+    }
+    if PrintView.state == PrinterState.checking: Txt { height: Theme.u(28px); text: "בודקים מה המדפסת יודעת לעשות…"; font-size: Theme.text-small; color: Theme.ink2; accessible-id: "print-checking"; }
+    if PrintView.note != "" && PrintView.state != PrinterState.checking: VerticalLayout {
+        padding-top: Theme.u(6px);
+        Txt { text: PrintView.note; font-size: Theme.text-small; color: PrintView.trouble ? Theme.danger : Theme.ink2; wrap: word-wrap; accessible-id: "print-note"; }
+    }
+    if PrintView.state == PrinterState.failed || PrintView.state == PrinterState.none: HorizontalLayout {
+        padding-top: Theme.u(6px);
+        spacing: Theme.u(4px);
+        alignment: end;
+        if PrintView.state == PrinterState.none: TextBtn { text: "שמירה כ־PDF"; element-id: "print-save-instead"; clicked => { PrintView.save-instead(); } }
+        TextBtn { text: "ניסיון נוסף"; element-id: "print-look-again"; clicked => { PrintView.look-again(); } }
+    }
+
+    Rectangle { height: Theme.u(12px); }
+    Label { text: "עותקים"; }
+    HorizontalLayout {
+        height: Theme.u(40px);
+        alignment: end;
+        spacing: Theme.u(6px);
+        VerticalLayout { alignment: center; IconBtn { icon: @image-url("../../../../design/icons/plus.svg"); icon-size: Theme.u(16px); label: "יותר"; element-id: "copies-more"; clicked => { PrintView.step-copies(1); } } }
+        VerticalLayout {
+            alignment: center;
+            copies := HebrewField {
+                width: Theme.u(72px);
+                label: "עותקים";
+                element-id: "copies";
+                align: center;
+                text: PrintView.copies;
+                property <string> wanted: PrintView.copies;
+                changed wanted => { if (self.text != self.wanted) { self.show(self.wanted); } }
+                edited(t) => { PrintView.set-copies(t); }
+                accepted => { PrintView.leave-field(); }
+                cancelled => { PrintView.leave-field(); }
+                key(e) => {
+                    if (e.text == Key.UpArrow) { PrintView.step-copies(1); return accept; }
+                    if (e.text == Key.DownArrow) { PrintView.step-copies(-1); return accept; }
+                    e.text == Key.Escape ? accept : reject
+                }
+            }
+        }
+        VerticalLayout { alignment: center; IconBtn { icon: @image-url("../../../../design/icons/minimize.svg"); icon-size: Theme.u(16px); label: "פחות"; element-id: "copies-less"; clicked => { PrintView.step-copies(-1); } } }
+    }
+    if PrintView.copies-wrong: Txt { height: Theme.u(22px); text: "כותבים מספר בין 1 ל־999."; font-size: Theme.text-small; color: Theme.danger; accessible-id: "copies-wrong"; }
+
+    if PrintView.has-answers: VerticalLayout {
+        padding-top: Theme.u(12px);
+        Label { text: "מה מדפיסים?"; }
+        Segmented {
+            label: "מה מדפיסים?";
+            element-id: "print-what";
+            options: ["הכול", "רק המבחן", "רק התשובות"];
+            current: PrintView.what;
+            selected(i) => { PrintView.choose-what(i); }
+        }
+    }
+
+    Rectangle { height: Theme.u(12px); }
+    Label { text: "עמודים"; }
+    Segmented {
+        label: "עמודים";
+        element-id: "print-pages";
+        options: ["כולם", "רק חלק"];
+        current: PrintView.some-pages ? 1 : 0;
+        selected(i) => { PrintView.choose-some(i == 1); }
+    }
+    if PrintView.some-pages: VerticalLayout {
+        padding-top: Theme.u(8px);
+        HebrewField {
+            label: "אילו עמודים";
+            element-id: "print-range";
+            placeholder: "למשל 1-3,5";
+            init => { self.text = PrintView.range; self.focus(); }
+            edited(t) => { PrintView.set-range(t); }
+            accepted => { PrintView.leave-field(); }
+            cancelled => { PrintView.leave-field(); }
+            key(e) => { e.text == Key.Escape ? accept : reject }
+        }
+        if PrintView.range-wrong != "": Txt { height: Theme.u(24px); text: PrintView.range-wrong; font-size: Theme.text-small; color: Theme.danger; accessible-id: "range-wrong"; }
+    }
+
+    if root.ready && PrintView.two-sided: VerticalLayout {
+        padding-top: Theme.u(12px);
+        Label { text: "צדדים"; }
+        Dropdown {
+            label: "צדדים";
+            element-id: "print-sides";
+            options: ["צד אחד", "שני הצדדים, נפתח כמו ספר", "שני הצדדים, נפתח כמו פנקס"];
+            current: PrintView.sides;
+            property <int> chosen: PrintView.sides;
+            changed chosen => { self.current = self.chosen; }
+            selected(i) => { PrintView.choose-sides(i); }
+        }
+    }
+    if root.ready && PrintView.color: VerticalLayout {
+        padding-top: Theme.u(12px);
+        Label { text: "צבע"; }
+        Segmented {
+            label: "צבע";
+            element-id: "print-color";
+            options: ["בצבע", "בשחור־לבן"];
+            current: PrintView.gray ? 1 : 0;
+            property <bool> gray: PrintView.gray;
+            changed gray => { self.current = self.gray ? 1 : 0; }
+            selected(i) => { PrintView.choose-gray(i == 1); }
+        }
+    }
+    if root.ready: HorizontalLayout {
+        padding-top: Theme.u(10px);
+        alignment: end;
+        TextBtn { text: "הגדרות נוספות של המדפסת"; element-id: "print-more"; clicked => { PrintView.more(); } }
+    }
+}
+
+export component PrintScreen inherits Rectangle {
+    property <length> side: max(root.width >= 1170px ? 320px : 288px, Theme.u(288px).min(root.width - 420px));
+    background: Theme.surface;
+    // Nothing under it can be reached.
+    TouchArea { }
+
+    Rectangle {
+        x: root.side;
+        y: 0px;
+        width: root.width - root.side;
+        height: Theme.u(60px);
+        Txt { x: Theme.u(20px); width: parent.width - Theme.u(40px); text: "הדפסה"; font-size: Theme.text-title; font-weight: 700; accessible-id: "print-title"; }
+        Txt { x: Theme.u(20px); width: parent.width - Theme.u(130px); text: PrintView.summary; horizontal-alignment: left; color: Theme.ink2; overflow: elide; accessible-id: "print-summary"; }
+        Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+    }
+    Sheets { x: root.side; y: Theme.u(60px); width: root.width - root.side; height: root.height - self.y; }
+
+    Rectangle {
+        x: 0px;
+        width: root.side;
+        background: Theme.side;
+        options := ScrollArea {
+            y: Theme.u(14px);
+            height: parent.height - self.y - foot.height;
+            content-height: settings.preferred-height;
+            settings := Settings { x: 0px; y: 0px; width: parent.width; height: self.preferred-height; }
+            // The settings stay readable while the pages are being sent, but cannot be changed.
+            if PrintView.sending: Rectangle { background: Theme.side.with-alpha(0.55); TouchArea { } }
+        }
+        foot := Rectangle {
+            y: parent.height - self.height;
+            height: status.preferred-height + Theme.u(64px);
+            background: Theme.side;
+            Rectangle { y: 0px; height: 1px; background: Theme.line; }
+            status := VerticalLayout {
+                y: 0px;
+                width: parent.width;
+                height: self.preferred-height;
+                padding-left: Theme.u(16px);
+                padding-right: Theme.u(16px);
+                padding-top: PrintView.message != "" ? Theme.u(12px) : 0px;
+                spacing: Theme.u(8px);
+                if PrintView.message != "": Txt { text: PrintView.message; wrap: word-wrap; color: PrintView.error ? Theme.danger : Theme.ink; accessible-id: "print-message"; accessible-live-region: polite; }
+                if PrintView.sending: Rectangle {
+                    height: 4px;
+                    border-radius: 2px;
+                    background: Theme.well;
+                    Rectangle { x: parent.width - self.width; width: parent.width * PrintView.sent; border-radius: 2px; background: Theme.accent; }
+                }
+            }
+            HorizontalLayout {
+                x: Theme.u(16px);
+                y: parent.height - Theme.u(50px);
+                width: parent.width - Theme.u(32px);
+                height: Theme.u(36px);
+                spacing: Theme.u(8px);
+                Btn { horizontal-stretch: 1; text: PrintView.stopping ? "סגירה" : PrintView.sending ? "עצירה" : "ביטול"; element-id: "print-cancel"; clicked => { PrintView.cancel(); } }
+                Btn { horizontal-stretch: 1; text: "להדפיס"; kind: ButtonKind.primary; icon: @image-url("../../../../design/icons/print.svg"); element-id: "print-go"; enabled: PrintView.can-print && !PrintView.sending; clicked => { PrintView.print(); } }
+            }
+        }
+        Rectangle { x: parent.width - 1px; width: 1px; background: Theme.line; }
+    }
+}
