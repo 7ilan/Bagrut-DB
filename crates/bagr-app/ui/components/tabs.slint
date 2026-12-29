@@ -47,6 +47,7 @@ component Tab inherits Pressable {
             background: root.active ? Theme.surface : root.closable || root.hover ? Theme.well : transparent;
             animate background { duration: Theme.d-hover; }
         }
+        if root.active: Rectangle { x: 14px; y: 0px; width: parent.width - 28px; height: 3px; border-bottom-left-radius: 3px; border-bottom-right-radius: 3px; background: Theme.accent; }
     }
     if root.keyboard-focus: Rectangle {
         x: 3px;

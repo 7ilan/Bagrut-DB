@@ -9,7 +9,7 @@ use slint::{ComponentHandle, PlatformError, SharedString};
 
 use crate::app::App;
 use crate::tabs::{Content, TABLE, TEST};
-use crate::{AppState, Frame, MainWindow, Overlay, Tabs, Theme, fields, frame, screens, shortcuts, theme};
+use crate::{AppState, Frame, MainWindow, Overlay, Tabs, fields, frame, screens, shortcuts, theme};
 
 fn env(name: &str) -> Option<String> {
     std::env::var(name).ok().filter(|v| !v.is_empty())
@@ -58,9 +58,7 @@ pub fn run() -> Result<(), PlatformError> {
             Ok(_) => {
                 frame::install(&ui, place, custom);
                 theme::apply(&start);
-                let shown = ui.show();
-                ui.global::<Theme>().set_fades(true);
-                shown
+                ui.show()
             }
             Err(e) => Err(e),
         };
