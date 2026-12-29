@@ -73,7 +73,11 @@ Questions line up in one style. Click any title to change it, drag to reorder, t
 
 **Where are my tests saved?** On your PC only, in `%APPDATA%\Bagrut DB`. Copy that folder to back them up.
 
-**How do I update?** Download the installer again and run it. Your tests stay.
+**How do I update?** You don't have to. When there is a new version it is installed after you close the program, and new
+exams appear in the table when the Ministry publishes them. You can switch this off in the settings. (From 1.1.0, install once by hand.)
+
+**What does it connect to?** GitHub, for new versions, and the Ministry of Education's site, for exams. Nothing else, and
+nothing about you or your tests is sent.
 
 **How do I remove it?** Windows Settings → Apps → Bagrut DB → Uninstall. Your tests are kept.
 

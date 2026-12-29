@@ -110,7 +110,8 @@ impl Library {
     /// `קיץ 2023, מועד ב, שאלון 35582, שאלה 3`
     pub fn source_label(&self, q: QuestionIx) -> String {
         let question = self.catalog.question(q);
-        labels::source_label(self.catalog.exam(question.exam), question.number)
+        let label = labels::source_label(self.catalog.exam(question.exam), question.number);
+        if question.is_page() { label.replace("שאלה", "עמוד") } else { label }
     }
 
     /// Edits apply to every identical copy of the question.

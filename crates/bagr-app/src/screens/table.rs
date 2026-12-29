@@ -169,6 +169,19 @@ pub fn on_event(app: &App, event: &Event) {
             begin(app);
             refresh(app);
         }
+        // `FilterChanged` follows.
+        Event::ArchiveChanged(moved) => {
+            let current = STATE.with_borrow_mut(|s| {
+                let (row, column) = s.current.take()?;
+                s.table.rows.get(row)?.exams.get(column).copied().flatten()
+            });
+            begin(app);
+            STATE.with_borrow_mut(|s| {
+                // So that the columns, rows and cells are made again.
+                s.cells.clear();
+                s.current = current.and_then(|e| place_of(&s.table, moved.exam(e)?));
+            });
+        }
         Event::TagsChanged(_) => find_used(app),
         // Before the start is complete there is nothing to show.
         Event::FilterChanged if app.is_ready() => refresh(app),
@@ -542,6 +555,9 @@ impl State {
                         (true, _) => CellLook::Match,
                     };
                     let count = if look == CellLook::Match { cell.matched } else { cell.total };
+                    // An exam that was not divided into questions has pages instead.
+                    let pages = c.questions_of(cell.exam).next().is_some_and(|q| c.question(q).is_page());
+                    let cell = if pages { Cell { total: 0, ..cell } } else { cell };
                     let text = if cell.total == 0 { "בגרות".into() } else { questions(count as usize) };
                     let short = if cell.total == 0 { "–".into() } else { count.to_string() };
                     let solution = c.exam_solution(cell.exam).is_some();

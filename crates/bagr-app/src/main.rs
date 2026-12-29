@@ -3,6 +3,7 @@
 
 mod app;
 mod clipboard;
+mod cutter;
 mod downloads;
 mod fields;
 mod frame;
@@ -15,6 +16,7 @@ mod shell;
 mod shortcuts;
 mod tabs;
 mod theme;
+mod updates;
 mod words;
 
 slint::include_modules!();

@@ -36,6 +36,8 @@ pub struct Settings {
     pub table_zoom: f32,
     /// The table is as large as lets every paper fit the window, instead of `table_zoom`.
     pub table_fit: bool,
+    /// The program looks for new versions and new exams by itself.
+    pub automatic_updates: bool,
     /// Anything else the window wants to remember; keys from other versions are kept too.
     #[serde(flatten)]
     pub extra: serde_json::Map<String, serde_json::Value>,
@@ -51,6 +53,7 @@ impl Default for Settings {
             text_size: 100,
             table_zoom: 1.0,
             table_fit: false,
+            automatic_updates: true,
             extra: Default::default(),
         }
     }

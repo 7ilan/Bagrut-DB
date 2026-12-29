@@ -1,5 +1,5 @@
 import { AboutSlint } from "std-widgets.slint";
-import { Theme, Txt, Btn, TextBtn, ScrollArea, Segmented, AppState } from "../components/all.slint";
+import { Theme, Txt, Btn, TextBtn, ScrollArea, Segmented, CheckRow, AppState } from "../components/all.slint";
 
 export global SettingsView {
     // Exams and solutions that are not on this computer.
@@ -7,6 +7,11 @@ export global SettingsView {
     in property <string> missing-text;
     in property <string> font-licence;
     callback download-all();
+    in property <bool> automatic;
+    // When it last looked for something new, and what keeps the program itself from updating.
+    in property <string> checked-text;
+    callback set-automatic(on: bool);
+    callback open-changelog();
 }
 
 component Section inherits VerticalLayout {
@@ -54,6 +59,22 @@ export component SettingsScreen inherits Rectangle {
                     selected(i) => { AppState.choose-text-size(i); }
                 }
                 Para { text: "משנה את הכפתורים, התפריטים והכיתובים. הבגרויות, דפי המבחן וההדפסה נשארים כמו שהם."; }
+            }
+            Line { }
+            Section {
+                title: "עדכונים";
+                check := CheckRow {
+                    text: "עדכונים אוטומטיים";
+                    element-id: "automatic-updates";
+                    checked: SettingsView.automatic;
+                    toggled(on) => { SettingsView.set-automatic(on); }
+                }
+                Para { text: "גרסה חדשה מותקנת לבד אחרי שסוגרים את התוכנה, ובגרויות חדשות נוספות לטבלה כשהן מתפרסמות."; }
+                Txt { text: SettingsView.checked-text; font-size: Theme.text-tiny; color: Theme.ink3; wrap: word-wrap; }
+                HorizontalLayout {
+                    alignment: end;
+                    TextBtn { text: "מה חדש"; element-id: "open-changelog"; clicked => { SettingsView.open-changelog(); } }
+                }
             }
             Line { }
             Section {

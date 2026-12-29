@@ -184,7 +184,7 @@ pub fn download(
     report
 }
 
-fn pause(delay: Duration, cancel: &AtomicBool) {
+pub(crate) fn pause(delay: Duration, cancel: &AtomicBool) {
     let end = std::time::Instant::now() + delay;
     while !cancel.load(Ordering::Relaxed) {
         let left = end.saturating_duration_since(std::time::Instant::now());
@@ -244,142 +244,12 @@ pub fn matches_hash(path: &Path, sha256: &str) -> bool {
     fs::read(path).is_ok_and(|b| hex(&Sha256::digest(&b)).eq_ignore_ascii_case(sha256))
 }
 
-fn hex(bytes: &[u8]) -> String {
+pub(crate) fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
 #[cfg(windows)]
-pub use winhttp::WinHttp;
-
-/// The HTTP client that comes with Windows: its TLS, certificates and proxy settings, and no extra code to ship.
-#[cfg(windows)]
-mod winhttp {
-    use std::ffi::c_void;
-    use std::ptr::{null, null_mut};
-
-    use windows_sys::Win32::Networking::WinHttp::*;
-
-    use super::{DownloadError, Sink, Transport};
-
-    #[derive(Debug, Default)]
-    pub struct WinHttp {
-        /// Tests talk to a plain local server.
-        #[cfg(test)]
-        pub allow_http: bool,
-    }
-
-    struct Handle(*mut c_void);
-
-    impl Handle {
-        fn new(h: *mut c_void) -> Result<Handle, DownloadError> {
-            if h.is_null() { Err(last_error()) } else { Ok(Handle(h)) }
-        }
-    }
-    impl Drop for Handle {
-        fn drop(&mut self) {
-            // SAFETY: a non-null handle from WinHTTP, closed exactly once.
-            unsafe { WinHttpCloseHandle(self.0) };
-        }
-    }
-
-    fn last_error() -> DownloadError {
-        let e = std::io::Error::last_os_error();
-        // WinHTTP's own codes have no text in the system table.
-        DownloadError::Network(match e.raw_os_error().unwrap_or(0) as u32 {
-            ERROR_WINHTTP_NAME_NOT_RESOLVED => "server name not found".into(),
-            ERROR_WINHTTP_CANNOT_CONNECT => "cannot connect".into(),
-            ERROR_WINHTTP_CONNECTION_ERROR => "connection lost".into(),
-            ERROR_WINHTTP_TIMEOUT => "timed out".into(),
-            ERROR_WINHTTP_SECURE_FAILURE => "secure connection failed".into(),
-            code => format!("WinHTTP error {code}"),
-        })
-    }
-
-    fn check(ok: i32) -> Result<(), DownloadError> {
-        if ok == 0 { Err(last_error()) } else { Ok(()) }
-    }
-
-    fn wide(s: &str) -> Vec<u16> {
-        s.encode_utf16().chain([0]).collect()
-    }
-
-    impl WinHttp {
-        fn plain_allowed(&self) -> bool {
-            #[cfg(test)]
-            return self.allow_http;
-            #[cfg(not(test))]
-            false
-        }
-    }
-
-    impl Transport for WinHttp {
-        fn get(&self, url: &str, sink: &mut Sink<'_>) -> Result<(), DownloadError> {
-            let (secure, rest) = match (url.strip_prefix("https://"), url.strip_prefix("http://")) {
-                (Some(rest), _) => (true, rest),
-                (_, Some(rest)) if self.plain_allowed() => (false, rest),
-                _ => return Err(DownloadError::NotHttps),
-            };
-            let (host, path) = rest.split_at(rest.find('/').unwrap_or(rest.len()));
-            let (host, port) = match host.rsplit_once(':') {
-                Some((h, p)) => (h, p.parse().map_err(|_| DownloadError::Network("bad port".into()))?),
-                None => (host, if secure { 443 } else { 80 }),
-            };
-            let agent = wide("Mozilla/5.0 (compatible; pdf-fetcher/1.0)");
-            let (host, path, verb) = (wide(host), wide(path), wide("GET"));
-            let flags = if secure { WINHTTP_FLAG_SECURE } else { 0 };
-
-            // SAFETY: strings are NUL-terminated and outlive the calls, buffers are passed with their real sizes,
-            // and the handles are used while alive and closed in reverse order of creation.
-            unsafe {
-                let session =
-                    Handle::new(WinHttpOpen(agent.as_ptr(), WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, null(), null(), 0))?;
-                check(WinHttpSetTimeouts(session.0, 15_000, 15_000, 15_000, 30_000))?;
-                let connection = Handle::new(WinHttpConnect(session.0, host.as_ptr(), port, 0))?;
-                let request = Handle::new(WinHttpOpenRequest(
-                    connection.0,
-                    verb.as_ptr(),
-                    path.as_ptr(),
-                    null(),
-                    null(),
-                    null(),
-                    flags,
-                ))?;
-                let disable = WINHTTP_DISABLE_REDIRECTS;
-                check(WinHttpSetOption(
-                    request.0,
-                    WINHTTP_OPTION_DISABLE_FEATURE,
-                    (&raw const disable).cast(),
-                    size_of::<u32>() as u32,
-                ))?;
-                check(WinHttpSendRequest(request.0, null(), 0, null(), 0, 0, 0))?;
-                check(WinHttpReceiveResponse(request.0, null_mut()))?;
-
-                let mut status = 0u32;
-                let mut size = size_of::<u32>() as u32;
-                check(WinHttpQueryHeaders(
-                    request.0,
-                    WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
-                    null(),
-                    (&raw mut status).cast(),
-                    &mut size,
-                    null_mut(),
-                ))?;
-                if status != 200 {
-                    return Err(DownloadError::Status(status));
-                }
-                let mut buffer = vec![0u8; 32 * 1024];
-                loop {
-                    let mut read = 0u32;
-                    check(WinHttpReadData(request.0, buffer.as_mut_ptr().cast(), buffer.len() as u32, &mut read))?;
-                    if read == 0 {
-                        return Ok(());
-                    }
-                    sink(&buffer[..read as usize])?;
-                }
-            }
-        }
-    }
-}
+pub use crate::web::WinHttp;
 
 #[cfg(test)]
 mod tests {
@@ -538,7 +408,7 @@ mod tests {
                 };
             }
         });
-        let client = WinHttp { allow_http: true };
+        let client = WinHttp { local: true };
         let get = |path: &str| {
             let mut got = Vec::new();
             client.get(&format!("{base}{path}"), &mut |b| {

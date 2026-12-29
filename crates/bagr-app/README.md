@@ -11,6 +11,7 @@ PDFs. The look is decided in `docs/design.md`; its tokens are in `ui/theme.slint
 | Exam tab, tags, solutions | `ui/screens/exam.slint`, `src/screens/exam.rs` | `on_key` |
 | `המבחן שלי`, preview, export, print | `ui/screens/my-test.slint`, `src/screens/my_test.rs` | `on_key` |
 | Settings, about | `ui/screens/settings.slint`, `src/screens/settings.rs` | |
+| What is new | `ui/screens/changelog.slint`, `src/screens/changelog.rs` | |
 
 What is in them now is a stub that shows how it is done. Keep the names `TableScreen`/`TableView`,
 `ExamScreen`/`ExamView`, `TestScreen`/`TestView`, because `ui/app.slint` uses them, and `focus-search()` on the table.
@@ -44,6 +45,8 @@ app.edit_settings(|s| s.export_dir = Some(dir));  // saved
   it cancels.** Ask only for what is near the visible part, newest first. `done` runs at once if the picture is cached, so
   hold no borrow while asking. `Subject::SolutionPage` refuses pages that must not be shown.
 - Files: `has_pdf`, `fetch` (downloads, urgent) → `PdfArrived` or `PdfFailed`. `fetch_missing` for everything.
+- `Event::ArchiveChanged`: exams were added while the program runs, and every `ExamIx` and `QuestionIx` has a new value; anything
+  that keeps one must take the new one from the event. `updates.rs` looks for new exams and versions, `cutter.rs` reads their PDFs.
 - Slow work: `spawn(|| work, |app, result| …)`. For the preview and export move `test_sources()`, a clone of
   `test().sheet()` and `pdf_files()` into it, call `bagr_pdf::export`, and show pages with `Subject::TestPage`.
   `frame::handle()` is the window for the print dialog.
@@ -110,6 +113,13 @@ the state folder first. Windows 11 shows the print dialog from another process, 
 `click ID` presses at the middle of the element, but **inside a popup the positions are relative to the popup**, so it
 misses: use `click-at X Y` there, with the place read from a screenshot. `smallest` prints the smallest window size.
 
+### Updates
+
+A harness build looks for nothing by itself. With `BAGRUT_DB_SERVER=http://127.0.0.1:PORT` it asks `tools/update_server.py`
+instead of GitHub and the Ministry, half a second after the start. Set `LOCALAPPDATA` to an empty folder too, because new exams
+are kept there, and `BAGRUT_DB_TODAY=2027-03-22` for a day on which new exams can exist. It counts as installed only if `BAGRUT_DB_APP_ID` names an installation of the folder it runs from; build such an
+installer with `ISCC /DId=... /DName=... /DSource=...`, never with the real id. `changelog` opens the page `מה חדש`.
+
 The exit code is 1 if a line failed. `ids` lists what can be clicked; an unknown command prints all of them, and
 `src/harness.rs` explains them. `frame-time COMMAND` prints how long an input takes to reach the screen. `expect` compares the value, or the label if there is none, with a part of the text;
 `exact` the whole value. The window opens behind the others.
@@ -118,6 +128,7 @@ The exit code is 1 if a line failed. `ids` lists what can be clicked; an unknown
 |---|---|
 | `BAGRUT_DB_STATE` | folder for the user's work instead of the real one |
 | `BAGRUT_DB_DATA` | folder with the PDFs; needed when the exe is outside the project |
+| `BAGRUT_DB_SERVER`, `BAGRUT_DB_TODAY`, `BAGRUT_DB_APP_ID` | harness only, see "Updates" |
 | `BAGRUT_DB_BUNDLE` | harness only: a JSON archive instead of the built-in one, like the `bundle.json` that bagr-core's build writes |
 | `BAGRUT_DB_RENDERER` | `software` or `femtovg`; also `"renderer"` in settings.json |
 | `BAGRUT_DB_FRAME` | `system` = the title bar of Windows |

@@ -14,6 +14,8 @@ pub enum Content {
     Exam(ExamIx),
     Test,
     Settings,
+    /// `מה חדש`
+    Changelog,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -105,6 +107,16 @@ impl Tabs {
         }
     }
 
+    /// After the archive changed: `to` gives each exam its new number. Tabs of an exam that is gone must be closed before.
+    pub fn renumber(&mut self, to: impl Fn(ExamIx) -> Option<ExamIx>) {
+        let new = |c: Content| match c {
+            Content::Exam(ix) => to(ix).map(Content::Exam),
+            other => Some(other),
+        };
+        self.open.retain_mut(|t| new(t.content).map(|c| t.content = c).is_some());
+        self.closed.retain_mut(|(_, old)| new(*old).map(|c| *old = c).is_some());
+    }
+
     /// The neighbour in the order of the strip, going round.
     pub fn neighbour(&self, forward: bool) -> TabId {
         let order: Vec<TabId> = [TABLE].into_iter().chain(self.open.iter().map(|t| t.id)).chain([TEST]).collect();
@@ -150,6 +162,21 @@ mod tests {
         t.reopen();
         assert_eq!(t.open().iter().map(|t| t.content).collect::<Vec<_>>(), [exam(2), exam(1), exam(0)]);
         assert_eq!(t.active().content, exam(1));
+        assert_eq!(t.reopen(), None);
+    }
+
+    #[test]
+    fn a_new_archive() {
+        let mut t = Tabs::default();
+        let ids: Vec<_> = (0..4).map(|n| t.show(exam(n), false)).collect();
+        t.close(ids[0]);
+        t.close(ids[1]);
+        t.show(Content::Changelog, true);
+        t.renumber(|ix| (ix.0 != 1).then_some(ExamIx(ix.0 + 10)));
+        let open: Vec<_> = t.open().iter().map(|t| t.content).collect();
+        assert_eq!(open, [exam(12), exam(13), Content::Changelog]);
+        assert_eq!((t.active().id, t.active().content), (ids[3], exam(13)));
+        assert_eq!(t.reopen().and_then(|id| t.get(id)).map(|t| t.content), Some(exam(10)));
         assert_eq!(t.reopen(), None);
     }
 

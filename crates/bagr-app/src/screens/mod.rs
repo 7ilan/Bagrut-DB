@@ -1,6 +1,7 @@
 //! One module per screen, each with its .slint file in ui/screens. A module has `wire`, which connects the callbacks
 //! once, and `on_event`, which hears every [`Event`]. This file only passes things on.
 
+pub mod changelog;
 pub mod exam;
 pub mod my_test;
 pub mod settings;
@@ -16,6 +17,7 @@ pub fn wire(app: &App) {
     exam::wire(app);
     my_test::wire(app);
     settings::wire(app);
+    changelog::wire(app);
 }
 
 pub fn on_event(app: &App, event: &Event) {
@@ -23,6 +25,7 @@ pub fn on_event(app: &App, event: &Event) {
     exam::on_event(app, event);
     my_test::on_event(app, event);
     settings::on_event(app, event);
+    changelog::on_event(app, event);
 }
 
 /// For what is measured in Rust; the rest follows `Theme.scale` by itself.
@@ -38,6 +41,6 @@ pub fn on_key(app: &App, text: &SharedString, ctrl: bool, shift: bool, alt: bool
         Content::Table => table::on_key(app, text, ctrl, shift, alt),
         Content::Exam(_) => exam::on_key(app, text, ctrl, shift, alt),
         Content::Test => my_test::on_key(app, text, ctrl, shift, alt),
-        Content::Settings => false,
+        Content::Settings | Content::Changelog => false,
     }
 }

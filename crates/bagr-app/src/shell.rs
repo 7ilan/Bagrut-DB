@@ -72,11 +72,13 @@ pub fn run() -> Result<(), PlatformError> {
         #[cfg(feature = "harness")]
         crate::harness::start(&start);
         start.load();
+        crate::updates::start(&start);
     });
     ready.map_err(|e| PlatformError::Other(e.to_string()))?;
 
     slint::run_event_loop()?;
     app.finish();
+    crate::updates::finish(&app);
     match failure.take() {
         Some(e) => Err(e),
         None => Ok(()),

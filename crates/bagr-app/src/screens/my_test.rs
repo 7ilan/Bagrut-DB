@@ -170,7 +170,8 @@ pub fn on_event(app: &App, event: &Event) {
             fill(app);
             saved::look(app);
         }
-        Event::TestChanged => fill(app),
+        // A question of the test may have been unknown until now.
+        Event::TestChanged | Event::ArchiveChanged(_) => fill(app),
         Event::TabActivated(TEST) => preview::refresh(app),
         Event::TabActivated(_) => {
             end_edit(app);

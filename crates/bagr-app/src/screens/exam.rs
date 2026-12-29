@@ -21,7 +21,7 @@ use bagr_core::sheet::Item;
 use slint::platform::Key;
 use slint::{ComponentHandle, Image, Model, ModelRc, SharedString, Timer, VecModel};
 
-use crate::app::{App, Event};
+use crate::app::{App, Event, Renumbered};
 use crate::pictures::{NoPicture, Picture, Subject, Ticket};
 use crate::shortcuts::latin;
 use crate::tabs::{Content, TEST, TabId};
@@ -33,6 +33,8 @@ use solution::Plan;
 /// The row number of the solution of the whole exam, and of the exam's own PDF.
 const WHOLE: i32 = -1;
 const EXAM_FILE: i32 = -2;
+const UNDIVIDED: &str = "לא חולקה לשאלות, לכן מוצגים העמודים כמו שהם";
+const NOT_DIVIDED: &str = "לא הצלחנו לחלק את הבגרות הזאת לשאלות, לכן מוצגים העמודים שלה כמו שהם.";
 /// Tags in the head of a box before "ועוד 3".
 const TAGS: usize = 5;
 /// How long the window must keep its size before pictures are drawn again.
@@ -194,6 +196,7 @@ pub fn on_event(app: &App, event: &Event) {
             fill_side(app);
             refresh(app);
         }
+        Event::ArchiveChanged(moved) => renumber(app, moved),
         // Tag edits are followed by it too.
         Event::FilterChanged => refresh(app),
         Event::PdfArrived(kind, exam) => {
@@ -306,7 +309,9 @@ fn fill(app: &App, tab: TabId) {
         });
         view.set_title(format!("בגרות {}", sitting(e)).into());
         let count = c.questions_of(exam).len();
-        let sub = format!("שאלון {} • {} יחידות לימוד • {}", num(short_code(&e.code)), num(e.units), questions(count));
+        let pages = c.questions_of(exam).next().is_some_and(|q| c.question(q).is_page());
+        let count = if pages { UNDIVIDED.into() } else { questions(count) };
+        let sub = format!("שאלון {} • {} יחידות לימוד • {}", num(short_code(&e.code)), num(e.units), count);
         view.set_subtitle(sub.into());
     }
     measure(app);
@@ -326,6 +331,38 @@ fn fill(app: &App, tab: TabId) {
         app.fetch(PdfKind::Exam, exam);
     }
     show_files(app);
+}
+
+/// The archive changed. What is on show stays as it is, unless this exam itself is another one now.
+fn renumber(app: &App, moved: &Renumbered) {
+    let count = |exam| app.library().catalog().questions_of(exam).len();
+    let offset = app.ui().global::<ExamView>().get_offset();
+    let refill = with(|s| {
+        s.failed = s.failed.drain().filter_map(|((k, e), why)| Some(((k, moved.exam(e)?), why))).collect();
+        let old = s.exam?;
+        let mut same = true;
+        let mut open = |o: &mut Option<Open>| {
+            if let Some(o) = o {
+                moved.exam(o.plan.exam).map_or_else(|| same = false, |e| o.plan.exam = e);
+            }
+        };
+        open(&mut s.whole);
+        s.rows.iter_mut().for_each(|r| open(&mut r.solution));
+        for r in &mut s.rows {
+            moved.question(r.q).map_or_else(|| same = false, |q| r.q = q);
+        }
+        s.exam = moved.exam(old);
+        if same && s.exam.is_some_and(|e| count(e) == s.rows.len()) {
+            return None;
+        }
+        // It was divided into other questions: what was remembered about its rows is wrong now.
+        let tab = std::mem::take(&mut s.tab);
+        s.tabs.insert(tab, Memory { offset, ..Default::default() });
+        Some(tab)
+    });
+    if let Some(tab) = refill {
+        fill(app, tab);
+    }
 }
 
 /// `קיץ 2023, מועד ב׳`
@@ -408,11 +445,12 @@ fn refresh(app: &App) {
 
         let doubt = lib.review_reasons(q).into_iter().find_map(|r| match r {
             ReviewReason::Tags(note) => Some(note),
+            ReviewReason::Untagged if question.is_page() => Some(NOT_DIVIDED.into()),
             ReviewReason::Untagged => Some("לשאלה הזאת עוד אין תגיות.".into()),
             ReviewReason::Cut(_) => None,
         });
         let new = ExamBox {
-            number: format!("שאלה {}", num(question.number)).into(),
+            number: format!("{} {}", if question.is_page() { "עמוד" } else { "שאלה" }, num(question.number)).into(),
             topic: topics.iter().map(|t| t.text.as_str()).collect::<Vec<_>>().join(" • ").into(),
             topic_match: topics.iter().any(|t| t.r#match),
             chapter: name.into(),

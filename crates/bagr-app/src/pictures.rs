@@ -104,6 +104,8 @@ impl Pixels {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 struct Key {
+    /// Of the archive that the numbers belong to.
+    archive: u32,
     kind: u8,
     of: u32,
     page: u32,
@@ -174,6 +176,7 @@ struct Shared {
 pub struct Pictures {
     shared: Arc<Shared>,
     next: std::cell::Cell<u64>,
+    archive: std::cell::Cell<u32>,
 }
 
 /// How many of the next drawings should panic, for tests.
@@ -199,7 +202,15 @@ impl Pictures {
             let run = move || shared.work();
             let _ = std::thread::Builder::new().name(format!("pictures-{n}")).spawn(run);
         }
-        Pictures { shared, next: Default::default() }
+        Pictures { shared, next: Default::default(), archive: Default::default() }
+    }
+
+    /// The archive changed, and with it the numbers of exams and questions.
+    pub fn renumbered(&self) {
+        self.archive.set(self.archive.get() + 1);
+        let mut cache = self.shared.cache.lock().unwrap();
+        cache.entries.clear();
+        cache.bytes = 0;
     }
 
     /// `width` in pixels of the screen. `done` is called at once if the picture is in the cache, else later, on this
@@ -216,7 +227,8 @@ impl Pictures {
         let cancelled = Arc::new(AtomicBool::new(false));
         let ticket = Ticket { id, cancelled: cancelled.clone() };
         let width = width.clamp(16, 4096);
-        let key = |kind, of, page| Some(Key { kind, of, page, width });
+        let archive = self.archive.get();
+        let key = |kind, of, page| Some(Key { archive, kind, of, page, width });
         let exam_pdf = |kind, exam: ExamIx| Some((kind, catalog.exam(exam).id.clone()));
         let (key, pdf, what) = match subject {
             Subject::Question(q) => {

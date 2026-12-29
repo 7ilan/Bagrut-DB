@@ -4,10 +4,16 @@ use std::collections::{BTreeMap, HashMap};
 use std::ops::{Range, RangeInclusive};
 
 pub use crate::data::{Bundle, Confidence, Exam, Moed, Season, SolutionKind, Taxonomy, TextLayer};
-use crate::data::{QuestionEntry, SolutionEntry, TagEntry};
+use crate::data::{QuestionEntry, QuestionFile, SolutionEntry, TagEntry};
 use crate::geom::Segment;
 
 static EMBEDDED: &str = include_str!(concat!(env!("OUT_DIR"), "/bundle.json"));
+
+/// The metadata built into the program, before it is joined up; [`crate::supplement::merge`] adds newer exams to it.
+pub fn embedded_bundle() -> Bundle {
+    // build.rs wrote this from the same types, so it always parses.
+    serde_json::from_str(EMBEDDED).expect("embedded metadata")
+}
 
 /// Position of an exam in [`Catalog::exams`]. Not stable between builds: save the string id instead.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -31,6 +37,13 @@ pub struct Question {
     pub canonical: QuestionIx,
     /// Shipped tags. A twin without tags of its own gets those of the canonical question.
     pub tags: Option<Tags>,
+}
+
+impl Question {
+    /// A page of an exam that could not be divided into questions, see [`crate::supplement`]. `number` is the page's.
+    pub fn is_page(&self) -> bool {
+        crate::supplement::is_page(&self.id)
+    }
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -121,8 +134,7 @@ pub struct Catalog {
 impl Catalog {
     /// The metadata built into the program.
     pub fn embedded() -> Catalog {
-        // build.rs wrote this from the same types, so it always parses.
-        Catalog::new(serde_json::from_str(EMBEDDED).expect("embedded metadata"))
+        Catalog::new(embedded_bundle())
     }
 
     /// Entries that refer to something unknown are left out; `validate` reports them.
@@ -231,6 +243,28 @@ impl Catalog {
     }
     pub fn questions_of(&self, exam: ExamIx) -> impl ExactSizeIterator<Item = QuestionIx> + use<> {
         self.ranges[exam.0 as usize].clone().map(QuestionIx)
+    }
+    /// The questions of an exam as they came from its file.
+    pub fn question_file(&self, exam: ExamIx) -> QuestionFile {
+        let entry = |ix| {
+            let q = self.question(ix);
+            QuestionEntry {
+                id: q.id.clone(),
+                number: q.number,
+                chapter: q.chapter,
+                chapter_title: q.chapter_title.clone(),
+                points: q.points.clone(),
+                segments: q.segments.clone(),
+                review: q.review.clone(),
+                same_as: (q.canonical != ix).then(|| self.question(q.canonical).id.clone()),
+            }
+        };
+        QuestionFile {
+            schema: 1,
+            exam_id: self.exam(exam).id.clone(),
+            instructions: self.exam_instructions(exam).to_owned(),
+            questions: self.questions_of(exam).map(entry).collect(),
+        }
     }
     /// The exam's own official solution.
     pub fn exam_solution(&self, exam: ExamIx) -> Option<&Solution> {

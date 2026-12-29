@@ -33,6 +33,26 @@ Needs [Inno Setup 6](https://jrsoftware.org/isinfo.php). It packs `dist/bagrut-d
 The installer is `dist/Bagrut-DB-Setup.exe`. It installs for the current user, without an administrator password. The exam PDFs are not inside. Uninstalling keeps your
 tests and settings and asks about the downloaded exams.
 
+## Release a new version
+
+Installed copies look at the latest GitHub release every six hours, download its installer in the background, and install it
+after the user closes the program. So that a release reaches them:
+
+1. Raise `version` in `Cargo.toml`: three numbers, higher than before.
+2. Add an entry at the top of `data/changelog.json` with the same version. A test fails without it.
+3. Build the exe and the installer, and run the tests.
+4. Publish a GitHub release with the tag `v` + version, for example `v1.2.0`, not as a draft or pre-release and marked as the
+   latest, with the installer as an asset named exactly `Bagrut-DB-Setup.exe`.
+
+The program refuses an installer whose size or SHA-256 differs from what GitHub's API states, and versions that are not
+newer. An installer that fails is tried four times. Never change `Id` in `installer/bagrut-db.iss`. Version 1.1.0 and older do not
+update themselves: their users install once more by hand.
+
+Exams that come out between releases are found by the program itself. When they are added to `data/`, the entries of a
+release replace those that the program made.
+
+To test all this without the internet: `tools/update_server.py` and "Updates" in `crates/bagr-app/README.md`.
+
 ## Get the PDFs again
 
 They are not in git. Either use the settings screen of the program, or, with Python 3 (`pip install pypdfium2`):

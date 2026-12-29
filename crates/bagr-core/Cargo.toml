@@ -4,6 +4,10 @@ version.workspace = true
 edition.workspace = true
 publish.workspace = true
 
+[features]
+# Lets a test talk to a server on this computer. Never part of a build for users.
+harness = []
+
 [dependencies]
 memchr = "2" # already pulled in by serde_json
 serde = { version = "1", features = ["derive"] }
