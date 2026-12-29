@@ -3,7 +3,7 @@
 <p align="center"><b>English</b> · <a href="README.he.md">עברית</a></p>
 
 <p align="center"><a href="https://github.com/7ilan/Bagrut-DB/releases/latest/download/Bagrut-DB-Setup.exe"><img src="docs/images/download.png" alt="Download for Windows" height="64"></a></p>
-<p align="center"><sub>Free · Windows 10 and 11 · 12 MB · no administrator password</sub></p>
+<p align="center"><sub>Free · Windows 10 and 11 · 13 MB · no administrator password</sub></p>
 
 ## Install
 
