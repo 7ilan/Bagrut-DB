@@ -1,5 +1,6 @@
 import { Theme } from "../theme.slint";
 import { Overlay, Editing } from "../state.slint";
+import { IconPaths } from "icon-paths.slint";
 
 // Hebrew text: aligned right, body size.
 export component Txt inherits Text {
@@ -62,14 +63,43 @@ export component FitTxt inherits Rectangle {
     }
 }
 
-// A one-colour icon from design/icons.
-export component Icon inherits Image {
+// A one-colour icon from design/icons, drawn as lines: see design/icons/paths.py. Any other picture is coloured, which
+// costs a texture for each place it is in and each colour it gets.
+export component Icon inherits Rectangle {
+    in property <image> source;
     in property <length> size: Theme.u(20px);
     in property <color> tint: Theme.ink2;
+    property <string> lines: IconPaths.lines(source);
+    property <string> dots: IconPaths.dots(source);
     width: size;
     height: size;
-    colorize: tint;
     accessible-role: none;
+    if root.lines != "": Path {
+        width: 100%;
+        height: 100%;
+        viewbox-width: 20;
+        viewbox-height: 20;
+        commands: root.lines;
+        stroke: root.tint;
+        stroke-width: 0.08 * root.size;
+        stroke-line-cap: round;
+        stroke-line-join: round;
+    }
+    if root.dots != "": Path {
+        width: 100%;
+        height: 100%;
+        viewbox-width: 20;
+        viewbox-height: 20;
+        commands: root.dots;
+        fill: root.tint;
+    }
+    if root.lines == "" && root.dots == "" && root.source.width > 0: Image {
+        width: 100%;
+        height: 100%;
+        source: root.source;
+        colorize: root.tint;
+        accessible-role: none;
+    }
 }
 
 // Keyboard focus ring around the parent: 2 px wide, with a 2 px gap.
@@ -172,17 +202,18 @@ export component Pressable inherits Rectangle {
     if root.ring && root.keyboard-focus: FocusRing { shown: true; radius: root.ring-radius; }
 }
 
-// A raised box. The renderer keeps the blurred shadow as a texture per size, so a card may move for free but should
-// not change size in an animation.
+// A raised box. The renderer keeps the blurred shadow as a texture per size and colour, so a card may move for free but
+// should not change size in an animation. Level 0, the main surface, has none: it would be as large as the window. The
+// shadow of a page is the same in both themes, border included, and stays when the theme changes.
 export component Card inherits Rectangle {
     in property <int> level: 1;
     background: Theme.surface;
     border-radius: Theme.r-box;
     border-width: 1px;
-    border-color: Theme.line;
-    drop-shadow-offset-y: level == 0 ? 1px : level == 1 ? 1px : level == 2 ? 4px : 12px;
-    drop-shadow-blur: level == 0 ? 2px : level == 1 ? 3px : level == 2 ? 16px : 36px;
-    drop-shadow-color: level == 0 ? Theme.sh0 : level == 1 ? Theme.sh1 : level == 2 ? Theme.sh2 : Theme.sh3;
+    border-color: level == 2 ? transparent : Theme.line;
+    drop-shadow-offset-y: level == 1 ? 1px : level == 2 ? 4px : 12px;
+    drop-shadow-blur: level == 0 ? 0px : level == 1 ? 3px : level == 2 ? 16px : 36px;
+    drop-shadow-color: level == 0 ? transparent : level == 1 ? Theme.sh1 : level == 2 ? Theme.sh2 : Theme.sh3;
 }
 
 // Turns only while it is on screen, so put it behind an `if`.
@@ -214,7 +245,16 @@ export component EmptyState inherits Rectangle {
         alignment: center;
         spacing: Theme.u(8px);
         padding: Theme.u(24px);
-        HorizontalLayout { alignment: center; Icon { source: root.icon; size: Theme.u(40px); tint: Theme.ink3; } }
+        HorizontalLayout {
+            alignment: center;
+            Rectangle {
+                width: Theme.u(72px);
+                height: self.width;
+                border-radius: self.width / 2;
+                background: Theme.soft;
+                Icon { source: root.icon; size: Theme.u(36px); tint: Theme.accentink; }
+            }
+        }
         Txt { text: root.title; font-size: Theme.text-empty; font-weight: 700; horizontal-alignment: center; }
         Txt { text: root.body; color: Theme.ink2; horizontal-alignment: center; wrap: word-wrap; }
         HorizontalLayout { alignment: center; padding-top: Theme.u(8px); spacing: Theme.u(8px); @children }
