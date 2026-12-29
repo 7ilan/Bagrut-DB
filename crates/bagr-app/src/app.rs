@@ -514,6 +514,9 @@ impl App {
         let ui = self.ui();
         let global = ui.global::<crate::Tabs>();
         let changed = global.get_active() != active.id;
+        if changed {
+            crate::theme::hold_still(self);
+        }
         global.set_active(active.id);
         global.set_active_kind(match active.content {
             Content::Table => TabKind::Table,

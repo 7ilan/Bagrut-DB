@@ -47,11 +47,8 @@ export component MainWindow inherits Window {
 
     // Slint's own widgets (menus, the Slint badge) follow the theme.
     property <bool> dark: Theme.dark;
-    property <float> shade: Theme.dark ? 1 : 0;
-    animate shade { duration: Theme.fades ? Theme.d-switch : 0ms; easing: ease-out; }
-    changed shade => { Theme.t = shade; }
     changed dark => { Palette.color-scheme = dark ? ColorScheme.dark : ColorScheme.light; }
-    init => { Theme.t = shade; Palette.color-scheme = dark ? ColorScheme.dark : ColorScheme.light; }
+    init => { Palette.color-scheme = dark ? ColorScheme.dark : ColorScheme.light; }
 
     keys := FocusScope {
         key-pressed(e) => {
