@@ -1,10 +1,166 @@
-{ "schema": 1, "exam_id": "35571-2026-6", "questions": [
-  {"id": "35571-2026-6-q1", "topics": ["algebra", "probability", "rational-functions"], "contents": ["proof", "conditional-probability", "reciprocal-function", "antiderivative", "graph-matching", "number-of-solutions"], "summary": "ארבעה תרגילים: אינדוקציה, ספרים, הופכי ריבוע ופונקציה קדומה", "confidence": "low", "note": "שאלת תרגילים מעורבים, הנושא הראשי שרירותי"},
-  {"id": "35571-2026-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "infinite-series", "proof"], "summary": "שלוש סדרות הנדסיות אינסופיות, מנה וסכומים", "confidence": "high", "note": ""},
-  {"id": "35571-2026-6-q3", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability", "binomial"], "summary": "הוצאת כדורים רכים וקשים משני שקים וחזרות", "confidence": "high", "note": ""},
-  {"id": "35571-2026-6-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "kite", "similarity", "thales", "area-perimeter"], "summary": "קוטר ודלתון ליד מעגל, הוכחת מקבילים ויחס שטחים", "confidence": "high", "note": ""},
-  {"id": "35571-2026-6-q5", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "cosine-law", "sine-law", "isosceles-triangle", "inscribed-circumscribed"], "summary": "טרפז עם צלעות שוות, זוויות ורדיוס מעגל חסום", "confidence": "high", "note": ""},
-  {"id": "35571-2026-6-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "extremum", "area-integral"], "summary": "חקירת פונקציה רציונלית, הזזה ושטח מכפלה בנגזרת", "confidence": "high", "note": ""},
-  {"id": "35571-2026-6-q7", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "even-odd", "parameter", "extremum", "absolute-value"], "summary": "חקירת מכפלת קוסינוסים עם פרמטר וערך מוחלט", "confidence": "high", "note": ""},
-  {"id": "35571-2026-6-q8", "topics": ["root-functions"], "contents": ["optimization"], "summary": "שורש של ביטוי ריבועי וישר, סכום קטעים מקסימלי", "confidence": "high", "note": ""}
-] }
+{
+ "schema": 1,
+ "exam_id": "35571-2026-6",
+ "questions": [
+  {
+   "id": "35571-2026-6-q1-1",
+   "topics": [
+    "induction"
+   ],
+   "contents": [
+    "proof",
+    "sequence-sum"
+   ],
+   "summary": "הוכחת סכום שברים עם מכפלות במכנה",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-6-q1-2",
+   "topics": [
+    "probability"
+   ],
+   "contents": [
+    "two-way-table",
+    "conditional-probability",
+    "percentages"
+   ],
+   "summary": "ספרי קומיקס ועיון בעברית ובאנגלית: נכון או לא",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-6-q1-3",
+   "topics": [
+    "graph-reading"
+   ],
+   "contents": [
+    "reciprocal-function",
+    "asymptote",
+    "parameter",
+    "number-of-solutions"
+   ],
+   "summary": "סקיצה של 1 חלקי f בריבוע ונקודות משותפות עם ישר",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-6-q1-4",
+   "topics": [
+    "rational-functions"
+   ],
+   "contents": [
+    "antiderivative",
+    "graph-matching",
+    "derivative-graph"
+   ],
+   "summary": "מציאת פונקציה קדומה והתאמת הגרף שלה",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-6-q2",
+   "topics": [
+    "sequences"
+   ],
+   "contents": [
+    "geometric-sequence",
+    "infinite-series",
+    "proof"
+   ],
+   "summary": "שלוש סדרות הנדסיות אינסופיות, מנה וסכומים",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-6-q3",
+   "topics": [
+    "probability"
+   ],
+   "contents": [
+    "tree-diagram",
+    "conditional-probability",
+    "binomial"
+   ],
+   "summary": "הוצאת כדורים רכים וקשים משני שקים וחזרות",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-6-q4",
+   "topics": [
+    "plane-geometry"
+   ],
+   "contents": [
+    "circle-geometry",
+    "kite",
+    "similarity",
+    "thales",
+    "area-perimeter"
+   ],
+   "summary": "קוטר ודלתון ליד מעגל, הוכחת מקבילים ויחס שטחים",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-6-q5",
+   "topics": [
+    "plane-trigonometry"
+   ],
+   "contents": [
+    "trapezoid",
+    "cosine-law",
+    "sine-law",
+    "isosceles-triangle",
+    "inscribed-circumscribed"
+   ],
+   "summary": "טרפז עם צלעות שוות, זוויות ורדיוס מעגל חסום",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-6-q6",
+   "topics": [
+    "rational-functions"
+   ],
+   "contents": [
+    "function-investigation",
+    "parameter",
+    "asymptote",
+    "extremum",
+    "area-integral"
+   ],
+   "summary": "חקירת פונקציה רציונלית, הזזה ושטח מכפלה בנגזרת",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-6-q7",
+   "topics": [
+    "trigonometric-functions"
+   ],
+   "contents": [
+    "function-investigation",
+    "even-odd",
+    "parameter",
+    "extremum",
+    "absolute-value"
+   ],
+   "summary": "חקירת מכפלת קוסינוסים עם פרמטר וערך מוחלט",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-6-q8",
+   "topics": [
+    "root-functions"
+   ],
+   "contents": [
+    "optimization"
+   ],
+   "summary": "שורש של ביטוי ריבועי וישר, סכום קטעים מקסימלי",
+   "confidence": "high",
+   "note": ""
+  }
+ ]
+}

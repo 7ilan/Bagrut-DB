@@ -16,6 +16,7 @@ mod booklet;
 mod finder;
 mod ink;
 mod page;
+mod small;
 mod tags;
 mod text;
 mod title_page;
@@ -100,7 +101,8 @@ pub fn cut(pdf: &[u8], exam_id: &str, taxonomy: &Taxonomy) -> Result<Cut, CutErr
             _ => TextLayer::Partial,
         };
         let paper = title_page::read(&pages);
-        let questions = finder::Finder::new(exam_id, &mut pages).run()?;
+        let mut questions = finder::Finder::new(exam_id, &mut pages).run()?;
+        small::divide(&pages, &mut questions);
         let texts = question_texts(&pages, &questions);
         Ok(Cut {
             tags: tags::guess(&questions, &texts, taxonomy),
@@ -171,7 +173,29 @@ fn with_pages<T>(pdf: &[u8], work: impl FnOnce(Vec<Page>) -> Result<T, CutError>
 /// For the example and the tests: looking at files beside the cuts that people checked.
 #[doc(hidden)]
 pub mod check {
+    use std::collections::BTreeMap;
+
+    use bagr_core::geom::Segment;
+
     use super::*;
+
+    /// The questions with small ones in the place of those that consist of them. For the cuts that Python made.
+    pub fn divided(pdf: &[u8], questions: &QuestionFile) -> Result<QuestionFile, CutError> {
+        with_pages(pdf, |pages| {
+            let mut out = questions.clone();
+            small::divide(&pages, &mut out);
+            Ok(out)
+        })
+    }
+
+    /// The answers to them, out of the answers to whole questions.
+    pub fn small_answers(
+        pdf: &[u8],
+        questions: &QuestionFile,
+        parts: &BTreeMap<u32, Vec<Segment>>,
+    ) -> Result<BTreeMap<u32, Vec<Vec<Segment>>>, CutError> {
+        with_pages(pdf, |pages| Ok(small::answers(&pages, questions, parts)))
+    }
 
     /// The words of each question that the tags go by, for `tools/train.py`.
     pub fn features(pdf: &[u8], questions: &QuestionFile) -> Result<Vec<Vec<String>>, CutError> {

@@ -2,8 +2,8 @@
 
 use std::ops::RangeInclusive;
 
-use bagr_core::catalog::{Catalog, ExamIx, QuestionIx, Solution, SolutionKind};
-use bagr_core::labels::short_code;
+use bagr_core::catalog::{Catalog, ExamIx, QuestionIx, Small, Solution, SolutionKind};
+use bagr_core::labels::{question_label, short_code};
 
 use crate::words::num;
 
@@ -14,6 +14,8 @@ pub struct Plan {
     pub exam: ExamIx,
     /// The number of the question there, when it is about one question. Then only its answer is shown, not the page.
     pub number: Option<u32>,
+    /// Which of the small questions of that question it is about.
+    pub small: Option<Small>,
     pub from_twin: bool,
     pub kind: SolutionKind,
     pub pages: RangeInclusive<u32>,
@@ -27,13 +29,14 @@ const A4: f32 = 1.414;
 
 pub fn of_question(c: &Catalog, q: QuestionIx) -> Option<Plan> {
     let s = c.question_solution(q)?;
-    let parts = s.solution.answer(s.number)?;
+    let parts = s.solution.answer(s.number, s.small)?;
     let ratio = parts.iter().map(|p| (p.rect[3] - p.rect[1]) / (p.column[1] - p.column[0])).sum();
     let page = parts[0].page;
     let kind = s.solution.kind();
     Some(Plan {
         exam: s.exam,
         number: Some(s.number),
+        small: s.small,
         from_twin: s.from_twin,
         kind,
         pages: page..=page,
@@ -46,7 +49,7 @@ pub fn of_question(c: &Catalog, q: QuestionIx) -> Option<Plan> {
 pub fn of_exam(c: &Catalog, exam: ExamIx) -> Option<Plan> {
     let all = |from: ExamIx, s: &Solution, from_twin| {
         let pages = s.show_pages();
-        Plan { exam: from, number: None, from_twin, kind: s.kind(), last: *pages.end(), pages, ratio: A4 }
+        Plan { exam: from, number: None, small: None, from_twin, kind: s.kind(), last: *pages.end(), pages, ratio: A4 }
     };
     if let Some(s) = c.exam_solution(exam) {
         return Some(all(exam, s, false));
@@ -73,9 +76,9 @@ impl Plan {
 
     pub fn heading(&self) -> String {
         match (self.full(), self.number) {
-            (true, Some(n)) => format!("פתרון רשמי של משרד החינוך, שאלה {}", num(n)),
+            (true, Some(n)) => format!("פתרון רשמי של משרד החינוך, {}", question_label(num(n), self.small)),
             (true, None) => "הפתרון הרשמי של משרד החינוך".into(),
-            (false, Some(n)) => format!("תשובה סופית של משרד החינוך, שאלה {}", num(n)),
+            (false, Some(n)) => format!("תשובה סופית של משרד החינוך, {}", question_label(num(n), self.small)),
             (false, None) => "התשובות הסופיות של משרד החינוך".into(),
         }
     }
@@ -127,7 +130,7 @@ mod tests {
         for i in 0..c.exams().len() {
             let Some(s) = c.exam_solution(ExamIx(i as u32)) else { continue };
             let all: Vec<_> =
-                s.start_pages().keys().flat_map(|&n| s.answer(n).unwrap().iter().map(move |p| (n, p))).collect();
+                s.start_pages().keys().flat_map(|&n| s.answer(n, None).unwrap().iter().map(move |p| (n, p))).collect();
             for (k, (n, a)) in all.iter().enumerate() {
                 assert!(a.rect[3] - a.rect[1] < 800.0, "{} {n}", s.exam_id());
                 for (m, b) in &all[k + 1..] {

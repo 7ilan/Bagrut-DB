@@ -1,10 +1,169 @@
-{ "schema": 1, "exam_id": "35571-2025-8", "questions": [
-  {"id": "35571-2025-8-q1", "topics": ["algebra", "plane-geometry", "polynomial-functions"], "contents": ["proof", "trapezoid", "graph-matching", "area-integral", "antiderivative", "parameter"], "summary": "ארבעה תרגילים: אינדוקציה, טרפזים, התאמת גרפים ופונקציה צוברת", "confidence": "low", "note": "שאלת תרגילים מעורבים, הנושא הראשי שרירותי"},
-  {"id": "35571-2025-8-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "infinite-series", "proof"], "summary": "שלוש סדרות הנדסיות אינסופיות, סכומים ומציאת מנה", "confidence": "high", "note": ""},
-  {"id": "35571-2025-8-q3", "topics": ["probability"], "contents": ["conditional-probability", "binomial", "two-way-table"], "summary": "פירות לייצוא בבית אריזה, הסתברות מותנית ובחירה חוזרת", "confidence": "high", "note": ""},
-  {"id": "35571-2025-8-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "similarity", "median-midsegment", "area-perimeter"], "summary": "קוטר ומיתר במעגל, דמיון, קטע אמצעים ויחס שטחים", "confidence": "high", "note": ""},
-  {"id": "35571-2025-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "cosine-law", "angle-bisector", "inscribed-circumscribed"], "summary": "משולש ישר זווית ומשולש צמוד, זוויות ומרכזי מעגלים", "confidence": "high", "note": ""},
-  {"id": "35571-2025-8-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "antiderivative", "graph-matching", "extremum"], "summary": "חקירת פונקציה רציונלית ופונקציה שנגזרתה נתונה באמצעותה", "confidence": "high", "note": ""},
-  {"id": "35571-2025-8-q7", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "even-odd", "asymptote", "extremum", "number-of-solutions", "trigonometric-identity"], "summary": "חקירת קוסינוס והופכי שלו ומספר חיתוכים עם ישר", "confidence": "high", "note": ""},
-  {"id": "35571-2025-8-q8", "topics": ["root-functions"], "contents": ["optimization", "area-perimeter", "parameter"], "summary": "מלבן החסום בחצי מעגל, הפרש היקפים מקסימלי", "confidence": "high", "note": ""}
-] }
+{
+ "schema": 1,
+ "exam_id": "35571-2025-8",
+ "questions": [
+  {
+   "id": "35571-2025-8-q1-1",
+   "topics": [
+    "induction"
+   ],
+   "contents": [
+    "proof",
+    "sequence-sum"
+   ],
+   "summary": "הוכחת סכום שברים עם חזקות של 3",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2025-8-q1-2",
+   "topics": [
+    "plane-geometry",
+    "plane-trigonometry"
+   ],
+   "contents": [
+    "trapezoid",
+    "right-triangle-trigonometry",
+    "area-perimeter"
+   ],
+   "summary": "שני טרפזים עם צלע משותפת, זווית ושטח",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2025-8-q1-3",
+   "topics": [
+    "polynomial-functions"
+   ],
+   "contents": [
+    "graph-matching",
+    "parameter",
+    "area-integral"
+   ],
+   "summary": "התאמת גרפים לפי n זוגי או אי־זוגי ושטח",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2025-8-q1-4",
+   "topics": [
+    "graph-reading"
+   ],
+   "contents": [
+    "definite-integral",
+    "extremum",
+    "area-integral",
+    "derivative-graph"
+   ],
+   "summary": "קיצון של פונקציית שטח והבעת שטח באמצעות S",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2025-8-q2",
+   "topics": [
+    "sequences"
+   ],
+   "contents": [
+    "geometric-sequence",
+    "infinite-series",
+    "proof"
+   ],
+   "summary": "שלוש סדרות הנדסיות אינסופיות, סכומים ומציאת מנה",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2025-8-q3",
+   "topics": [
+    "probability"
+   ],
+   "contents": [
+    "conditional-probability",
+    "binomial",
+    "two-way-table"
+   ],
+   "summary": "פירות לייצוא בבית אריזה, הסתברות מותנית ובחירה חוזרת",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2025-8-q4",
+   "topics": [
+    "plane-geometry"
+   ],
+   "contents": [
+    "circle-geometry",
+    "similarity",
+    "median-midsegment",
+    "area-perimeter"
+   ],
+   "summary": "קוטר ומיתר במעגל, דמיון, קטע אמצעים ויחס שטחים",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2025-8-q5",
+   "topics": [
+    "plane-trigonometry"
+   ],
+   "contents": [
+    "right-triangle-trigonometry",
+    "cosine-law",
+    "angle-bisector",
+    "inscribed-circumscribed"
+   ],
+   "summary": "משולש ישר זווית ומשולש צמוד, זוויות ומרכזי מעגלים",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2025-8-q6",
+   "topics": [
+    "rational-functions"
+   ],
+   "contents": [
+    "function-investigation",
+    "parameter",
+    "asymptote",
+    "antiderivative",
+    "graph-matching",
+    "extremum"
+   ],
+   "summary": "חקירת פונקציה רציונלית ופונקציה שנגזרתה נתונה באמצעותה",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2025-8-q7",
+   "topics": [
+    "trigonometric-functions"
+   ],
+   "contents": [
+    "function-investigation",
+    "even-odd",
+    "asymptote",
+    "extremum",
+    "number-of-solutions",
+    "trigonometric-identity"
+   ],
+   "summary": "חקירת קוסינוס והופכי שלו ומספר חיתוכים עם ישר",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2025-8-q8",
+   "topics": [
+    "root-functions"
+   ],
+   "contents": [
+    "optimization",
+    "area-perimeter",
+    "parameter"
+   ],
+   "summary": "מלבן החסום בחצי מעגל, הפרש היקפים מקסימלי",
+   "confidence": "high",
+   "note": ""
+  }
+ ]
+}

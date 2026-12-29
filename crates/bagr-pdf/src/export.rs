@@ -174,15 +174,18 @@ fn draw_exam(surface: &mut Surface, file: &PdfFile, seg: &Segment, x: f32, y: f3
     }
     // One clip per mask, "everything but the mask", so overlapping masks work as well.
     for m in &seg.masks {
-        let hole = [
-            m[0].max(r[0]),
-            m[1].max(r[1]),
-            m[2].min(r[2]),
-            m[3].min(r[3]),
-        ];
-        if hole[2] <= hole[0] || hole[3] <= hole[1] {
+        if m[2] <= r[0] || m[0] >= r[2] || m[3] <= r[1] || m[1] >= r[3] {
             continue;
         }
+        // Past the edge that it reaches: two edges on one line would leave a hair of what lies between them.
+        let low = |m: f32, r: f32| if m <= r { r - 0.5 } else { m };
+        let high = |m: f32, r: f32| if m >= r { r + 0.5 } else { m };
+        let hole = [
+            low(m[0], r[0]),
+            low(m[1], r[1]),
+            high(m[2], r[2]),
+            high(m[3], r[3]),
+        ];
         let around = [r[0] - 1.0, r[1] - 1.0, r[2] + 1.0, r[3] + 1.0];
         if let Some(path) = rects(&[around, hole]) {
             surface.push_clip_path(&path, &FillRule::EvenOdd);

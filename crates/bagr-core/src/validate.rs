@@ -2,7 +2,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use crate::data::{Bundle, Moed, Season};
+use crate::data::{Bundle, Moed, Season, question_id};
 use crate::geom::{Rect, Segment};
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -54,7 +54,13 @@ pub fn validate(b: &Bundle) -> Findings {
             err(format!("{at}: exam is not in the manifest"));
         }
         for q in &file.questions {
-            if q.id != format!("{}-q{}", file.exam_id, q.number) {
+            if let Some(s) = q.small {
+                let all = file.questions.iter().filter(|o| o.number == q.number).count();
+                if !(1..=s.of).contains(&s.n) || s.of < 2 || all != s.of as usize {
+                    err(format!("{at}: {}: not one of {} small questions", q.id, s.of));
+                }
+            }
+            if q.id != question_id(&file.exam_id, q.number, q.small.map(|s| s.n)) {
                 err(format!("{at}: id {} does not match the exam and number {}", q.id, q.number));
             }
             if questions.insert(q.id.as_str(), q).is_some() {
@@ -152,7 +158,8 @@ pub fn validate(b: &Bundle) -> Findings {
                 err(format!("{at}: question {n} starts on page {page}, which is not shown"));
             }
             if with_questions.contains(s.exam_id.as_str())
-                && !questions.contains_key(format!("{}-q{n}", s.exam_id).as_str())
+                && !questions.contains_key(question_id(&s.exam_id, *n, None).as_str())
+                && !questions.contains_key(question_id(&s.exam_id, *n, Some(1)).as_str())
             {
                 err(format!("{at}: the exam has no question {n}"));
             }
@@ -160,7 +167,15 @@ pub fn validate(b: &Bundle) -> Findings {
         if !s.parts.keys().eq(s.questions.keys()) {
             err(format!("{at}: parts for {:?}, solutions for {:?}", s.parts.keys(), s.questions.keys()));
         }
-        for (n, parts) in &s.parts {
+        for (n, all) in &s.small {
+            let of = questions.get(question_id(&s.exam_id, *n, Some(1)).as_str()).and_then(|q| q.small).map(|s| s.of);
+            let known = with_questions.contains(s.exam_id.as_str());
+            if !s.parts.contains_key(n) || known && of != Some(all.len() as u32) {
+                err(format!("{at}: answers to small questions that question {n} does not have"));
+            }
+        }
+        let small = s.small.iter().flat_map(|(n, all)| all.iter().map(move |p| (n, p)));
+        for (n, parts) in s.parts.iter().chain(small) {
             let good = |p: &Segment| {
                 let [x0, y0, x1, y1] = p.rect;
                 (first..=last).contains(&p.page) && x0 < x1 && y0 < y1 && p.column[0] <= x0 && x1 <= p.column[1]

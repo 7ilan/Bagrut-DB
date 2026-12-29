@@ -15,7 +15,7 @@ use crate::page::{Line, Page, hebrew};
 use crate::text::{clean, digit_after, has, is_heb, squeeze, starts, title};
 
 /// White kept around the content.
-const AIR: f64 = 3.0;
+pub(crate) const AIR: f64 = 3.0;
 /// Widths of the body column in the page layouts so far.
 const FAMILY_WIDTHS: [f64; 3] = [371.0, 458.0, 487.0];
 /// Booklets whose header does give the left margin.
@@ -809,6 +809,7 @@ impl<'p> Finder<'p> {
                 segments,
                 review: Vec::new(),
                 same_as: None,
+                small: None,
             });
         }
         self.doubts(&out, titles, &instr);
@@ -885,6 +886,7 @@ impl<'p> Finder<'p> {
             column: [round(f.l), round(f.b)],
             rect: rect.map(round),
             masks: masks.into_iter().map(|m| m.map(round)).collect(),
+            letter: None,
         })
     }
 
@@ -1028,7 +1030,7 @@ fn within(y: f64, a: f64, b: f64) -> bool {
     a - 0.5 <= y && y <= b + 0.5
 }
 
-fn round(v: f64) -> f32 {
+pub(crate) fn round(v: f64) -> f32 {
     ((v * 100.0).round() / 100.0) as f32
 }
 

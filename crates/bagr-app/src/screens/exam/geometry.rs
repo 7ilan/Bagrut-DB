@@ -52,7 +52,7 @@ mod tests {
     use super::*;
 
     fn segment(rect: [f32; 4]) -> Segment {
-        Segment { page: 0, column: [100.0, 500.0], rect, masks: Vec::new() }
+        Segment { page: 0, column: [100.0, 500.0], rect, ..Default::default() }
     }
 
     #[test]

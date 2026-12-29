@@ -48,8 +48,8 @@ export component SideList inherits Rectangle {
         y: Theme.u(72px);
         height: parent.height - self.y - Theme.u(61px);
         content-height: ExamView.side.length * Theme.u(50px);
-        // The newest is at the end, and that is what the user wants to see.
-        changed content-height => { self.offset = self.bottom; }
+        // What the user wants to see is the newest.
+        changed content-height => { self.offset = (ExamView.side-newest * Theme.u(50px) - Theme.u(100px)).clamp(0px, self.bottom); }
         for item[i] in ExamView.side: SideRow { y: i * Theme.u(50px); item: item; }
     }
     if !root.empty: Rectangle {

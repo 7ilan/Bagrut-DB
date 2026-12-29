@@ -331,9 +331,13 @@ impl Index {
 
         let mut results = SearchResults::default();
         let mut matched = vec![0u32; self.exams.len()];
+        // Small questions count as the one question that they make.
+        let mut last = (None, 0);
         for (i, q) in c.questions().iter().enumerate() {
             if fail[i] == 0 {
-                matched[q.exam.0 as usize] += 1;
+                let this = (Some(q.exam), q.number);
+                matched[q.exam.0 as usize] += u32::from(this != last);
+                last = this;
                 if !shadowed(QuestionIx(i as u32), &|t| fail[t] == 0) {
                     results.questions.push(QuestionIx(i as u32));
                 }
@@ -352,7 +356,7 @@ impl Index {
         }
         for (e, _) in listed.iter().enumerate().filter(|(_, l)| **l) {
             let exam = ExamIx(e as u32);
-            results.exams.push(ExamHit { exam, matched: matched[e], total: c.questions_of(exam).len() as u32 });
+            results.exams.push(ExamHit { exam, matched: matched[e], total: c.question_count(exam) as u32 });
         }
 
         let count = |group: usize, len: usize| -> Vec<(u32, u32)> {

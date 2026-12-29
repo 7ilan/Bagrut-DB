@@ -10,10 +10,10 @@ use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 use std::time::Duration;
 
-use bagr_core::catalog::{ExamIx, QuestionIx};
+use bagr_core::catalog::{ExamIx, QuestionIx, Small};
 use bagr_core::data::Exam;
 use bagr_core::download::DownloadError;
-use bagr_core::labels::{chapter_label, exam_label, short_code};
+use bagr_core::labels::{chapter_label, exam_label, letter, question_label, short_code};
 use bagr_core::library::{Library, ReviewReason};
 use bagr_core::pdfs::PdfKind;
 use bagr_core::search::Filter;
@@ -308,7 +308,7 @@ fn fill(app: &App, tab: TabId) {
             }
         });
         view.set_title(format!("בגרות {}", sitting(e)).into());
-        let count = c.questions_of(exam).len();
+        let count = c.question_count(exam);
         let pages = c.questions_of(exam).next().is_some_and(|q| c.question(q).is_page());
         let count = if pages { UNDIVIDED.into() } else { questions(count) };
         let sub = format!("שאלון {} • {} יחידות לימוד • {}", num(short_code(&e.code)), num(e.units), count);
@@ -408,7 +408,7 @@ fn refresh(app: &App) {
     let words = find::words_about_questions(c, exam, &filter.text);
     let count = with(|s| s.rows.len());
     let mut matches = 0;
-    let mut last_chapter = None;
+    let (mut last_chapter, mut last_match) = (None, None);
     for i in 0..count {
         let (q, all_tags, editing, open, old) = with(|s| {
             let m = s.memory();
@@ -418,7 +418,11 @@ fn refresh(app: &App) {
         let question = c.question(q);
         let tags = lib.tags(q);
         let is_match = filter.is_active() && find::question_matches(&lib, &filter, &results, q);
-        matches += is_match as usize;
+        // Small questions count as the one question that they make.
+        if is_match && question.small.is_none_or(|_| last_match != Some(question.number)) {
+            matches += 1;
+            last_match = Some(question.number);
+        }
 
         let topic_tag = |t: &String| {
             let text = c.topic_label(t);
@@ -442,6 +446,13 @@ fn refresh(app: &App) {
         let here = (question.chapter, question.chapter_title.as_deref());
         let (name, about) = if last_chapter == Some(here) { Default::default() } else { chapter(here.0, here.1) };
         last_chapter = Some(here);
+        let about = match question.small {
+            Some(Small { n: 1, of, choose: Some(choose) }) => {
+                let about = if about.is_empty() { about } else { about + " • " };
+                format!("{about}בשאלה {} עונים על {} מתוך {} סעיפים", num(question.number), num(choose), num(of))
+            }
+            _ => about,
+        };
 
         let doubt = lib.review_reasons(q).into_iter().find_map(|r| match r {
             ReviewReason::Tags(note) => Some(note),
@@ -450,7 +461,11 @@ fn refresh(app: &App) {
             ReviewReason::Cut(_) => None,
         });
         let new = ExamBox {
-            number: format!("{} {}", if question.is_page() { "עמוד" } else { "שאלה" }, num(question.number)).into(),
+            number: match question.is_page() {
+                true => format!("עמוד {}", num(question.number)),
+                false => question_label(num(question.number), question.small),
+            }
+            .into(),
             topic: topics.iter().map(|t| t.text.as_str()).collect::<Vec<_>>().join(" • ").into(),
             topic_match: topics.iter().any(|t| t.r#match),
             chapter: name.into(),
@@ -498,18 +513,27 @@ fn fill_side(app: &App) {
         .sheet()
         .items
         .iter()
-        .filter_map(|item| match item {
-            Item::Question { uid, number, title, question_id, .. } => Some(ExamSideItem {
+        .flat_map(|item| {
+            let title = |id: &str| match item {
+                Item::Question { title, .. } => title.clone(),
+                _ => lib.catalog().question_by_id(id).map(|q| lib.default_title(q)).unwrap_or_default(),
+            };
+            let number = |i: u32| match (item, item.number()) {
+                (Item::Small { .. }, Some(n)) => format!("{} {}", num(n), letter(i)),
+                (_, n) => num(n.unwrap_or(0)),
+            };
+            let side = |((uid, id), i): ((u64, &str), u32)| ExamSideItem {
                 uid: uid.to_string().into(),
-                number: num(number).into(),
-                title: title.into(),
-                source: short_source(&lib, question_id).into(),
+                number: number(i).into(),
+                title: title(id).into(),
+                source: short_source(&lib, id).into(),
                 fresh: !first,
-            }),
-            _ => None,
+            };
+            item.questions().into_iter().zip(1..).map(side).collect::<Vec<_>>()
         })
         .collect();
-    let view_count = if items.is_empty() { "עוד לא נוספו שאלות".into() } else { questions(items.len()) };
+    let count = test.sheet().items.iter().filter(|i| i.number().is_some()).count();
+    let view_count = if items.is_empty() { "עוד לא נוספו שאלות".into() } else { questions(count) };
     app.ui().global::<ExamView>().set_side_count(view_count.into());
     for i in (0..model.row_count()).rev() {
         if model.row_data(i).is_some_and(|old| !items.iter().any(|n| n.uid == old.uid)) {
@@ -530,6 +554,7 @@ fn fill_side(app: &App) {
                     model.remove(at);
                     item.fresh = false;
                 }
+                app.ui().global::<ExamView>().set_side_newest(i as i32);
                 model.insert(i, item);
             }
         }
@@ -627,7 +652,7 @@ fn draw(app: &App, row: i32, page: i32) {
         let o = s.open(row)?;
         o.slots.get(page as usize).filter(|slot| slot.near)?;
         let subject = match o.plan.number {
-            Some(n) => Subject::Answer(o.plan.exam, n),
+            Some(n) => Subject::Answer(o.plan.exam, n, o.plan.small),
             None => Subject::SolutionPage(o.plan.exam, o.plan.pages.start() + page as u32),
         };
         Some((subject, page_width, tab))

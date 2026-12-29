@@ -68,9 +68,11 @@ pub fn question(exam_id: &str, number: u32) -> QuestionEntry {
             column: [70.0, 520.0],
             rect: [60.0, 100.0, 530.0, 400.0],
             masks: vec![[508.0, 101.0, 520.0, 114.0]],
+            letter: None,
         }],
         review: vec![],
         same_as: None,
+        small: None,
     }
 }
 
@@ -111,7 +113,7 @@ pub fn small_bundle() -> Bundle {
     let mut twin = question("35582-2023-8", 1);
     twin.same_as = Some("35572-2023-8-q1".into());
     let tag = |exam: &str, t: Vec<TagEntry>| TagFile { schema: 1, exam_id: exam.into(), questions: t };
-    let part = |page| vec![Segment { page, column: [50.0, 530.0], rect: [300.0, 100.0, 520.0, 300.0], masks: vec![] }];
+    let part = |page| vec![Segment { page, column: [50.0, 530.0], rect: [300.0, 100.0, 520.0, 300.0], ..Default::default() }];
     let solution = SolutionEntry {
         exam_id: "35582-2023-8".into(),
         url: "https://example.test/pitron.pdf".into(),
@@ -123,6 +125,7 @@ pub fn small_bundle() -> Bundle {
         show_pages: [0, 3],
         show_bottom: Some(400.0),
         parts: [(1, part(1)), (4, part(3)), (5, part(5))].into(),
+        small: Default::default(),
     };
     Bundle {
         solutions: SolutionFile { schema: 1, solutions: vec![solution], missing: vec![] },

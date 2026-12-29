@@ -4,10 +4,10 @@ use std::collections::BTreeSet;
 
 use serde::{Deserialize, Serialize};
 
-use crate::catalog::QuestionIx;
+use crate::catalog::{Catalog, QuestionIx};
 use crate::labels::chapter_label;
 use crate::library::Library;
-use crate::sheet::{Item, Options, Scaling, Sheet};
+use crate::sheet::{Item, Options, Scaling, Sheet, SmallPart, auto_note};
 
 /// A sheet as it is saved: the printed content plus what only the editor needs.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -61,6 +61,33 @@ impl SheetDoc {
         copy
     }
 
+    /// A test from before the small questions: a question that is now divided into them becomes all of them.
+    pub fn divide(&mut self, catalog: &Catalog) {
+        let mut next = max_uid(&self.sheet) + 1;
+        for item in &mut self.sheet.items {
+            let Item::Question { uid, question_id, number, title } = item else { continue };
+            if catalog.question_by_id(question_id).is_some() {
+                continue;
+            }
+            let small: Vec<_> = catalog.small_questions(question_id).collect();
+            let Some(first) = small.first() else { continue };
+            let part = |ix: &QuestionIx| {
+                next += 1;
+                SmallPart { uid: next - 1, question_id: catalog.question(*ix).id.clone() }
+            };
+            // The title was that of an arbitrary one of them, unless the user wrote it.
+            let own = !catalog.taxonomy().topics.iter().any(|t| t.he == *title);
+            *item = Item::Small {
+                uid: *uid,
+                number: *number,
+                title: if own { std::mem::take(title) } else { String::new() },
+                choose: catalog.question(*first).small.and_then(|s| s.choose),
+                note: None,
+                parts: small.iter().map(part).collect(),
+            };
+        }
+    }
+
     pub fn display_name(&self) -> &str {
         if self.name.trim().is_empty() { &self.sheet.title } else { &self.name }
     }
@@ -80,8 +107,21 @@ fn new_id() -> String {
 
 pub fn item_uid(item: &Item) -> u64 {
     match item {
-        Item::Chapter { uid, .. } | Item::Question { uid, .. } | Item::PageBreak { uid } => *uid,
+        Item::Chapter { uid, .. }
+        | Item::Question { uid, .. }
+        | Item::Small { uid, .. }
+        | Item::PageBreak { uid } => *uid,
     }
+}
+
+fn max_uid(sheet: &Sheet) -> u64 {
+    let parts = sheet.items.iter().flat_map(|i| i.questions()).map(|q| q.0);
+    sheet.items.iter().map(item_uid).chain(parts).max().unwrap_or(0)
+}
+
+/// The item with this `uid`, or the question of which this small one is a part.
+fn holds(item: &Item, uid: u64) -> bool {
+    item_uid(item) == uid || item.questions().iter().any(|q| q.0 == uid)
 }
 
 /// Where a new question goes.
@@ -127,6 +167,7 @@ enum Typing {
     Closing,
     Margin,
     ItemText(u64),
+    Note(u64),
     Number(u64),
 }
 
@@ -144,7 +185,7 @@ pub struct SheetEditor {
 
 impl SheetEditor {
     pub fn new(doc: SheetDoc) -> SheetEditor {
-        let next_uid = doc.sheet.items.iter().map(item_uid).max().unwrap_or(0) + 1;
+        let next_uid = max_uid(&doc.sheet) + 1;
         SheetEditor { doc, undo: Vec::new(), redo: Vec::new(), typing: None, next_uid, revision: 0 }
     }
 
@@ -159,8 +200,15 @@ impl SheetEditor {
     pub fn revision(&self) -> u64 {
         self.revision
     }
+    /// For a small question, that of the question it is in.
     pub fn index_of(&self, uid: u64) -> Option<usize> {
-        self.doc.sheet.items.iter().position(|i| item_uid(i) == uid)
+        self.doc.sheet.items.iter().position(|i| holds(i, uid))
+    }
+
+    /// Its place among the items, or among the small questions of its question.
+    pub fn place_of(&self, uid: u64) -> Option<usize> {
+        let item = &self.doc.sheet.items[self.index_of(uid)?];
+        if item_uid(item) == uid { self.index_of(uid) } else { item.questions().iter().position(|q| q.0 == uid) }
     }
 
     // Undo
@@ -252,11 +300,43 @@ impl SheetEditor {
         self.change(Some(Typing::ItemText(uid)), |d| {
             for item in &mut d.sheet.items {
                 match item {
-                    Item::Chapter { uid: u, text } | Item::Question { uid: u, title: text, .. } if *u == uid => {
+                    Item::Chapter { uid: u, text }
+                    | Item::Question { uid: u, title: text, .. }
+                    | Item::Small { uid: u, title: text, .. }
+                        if *u == uid =>
+                    {
                         *text = v.into();
                         return;
                     }
                     _ => {}
+                }
+            }
+        });
+    }
+
+    /// The line under the title of small questions. Written as it would be by itself, it follows their number again.
+    pub fn set_note(&mut self, uid: u64, v: impl Into<String>) {
+        let v = v.into();
+        self.change(Some(Typing::Note(uid)), |d| {
+            for item in &mut d.sheet.items {
+                if let Item::Small { uid: u, choose, note, parts, .. } = item
+                    && *u == uid
+                {
+                    *note = (v != auto_note(*choose, parts.len())).then_some(v);
+                    return;
+                }
+            }
+        });
+    }
+    /// How many of the small questions are to be answered; `None` = all. A line written by hand gives way to it.
+    pub fn set_choose(&mut self, uid: u64, v: Option<u32>) {
+        self.change(None, |d| {
+            for item in &mut d.sheet.items {
+                if let Item::Small { uid: u, choose, note, parts, .. } = item
+                    && *u == uid
+                {
+                    *choose = v.filter(|&n| n > 0 && (n as usize) < parts.len());
+                    *note = None;
                 }
             }
         });
@@ -290,12 +370,9 @@ impl SheetEditor {
     pub fn find_question(&self, lib: &Library, q: QuestionIx) -> Option<u64> {
         let catalog = lib.catalog();
         let canonical = catalog.question(q).canonical;
-        self.doc.sheet.items.iter().find_map(|item| match item {
-            Item::Question { uid, question_id, .. } => {
-                let ix = catalog.question_by_id(question_id)?;
-                (catalog.question(ix).canonical == canonical).then_some(*uid)
-            }
-            _ => None,
+        self.doc.sheet.items.iter().flat_map(Item::questions).find_map(|(uid, id)| {
+            let ix = catalog.question_by_id(id)?;
+            (catalog.question(ix).canonical == canonical).then_some(uid)
         })
     }
 
@@ -312,6 +389,11 @@ impl SheetEditor {
     pub fn add_question_anyway(&mut self, lib: &Library, q: QuestionIx, at: Placement) -> Added {
         let items = &self.doc.sheet.items;
         let question = lib.catalog().question(q);
+        if question.small.is_some()
+            && let Some(index) = items.iter().position(|i| matches!(i, Item::Small { .. }))
+        {
+            return self.add_small(index, question.id.clone());
+        }
         // The first question names the paper, unless the line was already changed by hand.
         let paper = lib.catalog().exam(question.exam);
         let untouched = numbers_of(items).next().is_none()
@@ -320,6 +402,8 @@ impl SheetEditor {
         let index = match at {
             Placement::End => items.len(),
             Placement::At(i) => i.min(items.len()),
+            // Small questions come first, as in the exams that have them.
+            Placement::Auto if question.small.is_some() => first_index(items),
             Placement::Auto => auto_index(items, question.chapter),
         };
         let free = |after: u32| (after + 1..).find(|n| !self.doc.skipped.contains(n)).unwrap_or(after);
@@ -341,7 +425,17 @@ impl SheetEditor {
             later = numbers_of(&items[index..]).collect();
         }
         let uid = self.take_uid();
-        let item = Item::Question { uid, question_id: question.id.clone(), number, title: lib.default_title(q) };
+        let item = match question.small {
+            None => Item::Question { uid, question_id: question.id.clone(), number, title: lib.default_title(q) },
+            Some(_) => Item::Small {
+                uid: self.take_uid(),
+                number,
+                title: String::new(),
+                choose: None,
+                note: None,
+                parts: vec![SmallPart { uid, question_id: question.id.clone() }],
+            },
+        };
         self.change(None, |d| {
             set_numbers(&mut d.sheet.items[index..], later);
             d.sheet.items.insert(index, item);
@@ -350,6 +444,17 @@ impl SheetEditor {
             }
         });
         Added { uid, index, number }
+    }
+
+    /// At the end of the small questions that are item `index`.
+    fn add_small(&mut self, index: usize, question_id: String) -> Added {
+        let uid = self.take_uid();
+        self.change(None, |d| {
+            if let Item::Small { parts, .. } = &mut d.sheet.items[index] {
+                parts.push(SmallPart { uid, question_id });
+            }
+        });
+        Added { uid, index, number: self.doc.sheet.items[index].number().unwrap_or(0) }
     }
 
     /// Inserts a heading before the item now at `index`, `פרק שלישי` and so on unless `text` is given.
@@ -369,13 +474,45 @@ impl SheetEditor {
         self.change(None, |d| d.sheet.items.insert(index.min(d.sheet.items.len()), item));
     }
 
-    /// The other questions keep their numbers. False when there is no such item.
+    /// The other questions keep their numbers. The last small question takes the question it is in along. False when
+    /// there is no such item.
     pub fn remove(&mut self, uid: u64) -> bool {
-        self.change(None, |d| d.sheet.items.retain(|i| item_uid(i) != uid))
+        self.change(None, |d| {
+            d.sheet.items.retain_mut(|i| match i {
+                Item::Small { uid: whole, choose, parts, .. } if *whole != uid => {
+                    parts.retain(|p| p.uid != uid);
+                    *choose = choose.filter(|&n| (n as usize) < parts.len());
+                    !parts.is_empty()
+                }
+                i => item_uid(i) != uid,
+            })
+        })
     }
 
-    /// Moves an item so that it ends up at `index`. Numbers stay as they are.
+    /// Moves a small question to place `index` among the others of its question. False when `uid` is none.
+    fn move_small(&mut self, uid: u64, index: usize) -> bool {
+        self.change(None, |d| {
+            for item in &mut d.sheet.items {
+                if let Item::Small { parts, .. } = item
+                    && let Some(from) = parts.iter().position(|p| p.uid == uid)
+                {
+                    let part = parts.remove(from);
+                    parts.insert(index.min(parts.len()), part);
+                }
+            }
+        })
+    }
+
+    fn is_small(&self, uid: u64) -> bool {
+        self.index_of(uid).is_some_and(|i| item_uid(&self.doc.sheet.items[i]) != uid)
+    }
+
+    /// Moves an item so that it ends up at `index`. Numbers stay as they are. A small question moves among the others
+    /// of its question.
     pub fn move_item(&mut self, uid: u64, index: usize) -> bool {
+        if self.is_small(uid) {
+            return self.move_small(uid, index);
+        }
         let Some(from) = self.index_of(uid) else { return false };
         self.change(None, |d| {
             let item = d.sheet.items.remove(from);
@@ -386,6 +523,9 @@ impl SheetEditor {
     /// Like [`Self::move_item`], but the numbers keep their places and the questions move past them: 1, 3, 4 stays
     /// 1, 3, 4. This is what dragging does.
     pub fn move_past_numbers(&mut self, uid: u64, index: usize) -> bool {
+        if self.is_small(uid) {
+            return self.move_small(uid, index);
+        }
         let Some(from) = self.index_of(uid) else { return false };
         let numbers: Vec<u32> = self.numbers().collect();
         self.change(None, |d| {
@@ -406,7 +546,7 @@ impl SheetEditor {
             let mut old = None;
             let mut taken = number;
             for item in &mut d.sheet.items {
-                if let Item::Question { uid: u, number: n, .. } = item {
+                if let Item::Question { uid: u, number: n, .. } | Item::Small { uid: u, number: n, .. } = item {
                     if old.is_some() {
                         if *n != taken || old == Some(number) {
                             break;
@@ -453,12 +593,21 @@ fn numbers(sheet: &Sheet) -> impl Iterator<Item = u32> {
     numbers_of(&sheet.items)
 }
 fn numbers_of(items: &[Item]) -> impl Iterator<Item = u32> {
-    items.iter().filter_map(|i| if let Item::Question { number, .. } = i { Some(*number) } else { None })
+    items.iter().filter_map(Item::number)
 }
 fn set_numbers(items: &mut [Item], new: impl IntoIterator<Item = u32>) {
-    let numbers =
-        items.iter_mut().filter_map(|i| if let Item::Question { number, .. } = i { Some(number) } else { None });
+    let numbers = items.iter_mut().filter_map(|i| match i {
+        Item::Question { number, .. } | Item::Small { number, .. } => Some(number),
+        _ => None,
+    });
     numbers.zip(new).for_each(|(n, new)| *n = new);
+}
+
+/// Before the first question, under the headings above it.
+fn first_index(items: &[Item]) -> usize {
+    let question = items.iter().position(|i| i.number().is_some());
+    let heading = items.iter().position(|i| matches!(i, Item::Chapter { .. })).map(|i| i + 1);
+    question.or(heading).unwrap_or(items.len())
 }
 
 fn auto_index(items: &[Item], chapter: Option<u32>) -> usize {
@@ -738,5 +887,117 @@ mod tests {
         e.set_instructions("ענו על כל השאלות.");
         assert_eq!(e.suggested_instructions(), None);
         assert_eq!(plain().suggested_instructions(), None);
+    }
+
+    // Small questions. Question 1 of exam 35007-2006-1 and question 4 of 35582-2023-8 are divided for these.
+
+    fn small_lib() -> Library {
+        let mut b = small_bundle();
+        for (exam, number) in [("35007-2006-1", 1), ("35582-2023-8", 4)] {
+            let file = b.questions.iter_mut().find(|f| f.exam_id == exam).unwrap();
+            let whole = file.questions.iter().position(|q| q.number == number).unwrap();
+            let whole = file.questions.remove(whole);
+            file.questions.extend((1..=4).map(|n| crate::data::QuestionEntry {
+                id: crate::data::question_id(exam, number, Some(n)),
+                small: Some(crate::data::Small { n, of: 4, choose: Some(2) }),
+                ..whole.clone()
+            }));
+        }
+        Library::new(Catalog::new(b), Default::default())
+    }
+
+    fn small(e: &SheetEditor) -> (u32, Vec<String>, String) {
+        let found = e.sheet().items.iter().find_map(|i| match i {
+            Item::Small { number, choose, note, parts, .. } => {
+                let ids = parts.iter().map(|p| p.question_id.clone()).collect();
+                Some((*number, ids, note.clone().unwrap_or_else(|| auto_note(*choose, parts.len()))))
+            }
+            _ => None,
+        });
+        found.unwrap()
+    }
+
+    #[test]
+    fn small_questions_of_any_exam_make_one_question() {
+        let l = small_lib();
+        let q = |id: &str| l.catalog().question_by_id(id).unwrap();
+        let mut e = SheetEditor::new(SheetDoc::new(5, "35571"));
+        let ordinary = e.add_question(&l, q("35582-2023-6-q1"), Placement::Auto).unwrap();
+        assert_eq!(ordinary.number, 1);
+        let a = e.add_question(&l, q("35582-2023-8-q4-3"), Placement::Auto).unwrap();
+        // It comes first, under the heading, and the other question makes room.
+        assert_eq!((a.index, a.number), (1, 1));
+        assert_eq!(e.sheet().items[2].number(), Some(2));
+        let b = e.add_question(&l, q("35007-2006-1-q1-1"), Placement::Auto).unwrap();
+        let c = e.add_question(&l, q("35007-2006-1-q1-2"), Placement::Auto).unwrap();
+        assert_eq!((b.number, c.number, b.index, c.index), (1, 1, 1, 1));
+        let (number, ids, note) = small(&e);
+        assert_eq!((number, ids.len(), note.as_str()), (1, 3, "ענו על כל הסעיפים א–ג."));
+        assert_eq!(e.find_question(&l, q("35007-2006-1-q1-1")), Some(b.uid));
+        assert!(e.add_question(&l, q("35007-2006-1-q1-1"), Placement::Auto).is_err());
+
+        // Moving one keeps it in the question.
+        assert_eq!((e.place_of(c.uid), e.index_of(c.uid)), (Some(2), Some(1)));
+        assert!(e.move_past_numbers(c.uid, 0));
+        assert_eq!(small(&e).1, ["35007-2006-1-q1-2", "35582-2023-8-q4-3", "35007-2006-1-q1-1"]);
+        assert!(!e.move_past_numbers(c.uid, 0));
+
+        let whole = item_uid(&e.sheet().items[1]);
+        e.set_choose(whole, Some(2));
+        assert_eq!(small(&e).2, "ענו על __שניים__ משלושת הסעיפים א–ג.");
+        assert!(e.remove(a.uid));
+        assert_eq!(small(&e).2, "ענו על כל הסעיפים א–ב.", "two of two is all of them");
+        e.set_note(whole, "בחרו אחד.");
+        assert_eq!(small(&e).2, "בחרו אחד.");
+        e.set_note(whole, "ענו על כל הסעיפים א–ב.");
+        assert!(matches!(&e.sheet().items[1], Item::Small { note: None, .. }));
+
+        // The last one takes the question along, and undo brings all back.
+        assert!(e.remove(b.uid) && e.remove(c.uid));
+        assert_eq!(e.sheet().items.iter().filter(|i| i.number().is_some()).count(), 1);
+        assert!(e.undo() && e.undo());
+        assert_eq!(small(&e).1.len(), 2);
+        assert!(e.remove(whole));
+        assert!(!e.sheet().items.iter().any(|i| matches!(i, Item::Small { .. })));
+
+        // Saved and opened again, new uids stay apart from those of the small questions.
+        e.undo();
+        let text = serde_json::to_string(e.doc()).unwrap();
+        let mut again = SheetEditor::new(serde_json::from_str(&text).unwrap());
+        assert_eq!(again.doc(), e.doc());
+        let new = again.add_question(&l, q("35007-2006-1-q1-4"), Placement::Auto).unwrap();
+        assert!(new.uid > c.uid);
+    }
+
+    #[test]
+    fn an_old_test_gets_the_small_questions_of_its_question() {
+        let l = small_lib();
+        let mut doc = SheetDoc::new(5, "35571");
+        let item = |uid, id: &str, title: &str| Item::Question {
+            uid,
+            question_id: id.into(),
+            number: uid as u32,
+            title: title.into(),
+        };
+        doc.sheet.items =
+            vec![item(1, "35007-2006-1-q1", "וקטורים"), item(2, "35007-2006-1-q2", ""), item(3, "gone-q1", "x")];
+        doc.divide(l.catalog());
+        let e = SheetEditor::new(doc.clone());
+        let (number, ids, note) = small(&e);
+        assert_eq!((number, ids.len(), note.as_str()), (1, 4, "ענו על __שניים__ מארבעת הסעיפים א–ד."));
+        assert!(matches!(&e.sheet().items[0], Item::Small { title, .. } if title.is_empty()));
+        assert!(matches!(&e.sheet().items[1], Item::Question { uid: 2, .. }));
+        assert!(matches!(&e.sheet().items[2], Item::Question { uid: 3, .. }), "unknown ones stay as they are");
+        let before = doc.clone();
+        doc.divide(l.catalog());
+        assert_eq!(doc, before);
+    }
+
+    #[test]
+    fn notes_for_any_number() {
+        assert_eq!(auto_note(None, 1), "");
+        assert_eq!(auto_note(Some(1), 2), "ענו על __אחד__ משני הסעיפים א–ב.");
+        assert_eq!(auto_note(Some(11), 20), "ענו על __11__ מ־20 הסעיפים א–כ.");
+        assert_eq!(auto_note(Some(9), 4), "ענו על כל הסעיפים א–ד.");
     }
 }

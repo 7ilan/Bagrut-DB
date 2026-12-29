@@ -1,6 +1,7 @@
 // What src/screens/my_test.rs shows of the test being built, and what the user does with it.
 
-export enum ItemKind { question, chapter, page-break }
+// `small` is one of the small questions of the `question` above it.
+export enum ItemKind { question, small, chapter, page-break }
 
 // A row of the list. The rows keep their place in the model for as long as they exist; `y` is where they are shown, so
 // that every change of the order is a movement.
@@ -11,6 +12,11 @@ export struct TestItem {
     y: length,
     height: length,
     number: int,
+    // Of a small question.
+    letter: string,
+    // How many small questions a question has, and how many of them to answer; 0 for any other.
+    parts: int,
+    choose: int,
     title: string,
     source: string,
     // The exam is not on this computer.
@@ -71,6 +77,7 @@ export global TestView {
     callback drop(uid: int);
     callback remove(uid: int);
     callback set-number(uid: int, text: string);
+    callback step-choose(uid: int, by: int);
     callback add-chapter();
     callback add-page-break();
     callback renumber();

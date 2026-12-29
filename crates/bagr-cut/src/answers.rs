@@ -11,6 +11,7 @@ use bagr_core::geom::Segment;
 use crate::CutError;
 use crate::ink::Box4;
 use crate::page::{Line, Page};
+use crate::small;
 use crate::text::has;
 
 /// Points of width given to an answer, so that its type is as large as that of the question above it.
@@ -24,6 +25,8 @@ const HEAD: &str = "התשובההנכונה";
 pub struct Answers {
     /// Question number to the regions that answer it and nothing else. Questions in doubt are not here.
     pub parts: BTreeMap<u32, Vec<Segment>>,
+    /// The parts of the small questions, by the number of the question.
+    pub small: BTreeMap<u32, Vec<Vec<Segment>>>,
     /// Question number to the page its answer starts on, for the questions in `parts`.
     pub questions: BTreeMap<u32, u32>,
     /// First and last page that may be shown; the others answer other versions of the exam.
@@ -183,7 +186,7 @@ pub fn find(pages: &[Page], questions: &QuestionFile) -> Result<Answers, CutErro
                             r(t.b - 1.5),
                             r((y1 + 5.0).min(bottom - 1.5)),
                         ],
-                        masks: Vec::new(),
+                        ..Default::default()
                     }
                 });
                 sections.push((number_of(page, t.b, top, bottom), place));
@@ -192,7 +195,8 @@ pub fn find(pages: &[Page], questions: &QuestionFile) -> Result<Answers, CutErro
     }
     let parts = assign(sections, &questions.questions.iter().map(|q| q.number).collect())?;
     let starts = parts.iter().map(|(n, s)| (*n, s[0].page)).collect();
-    Ok(Answers { parts, questions: starts, show_pages: show.map(|v| v as u32) })
+    let small = small::answers(pages, questions, &parts);
+    Ok(Answers { parts, small, questions: starts, show_pages: show.map(|v| v as u32) })
 }
 
 /// Gives every section to its question. The numbers must run upwards; where one is missing, the section before it may
@@ -229,7 +233,7 @@ mod tests {
     use super::*;
 
     fn seg(page: u32) -> Option<Segment> {
-        Some(Segment { page, column: [0.0, 480.0], rect: [0.0, 0.0, 9.0, 9.0], masks: Vec::new() })
+        Some(Segment { page, column: [0.0, 480.0], rect: [0.0, 0.0, 9.0, 9.0], ..Default::default() })
     }
 
     #[test]

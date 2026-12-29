@@ -215,6 +215,7 @@ mod tests {
             segments: vec![],
             review: vec![],
             same_as: None,
+            small: None,
         };
         let file =
             QuestionFile { schema: 1, exam_id: "35572-2027-1".into(), instructions: String::new(), questions: vec![q] };

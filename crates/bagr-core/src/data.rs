@@ -86,6 +86,38 @@ pub struct QuestionEntry {
     /// The canonical question, when this one is identical to it.
     #[serde(default)]
     pub same_as: Option<String>,
+    /// Set for one of the small questions that together make a question of which the pupil answers some, such as
+    /// question 1 of paper 35571. They have the same `number`, and stand here instead of the question as a whole.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub small: Option<Small>,
+}
+
+/// The place of a small question in its question.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct Small {
+    /// 1 for א.
+    pub n: u32,
+    /// How many there are.
+    pub of: u32,
+    /// How many of them the exam asks to answer, if that was read.
+    #[serde(default)]
+    pub choose: Option<u32>,
+}
+
+/// The id of a question, or of small question `small` of it.
+pub fn question_id(exam_id: &str, number: u32, small: Option<u32>) -> String {
+    match small {
+        Some(n) => format!("{exam_id}-q{number}-{n}"),
+        None => format!("{exam_id}-q{number}"),
+    }
+}
+
+/// The id of the question that a small question is a part of.
+pub fn whole_id(id: &str) -> Option<&str> {
+    let (whole, n) = id.rsplit_once('-')?;
+    let (_, q) = whole.rsplit_once("-q")?;
+    let number = |s: &str| !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit());
+    (number(n) && number(q)).then_some(whole)
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -165,6 +197,10 @@ pub struct SolutionEntry {
     /// Question number to the regions that answer it and nothing else, in reading order. `tools/cut/answers.py` finds them.
     #[serde(default)]
     pub parts: BTreeMap<u32, Vec<Segment>>,
+    /// The same for small questions, by the number of the question and then by their own. Missing where they could
+    /// not be told apart; then no small question has an answer.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub small: BTreeMap<u32, Vec<Vec<Segment>>>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]

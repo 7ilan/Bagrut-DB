@@ -1,10 +1,168 @@
-{ "schema": 1, "exam_id": "35571-2026-1", "questions": [
-  {"id": "35571-2026-1-q1", "topics": ["algebra", "plane-geometry", "probability"], "contents": ["tangent-to-circle", "independent-events", "conditional-probability", "graph-matching", "geometric-sequence", "infinite-series"], "summary": "ארבעה תרגילים: משיקים למעגל, שחמט, התאמת גרף וסדרה", "confidence": "low", "note": "שאלת תרגילים מעורבים, הנושא הראשי שרירותי"},
-  {"id": "35571-2026-1-q2", "topics": ["sequences", "induction"], "contents": ["geometric-sequence", "infinite-series", "sequence-sum", "proof"], "summary": "סדרה הנדסית יורדת, סדרה הנבנית ממנה והוכחת סכום", "confidence": "high", "note": ""},
-  {"id": "35571-2026-1-q3", "topics": ["probability"], "contents": ["conditional-probability", "two-way-table", "binomial"], "summary": "תלמידים מדריכים ובעלי רישיון נהיגה, הסתברות מותנית", "confidence": "high", "note": ""},
-  {"id": "35571-2026-1-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "cyclic-quadrilateral", "similarity", "isosceles-triangle", "proof"], "summary": "משולש קהה זווית חסום במעגל, הוכחות קוטר ודמיון", "confidence": "high", "note": ""},
-  {"id": "35571-2026-1-q5", "topics": ["plane-trigonometry"], "contents": ["kite", "sine-law", "inscribed-circumscribed", "area-perimeter"], "summary": "דלתון, רדיוסי מעגלים חוסמים ושטח משולש נתון", "confidence": "high", "note": ""},
-  {"id": "35571-2026-1-q6", "topics": ["root-functions"], "contents": ["function-investigation", "parameter", "asymptote", "extremum", "definite-integral", "area-integral"], "summary": "חקירת מנה עם שורש, ריבוע הפונקציה והשוואת אינטגרלים", "confidence": "high", "note": ""},
-  {"id": "35571-2026-1-q7", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "even-odd", "extremum", "reciprocal-function", "asymptote"], "summary": "חקירת פונקציה טריגונומטרית והופכית שלה עם פרמטר", "confidence": "high", "note": ""},
-  {"id": "35571-2026-1-q8", "topics": ["polynomial-functions"], "contents": ["inflection", "optimization", "parameter"], "summary": "נקודת פיתול של פולינום עם פרמטר וסכום שטחי ריבועים מינימלי", "confidence": "high", "note": ""}
-] }
+{
+ "schema": 1,
+ "exam_id": "35571-2026-1",
+ "questions": [
+  {
+   "id": "35571-2026-1-q1-1",
+   "topics": [
+    "plane-geometry",
+    "plane-trigonometry"
+   ],
+   "contents": [
+    "tangent-to-circle",
+    "right-triangle",
+    "ratio",
+    "area-perimeter"
+   ],
+   "summary": "שני משיקים מאונכים ויחס שטחי משולשים",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-1-q1-2",
+   "topics": [
+    "probability"
+   ],
+   "contents": [
+    "tree-diagram",
+    "conditional-probability"
+   ],
+   "summary": "שני משחקי שחמט עם ניצחון, הפסד או תיקו",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-1-q1-3",
+   "topics": [
+    "root-functions"
+   ],
+   "contents": [
+    "graph-matching"
+   ],
+   "summary": "תחום הגדרה של סכום שורשים והתאמת גרף",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-1-q1-4",
+   "topics": [
+    "sequences"
+   ],
+   "contents": [
+    "geometric-sequence",
+    "infinite-series"
+   ],
+   "summary": "סדרה עם קוסינוס שהיא הנדסית, וסכומה",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-1-q2",
+   "topics": [
+    "sequences",
+    "induction"
+   ],
+   "contents": [
+    "geometric-sequence",
+    "infinite-series",
+    "sequence-sum",
+    "proof"
+   ],
+   "summary": "סדרה הנדסית יורדת, סדרה הנבנית ממנה והוכחת סכום",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-1-q3",
+   "topics": [
+    "probability"
+   ],
+   "contents": [
+    "conditional-probability",
+    "two-way-table",
+    "binomial"
+   ],
+   "summary": "תלמידים מדריכים ובעלי רישיון נהיגה, הסתברות מותנית",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-1-q4",
+   "topics": [
+    "plane-geometry"
+   ],
+   "contents": [
+    "circle-geometry",
+    "cyclic-quadrilateral",
+    "similarity",
+    "isosceles-triangle",
+    "proof"
+   ],
+   "summary": "משולש קהה זווית חסום במעגל, הוכחות קוטר ודמיון",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-1-q5",
+   "topics": [
+    "plane-trigonometry"
+   ],
+   "contents": [
+    "kite",
+    "sine-law",
+    "inscribed-circumscribed",
+    "area-perimeter"
+   ],
+   "summary": "דלתון, רדיוסי מעגלים חוסמים ושטח משולש נתון",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-1-q6",
+   "topics": [
+    "root-functions"
+   ],
+   "contents": [
+    "function-investigation",
+    "parameter",
+    "asymptote",
+    "extremum",
+    "definite-integral",
+    "area-integral"
+   ],
+   "summary": "חקירת מנה עם שורש, ריבוע הפונקציה והשוואת אינטגרלים",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-1-q7",
+   "topics": [
+    "trigonometric-functions"
+   ],
+   "contents": [
+    "function-investigation",
+    "even-odd",
+    "extremum",
+    "reciprocal-function",
+    "asymptote"
+   ],
+   "summary": "חקירת פונקציה טריגונומטרית והופכית שלה עם פרמטר",
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "35571-2026-1-q8",
+   "topics": [
+    "polynomial-functions"
+   ],
+   "contents": [
+    "inflection",
+    "optimization",
+    "parameter"
+   ],
+   "summary": "נקודת פיתול של פולינום עם פרמטר וסכום שטחי ריבועים מינימלי",
+   "confidence": "high",
+   "note": ""
+  }
+ ]
+}

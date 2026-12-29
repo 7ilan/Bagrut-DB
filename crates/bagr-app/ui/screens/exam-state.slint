@@ -76,6 +76,8 @@ export global ExamView {
     in property <ExamSolution> whole;
 
     in property <[ExamSideItem]> side;
+    // Row of the one that was added last.
+    in property <int> side-newest;
     in property <string> side-count;
 
     in-out property <length> offset;

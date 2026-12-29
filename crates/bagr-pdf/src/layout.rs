@@ -3,7 +3,8 @@
 use crate::pdf::{PdfFile, PdfStore, SEGMENT_GAP, is_usable};
 use crate::text::{Align, LEADING, Line, Rule, Style, set};
 use bagr_core::geom::{Rect, Segment};
-use bagr_core::sheet::{Item, Scaling, Sheet};
+use bagr_core::labels::letter;
+use bagr_core::sheet::{Item, Scaling, Sheet, auto_note};
 use std::collections::HashMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::{Path, PathBuf};
@@ -56,7 +57,9 @@ pub enum Part {
     Instructions,
     Chapter(u64),
     QuestionTitle(u64),
-    /// The body of a question. One that is split has several.
+    /// The line under the title of a question of small ones.
+    Note(u64),
+    /// The body of a question, or of a small one, whose `uid` it has. One that is split has several.
     Question(u64),
     Closing,
     /// The heading of the answers, and the title of the test under it.
@@ -236,6 +239,8 @@ const BEFORE_CHAPTER: f32 = 24.0;
 const BEFORE_QUESTION: f32 = 20.0;
 const AFTER_CHAPTER: f32 = 14.0;
 const AFTER_QUESTION_TITLE: f32 = 7.0;
+const AFTER_NOTE: f32 = 9.0;
+const BEFORE_SMALL: f32 = 15.0;
 const BEFORE_CLOSING: f32 = 22.0;
 const BEFORE_ANSWER: f32 = 16.0;
 const AFTER_ANSWER_TITLE: f32 = 4.0;
@@ -284,6 +289,44 @@ struct Piece {
     scale: f32,
     /// Left edge on the page.
     x: f32,
+    letter: Option<Letter>,
+}
+
+/// The letter of a small question, printed over that of its exam.
+#[derive(Clone)]
+struct Letter {
+    line: Line,
+    /// Where its left end and its baseline are, in points of the exam's page.
+    x: f32,
+    y: f32,
+}
+
+/// Height of a Hebrew letter as a part of the type size, and the white at its right.
+const LETTER_HEIGHT: f32 = 0.535;
+const LETTER_SIDE: f32 = 0.05;
+
+/// Covers the letters of the exam and puts `text` there, in the same size.
+fn relettered(mut source: Opened, text: &str) -> Opened {
+    source.letter = Some(text.to_owned());
+    for s in &mut source.segments {
+        if let Some([x0, y0, x1, y1]) = s.letter {
+            s.masks.push([x0 - 1.0, y0 - 1.0, x1 + 1.0, y1 + 1.0]);
+        }
+    }
+    source
+}
+
+fn letter_of(segment: &Segment, text: &str, scale: f32) -> Option<Letter> {
+    let [_, y0, x1, y1] = segment.letter?;
+    let size = (y1 - y0) / LETTER_HEIGHT;
+    let style = Style {
+        size: size * scale,
+        bold: true,
+        gray: BLACK,
+    };
+    let line = set(text, &style, 200.0, Align::Right).swap_remove(0);
+    let x = x1 + LETTER_SIDE * size - 200.0 / scale;
+    Some(Letter { line, x, y: y1 })
 }
 
 impl Piece {
@@ -303,6 +346,10 @@ impl Piece {
         Piece {
             file: self.file.clone(),
             segment,
+            letter: self
+                .letter
+                .clone()
+                .filter(|l| top < l.y && l.y <= bottom),
             ..*self
         }
     }
@@ -427,6 +474,12 @@ impl Pager {
             x0 = x0.min(p.x);
             x1 = x1.max(p.x + p.width());
             let y = self.y;
+            let letter = p.letter.map(|l| Op::Text {
+                x: p.x + (l.x - p.segment.rect[0]) * p.scale,
+                y: y + (l.y - p.segment.rect[1]) * p.scale,
+                line: l.line,
+                gray: BLACK,
+            });
             self.page().ops.push(Op::Exam {
                 file: p.file,
                 segment: p.segment,
@@ -434,6 +487,7 @@ impl Pager {
                 y,
                 scale: p.scale,
             });
+            self.page().ops.extend(letter);
             self.y += h;
         }
         let rect = [x0, from, x1, self.y];
@@ -707,6 +761,18 @@ fn groups(
         )) => BEFORE_CHAPTER,
         _ => BEFORE_QUESTION,
     };
+    // What to say about a question instead of its body, or above it.
+    let mut remark = |uid: u64, source: Option<&Opened>| match source {
+        None => {
+            missing.push(uid);
+            Some(("[השאלה אינה זמינה כרגע]".to_owned(), BODY))
+        }
+        Some(s) if sheet.options.show_source && !s.label.trim().is_empty() => {
+            Some((s.label.clone(), SOURCE))
+        }
+        _ => None,
+    };
+    let line = |part, text: &str, style| TextBlock::new(part, text, style, width, Align::Right);
     for item in &sheet.items {
         match item {
             // A break between a chapter heading and its question moves before the heading.
@@ -722,38 +788,16 @@ fn groups(
                 number,
                 title,
             } => {
-                let text = match title.trim() {
-                    "" => format!("שאלה {number}"),
-                    t => format!("שאלה {number}: {t}"),
-                };
-                let block = TextBlock::new(
-                    Part::QuestionTitle(*uid),
-                    &text,
-                    QUESTION,
-                    width,
-                    Align::Right,
-                );
-                heads.push((block, AFTER_QUESTION_TITLE));
-
+                let part = Part::QuestionTitle(*uid);
+                heads.push((
+                    line(part, &question_title(*number, title), QUESTION),
+                    AFTER_QUESTION_TITLE,
+                ));
                 let source = sources.get(question_id.as_str());
                 let pieces = source.map(|s| pieces(s, widest, p)).unwrap_or_default();
-                let note = match source {
-                    None => {
-                        missing.push(*uid);
-                        Some(("[השאלה אינה זמינה כרגע]".into(), BODY))
-                    }
-                    Some(s) if sheet.options.show_source && !s.label.trim().is_empty() => {
-                        Some((s.label.clone(), SOURCE))
-                    }
-                    _ => None,
-                };
-                if let Some((text, style)) = note {
+                if let Some((text, style)) = remark(*uid, source) {
                     heads.last_mut().unwrap().1 = 4.0;
-                    let part = Part::QuestionTitle(*uid);
-                    heads.push((
-                        TextBlock::new(part, &text, style, width, Align::Right),
-                        AFTER_QUESTION_TITLE,
-                    ));
+                    heads.push((line(part, &text, style), AFTER_QUESTION_TITLE));
                 }
                 let new_page = std::mem::take(&mut new_page)
                     || (sheet.options.question_per_page && !first_question);
@@ -766,6 +810,55 @@ fn groups(
                     pieces,
                     new_page,
                 });
+            }
+            Item::Small {
+                uid,
+                number,
+                title,
+                choose,
+                note,
+                parts,
+            } => {
+                heads.push((
+                    line(
+                        Part::QuestionTitle(*uid),
+                        &question_title(*number, title),
+                        QUESTION,
+                    ),
+                    AFTER_QUESTION_TITLE,
+                ));
+                let note = note
+                    .clone()
+                    .unwrap_or_else(|| auto_note(*choose, parts.len()));
+                if !note.trim().is_empty() {
+                    heads.push((line(Part::Note(*uid), &note, BODY), AFTER_NOTE));
+                }
+                let mut new_page = std::mem::take(&mut new_page)
+                    || (sheet.options.question_per_page && !first_question);
+                first_question = false;
+                let mut space_before = before(&heads);
+                for (i, small) in parts.iter().enumerate() {
+                    let mark = format!("{}.", letter(i as u32 + 1));
+                    let source = sources.get(small.question_id.as_str());
+                    if let Some((text, style)) = remark(small.uid, source) {
+                        let text = if source.is_none() {
+                            format!("{mark} {text}")
+                        } else {
+                            text
+                        };
+                        heads.push((line(Part::Question(small.uid), &text, style), 4.0));
+                    }
+                    let pieces = source
+                        .map(|s| pieces(&relettered(s.clone(), &mark), widest, p))
+                        .unwrap_or_default();
+                    out.push(Group {
+                        space_before: std::mem::replace(&mut space_before, BEFORE_SMALL),
+                        heads: std::mem::take(&mut heads),
+                        body: Part::Question(small.uid),
+                        pieces,
+                        new_page: std::mem::take(&mut new_page),
+                    });
+                }
             }
         }
     }
@@ -781,11 +874,21 @@ fn groups(
     out
 }
 
+fn question_title(number: u32, title: &str) -> String {
+    match title.trim() {
+        "" => format!("שאלה {number}"),
+        t => format!("שאלה {number}: {t}"),
+    }
+}
+
 /// A question that can be drawn: at least one usable segment of a readable PDF.
+#[derive(Clone)]
 struct Opened {
     file: PdfFile,
     segments: Vec<Segment>,
     label: String,
+    /// What to print where the segments have their letter.
+    letter: Option<String>,
 }
 
 fn open_sources<'a>(
@@ -794,18 +897,15 @@ fn open_sources<'a>(
     store: &PdfStore,
 ) -> HashMap<&'a str, Opened> {
     let mut out = HashMap::new();
-    for item in &sheet.items {
-        let Item::Question { question_id, .. } = item else {
-            continue;
-        };
-        if out.contains_key(question_id.as_str()) {
+    for (_, question_id) in sheet.items.iter().flat_map(Item::questions) {
+        if out.contains_key(question_id) {
             continue;
         }
         let Some(source) = resolver.resolve(question_id) else {
             continue;
         };
         if let Some(opened) = open(store, &source.pdf, source.segments, source.label) {
-            out.insert(question_id.as_str(), opened);
+            out.insert(question_id, opened);
         }
     }
     out
@@ -821,6 +921,7 @@ fn open(store: &PdfStore, pdf: &Path, segments: Vec<Segment>, label: String) -> 
         file,
         segments,
         label,
+        letter: None,
     })
 }
 
@@ -844,17 +945,18 @@ fn answers(
         p.text(&title(&sheet.title, SUBTITLE));
     }
 
+    // Every question, and every small one, with what is written above its answer.
+    let asked = sheet.items.iter().flat_map(|item| {
+        let number = item.number().unwrap_or(0);
+        let is_small = matches!(item, Item::Small { parts, .. } if parts.len() > 1);
+        let all = item.questions().into_iter().zip(1..);
+        all.map(move |((uid, id), n)| match is_small {
+            true => (uid, id, format!("שאלה {number}, סעיף {}", letter(n))),
+            false => (uid, id, format!("שאלה {number}")),
+        })
+    });
     let mut found = Vec::new();
-    for item in &sheet.items {
-        let Item::Question {
-            uid,
-            question_id,
-            number,
-            ..
-        } = item
-        else {
-            continue;
-        };
+    for (uid, question_id, heading) in asked {
         let answer = match resolver.answer(question_id) {
             AnswerSource::None => Err("אין פתרון רשמי"),
             AnswerSource::Missing => Err("[התשובה אינה זמינה כרגע]"),
@@ -863,9 +965,9 @@ fn answers(
             }
         };
         if matches!(answer, Err(note) if note.starts_with('[')) {
-            missing.push(*uid);
+            missing.push(uid);
         }
-        found.push((*uid, *number, answer));
+        found.push((uid, heading, answer));
     }
     // One type size for all answers, not larger than that of the questions.
     let widest = (questions.values())
@@ -876,12 +978,12 @@ fn answers(
     let column = (width - GUTTER) / 2.0;
     let page = p.bottom - p.top;
     let mut short: Vec<Group> = Vec::new();
-    for (uid, number, answer) in found {
+    for (uid, heading, answer) in found {
         let group = |width: f32| {
             let text = |text: &str, style| {
                 TextBlock::new(Part::Answer(uid), text, style, width, Align::Right)
             };
-            let mut heads = vec![(text(&format!("שאלה {number}"), ANSWER), AFTER_ANSWER_TITLE)];
+            let mut heads = vec![(text(&heading, ANSWER), AFTER_ANSWER_TITLE)];
             let pieces = match &answer {
                 Ok(a) => answer_pieces(a, p.width / widest, width),
                 Err(note) => {
@@ -927,6 +1029,7 @@ fn answer_pieces(source: &Opened, scale: f32, width: f32) -> Vec<Piece> {
         segment: s.clone(),
         scale,
         x: width - (s.column[1] - spare - s.rect[0]) * scale,
+        letter: None,
     };
     source.segments.iter().map(fit).collect()
 }
@@ -997,6 +1100,10 @@ fn pieces(source: &Opened, widest: f32, p: &Pager) -> Vec<Piece> {
             segment: s.clone(),
             scale,
             x,
+            letter: source
+                .letter
+                .as_ref()
+                .and_then(|text| letter_of(s, text, scale)),
         }
     };
     source.segments.iter().map(fit).collect()

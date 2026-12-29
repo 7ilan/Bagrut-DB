@@ -19,6 +19,7 @@ S_KEYS = {"page", "column", "rect", "masks"}
 FURNITURE = re.compile(
     r"מתמטיקה,|נספח$|^-\d+-$|^\d+-?$|המשך(בעמוד|מעבר)|^השאלות$|^פרק(ראשון|שני|שלישי|רביעי)|נקודות\)?\.?$|^בה?צלחה"
     r"|זכותהיוצרים|איןלהעתיק|^(ענה|ענו)על.*השאלות\d|^עליךלענות|^(שים|שימו)לב|^אםתענ[הו]על|הסבראתכלפעולותיך|חוסרפירוט"
+    r"|^ענועל.{2,6}מ.{4,8}הסעיפים|הראשונותבמחברת|שבמחברתכם\.$|^ו?שלפונקציות(שורש,|רציונליות|טריגו)"
     r"|^(גאומטריהאנליטית|וקטורים|מספריםמרוכבים|פ[וי]נקציותמעריכיותולוגריתמיות)$|תיבדקרק|ייבדקו")
 
 
@@ -54,7 +55,7 @@ def check(exam_id):
     if data.get("schema") != 1 or data.get("exam_id") != exam_id or set(data) != {"schema", "exam_id", "instructions", "questions"}:
         say("bad top level")
     if len(data["instructions"]) < 30: say("instructions missing")
-    if [q["number"] for q in qs] != list(range(1, expected(data) + 1)):
+    if [q["number"] for q in qs if q.get("small", {}).get("n", 1) == 1] != list(range(1, expected(data) + 1)):
         say(f"numbers {[q['number'] for q in qs]}, instructions speak of {expected(data)}")
     if [q["chapter"] for q in qs] != sorted(q["chapter"] for q in qs) or qs[0]["chapter"] != 1:
         say("chapters out of order")
@@ -63,19 +64,20 @@ def check(exam_id):
     if max(c[0] for c in cols) - min(c[0] for c in cols) > 24 or len({round(c[1] - c[0]) for c in cols}) != 1: say("column is not one for the exam")
     rects, last = {}, (0, 0)
     for q in qs:
-        n = q["number"]
-        if set(q) != Q_KEYS or q["id"] != f"{exam_id}-q{n}" or not q["segments"]: say(f"q{n} schema")
+        n, small = q["number"], q.get("small")      # one of the small questions that small.py made
+        if small: n = f"{n}-{small['n']}"
+        if set(q) - {"small"} != Q_KEYS or q["id"] != f"{exam_id}-q{n}" or not q["segments"]: say(f"q{n} schema")
         if len(q["chapter_title"]) < 5 or re.search("[\ufffdA-Za-z]", q["chapter_title"]): say(f"q{n} chapter title {q['chapter_title']!r}")
         shown_number = False
         for s in q["segments"]:
-            if set(s) != S_KEYS: say(f"q{n} segment schema")
+            if set(s) - {"letter"} != S_KEYS: say(f"q{n} segment schema")
             p, r = pages[s["page"]], s["rect"]
             rects.setdefault(p.index, []).append(r)
             if not (0 <= s["column"][0] < s["column"][1] <= p.w): say(f"q{n} column outside page")
             if not (0 <= r[0] < r[2] <= p.w + .1 and 0 <= r[1] < r[3] <= p.h + .1): say(f"q{n} rect outside page")
-            if (p.index, r[1]) < last: say(f"q{n} overlaps the one before")
+            if (p.index, r[1]) < last and not (small and s["masks"]): say(f"q{n} overlaps the one before")
             last = (p.index, r[3])
-            if r[3] - r[1] < 40: say(f"q{n} has a very short segment")
+            if r[3] - r[1] < 40 and not small: say(f"q{n} has a very short segment")
             def masked(c):      # the part of the glyph that is inside the rect is masked
                 v = [max(c.x0, r[0]), max(c.y0, r[1]), min(c.x1, r[2]), min(c.y1, r[3])]
                 return any(m[0] <= v[0] + .1 and m[1] <= v[1] + .1 and v[2] <= m[2] + .1 and v[3] <= m[3] + .1 for m in s["masks"])
@@ -87,7 +89,7 @@ def check(exam_id):
                 if not (r[0] <= m[0] < m[2] <= r[2] and r[1] <= m[1] < m[3] <= r[3]): say(f"q{n} mask outside rect")
                 foot = [c for l_ in p.lines if re.search(r"המשך(בעמוד|מעבר)", l_.squeezed) for c in l_.chars if c.x1 < p.w * .4]
                 hit = "".join(c.text for c in p.chars if not apart(c, m) and c not in foot)
-                if hit.strip(".") not in ("", str(n)) and sorted(hit) != sorted(re.sub(r"\s", "", q["chapter_title"])): say(f"q{n} mask covers {hit!r}")
+                if hit.strip(".") not in ("", str(n)) and sorted(hit) != sorted(re.sub(r"\s", "", q["chapter_title"])) and not small: say(f"q{n} mask covers {hit!r}")
                 sub[int(m[1] * SCALE) - a:int(np.ceil(m[3] * SCALE)) - a, max(0, int(m[0] * SCALE) - l):int(np.ceil(m[2] * SCALE)) - l] = False
             for name, e in (("top", sub[0]), ("bottom", sub[-1]), ("left", sub[:, 0]), ("right", sub[:, -1])):
                 if e.any(): say(f"q{n} ink on the {name} edge")

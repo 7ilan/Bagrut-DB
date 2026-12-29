@@ -2,7 +2,7 @@
 
 use bagr_core::catalog::{Catalog, QuestionIx};
 use bagr_core::geom::{Rect, Segment};
-use bagr_core::sheet::{Item, Options, Scaling, Sheet};
+use bagr_core::sheet::{Item, Options, Scaling, Sheet, SmallPart};
 use bagr_pdf::*;
 use std::path::{Path, PathBuf};
 
@@ -84,7 +84,7 @@ impl Resolver for WithAnswers {
         };
         AnswerSource::Here {
             pdf: pdf_dir().join(format!("../solutions/{}.pdf", c.exam(s.exam).id)),
-            segments: s.solution.answer_without_number(s.number).unwrap(),
+            segments: s.solution.answer_without_number(s.number, s.small).unwrap(),
         }
     }
 }
@@ -284,7 +284,7 @@ fn a_question_taller_than_a_page_breaks_between_lines() {
             page: 1,
             column: [46.0, 447.0],
             rect: [42.0, 105.0, 450.0, 670.0],
-            masks: vec![],
+            ..Default::default()
         }];
         q.segments.push(q.segments[0].clone());
         Some(q)
@@ -778,4 +778,103 @@ fn same_type_uses_one_scale_and_the_right_edge() {
     // Alone, the two ways are the same.
     s.items.truncate(1);
     assert!((scales(&s)[0] - fill[0]).abs() < 1e-3);
+}
+
+fn small(uid: u64, ids: &[&str]) -> Item {
+    let part = |(i, id): (usize, &&str)| SmallPart {
+        uid: uid * 100 + i as u64,
+        question_id: id.to_string(),
+    };
+    Item::Small {
+        uid,
+        number: 1,
+        title: String::new(),
+        choose: None,
+        note: None,
+        parts: ids.iter().enumerate().map(part).collect(),
+    }
+}
+
+#[test]
+fn small_questions_get_new_letters() {
+    let Some(source) = WithAnswers::new() else {
+        return;
+    };
+    // The last one of an exam comes first: its ד becomes א.
+    let ids = [
+        "35571-2026-8-q1-4",
+        "35571-2024-1-q1-2",
+        "35571-2025-6-q1-1",
+        "35571-2023-6-q1-3",
+    ];
+    let mut s = sheet(vec![small(1, &ids), question(2, "35571-2026-8-q2")]);
+    s.options.answers = true;
+    let store = PdfStore::new(8);
+    let out = export(&s, &source, &store).unwrap();
+    let l = &out.layout;
+    assert!(l.missing.is_empty() && l.missing_answers.is_empty());
+    assert_eq!(parts(l, Part::QuestionTitle(1)).len(), 1, "one title for all");
+    assert_eq!(parts(l, Part::Note(1)).len(), 1);
+    let place = |uid| l.find(Part::Question(uid)).unwrap();
+    let order: Vec<_> = (100..104).map(place).chain([place(2)]).collect();
+    assert!(order.is_sorted_by(|a, b| (a.0, a.1[1]) < (b.0, b.1[1])));
+    // At the right edge stands one letter, and it changes with the place in the test.
+    let edge = |out: &Exported, uid: u64| {
+        let (page, r) = out.layout.find(Part::Question(uid)).unwrap();
+        let bitmap = out.render_page(page, 2381).unwrap();
+        let k = 4.0;
+        let [x0, y0, x1, y1] = [r[2] - 17.0, r[1], r[2] + 3.0, r[3]].map(|v| (v * k) as u32);
+        ink(&bitmap, [x0, y0, x1, y1]).unwrap()
+    };
+    let first = edge(&out, 100);
+    assert!(
+        first[3] - first[1] < 45,
+        "more than a letter at the edge: {first:?}"
+    );
+    let mut turned = s.clone();
+    turned.items[0] = small(1, &[ids[1], ids[0], ids[2], ids[3]]);
+    let turned = export(&turned, &source, &store).unwrap();
+    let second = edge(&turned, 101);
+    let height = |r: [u32; 4]| r[3] - r[1];
+    assert!(
+        height(first).abs_diff(height(second)) <= 2,
+        "both letters stand on the line and have one height"
+    );
+    assert_ne!(first[2] - first[0], second[2] - second[0], "א is wider than ב");
+    // Every answer has its place on the last pages.
+    let from = l.answers_from.unwrap();
+    for uid in 100..104 {
+        assert!(l.find(Part::Answer(uid)).unwrap().0 >= from);
+    }
+
+    // A figure of the question before reaches beside this one; no hair of it is left at the edge of the cut.
+    let one = sheet(vec![small(1, &["35571-2022-1-q1-2"])]);
+    let one = export(&one, &source, &store).unwrap();
+    let (page, r) = one.layout.find(Part::Question(100)).unwrap();
+    let bitmap = one.render_page(page, 2381).unwrap();
+    let area = [r[0], r[1] - 2.0, r[0] + 120.0, r[1] + 3.0].map(|v| (v * 4.0) as u32);
+    let mut faint = 0;
+    for y in area[1]..area[3] {
+        for x in area[0]..area[2] {
+            faint += u32::from(bitmap.rgba[((y * bitmap.width + x) * 4) as usize] < 250);
+        }
+    }
+    assert_eq!(faint, 0);
+
+    // Twenty and more, and only small ones.
+    let c = &source.0;
+    let all: Vec<&str> = (c.questions().iter())
+        .filter(|q| q.small.is_some())
+        .map(|q| q.id.as_str())
+        .collect();
+    assert_eq!(all.len(), 60);
+    let mut s = sheet(vec![small(1, &all[..25])]);
+    s.options.answers = true;
+    let l = layout(&s, &source, &store);
+    let bodies = (100..125).map(|uid| parts(&l, Part::Question(uid)).len());
+    assert!(bodies.clone().all(|n| n >= 1));
+    // One that is lost says so under its letter.
+    let mut s = sheet(vec![small(1, &["35571-2026-8-q1-4", "35571-1999-1-q1-1"])]);
+    s.closing.clear();
+    assert_eq!(lay(&s).missing, [101]);
 }

@@ -219,6 +219,10 @@ fn start(store: Option<&Store>, root: Option<&Path>, last_test: Option<&str>) ->
         _ => None,
     };
     let archive = Archive::read(root);
+    let test = test.map(|mut t| {
+        t.divide(&archive.catalog);
+        t
+    });
     Start {
         library: Library::new(archive.catalog, overlay),
         supplement: archive.supplement,
@@ -509,7 +513,8 @@ impl App {
     }
 
     /// Puts another test in the place of the one being built, which is saved first. `save` writes the new one as well.
-    pub fn open_test(&self, doc: SheetDoc, save: bool) {
+    pub fn open_test(&self, mut doc: SheetDoc, save: bool) {
+        doc.divide(self.library().catalog());
         self.save_now();
         // Its undo would now change the wrong test.
         self.end_toast(false);
@@ -757,21 +762,20 @@ impl App {
         let (test, lib) = (self.test(), self.library());
         let c = lib.catalog();
         let (mut map, mut answers) = (HashMap::new(), HashMap::new());
-        for item in &test.sheet().items {
-            let Item::Question { question_id: question, .. } = item else { continue };
+        for (_, question) in test.sheet().items.iter().flat_map(Item::questions) {
             let Some(ix) = c.question_by_id(question) else { continue };
             if let Some(s) = c.question_solution(ix)
-                && let Some(segments) = s.solution.answer_without_number(s.number)
+                && let Some(segments) = s.solution.answer_without_number(s.number, s.small)
             {
                 let answer = match self.0.folders.find(PdfKind::Solution, &c.exam(s.exam).id) {
                     Some(pdf) => AnswerSource::Here { pdf, segments },
                     None => AnswerSource::Missing,
                 };
-                answers.insert(question.clone(), answer);
+                answers.insert(question.to_owned(), answer);
             }
             let Some(pdf) = self.0.folders.find(PdfKind::Exam, &c.exam(c.question(ix).exam).id) else { continue };
             let segments = c.question(ix).segments.clone();
-            map.insert(question.clone(), QuestionSource { pdf, segments, label: lib.source_label(ix) });
+            map.insert(question.to_owned(), QuestionSource { pdf, segments, label: lib.source_label(ix) });
         }
         TestSources { questions: map, answers }
     }
@@ -897,7 +901,7 @@ impl App {
     }
 
     fn show_test_count(&self) {
-        let count = self.test().sheet().items.iter().filter(|i| matches!(i, Item::Question { .. })).count();
+        let count = self.test().sheet().items.iter().filter(|i| i.number().is_some()).count();
         self.ui().global::<crate::Tabs>().set_test_count(count as i32);
     }
 

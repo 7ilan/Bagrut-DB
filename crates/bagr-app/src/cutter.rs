@@ -30,6 +30,12 @@ impl Reader for Cutter {
     fn answers(&self, pdf: &[u8], questions: &QuestionFile) -> Result<Answers, String> {
         let a = bagr_cut::answers(pdf, questions).map_err(|e| e.to_string())?;
         // Worked solutions have not been published since 2014.
-        Ok(Answers { kind: SolutionKind::FinalAnswers, parts: a.parts, show_pages: a.show_pages, show_bottom: None })
+        Ok(Answers {
+            kind: SolutionKind::FinalAnswers,
+            parts: a.parts,
+            small: a.small,
+            show_pages: a.show_pages,
+            show_bottom: None,
+        })
     }
 }

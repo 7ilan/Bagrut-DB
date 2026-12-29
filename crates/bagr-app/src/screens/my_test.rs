@@ -16,9 +16,9 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use bagr_core::editor::item_uid;
-use bagr_core::labels::{exam_label, short_code};
+use bagr_core::labels::{exam_label, letter, question_label, short_code};
 use bagr_core::pdfs::PdfKind;
-use bagr_core::sheet::{Item, Scaling, Sheet};
+use bagr_core::sheet::{Item, Scaling, Sheet, auto_note};
 use bagr_pdf::Part;
 use slint::platform::Key;
 use slint::{ComponentHandle, Model, SharedString, VecModel};
@@ -87,6 +87,11 @@ pub fn wire(app: &App) {
     });
     on!(on_edit_item, |app, uid| edit_item(app, uid as u64));
     on!(on_drag, |app, uid, y| drag(app, uid as u64, y));
+    on!(on_step_choose, |app, uid, by| app.edit_test(|test, _| {
+        let of = test.index_of(uid as u64).map(|i| test.sheet().items[i].questions().len() as i32).unwrap_or(0);
+        let now = test.index_of(uid as u64).and_then(|i| chosen(&test.sheet().items[i])).map_or(of, |n| n as i32);
+        test.set_choose(uid as u64, Some((now + by).clamp(1, of.max(1)) as u32));
+    }));
     on!(on_drop, |app, uid| drop_item(app, uid as u64));
     on!(on_remove, |app, uid| remove(app, uid as u64));
     on!(on_set_number, |app, uid, text| {
@@ -242,7 +247,7 @@ pub fn on_key(app: &App, text: &SharedString, ctrl: bool, shift: bool, alt: bool
         if alt {
             if let Some(uid) = selected {
                 app.edit_test(|test, _| {
-                    let to = test.index_of(uid).and_then(|i| if down { Some(i + 1) } else { i.checked_sub(1) });
+                    let to = test.place_of(uid).and_then(|i| if down { Some(i + 1) } else { i.checked_sub(1) });
                     to.is_some_and(|to| test.move_past_numbers(uid, to))
                 });
                 select(app, Some(uid), true);
@@ -250,14 +255,14 @@ pub fn on_key(app: &App, text: &SharedString, ctrl: bool, shift: bool, alt: bool
         } else {
             let next = {
                 let test = app.test();
-                let items = &test.sheet().items;
-                let to = match selected.and_then(|uid| test.index_of(uid)) {
+                let items = list::uids(&test.sheet().items);
+                let to = match selected.and_then(|uid| items.iter().position(|&u| u == uid)) {
                     Some(i) if down => (i + 1).min(items.len().saturating_sub(1)),
                     Some(i) => i.saturating_sub(1),
                     None if down => 0,
                     None => items.len().saturating_sub(1),
                 };
-                items.get(to).map(item_uid)
+                items.get(to).copied()
             };
             select(app, next, true);
         }
@@ -328,7 +333,64 @@ fn sync<T: Clone + PartialEq + 'static>(model: &VecModel<T>, rows: Vec<T>) {
     }
 }
 
-fn describe(app: &App, item: &Item, number: Option<u32>) -> TestItem {
+/// How many of the small questions are to be answered, if not all.
+fn chosen(item: &Item) -> Option<u32> {
+    if let Item::Small { choose, .. } = item { *choose } else { None }
+}
+
+/// Where a question comes from, and whether its exam is not here.
+fn origin(app: &App, question_id: &str) -> (String, bool) {
+    let lib = app.library();
+    let c = lib.catalog();
+    let Some(q) = c.question_by_id(question_id).map(|q| c.question(q)) else {
+        return ("השאלה לא נמצאה".into(), true);
+    };
+    let exam = c.exam(q.exam);
+    let sitting = exam_label(exam).replace(", מועד ב", " ב׳");
+    let number = question_label(num(q.number), q.small);
+    let place = format!("{} • {sitting} • {number}", num(short_code(&exam.code)));
+    let missing = !app.has_pdf(PdfKind::Exam, q.exam);
+    (if missing { format!("עוד לא הורדה: {place}") } else { place }, missing)
+}
+
+/// The rows of a question of small ones: itself, and then each of them.
+fn describe_small(app: &App, item: &Item) -> Vec<TestItem> {
+    let scale = app.settings().text_scale();
+    let lib = app.library();
+    let parts = item.questions();
+    let of = parts.len() as i32;
+    let small = |((uid, id), i): ((u64, &str), u32)| {
+        let (source, missing) = origin(app, id);
+        let title = lib.catalog().question_by_id(id).map(|q| lib.default_title(q)).unwrap_or_default();
+        TestItem {
+            uid: uid as i32,
+            kind: ItemKind::Small,
+            height: list::small_height(scale),
+            letter: letter(i).into(),
+            title: title.into(),
+            source: source.into(),
+            missing,
+            ..Default::default()
+        }
+    };
+    let whole = |title: &str| TestItem {
+        uid: item_uid(item) as i32,
+        kind: ItemKind::Question,
+        height: list::head_height(item, scale),
+        title: match wording::plain(title) {
+            t if t.trim().is_empty() => "שאלות קצרות".into(),
+            t => t.into(),
+        },
+        source: if of == 1 { "סעיף אחד".into() } else { format!("{} סעיפים", num(of)).into() },
+        parts: of,
+        choose: chosen(item).map_or(of, |n| n as i32),
+        ..Default::default()
+    };
+    let title = if let Item::Small { title, .. } = item { title.as_str() } else { "" };
+    std::iter::once(whole(title)).chain(parts.iter().copied().zip(1..).map(small)).collect()
+}
+
+fn describe(app: &App, item: &Item) -> TestItem {
     let uid = item_uid(item) as i32;
     let mut row = TestItem { uid, height: list::height(item, app.settings().text_scale()), ..Default::default() };
     match item {
@@ -340,29 +402,15 @@ fn describe(app: &App, item: &Item, number: Option<u32>) -> TestItem {
             row.kind = ItemKind::PageBreak;
             row.title = "מכאן בעמוד חדש".into();
         }
+        Item::Small { .. } => {}
         Item::Question { question_id, title, .. } => {
             row.kind = ItemKind::Question;
-            row.number = number.unwrap_or_default() as i32;
             row.title = match wording::plain(title) {
                 t if t.trim().is_empty() => "ללא כותרת".into(),
                 t => t.into(),
             };
-            let lib = app.library();
-            let c = lib.catalog();
-            match c.question_by_id(question_id).map(|q| c.question(q)) {
-                Some(q) => {
-                    let exam = c.exam(q.exam);
-                    let sitting = exam_label(exam).replace(", מועד ב", " ב׳");
-                    row.missing = !app.has_pdf(PdfKind::Exam, q.exam);
-                    let place = format!("{} • {sitting} • שאלה {}", num(short_code(&exam.code)), num(q.number));
-                    row.source =
-                        if row.missing { format!("עוד לא הורדה: {place}").into() } else { place.into() };
-                }
-                None => {
-                    row.missing = true;
-                    row.source = "השאלה לא נמצאה".into();
-                }
-            }
+            let (source, missing) = origin(app, question_id);
+            (row.source, row.missing) = (source.into(), missing);
         }
     }
     row
@@ -373,16 +421,24 @@ fn show_items(app: &App) {
     let (model, drag) = with(|s| (s.items.clone(), s.drag));
     let test = app.test();
     let items = &test.sheet().items;
-    let numbers = items.iter().filter_map(|i| if let Item::Question { number, .. } = i { Some(*number) } else { None });
-    let mut numbers = numbers.collect::<Vec<_>>().into_iter();
+    let mut numbers = items.iter().filter_map(Item::number).collect::<Vec<_>>().into_iter();
     let count = numbers.len();
     let mut y = 0.0;
-    let order = list::order(items, drag).into_iter().enumerate();
+    let order = list::order(items, drag).into_iter();
     let mut rows: Vec<TestItem> = order
-        .map(|(place, item)| {
+        .flat_map(|item| {
             // The numbers keep their places while the questions move.
-            let number = if matches!(item, Item::Question { .. }) { numbers.next() } else { None };
-            let row = TestItem { place: place as i32, y, ..describe(app, item, number) };
+            let number = if item.number().is_some() { numbers.next() } else { None };
+            let mut rows = match &item {
+                Item::Small { .. } => describe_small(app, &item),
+                _ => vec![describe(app, &item)],
+            };
+            rows[0].number = number.unwrap_or_default() as i32;
+            rows
+        })
+        .enumerate()
+        .map(|(place, row)| {
+            let row = TestItem { place: place as i32, y, ..row };
             y += row.height;
             row
         })
@@ -434,8 +490,7 @@ fn show_options(app: &App) {
     view.set_closing(!sheet.closing.trim().is_empty());
     view.set_answer_pages(o.answers);
 
-    let numbers =
-        || sheet.items.iter().filter_map(|i| if let Item::Question { number, .. } = i { Some(*number) } else { None });
+    let numbers = || sheet.items.iter().filter_map(Item::number);
     let offer = test.suggested_instructions().is_some() && numbers().count() > 1 && !with(|s| s.suggestion_refused);
     view.set_suggestion(if offer {
         let (low, high) = (numbers().min().unwrap_or(0), numbers().max().unwrap_or(0));
@@ -505,6 +560,8 @@ fn remove(app: &App, uid: u64) {
         let test = app.test();
         let Some(i) = test.index_of(uid) else { return };
         match &test.sheet().items[i] {
+            Item::Small { uid: whole, .. } if *whole != uid => "הסעיף הוסר מהמבחן",
+            Item::Small { .. } => "השאלה הוסרה מהמבחן, עם כל הסעיפים שלה",
             Item::Question { .. } => "השאלה הוסרה מהמבחן",
             Item::Chapter { .. } => "כותרת הפרק הוסרה",
             Item::PageBreak { .. } => "מעבר העמוד הוסר",
@@ -537,6 +594,7 @@ fn id_of(part: Part) -> String {
         Part::Field(i) => format!("field-{i}"),
         Part::Chapter(uid) => format!("chapter-{uid}"),
         Part::QuestionTitle(uid) | Part::Question(uid) => format!("question-{uid}"),
+        Part::Note(uid) => format!("note-{uid}"),
         Part::Answer(uid) => format!("answer-{uid}"),
         Part::AnswersTitle => "answers-title".into(),
         Part::PageNumber => "page-number".into(),
@@ -556,6 +614,7 @@ fn part_of(id: &str) -> Option<Part> {
                 "field" => Part::Field(n as usize),
                 "chapter" => Part::Chapter(n),
                 "question" => Part::QuestionTitle(n),
+                "note" => Part::Note(n),
                 _ => return None,
             }
         }
@@ -570,6 +629,7 @@ fn label_of(part: Part) -> &'static str {
         Part::Instructions => "הוראות",
         Part::Chapter(_) => "כותרת פרק",
         Part::QuestionTitle(_) | Part::Question(_) => "כותרת השאלה",
+        Part::Note(_) => "על כמה סעיפים עונים",
         Part::Closing => "סיום",
         Part::Answer(_) | Part::AnswersTitle => "תשובות",
         Part::PageNumber => "מספר עמוד",
@@ -580,7 +640,9 @@ fn label_of(part: Part) -> &'static str {
 fn text_of(sheet: &Sheet, part: Part) -> Option<String> {
     let item = |uid| {
         sheet.items.iter().find(|i| item_uid(i) == uid).and_then(|i| match i {
-            Item::Chapter { text, .. } | Item::Question { title: text, .. } => Some(text.clone()),
+            Item::Chapter { text, .. } | Item::Question { title: text, .. } | Item::Small { title: text, .. } => {
+                Some(text.clone())
+            }
             Item::PageBreak { .. } => None,
         })
     };
@@ -591,6 +653,12 @@ fn text_of(sheet: &Sheet, part: Part) -> Option<String> {
         Part::Closing => Some(sheet.closing.clone()),
         Part::Field(i) => sheet.fields.get(i).cloned(),
         Part::Chapter(uid) | Part::QuestionTitle(uid) => item(uid),
+        Part::Note(uid) => sheet.items.iter().find_map(|i| match i {
+            Item::Small { uid: u, choose, note, parts, .. } if *u == uid => {
+                Some(note.clone().unwrap_or_else(|| auto_note(*choose, parts.len())))
+            }
+            _ => None,
+        }),
         Part::Question(_) | Part::Answer(_) | Part::AnswersTitle | Part::PageNumber => None,
     }
 }
@@ -600,6 +668,7 @@ fn edit_item(app: &App, uid: u64) {
         let test = app.test();
         match test.index_of(uid).map(|i| &test.sheet().items[i]) {
             Some(Item::Question { .. }) => Part::QuestionTitle(uid),
+            Some(Item::Small { uid: whole, .. }) if *whole == uid => Part::QuestionTitle(uid),
             Some(Item::Chapter { .. }) => Part::Chapter(uid),
             _ => return,
         }
@@ -614,7 +683,7 @@ fn edit(app: &App, part: Part) {
     }
     with(|s| s.editing = Some(Editing { part, typed: None }));
     let uid = match part {
-        Part::Chapter(uid) | Part::QuestionTitle(uid) => Some(uid),
+        Part::Chapter(uid) | Part::QuestionTitle(uid) | Part::Note(uid) => Some(uid),
         _ => None,
     };
     select(app, uid, uid.is_some());
@@ -661,7 +730,7 @@ fn show_editor(app: &App) {
     };
     e.multi_line = part == Part::Instructions;
     if let Part::QuestionTitle(uid) = part
-        && let Some(Item::Question { number, .. }) = test.sheet().items.iter().find(|i| item_uid(i) == uid)
+        && let Some(number) = test.sheet().items.iter().find(|i| item_uid(i) == uid).and_then(Item::number)
     {
         e.prefix = format!("שאלה {}:", num(number)).into();
     }
@@ -704,6 +773,7 @@ fn edited(app: &App, text: &str) {
             test.set_fields(fields);
         }
         Part::Chapter(uid) | Part::QuestionTitle(uid) => test.set_item_text(uid, markup),
+        Part::Note(uid) => test.set_note(uid, markup),
         Part::Question(_) | Part::Answer(_) | Part::AnswersTitle | Part::PageNumber => {}
     });
 }
@@ -745,7 +815,9 @@ fn page_clicked(app: &App, page: i32, x: f32, y: f32) {
     end_edit(app);
     app.ui().invoke_drop_focus();
     let uid = match usize::try_from(page).ok().and_then(|p| preview::hit(p, x, y)) {
-        Some(Part::Question(uid) | Part::QuestionTitle(uid) | Part::Answer(uid) | Part::Chapter(uid)) => Some(uid),
+        Some(
+            Part::Question(uid) | Part::QuestionTitle(uid) | Part::Note(uid) | Part::Answer(uid) | Part::Chapter(uid),
+        ) => Some(uid),
         _ => None,
     };
     select(app, uid, false);
@@ -767,7 +839,7 @@ mod tests {
 
     #[test]
     fn names_of_places() {
-        for part in [Part::Title, Part::Closing, Part::Field(1), Part::Chapter(7), Part::QuestionTitle(12)] {
+        for part in [Part::Title, Part::Closing, Part::Field(1), Part::Chapter(7), Part::QuestionTitle(12), Part::Note(3)] {
             assert_eq!(part_of(&id_of(part)), Some(part));
         }
         assert_eq!((part_of("page-number"), part_of("x")), (None, None));

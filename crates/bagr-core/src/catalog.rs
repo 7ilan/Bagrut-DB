@@ -4,6 +4,7 @@ use std::collections::{BTreeMap, HashMap};
 use std::ops::{Range, RangeInclusive};
 
 pub use crate::data::{Bundle, Confidence, Exam, Moed, Season, SolutionKind, Taxonomy, TextLayer};
+pub use crate::data::Small;
 use crate::data::{QuestionEntry, QuestionFile, SolutionEntry, TagEntry};
 use crate::geom::Segment;
 
@@ -37,6 +38,8 @@ pub struct Question {
     pub canonical: QuestionIx,
     /// Shipped tags. A twin without tags of its own gets those of the canonical question.
     pub tags: Option<Tags>,
+    /// Set for a small question: one of those that make up question `number`.
+    pub small: Option<Small>,
 }
 
 impl Question {
@@ -73,7 +76,9 @@ impl Solution {
         let last = last.min(entry.pages.checked_sub(1)?);
         entry.show_pages[1] = last;
         entry.questions.retain(|_, page| (first..=last).contains(page));
-        entry.parts.retain(|_, p| !p.is_empty() && p.iter().all(|s| (first..=last).contains(&s.page)));
+        let shown = |p: &Vec<Segment>| !p.is_empty() && p.iter().all(|s| (first..=last).contains(&s.page));
+        entry.parts.retain(|_, p| shown(p));
+        entry.small.retain(|_, all| all.iter().all(shown));
         (first <= last).then_some(Solution { entry })
     }
     pub fn exam_id(&self) -> &str {
@@ -94,19 +99,26 @@ impl Solution {
     pub fn start_pages(&self) -> &BTreeMap<u32, u32> {
         &self.entry.questions
     }
-    /// The regions that answer one question and nothing else.
-    pub fn answer(&self, number: u32) -> Option<&[Segment]> {
-        self.entry.parts.get(&number).map(Vec::as_slice)
+    /// The regions that answer one question, or one small question, and nothing else.
+    pub fn answer(&self, number: u32, small: Option<Small>) -> Option<&[Segment]> {
+        let parts = match small {
+            None => self.entry.parts.get(&number),
+            Some(s) => self.entry.small.get(&number)?.get(s.n.checked_sub(1)? as usize),
+        };
+        parts.map(Vec::as_slice)
     }
-    /// [`Self::answer`] without the number printed beside it, for a test in which the question has another number.
-    pub fn answer_without_number(&self, number: u32) -> Option<Vec<Segment>> {
+    /// [`Self::answer`] without the number or letter printed beside it, for a test in which the question has another.
+    pub fn answer_without_number(&self, number: u32, small: Option<Small>) -> Option<Vec<Segment>> {
         /// The number stands alone in a strip at the right edge, 6 to 12 points wide; the answer starts at 16.
         const STRIP: f32 = 13.5;
-        let mut parts = self.answer(number)?.to_vec();
+        let mut parts = self.answer(number, small)?.to_vec();
         // Full solutions are cut without the question, and so without its number.
         if self.kind() == SolutionKind::FinalAnswers {
             for p in &mut parts {
                 p.rect[2] -= STRIP;
+                if let Some([x0, y0, x1, y1]) = p.letter.take() {
+                    p.masks.push([x0 - 1.0, y0 - 1.0, x1 + 1.0, y1 + 1.0]);
+                }
             }
         }
         Some(parts)
@@ -123,6 +135,8 @@ pub struct QuestionSolution<'a> {
     pub exam: ExamIx,
     /// The question's number in that exam.
     pub number: u32,
+    /// Its place in that question, for a small one.
+    pub small: Option<Small>,
     /// The solution comes from an identical question in another paper; `exam` and `number` are that question's.
     pub from_twin: bool,
     pub start_page: u32,
@@ -171,14 +185,24 @@ impl Catalog {
             let start = questions.len() as u32;
             let file = files.remove(&exam.id);
             let (text, mut entries) = file.map(|f| (f.instructions, f.questions)).unwrap_or_default();
-            entries.sort_by_key(|q| q.number);
+            entries.sort_by_key(|q| (q.number, q.small.map(|s| s.n)));
             for q in entries {
                 let ix = QuestionIx(questions.len() as u32);
                 if question_ids.contains_key(&q.id) {
                     continue;
                 }
                 question_ids.insert(q.id.clone(), ix);
-                let QuestionEntry { id, number, chapter, chapter_title, points, segments, review, same_as: same } = q;
+                let QuestionEntry {
+                    id,
+                    number,
+                    chapter,
+                    chapter_title,
+                    points,
+                    segments,
+                    review,
+                    same_as: same,
+                    small,
+                } = q;
                 same_as.push(same);
                 let tags = tags.remove(&id);
                 questions.push(Question {
@@ -192,6 +216,7 @@ impl Catalog {
                     review,
                     canonical: ix,
                     tags,
+                    small,
                 });
             }
             ranges.push(start..questions.len() as u32);
@@ -254,6 +279,14 @@ impl Catalog {
     pub fn question_by_id(&self, id: &str) -> Option<QuestionIx> {
         self.question_ids.get(id).copied()
     }
+    /// The small questions that took the place of this one, if it is a question that consists of them.
+    pub fn small_questions(&self, id: &str) -> impl Iterator<Item = QuestionIx> {
+        (1..).map_while(move |n| self.question_by_id(&format!("{id}-{n}")))
+    }
+    /// How many questions an exam has, with small ones counted as the one question that they make.
+    pub fn question_count(&self, exam: ExamIx) -> usize {
+        self.questions_of(exam).filter(|&q| self.question(q).small.is_none_or(|s| s.n == 1)).count()
+    }
     pub fn questions_of(&self, exam: ExamIx) -> impl ExactSizeIterator<Item = QuestionIx> + use<> {
         self.ranges[exam.0 as usize].clone().map(QuestionIx)
     }
@@ -270,6 +303,7 @@ impl Catalog {
                 segments: q.segments.clone(),
                 review: q.review.clone(),
                 same_as: (q.canonical != ix).then(|| self.question(q.canonical).id.clone()),
+                small: q.small,
             }
         };
         QuestionFile {
@@ -286,10 +320,10 @@ impl Catalog {
     /// The question's solution in its own exam's file, else in that of an identical question.
     pub fn question_solution(&self, ix: QuestionIx) -> Option<QuestionSolution<'_>> {
         std::iter::once(&ix).chain(self.twins(ix)).find_map(|&t| {
-            let Question { exam, number, .. } = *self.question(t);
+            let Question { exam, number, small, .. } = *self.question(t);
             let solution = self.exam_solution(exam)?;
             let start_page = *solution.start_pages().get(&number)?;
-            Some(QuestionSolution { exam, number, from_twin: t != ix, start_page, solution })
+            Some(QuestionSolution { exam, number, small, from_twin: t != ix, start_page, solution })
         })
     }
     /// False for a PDF that turned out to be something else and has no questions; it is kept out of the lists.
@@ -355,7 +389,7 @@ mod tests {
         assert_eq!((own.exam, own.number, own.start_page, own.from_twin), (exam("35582-2023-8"), 1, 1, false));
         let twin = of("35572-2023-8-q1").unwrap();
         assert_eq!((twin.exam, twin.number, twin.start_page, twin.from_twin), (exam("35582-2023-8"), 1, 1, true));
-        assert!(s.answer(1).is_some() && s.answer(5).is_none(), "5 is on a page that stays hidden");
+        assert!(s.answer(1, None).is_some() && s.answer(5, None).is_none(), "5 is on a page that stays hidden");
         assert!(c.exam_solution(exam("35572-2023-8")).is_none());
         assert!(of("35007-2006-1-q1").is_none());
     }

@@ -214,6 +214,8 @@ pub struct Divided {
 pub struct Answers {
     pub kind: SolutionKind,
     pub parts: BTreeMap<u32, Vec<crate::geom::Segment>>,
+    /// As in [`crate::data::SolutionEntry`].
+    pub small: BTreeMap<u32, Vec<Vec<crate::geom::Segment>>>,
     /// First and last page that may be shown, counted from 0.
     pub show_pages: [u32; 2],
     pub show_bottom: Option<f32>,
@@ -526,6 +528,7 @@ impl Watch<'_> {
             a.parts.clear();
         }
         a.parts.retain(|n, p| !p.is_empty() && questions.questions.iter().any(|q| q.number == *n));
+        a.small.retain(|n, _| a.parts.contains_key(n));
         if a.parts.is_empty() && !whole {
             return None;
         }
@@ -540,6 +543,7 @@ impl Watch<'_> {
             show_pages: a.show_pages,
             show_bottom: a.show_bottom,
             parts: a.parts,
+            small: a.small,
         })
     }
 
@@ -667,11 +671,12 @@ mod tests {
                 page: 1,
                 column: [50.0, 530.0],
                 rect: [300.0, 100.0, 520.0, 300.0],
-                masks: vec![],
+                ..Default::default()
             };
             Ok(Answers {
                 kind: SolutionKind::FinalAnswers,
                 parts: [(1, vec![part.clone()]), (9, vec![part])].into(),
+                small: BTreeMap::new(),
                 show_pages: [0, 1],
                 show_bottom: None,
             })
@@ -743,7 +748,7 @@ mod tests {
         let ix = c.exam_by_id("35591-2024-1").unwrap();
         assert_eq!((c.exam(ix).units, c.exam(ix).paper, c.questions_of(ix).len()), (5, 1, 2));
         let s = c.exam_solution(ix).unwrap();
-        assert!(s.answer(1).is_some() && s.answer(9).is_none(), "an answer to no question is left out");
+        assert!(s.answer(1, None).is_some() && s.answer(9, None).is_none(), "an answer to no question is left out");
         assert!(
             b.dir.path().join("pdf/35591-2024-1.pdf").exists()
                 && b.dir.path().join("solutions/35591-2024-1.pdf").exists()

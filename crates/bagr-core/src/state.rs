@@ -11,7 +11,6 @@ use serde::{Deserialize, Serialize, de::DeserializeOwned};
 
 use crate::editor::SheetDoc;
 use crate::library::TagOverlay;
-use crate::sheet::Item;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -179,7 +178,7 @@ impl Store {
             out.push(SheetSummary {
                 id: id.to_owned(),
                 name: doc.display_name().to_owned(),
-                questions: doc.sheet.items.iter().filter(|i| matches!(i, Item::Question { .. })).count(),
+                questions: doc.sheet.items.iter().filter(|i| i.number().is_some()).count(),
                 modified: entry.metadata().and_then(|m| m.modified()).unwrap_or(SystemTime::UNIX_EPOCH),
                 subtitle: doc.sheet.subtitle,
             });

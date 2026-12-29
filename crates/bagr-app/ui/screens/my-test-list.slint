@@ -26,7 +26,7 @@ component Row inherits Rectangle {
 
     accessible-role: list-item;
     accessible-id: "item-" + item.place;
-    accessible-label: item.kind == ItemKind.question ? item.number + " " + item.title + ", " + item.source : item.title;
+    accessible-label: item.kind == ItemKind.question ? item.number + " " + item.title + ", " + item.source : item.kind == ItemKind.small ? item.letter + " " + item.title + ", " + item.source : item.title;
     accessible-item-selectable: true;
     accessible-item-selected: selected;
     accessible-item-index: item.place;
@@ -70,10 +70,13 @@ component Row inherits Rectangle {
         double-clicked => { TestView.edit-item(item.uid); }
     }
 
-    Icon { x: parent.width - Theme.u(32px); source: @image-url("../../../../design/icons/drag.svg"); tint: Theme.ctl; }
+    // The first line of a row; under that of small questions there is a second one.
+    property <length> line: min(root.height, Theme.u(52px));
+    Icon { x: parent.width - Theme.u(32px); y: (root.line - self.height) / 2; source: @image-url("../../../../design/icons/drag.svg"); tint: Theme.ctl; }
 
     if item.kind == ItemKind.question && !root.numbering: Pressable {
         x: parent.width - Theme.u(70px);
+        y: Theme.u(10px);
         width: Theme.u(32px);
         height: Theme.u(32px);
         border-radius: Theme.r-icon;
@@ -90,6 +93,7 @@ component Row inherits Rectangle {
     }
     if item.kind == ItemKind.question && root.numbering: HebrewField {
         x: parent.width - Theme.u(80px);
+        y: Theme.u(9px);
         width: Theme.u(48px);
         height: Theme.u(34px);
         label: "מספר השאלה";
@@ -122,6 +126,46 @@ component Row inherits Rectangle {
         ink: item.missing ? Theme.pen : Theme.ink3;
         accessible-role: none;
     }
+    if item.kind == ItemKind.question && item.parts > 1: StepRow {
+        x: Theme.u(8px);
+        y: Theme.u(47px);
+        width: parent.width - Theme.u(44px);
+        text: "על כמה עונים?";
+        element-id: "choose-" + item.place;
+        value: item.choose == item.parts ? "כולם" : item.choose;
+        can-less: item.choose > 1;
+        can-more: item.choose < item.parts;
+        step(by) => { TestView.step-choose(item.uid, by); }
+    }
+    if item.kind == ItemKind.small: Rectangle {
+        x: parent.width - Theme.u(82px);
+        width: Theme.u(28px);
+        height: Theme.u(28px);
+        border-radius: Theme.r-icon;
+        border-width: 1px;
+        border-color: Theme.line2;
+        background: Theme.surface;
+        Text { text: item.letter; font-size: Theme.text-body; font-weight: 700; color: Theme.accentink; accessible-role: none; }
+    }
+    if item.kind == ItemKind.small: FitTxt {
+        x: Theme.u(40px);
+        y: Theme.u(4px);
+        width: parent.width - Theme.u(132px);
+        height: Theme.u(20px);
+        text: item.title;
+        font-size: Theme.text-small;
+        accessible-role: none;
+    }
+    if item.kind == ItemKind.small: FitTxt {
+        x: Theme.u(40px);
+        y: Theme.u(24px);
+        width: parent.width - Theme.u(132px);
+        height: Theme.u(16px);
+        text: item.source;
+        font-size: Theme.text-tiny;
+        ink: item.missing ? Theme.pen : Theme.ink3;
+        accessible-role: none;
+    }
     if item.kind == ItemKind.chapter: FitTxt {
         x: Theme.u(40px);
         width: parent.width - Theme.u(80px);
@@ -145,6 +189,7 @@ component Row inherits Rectangle {
     }
     IconBtn {
         x: Theme.u(10px);
+        y: (root.line - self.height) / 2;
         icon: @image-url("../../../../design/icons/close.svg");
         icon-size: Theme.u(16px);
         label: "הסרה מהמבחן";

@@ -4,6 +4,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use bagr_core::editor::item_uid;
 use bagr_pdf::{Exported, Layout, Part};
 use slint::{ComponentHandle, Model};
 
@@ -160,6 +161,10 @@ pub fn show_marks(app: &App) {
     let (exported, pages, selected) = with(|s| (s.preview.exported.clone(), s.pages.clone(), s.selected));
     let Some(exported) = exported else { return };
     let test = app.test();
+    // A question of small ones is all of them.
+    let whole = test.sheet().items.iter().find(|i| Some(item_uid(i)) == selected);
+    let mut chosen_ones: Vec<u64> = selected.into_iter().collect();
+    chosen_ones.extend(whole.iter().flat_map(|i| i.questions()).map(|q| q.0));
     let mut seen = Vec::new();
     for (i, page) in exported.layout.pages.iter().enumerate() {
         let Some(mut row) = pages.row_data(i) else { break };
@@ -168,8 +173,8 @@ pub fn show_marks(app: &App) {
         for item in &page.items {
             let [_, y0, _, y1] = text_rect(item.part, item.rect);
             let [x0, x1] = item.ink;
-            if let Part::Question(uid) | Part::QuestionTitle(uid) | Part::Answer(uid) = item.part
-                && Some(uid) == selected
+            if let Part::Question(uid) | Part::QuestionTitle(uid) | Part::Note(uid) | Part::Answer(uid) = item.part
+                && chosen_ones.contains(&uid)
             {
                 let r = item.rect;
                 let c = chosen.unwrap_or(r);
@@ -307,7 +312,7 @@ fn scroll_to(app: &App, offset: f32) {
 
 /// Scrolls to an item unless its heading is in view.
 pub fn reveal(app: &App, uid: u64) {
-    let part = [Part::QuestionTitle(uid), Part::Chapter(uid)].into_iter().find(|&p| place(p).is_some());
+    let part = [Part::QuestionTitle(uid), Part::Chapter(uid), Part::Question(uid)].into_iter().find(|&p| place(p).is_some());
     match part {
         // It will move if the pages are being made now.
         Some(p) if !with(|s| s.preview.running) => reveal_part(app, p),

@@ -10,7 +10,7 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Condvar, Mutex};
 
-use bagr_core::catalog::{Catalog, ExamIx, QuestionIx};
+use bagr_core::catalog::{Catalog, ExamIx, QuestionIx, Small};
 use bagr_core::geom::Segment;
 use bagr_core::pdfs::{PdfFolders, PdfKind};
 use bagr_pdf::{Bitmap, BitmapCache, Exported, PdfStore, QuestionBitmap, render_question};
@@ -25,7 +25,7 @@ pub enum Subject {
     SolutionPage(ExamIx, u32),
     /// The official answer to the question with this number in that exam, without the answers beside it. Hidden if there is
     /// none.
-    Answer(ExamIx, u32),
+    Answer(ExamIx, u32, Option<Small>),
     /// A page of the test as it will be printed.
     TestPage(Arc<Exported>, usize),
 }
@@ -243,12 +243,12 @@ impl Pictures {
                 let bottom = s.show_bottom().filter(|_| page == *s.show_pages().end());
                 (key(2, e.0, page), exam_pdf(PdfKind::Solution, e), What::Page(page, bottom))
             }
-            Subject::Answer(e, number) => {
-                let Some(parts) = catalog.exam_solution(e).and_then(|s| s.answer(number)) else {
+            Subject::Answer(e, number, small) => {
+                let Some(parts) = catalog.exam_solution(e).and_then(|s| s.answer(number, small)) else {
                     done(Err(NoPicture::Hidden));
                     return ticket;
                 };
-                (key(3, e.0, number), exam_pdf(PdfKind::Solution, e), What::Question(parts.to_vec()))
+                (key(3, e.0, number + 1000 * small.map_or(0, |s| s.n)), exam_pdf(PdfKind::Solution, e), What::Question(parts.to_vec()))
             }
             Subject::TestPage(test, page) => (None, None, What::Test(test, page)),
         };

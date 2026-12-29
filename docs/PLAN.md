@@ -71,6 +71,11 @@ Pages count from 0.
 - `review` = list of short reasons why a person should look at this cut. Empty = confident.
 - `same_as` = id of the canonical question when the content is identical to one in another paper of the same
   sitting (canonical = the lowest code), else null.
+- `small` = `{"n": 2, "of": 4, "choose": 2}` on a question that is one of the independent small ones which question 1 of paper
+  35571 consists of since 2022: the second of 4, of which students answer 2. Its id is `{exam_id}-q1-2` and `number` stays 1;
+  there is no entry for question 1 as a whole. Its first segment has `letter`: the box of the printed letter and its full
+  stop, which a test covers with the letter of the place that the small question has there.
+  In a test all of them share one item, `Item::Small`; `SheetDoc::divide` turns the whole question of an older test into it.
 
 ## data/taxonomy.json and data/tags/{exam_id}.json
 
@@ -139,6 +144,7 @@ start page), `show_pages` `[first, last]` 0-based inclusive, optional `show_bott
 `missing`: exam ids with none found.
 `parts`: question number to segments (same format as a question's) that hold its answer and nothing else; made by
 `tools/cut/answers.py`, required for every question in `questions`. The reprinted question in full solutions is left out.
+`small`: question number to a list of such segments, one per small question; made by `tools/cut/small.py`.
 
 - 15 files also hold answers for versions ב and ג, whose numbers differ. Only `show_pages` may ever be shown.
 - An exam without a solution can still answer a question through its identical twin (`same_as`) when the twin's exam has one.

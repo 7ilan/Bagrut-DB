@@ -4,6 +4,7 @@
 
 <p align="center"><a href="https://github.com/7ilan/Bagrut-DB/releases/latest/download/Bagrut-DB-Setup.exe"><img src="docs/images/download.png" alt="Download for Windows" height="64"></a></p>
 <p align="center"><sub>Free · Windows 10 and 11 · 13 MB · no administrator password</sub></p>
+<p align="center"><a href="https://github.com/7ilan/Bagrut-DB/releases"><img src="https://img.shields.io/github/downloads/7ilan/Bagrut-DB/total?label=Downloads&color=0b6b50" alt="Downloads"></a> <a href="https://github.com/7ilan/Bagrut-DB/releases/latest"><img src="https://img.shields.io/github/v/release/7ilan/Bagrut-DB?label=Release&color=0b6b50" alt="Release"></a></p>
 
 ## Install
 
@@ -32,7 +33,7 @@ Zoom out to see everything at once. When the Ministry publishes a new exam, it a
 ### Search by what is in the question
 
 Type "אליפסה" and every exam with an ellipse question lights up, even if the word itself is never written in it.
-4,423 questions are tagged by topic and content.
+4,468 questions are tagged by topic and content.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/search-dark.png">
@@ -42,6 +43,7 @@ Type "אליפסה" and every exam with an ellipse question lights up, even if t
 ### Pick questions with a click
 
 Every question sits in its own box, with its topics. Where the Ministry published answers, they are one click away.
+In paper 571, the short questions of question 1 can be picked one by one from different exams; their letters follow by themselves.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-dark.png">

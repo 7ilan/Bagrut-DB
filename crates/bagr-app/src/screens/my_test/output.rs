@@ -4,6 +4,7 @@ use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
 use bagr_core::catalog::ExamIx;
+use bagr_core::labels::letter;
 use bagr_core::pdfs::PdfKind;
 use bagr_core::sheet::Item;
 use bagr_pdf::{Exported, Part};
@@ -50,10 +51,8 @@ pub struct Output {
 pub fn files(app: &App) -> Vec<(PdfKind, ExamIx)> {
     let (test, lib) = (app.test(), app.library());
     let mut out = Vec::new();
-    for item in &test.sheet().items {
-        if let Item::Question { question_id, .. } = item
-            && let Some(q) = lib.catalog().question_by_id(question_id)
-        {
+    for (_, id) in test.sheet().items.iter().flat_map(Item::questions) {
+        if let Some(q) = lib.catalog().question_by_id(id) {
             let exam = Some((PdfKind::Exam, lib.catalog().question(q).exam));
             let answer = lib.catalog().question_solution(q).filter(|_| test.sheet().options.answers);
             for file in exam.into_iter().chain(answer.map(|a| (PdfKind::Solution, a.exam))) {
@@ -239,16 +238,17 @@ fn maker(app: &App) -> impl FnOnce() -> Result<Exported, String> + Send + use<> 
         super::preview::maybe_panic();
         let out = bagr_pdf::export(&sheet, &sources, &store).map_err(|e| format!("לא הצלחנו להכין את הקובץ: {e}"))?;
         // Never a page with "not available" on it, even if a file went away or is damaged.
-        let gone: Vec<String> = (sheet.items.iter())
-            .filter_map(|i| match i {
-                Item::Question { uid, number, .. } if out.layout.missing.contains(uid) => Some(num(number)),
-                _ => None,
-            })
-            .collect();
-        let unread = (sheet.items.iter()).find_map(|i| match i {
-            Item::Question { uid, number, .. } if out.layout.missing_answers.contains(uid) => Some(num(number)),
-            _ => None,
-        });
+        let named = |among: &[u64]| -> Vec<String> {
+            let name = |i: &Item, part: u32| match i {
+                Item::Small { number, .. } => format!("{} סעיף {}", num(number), letter(part)),
+                i => num(i.number().unwrap_or(0)),
+            };
+            let of = |i| Item::questions(i).into_iter().zip(1..).map(move |(q, part)| (q.0, i, part));
+            let all = sheet.items.iter().flat_map(of).filter(|q| among.contains(&q.0));
+            all.map(|(_, i, part)| name(i, part)).collect()
+        };
+        let gone = named(&out.layout.missing);
+        let unread = named(&out.layout.missing_answers).into_iter().next();
         if let (true, Some(n)) = (gone.is_empty(), unread) {
             return Err(format!("אי אפשר לקרוא את הקובץ של התשובה לשאלה {n}. אפשר לכבות את התשובות בסוף ולנסות שוב."));
         }

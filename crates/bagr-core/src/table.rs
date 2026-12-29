@@ -107,7 +107,7 @@ impl Table {
                 row.exams[column] = Some(ix);
             }
         }
-        let totals = ixs().map(|ix| c.questions_of(ix).len() as u32).collect();
+        let totals = ixs().map(|ix| c.question_count(ix) as u32).collect();
         Table { columns, groups, rows, totals }
     }
 

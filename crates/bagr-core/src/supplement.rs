@@ -92,10 +92,11 @@ pub fn whole_pages(exam_id: &str, pages: &[(f32, f32)]) -> QuestionFile {
             page: i as u32,
             column: [0.0, w],
             rect: [0.0, 0.0, w, h],
-            masks: Vec::new(),
+            ..Default::default()
         }],
         review: vec!["the exam was not divided into questions".into()],
         same_as: None,
+        small: None,
     };
     QuestionFile {
         schema: 1,

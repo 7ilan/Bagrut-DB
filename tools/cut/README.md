@@ -4,6 +4,7 @@ Turns `data/pdf/*.pdf` into `data/questions/*.json` (format: `docs/PLAN.md`).
 
     python tools/cut/cut.py            # all exams, including same_as (about 30 s)
     python tools/cut/cut.py 35572-2024-1   # some exams; then run same.py, since same_as is reset
+    python tools/cut/small.py          # after cut.py or answers.py on 35571 exams since 2022: divides question 1
     python tools/cut/same.py           # same_as only, prints every pair with its scores
     python tools/cut/check.py          # automatic check, exit code 1 on problems
     python tools/cut/render.py         # previews in data/cuts (git-ignored)

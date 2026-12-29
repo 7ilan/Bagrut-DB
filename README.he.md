@@ -6,6 +6,7 @@
 
 <p align="center"><a href="https://github.com/7ilan/Bagrut-DB/releases/latest/download/Bagrut-DB-Setup.exe"><img src="docs/images/download-he.png" alt="הורדה ל־Windows" height="64"></a></p>
 <p align="center"><sub>חינם · Windows 10 ו־11 · 13MB · בלי סיסמת מנהל</sub></p>
+<p align="center"><a href="https://github.com/7ilan/Bagrut-DB/releases"><img src="https://img.shields.io/github/downloads/7ilan/Bagrut-DB/total?label=%D7%94%D7%95%D7%A8%D7%93%D7%95%D7%AA&color=0b6b50" alt="הורדות"></a> <a href="https://github.com/7ilan/Bagrut-DB/releases/latest"><img src="https://img.shields.io/github/v/release/7ilan/Bagrut-DB?label=%D7%92%D7%A8%D7%A1%D7%94&color=0b6b50" alt="גרסה"></a></p>
 
 ## התקנה
 
@@ -31,7 +32,7 @@
 ### חיפוש לפי מה שיש בשאלה
 
 כותבים „אליפסה”, וכל בגרות שיש בה שאלה על אליפסה נצבעת, גם אם המילה עצמה לא כתובה בשאלה.
-4,423 שאלות מתויגות לפי נושא ותוכן.
+4,468 שאלות מתויגות לפי נושא ותוכן.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/search-dark.png">
@@ -41,6 +42,7 @@
 ### מוסיפים שאלה בלחיצה
 
 כל שאלה בתיבה משלה, עם הנושאים שלה. אם משרד החינוך פרסם תשובות, הן במרחק לחיצה.
+בשאלון 571 אפשר לבחור סעיפים בודדים משאלה 1, מבחינות שונות, והאותיות מתעדכנות לבד.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/exam-dark.png">
