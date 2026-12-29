@@ -93,12 +93,19 @@ impl std::error::Error for CutError {}
 /// Splits a paper into questions and guesses their tags. Look at `review` of each question: not empty means doubt.
 /// `same_as` stays empty.
 pub fn cut(pdf: &[u8], exam_id: &str, taxonomy: &Taxonomy) -> Result<Cut, CutError> {
-    cut_with(pdf, exam_id, taxonomy, true)
+    cut_with(pdf, exam_id, taxonomy, true, true)
 }
 
 /// Like [`cut`], with every question in one piece, also one that consists of small questions.
 pub fn cut_whole(pdf: &[u8], exam_id: &str, taxonomy: &Taxonomy) -> Result<Cut, CutError> {
-    cut_with(pdf, exam_id, taxonomy, false)
+    let first = cut_with(pdf, exam_id, taxonomy, false, true);
+    match first {
+        Err(CutError::NoText | CutError::NoQuestions | CutError::Layout(_)) => {
+            // A school's own exam often starts with question 1 right under its title.
+            cut_with(pdf, exam_id, taxonomy, false, false).or(first)
+        }
+        _ => first,
+    }
 }
 
 /// Guesses topics from the words in the segments of `questions`, of a paper with this code if it has one. Questions without
@@ -116,7 +123,7 @@ pub fn guess(pdf: &[u8], questions: &QuestionFile, code: &str, taxonomy: &Taxono
     })
 }
 
-fn cut_with(pdf: &[u8], exam_id: &str, taxonomy: &Taxonomy, divide: bool) -> Result<Cut, CutError> {
+fn cut_with(pdf: &[u8], exam_id: &str, taxonomy: &Taxonomy, divide: bool, title_page: bool) -> Result<Cut, CutError> {
     with_pages(pdf, |mut pages| {
         let with_text = pages.iter().filter(|p| p.has_text()).count();
         let text_layer = match with_text {
@@ -125,7 +132,7 @@ fn cut_with(pdf: &[u8], exam_id: &str, taxonomy: &Taxonomy, divide: bool) -> Res
             _ => TextLayer::Partial,
         };
         let paper = title_page::read(&pages);
-        let mut questions = finder::Finder::new(exam_id, &mut pages).run()?;
+        let mut questions = finder::Finder::new(exam_id, &mut pages, title_page).run()?;
         if divide {
             small::divide(&pages, &mut questions);
         }

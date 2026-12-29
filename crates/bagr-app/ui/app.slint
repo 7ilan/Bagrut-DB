@@ -13,12 +13,13 @@ import { ExamScreen, ExamView } from "screens/exam.slint";
 import { TestScreen, TestView } from "screens/my-test.slint";
 import { PrintView } from "screens/my-test-print.slint";
 import { SettingsScreen, SettingsView } from "screens/settings.slint";
+import { SplashScreen, Splash } from "screens/splash.slint";
 import { OwnScreen, OwnView } from "screens/own.slint";
 import { ChangelogScreen, ChangelogView } from "screens/changelog.slint";
 
 // What Rust can reach.
 export {
-    Theme, Tabs, AppState, Overlay, Frame, Editing, TableView, ExamView, TestView, PrintView, SettingsView, ChangelogView, OwnView
+    Theme, Tabs, AppState, Overlay, Frame, Editing, TableView, ExamView, TestView, PrintView, SettingsView, ChangelogView, OwnView, Splash
 }
 
 // A screen fades in and rises 6 px. Hidden screens are not drawn.
@@ -60,6 +61,7 @@ export component MainWindow inherits Window {
         }
 
         main := Card {
+            visible: !Splash.covers;
             level: 0;
             x: 12px;
             y: 44px;
@@ -74,6 +76,7 @@ export component MainWindow inherits Window {
             height: main.height - 2px;
             border-radius: Theme.r-surface - 1px;
             clip: true;
+            visible: !Splash.covers;
             Stage { active: Tabs.active-kind == TabKind.table; table := TableScreen { } }
             Stage { active: Tabs.active-kind == TabKind.test; TestScreen { } }
             if Tabs.active-kind == TabKind.exam: Stage { active: true; ExamScreen { } }
@@ -81,8 +84,12 @@ export component MainWindow inherits Window {
             if Tabs.active-kind == TabKind.changelog: Stage { active: true; ChangelogScreen { } }
             if OwnView.open: OwnScreen { }
         }
-        TitleBar { x: 0px; y: 0px; width: parent.width; }
+        TitleBar { x: 0px; y: 0px; width: parent.width; visible: !Splash.covers; }
         ToastLayer { }
         TooltipLayer { }
     }
+    if Splash.open: SplashScreen { }
+    // The keyboard goes back to the program.
+    property <bool> opening: Splash.open;
+    changed opening => { if (!opening) { keys.focus(); } }
 }

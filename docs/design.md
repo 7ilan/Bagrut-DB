@@ -312,12 +312,14 @@ Curve `cubic-bezier(0.2, 0.8, 0.2, 1)` unless noted. Animate position, size and 
 | List row arrives | 240 |
 | Rows making way while dragging | 160 |
 | Toast in | 200 |
+| Opening: the logo draws itself, the name rises, the window's content follows | 2350 + 350 |
 
 - **The theme changes in one frame**, without a fade: a click gives the new colours at once, and Windows' own frame changes with them.
   `Theme.still` holds the hover animations meanwhile. Never animate a colour that comes straight from `Theme`
   with anything but `d-hover`.
 - What makes a frame slow is making textures. So icons are lines (`design/icons/paths.py`), large shadows do not change with the
   theme, and each row of the table is kept as a picture (`cache-rendering-hint`), so that a hover or a scroll draws only what changed.
+- The opening screen loads nothing; the look for updates runs behind it. A click or a key skips it. It does not come with reduced motion.
 - Request frames only while something is moving. At rest there are **zero** timers and zero redraws: no pulsing, no spinner loops, no shimmer. The caret blink is the only exception.
 - Download bars redraw when the value changes, at most 4 times a second.
 - Only rows on screen animate. Scrolling cancels the marker sweep.

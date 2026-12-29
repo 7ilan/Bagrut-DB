@@ -1,0 +1,180 @@
+// The opening: the logo draws itself on squared paper, then the program appears behind it. It is over in under three
+// seconds, sooner with a click or a key, and nothing waits for it.
+import { Theme } from "../theme.slint";
+import { AppState } from "../state.slint";
+
+export global Splash {
+    in-out property <bool> open;
+    // Nothing behind it can be seen, so nothing there is drawn.
+    in-out property <bool> covers;
+    // What came of looking for a new version.
+    in property <string> status;
+}
+
+component Appearing inherits Text {
+    in property <float> part;
+    opacity: part;
+    horizontal-alignment: center;
+}
+
+export component SplashScreen inherits Rectangle {
+    // A callback, so that the time stands still until the program is loaded.
+    property <bool> runs;
+    property <duration> from;
+    property <duration> t: runs ? animation-tick() - from : 0ms;
+    property <duration> end: 2350ms;
+    property <length> size: min(168px, self.height / 4);
+    property <float> leaving: soft(end, end + 350ms);
+
+    pure function plain(a: duration, b: duration) -> float { return ((t - a) / (b - a)).clamp(0, 1); }
+    pure function soft(a: duration, b: duration) -> float { return 1 - pow(1 - plain(a, b), 3); }
+    // Goes a little too far and comes back.
+    pure function spring(a: duration, b: duration) -> float {
+        return 1 + 2.7 * pow(plain(a, b) - 1, 3) + 1.7 * pow(plain(a, b) - 1, 2);
+    }
+    function begin() { if (!runs) { from = animation-tick(); runs = true; } }
+    function finish() { Splash.covers = false; Splash.open = false; }
+
+    property <bool> ready: AppState.ready;
+    changed ready => { begin(); }
+    init => {
+        Splash.covers = true;
+        if (ready) { begin(); }
+        keys.focus();
+    }
+    // Loading takes a fraction of this.
+    Timer { running: !root.runs; interval: 1500ms; triggered => { root.begin(); } }
+    Timer { running: root.runs && Splash.covers; interval: root.end - 60ms; triggered => { Splash.covers = false; } }
+    Timer { running: root.runs; interval: root.end + 360ms; triggered => { root.finish(); } }
+
+    opacity: 1 - leaving;
+    background: Theme.bg;
+    accessible-role: progress-indicator;
+    accessible-label: "Bagrut DB";
+    accessible-id: "splash";
+
+    keys := FocusScope { key-pressed => { root.finish(); accept } }
+    TouchArea { clicked => { root.finish(); } }
+
+    for i in ceil(root.width / 32px): Rectangle { x: mod(root.width / 2, 32px) + i * 32px; width: 1px; height: root.height * root.soft(0ms, 900ms); y: 0px; background: Theme.grid; opacity: 0.55; }
+    for i in ceil(root.height / 32px): Rectangle { y: mod(root.height / 2, 32px) + i * 32px; height: 1px; width: root.width * root.soft(0ms, 900ms); x: root.width - self.width; background: Theme.grid; opacity: 0.55; }
+    // The squares fade towards the middle, where the words are.
+    Rectangle { background: @radial-gradient(circle, Theme.bg 0%, Theme.bg 25%, Theme.bg.with-alpha(0) 62%); }
+
+    middle := Rectangle {
+        width: 520px;
+        height: root.size + Theme.u(150px);
+        transform-scale: 1 + 0.06 * root.leaving;
+
+        logo := Rectangle {
+            property <length> u: root.size / 64;
+            y: 0px;
+            width: root.size;
+            height: root.size;
+            border-radius: 15 * u;
+            background: @linear-gradient(180deg, #1D7B66, #0D5143);
+            drop-shadow-blur: 36px;
+            drop-shadow-offset-y: 12px;
+            drop-shadow-color: Theme.sh3;
+            opacity: root.soft(0ms, 350ms);
+            transform-scale: 0.72 + 0.28 * root.spring(0ms, 620ms);
+            for i in 5: Rectangle { x: (10.75 + 10.5 * i) * logo.u; width: 0.7 * logo.u; background: #ffffff12; }
+            for i in 5: Rectangle { y: (10.75 + 10.5 * i) * logo.u; height: 0.7 * logo.u; background: #ffffff12; }
+            // The letter: along the top, round the corner and down.
+            if root.t > 300ms: Path {
+                property <float> top: root.soft(300ms, 640ms);
+                property <angle> turn: 90deg * max(0.01, root.plain(520ms, 700ms));
+                property <float> down: root.soft(690ms, 1020ms);
+                viewbox-width: 64;
+                viewbox-height: 64;
+                stroke: #F7FBF8;
+                stroke-width: 7.5 * logo.u;
+                stroke-line-cap: round;
+                stroke-line-join: round;
+                MoveTo { x: 17.5; y: 17; }
+                LineTo { x: 17.5 + 15.5 * top; y: 17; }
+                ArcTo {
+                    x: turn < 1deg ? 17.5 + 15.51 * top : 33 + 8.5 * sin(turn);
+                    y: turn < 1deg ? 17 : 25.5 - 8.5 * cos(turn);
+                    radius-x: 8.5;
+                    radius-y: 8.5;
+                    sweep: true;
+                }
+                LineTo {
+                    x: turn < 1deg ? 17.5 + 15.51 * top : 33 + 8.5 * sin(turn);
+                    y: (turn < 1deg ? 17 : 25.5 - 8.5 * cos(turn)) + 18 * down;
+                }
+            }
+            if root.t > 900ms: Path {
+                viewbox-width: 64;
+                viewbox-height: 64;
+                stroke: #F7FBF8;
+                stroke-width: 7.5 * logo.u;
+                stroke-line-cap: round;
+                MoveTo { x: 50; y: 43.5; }
+                LineTo { x: 49.9 - 35.4 * root.soft(900ms, 1250ms); y: 43.5; }
+            }
+            if root.t > 1150ms: Path {
+                viewbox-width: 64;
+                viewbox-height: 64;
+                stroke: #F7FBF88C;
+                stroke-width: 3.5 * logo.u;
+                stroke-line-cap: round;
+                MoveTo { x: 50.5; y: 53; }
+                LineTo { x: 50.4 - 36.4 * root.soft(1150ms, 1500ms); y: 53; }
+            }
+            Rectangle {
+                x: 21 * logo.u;
+                y: 25.5 * logo.u;
+                width: 10.5 * logo.u;
+                height: 10.5 * logo.u;
+                border-radius: 2.6 * logo.u;
+                background: #FFE24A;
+                opacity: root.soft(1150ms, 1250ms);
+                transform-scale: root.spring(1150ms, 1550ms);
+            }
+        }
+        name := HorizontalLayout {
+            property <float> part: root.soft(1000ms, 1450ms);
+            y: root.size + Theme.u(24px) + 14px * (1 - part);
+            x: (parent.width - self.width) / 2;
+            width: self.preferred-width;
+            height: Theme.u(44px);
+            spacing: Theme.u(9px);
+            opacity: part;
+            Text { text: "Bagrut"; font-size: Theme.u(36px); font-weight: 700; color: Theme.ink; vertical-alignment: center; }
+            Text { text: "DB"; font-size: Theme.u(36px); font-weight: 700; color: Theme.accentink; vertical-alignment: center; }
+        }
+        Appearing {
+            part: root.soft(1250ms, 1700ms);
+            y: name.y + name.height + Theme.u(6px);
+            text: "כל הבגרויות במתמטיקה, והמבחן שלכם";
+            font-size: Theme.text-heading;
+            color: Theme.ink2;
+        }
+        Rectangle {
+            y: parent.height - Theme.u(34px);
+            width: Theme.u(180px);
+            height: 4px;
+            border-radius: 2px;
+            background: Theme.line;
+            opacity: root.soft(300ms, 700ms);
+            clip: true;
+            // Fills from the right.
+            Rectangle {
+                property <float> part: root.plain(300ms, root.end - 150ms);
+                width: parent.width * part * part * (3 - 2 * part);
+                x: parent.width - self.width;
+                border-radius: 2px;
+                background: Theme.accent;
+            }
+        }
+        Appearing {
+            part: 1;
+            y: parent.height - Theme.u(22px);
+            text: Splash.status;
+            font-size: Theme.text-small;
+            color: Theme.ink3;
+        }
+    }
+}

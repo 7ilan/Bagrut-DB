@@ -86,7 +86,14 @@ export component ScrollArea inherits Rectangle {
     // Slint scrolls by itself to an item that gets the keyboard, without `flicked`.
     property <length> top: flick.content-y;
     changed top => { if (offset != -top) { offset = -top; } }
-    changed offset-x => { if (flick.content-x != -offset-x) { flick.content-x = -offset-x; } }
+    changed offset-x => { place-x(); }
+    // Call it after setting `offset-x` in an `init`: a change from before the first frame is not noticed by `changed`, and
+    // the content would stay at its left end.
+    public function place-x() { if (flick.content-x != -offset-x) { flick.content-x = -offset-x; } }
+    property <length> left: flick.content-x;
+    changed left => { place-x(); }
+    property <length> room-x: flick.content-width - flick.width;
+    changed room-x => { place-x(); }
     Bar {
         x: 0px;
         width: 14px;

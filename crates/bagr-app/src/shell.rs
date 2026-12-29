@@ -58,6 +58,10 @@ pub fn run() -> Result<(), PlatformError> {
             Ok(_) => {
                 frame::install(&ui, place, custom);
                 theme::apply(&start);
+                if opening() {
+                    ui.global::<crate::Splash>().set_covers(true);
+                    ui.global::<crate::Splash>().set_open(true);
+                }
                 ui.show()
             }
             Err(e) => Err(e),
@@ -82,6 +86,16 @@ pub fn run() -> Result<(), PlatformError> {
         Some(e) => Err(e),
         None => Ok(()),
     }
+}
+
+/// Whether to show the animation of the start: not to somebody who turned animations off in Windows. A build for tests
+/// shows it only with `BAGRUT_DB_SPLASH`.
+fn opening() -> bool {
+    use windows_sys::Win32::UI::WindowsAndMessaging::{SPI_GETCLIENTAREAANIMATION, SystemParametersInfoW};
+    let mut on: i32 = 1;
+    // SAFETY: this question writes one BOOL.
+    unsafe { SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, (&raw mut on).cast(), 0) };
+    on != 0 && (!cfg!(feature = "harness") || env("BAGRUT_DB_SPLASH").is_some())
 }
 
 fn wire(app: &App, ui: &MainWindow) {

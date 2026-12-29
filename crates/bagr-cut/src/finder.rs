@@ -229,14 +229,16 @@ pub struct Finder<'p> {
     /// What headings and instructions of each chapter say, for the points.
     said: BTreeMap<u32, Vec<String>>,
     known_width: bool,
+    title_page: bool,
 }
 
 impl<'p> Finder<'p> {
-    pub fn new(id: &'p str, pages: &'p mut [Page]) -> Self {
+    /// `title_page`: a paper without the Ministry's running header has a first page that holds no questions.
+    pub fn new(id: &'p str, pages: &'p mut [Page], title_page: bool) -> Self {
         // Booklets have more pages before the questions: those have no running header.
-        let first = (1..pages.len())
+        let first = (title_page as usize..pages.len())
             .find(|&i| pages[i].lines.iter().any(|l| l.base < 0.2 * pages[i].h && is_head(&l.tight)))
-            .unwrap_or(1)
+            .unwrap_or(title_page as usize)
             .min(pages.len());
         // The formula sheets bound in behind the questions.
         let end = (first..pages.len())
@@ -253,6 +255,7 @@ impl<'p> Finder<'p> {
             furniture: BTreeMap::new(),
             said: BTreeMap::new(),
             known_width: true,
+            title_page,
         }
     }
 
@@ -342,6 +345,12 @@ impl<'p> Finder<'p> {
                 l = b - width;
                 self.known_width = true;
             }
+        }
+        if !self.title_page {
+            // Nobody's layout: a figure may stand further left than any words.
+            let inks =
+                self.body.iter().map(|&i| &self.pages[i]).filter_map(|p| p.ink.ink_box(15.0, 15.0, b, p.h - 15.0));
+            l = inks.map(|x| x[0] - 1.0).fold(l, f64::min);
         }
         if b - l < 200.0 { Err(odd()) } else { Ok(Frame { l, b, r }) }
     }

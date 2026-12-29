@@ -145,7 +145,7 @@ export component Grid inherits Rectangle {
     // The right end is where the table begins, and it stays there when the width changes.
     property <length> from-right <=> TableView.from-right;
     property <length> hidden-width: max(0px, content-width - self.width);
-    function follow() { area.offset-x = max(0px, hidden-width - from-right); }
+    function follow() { area.offset-x = max(0px, hidden-width - from-right); area.place-x(); }
     changed hidden-width => { from-right = min(from-right, hidden-width); follow(); }
     changed from-right => { follow(); }
     init => { follow(); report(); }

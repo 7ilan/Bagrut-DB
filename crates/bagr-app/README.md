@@ -112,6 +112,8 @@ to PDF writes there without asking.
 
 `archive FILE.json` puts another archive in while the program runs (the format of `BAGRUT_DB_BUNDLE`).
 
+A harness build starts without the opening animation (`ui/screens/splash.slint`); `BAGRUT_DB_SPLASH=1` shows it.
+
 `text-size PERCENT`, `zoom PERCENT|fit`, `ctrl-wheel X Y NOTCHES`, `view` (prints the table's zoom and sizes) and
 `paint-time table|zoom` are for the table and the text size.
 
@@ -121,7 +123,7 @@ misses: use `click-at X Y` there, with the place read from a screenshot. `smalle
 ### Updates
 
 A harness build looks for nothing by itself. With `BAGRUT_DB_SERVER=http://127.0.0.1:PORT` it asks `tools/update_server.py`
-instead of GitHub and the Ministry, half a second after the start. Set `LOCALAPPDATA` to an empty folder too, because new exams
+instead of GitHub and the Ministry, as soon as the archive is loaded. Set `LOCALAPPDATA` to an empty folder too, because new exams
 are kept there, and `BAGRUT_DB_TODAY=2027-03-22` for a day on which new exams can exist. It counts as installed only if `BAGRUT_DB_APP_ID` names an installation of the folder it runs from; build such an
 installer with `ISCC /DId=... /DName=... /DSource=...`, never with the real id. `changelog` opens the page `מה חדש`.
 

@@ -29,9 +29,8 @@ const VERSION: &str = env!("CARGO_PKG_VERSION");
 /// Of installer/bagrut-db.iss. Windows keeps where the program was installed under this name.
 #[cfg_attr(feature = "harness", allow(dead_code))]
 const APP_ID: &str = "{6E0B4B0C-5F0D-4C0E-9A53-7C1B2D8E4F61}";
-/// The start of the program comes first.
-#[cfg_attr(feature = "harness", allow(dead_code))]
-const FIRST: Duration = Duration::from_secs(5);
+/// Until the program is loaded.
+const FIRST: Duration = Duration::from_millis(100);
 const EVERY: Duration = Duration::from_secs(5 * 60);
 
 #[derive(Default)]
@@ -106,9 +105,9 @@ fn version() -> Version {
 pub fn start(app: &App) {
     let Some(root) = app.root() else { return };
     #[cfg(feature = "harness")]
-    let (off, first) = (test_server().is_none(), Duration::from_millis(500));
+    let off = test_server().is_none();
     #[cfg(not(feature = "harness"))]
-    let (off, first) = (false, FIRST);
+    let off = false;
     let installed = is_installed();
     let running = installed.then(|| lock_file(&update_dir(&root), "running.lock")).flatten();
     let running = running.filter(|f| f.try_lock_shared().is_ok());
@@ -118,7 +117,10 @@ pub fn start(app: &App) {
         // From before the archive is read, so that nothing is missed.
         s.stamp = Supplement::at(&root).stamp();
         if !off {
-            s.timer.start(TimerMode::SingleShot, first, move || {
+            s.timer.start(TimerMode::Repeated, FIRST, move || {
+                if !app.is_ready() {
+                    return;
+                }
                 tick(&app);
                 let a = app.clone();
                 STATE.with_borrow_mut(|s| s.timer = Timer::default());
@@ -160,6 +162,9 @@ fn begin(app: &App, root: PathBuf, update: bool, exams: bool, now: bool) {
         s.cancel.clone()
     });
     cancel.store(false, Ordering::Relaxed);
+    if update {
+        app.ui().global::<crate::Splash>().set_status("מחפשים עדכונים…".into());
+    }
     app.spawn(
         move || work(&root, update, exams, now, &cancel),
         |app, result| {
@@ -230,7 +235,17 @@ fn work(root: &Path, update: bool, exams: bool, at_once: bool, cancel: &AtomicBo
     if update && (at_once || clock::due(update::load(&update_dir(root)).next, now, update::LONGEST)) {
         went.failed = update::check(&web, &source, &update_dir(root), version(), now, cancel).is_err();
     }
-    on_ui(|app| {
+    let failed = went.failed;
+    on_ui(move |app| {
+        if update {
+            let ready = app.root().and_then(|r| update::waiting(&update_dir(&r), version()));
+            let status = match ready {
+                Some(v) => format!("גרסה {} תותקן כשסוגרים את התוכנה", num(v)),
+                None if failed => String::new(),
+                None => "התוכנה מעודכנת".into(),
+            };
+            app.ui().global::<crate::Splash>().set_status(status.into());
+        }
         STATE.with_borrow_mut(|s| {
             if s.asked == Asked::Program {
                 s.asked = Asked::Exams;
