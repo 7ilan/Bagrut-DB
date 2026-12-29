@@ -22,7 +22,7 @@ export component SwitchRow inherits Pressable {
         height: Theme.u(18px);
         border-radius: self.height / 2;
         background: root.on ? Theme.accent : Theme.ctl;
-        animate background { duration: Theme.d-switch; }
+        animate background { duration: Theme.d-hover; }
         Rectangle {
             x: root.on ? 2px : Theme.u(16px);
             width: Theme.u(14px);

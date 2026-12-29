@@ -59,7 +59,7 @@ export component CheckRow inherits Pressable {
     in property <string> text;
     in property <string> count;
     in-out property <bool> checked;
-    // Yellow when it filters, green when it is an option.
+    // Yellow when it filters, blue when it is an option.
     in property <bool> filter;
     // Nothing would match: quieter, but still clickable.
     in property <bool> dim;
@@ -132,12 +132,10 @@ export component Segmented inherits Rectangle {
         y: 3px;
         width: root.cell;
         height: parent.height - 6px;
-        border-radius: Theme.r-icon;
-        background: Theme.surface;
-        drop-shadow-offset-y: 1px;
-        drop-shadow-blur: 3px;
-        drop-shadow-color: Theme.sh1;
         animate x { duration: Theme.d-switch; easing: Motion.ease; }
+        // Its shadow, too small to need a blurred one.
+        Rectangle { y: 1.5px; border-radius: Theme.r-icon; background: Theme.sh1; }
+        Rectangle { border-radius: Theme.r-icon; background: Theme.surface; }
     }
     for text[i] in root.options: Pressable {
         x: 3px + (root.n - 1 - i) * root.cell;
@@ -162,7 +160,7 @@ export component Segmented inherits Rectangle {
             text: text;
             font-size: Theme.text-small;
             font-weight: i == root.current ? 700 : 400;
-            color: i == root.current || parent.hover ? Theme.ink : Theme.ink2;
+            color: i == root.current ? Theme.accentink : parent.hover ? Theme.ink : Theme.ink2;
         }
     }
 }

@@ -1,7 +1,7 @@
 // What the table screen shows and asks for. Filled by src/screens/table.rs.
 import { Theme } from "../theme.slint";
 
-export struct Paper { code: string, short: string, years: string, brief-years: string, tip: string }
+export struct Paper { code: string, units: int, short: string, years: string, brief-years: string, tip: string }
 // Neighbouring columns with the same number of units.
 export struct UnitBand { text: string, units: int, from: int, count: int }
 

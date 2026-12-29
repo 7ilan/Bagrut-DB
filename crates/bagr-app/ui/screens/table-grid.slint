@@ -220,7 +220,7 @@ export component Grid inherits Rectangle {
                 accessible-role: AccessibleRole.text;
                 accessible-label: paper.tip;
                 accessible-id: "paper-" + paper.code;
-                code := Text { y: root.m.pad; height: 1.2 * root.m.title; text: paper.short; font-size: root.m.title; font-weight: 700; color: Theme.ink; vertical-alignment: center; }
+                code := Text { y: root.m.pad; height: 1.2 * root.m.title; text: paper.short; font-size: root.m.title; font-weight: 700; color: Level.ink(paper.units); vertical-alignment: center; }
                 Text { y: code.y + code.height + 2px; height: 1.35 * root.m.small; text: root.m.no-years ? "" : root.m.brief-years ? paper.brief-years : paper.years; font-size: root.m.small; color: Theme.ink3; vertical-alignment: center; }
                 TouchArea {
                     changed has-hover => {
@@ -274,10 +274,13 @@ export component Grid inherits Rectangle {
             property <int> a-page: max(1, floor(self.height / root.m.row) - 1);
             changed a-page => { TableView.page = self.a-page; }
             changed height => { root.report(); }
-            for row in TableView.sittings: Rectangle {
+            for row in TableView.sittings: slot := Rectangle {
                 y: row.place * root.m.row;
                 height: root.m.row;
-                if row.shown && self.y + 2 * root.m.row > area.offset && self.y - root.m.row < area.offset + area.height: Rectangle {
+                property <bool> near: row.shown && self.y + 2 * root.m.row > area.offset && self.y - root.m.row < area.offset + area.height;
+                if slot.near: Rectangle {
+                    // Kept as a picture, so that a frame draws only the rows that changed: 4 ms instead of 18.
+                    cache-rendering-hint: true;
                     // From the cells, too, because they are inside.
                     over := TouchArea {
                         Rectangle {
@@ -321,18 +324,18 @@ export component Grid inherits Rectangle {
                             Txt { x: 0px; y: parent.two ? (parent.height - parent.first - parent.second) / 2 - 1px : (parent.height - self.height) / 2; width: root.m.sitting - 2px; height: parent.first; text: root.m.brief-sittings ? row.brief : row.season; font-size: root.m.text; }
                             if self.two: Txt { x: 0px; y: (parent.height + parent.first - parent.second) / 2; width: root.m.sitting - 2px; height: parent.second; text: row.second; font-size: root.m.small; color: Theme.ink3; }
                         }
-                        // Thick above a year. Thin above another sitting of the same year, where it stops short of the
-                        // years, so that a year with its sittings is one block.
-                        if row.place > 0: Rectangle {
-                            property <bool> new-year: row.year != "";
-                            property <length> top: root.area-y + row.place * root.m.row - area.offset;
-                            x: area.offset-x + root.left-edge;
-                            y: round((self.top - self.height / 2) / 1phx) * 1phx - self.top;
-                            width: area.width - root.left-edge - (self.new-year ? 0px : root.m.year);
-                            height: self.new-year ? root.year-rule : root.sitting-rule;
-                            background: self.new-year ? Theme.yearline : Theme.sittingline;
-                        }
                     }
+                }
+                // Not in the picture above, which could lie between two pixels. Thick above a year. Thin above another
+                // sitting of the same year, where it stops short of the years, so that a year is one block.
+                if slot.near && row.place > 0: Rectangle {
+                    property <bool> new-year: row.year != "";
+                    property <length> top: root.area-y + row.place * root.m.row - area.offset;
+                    x: area.offset-x + root.left-edge;
+                    y: round((self.top - self.height / 2) / 1phx) * 1phx - self.top;
+                    width: area.width - root.left-edge - (self.new-year ? 0px : root.m.year);
+                    height: self.new-year ? root.year-rule : root.sitting-rule;
+                    background: self.new-year ? Theme.yearline : Theme.sittingline;
                 }
             }
         }

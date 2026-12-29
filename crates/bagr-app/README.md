@@ -113,7 +113,7 @@ the state folder first. Windows 11 shows the print dialog from another process, 
 misses: use `click-at X Y` there, with the place read from a screenshot. `smallest` prints the smallest window size.
 
 The exit code is 1 if a line failed. `ids` lists what can be clicked; an unknown command prints all of them, and
-`src/harness.rs` explains them. `frame-time COMMAND` prints how long an input takes to reach the screen. `expect` compares the value, or the label if there is none, with a part of the text;
+`src/harness.rs` explains them. `frames MS COMMAND` lists every frame that a command causes, `frame-time COMMAND` prints how long an input takes to reach the screen. `expect` compares the value, or the label if there is none, with a part of the text;
 `exact` the whole value. The window opens behind the others.
 
 | Variable | |

@@ -574,6 +574,7 @@ impl State {
             let (from, to) = (years().min().unwrap_or_default(), years().max().unwrap_or_default());
             Paper {
                 code: col.code.as_str().into(),
+                units: col.units.into(),
                 short: col.short.as_str().into(),
                 years: words::span(from, to).into(),
                 brief_years: words::brief_span(from, to).into(),
