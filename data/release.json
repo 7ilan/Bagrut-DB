@@ -1,0 +1,11 @@
+{
+  "tag_name": "v1.4.2",
+  "assets": [
+    {
+      "name": "Bagrut-DB-Setup.exe",
+      "size": 13191190,
+      "digest": "sha256:dff472f902c1f181dfca9c41e76baa039015fc165f39a28322c58cdfeb97e277",
+      "browser_download_url": "https://github.com/7ilan/Bagrut-DB/releases/download/v1.4.2/Bagrut-DB-Setup.exe"
+    }
+  ]
+}

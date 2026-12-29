@@ -1,7 +1,7 @@
 """Stands for GitHub and the Ministry's site, to test the updates of a harness build (crates/bagr-app/README.md).
 
     python -I tools/update_server.py PORT [--exam 35572-2027-1=FILE.pdf ...] [--solution 35572-2027-1=FILE.pdf ...]
-        [--listed ID ...] [--release 9.9.9=SETUP.exe] [--mode ok|bot|cut|error] [--bad-hash]
+        [--listed ID ...] [--release 9.9.9=SETUP.exe] [--mode ok|bot|cut|error] [--bad-hash] [--full]
 
 An exam that is served is also in the list of the archive page, unless --unlisted. Prints one line per request.
 """
@@ -20,6 +20,7 @@ ap.add_argument("--unlisted", action="store_true")
 ap.add_argument("--release")
 ap.add_argument("--mode", choices=("ok", "bot", "cut", "error"), default="ok")
 ap.add_argument("--bad-hash", action="store_true")
+ap.add_argument("--full", action="store_true", help="the API answers 403, and only /release.json tells of the release")
 args = ap.parse_args()
 
 BASE = f"http://127.0.0.1:{args.port}"
@@ -58,7 +59,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0]
-        if path == "/latest":
+        if path == "/latest" and args.full:
+            return self.answer(403)
+        if path in ("/latest", "/release.json"):
             if not args.release:
                 return self.answer(404)
             version = args.release.split("=", 1)[0]

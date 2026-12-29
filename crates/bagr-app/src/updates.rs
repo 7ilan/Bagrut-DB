@@ -14,6 +14,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
 use bagr_core::clock::{self, DAY, Date};
+use bagr_core::download::DownloadError;
 use bagr_core::supplement::Supplement;
 use bagr_core::update::{self, Source, Version};
 use bagr_core::watch::{self, Watch};
@@ -67,6 +68,8 @@ enum Asked {
         exams: usize,
     },
     NoAnswer,
+    /// There is a connection, but the answer was no use.
+    Refused,
 }
 
 /// How a round of [`work`] went.
@@ -74,6 +77,8 @@ enum Asked {
 struct Went {
     exams: usize,
     failed: bool,
+    /// Because nothing could be reached.
+    offline: bool,
 }
 
 thread_local!(static STATE: RefCell<State> = RefCell::default());
@@ -173,7 +178,8 @@ fn begin(app: &App, root: PathBuf, update: bool, exams: bool, now: bool) {
                 s.off |= result.is_err();
                 if s.asked != Asked::No {
                     s.asked = match result {
-                        Ok(Went { exams, failed: false }) => Asked::Done { exams },
+                        Ok(Went { exams, failed: false, .. }) => Asked::Done { exams },
+                        Ok(Went { offline: false, .. }) => Asked::Refused,
                         _ => Asked::NoAnswer,
                     };
                 }
@@ -233,7 +239,9 @@ fn work(root: &Path, update: bool, exams: bool, at_once: bool, cancel: &AtomicBo
 
     // It may have been done while this one waited for its turn.
     if update && (at_once || clock::due(update::load(&update_dir(root)).next, now, update::LONGEST)) {
-        went.failed = update::check(&web, &source, &update_dir(root), version(), now, cancel).is_err();
+        let result = update::check(&web, &source, &update_dir(root), version(), now, cancel);
+        went.failed = result.is_err();
+        went.offline = matches!(result, Err(DownloadError::Network(_)));
     }
     let failed = went.failed;
     on_ui(move |app| {
@@ -274,6 +282,7 @@ fn work(root: &Path, update: bool, exams: bool, at_once: bool, cancel: &AtomicBo
         }
         went.exams = found.exams.len();
         went.failed |= found.stopped.is_some();
+        went.offline |= matches!(found.stopped, Some(DownloadError::Network(_)));
     }
     went
 }
@@ -376,6 +385,7 @@ pub fn describe(app: &App) {
         (Asked::Done { exams: 0 }, _) => "הכול מעודכן.".into(),
         (Asked::Done { exams }, _) => format!("בגרויות חדשות שנוספו לטבלה: {}.", num(exams)),
         (Asked::NoAnswer, _) => "הבדיקה לא הצליחה. כדאי לבדוק את החיבור לאינטרנט ולנסות שוב.".into(),
+        (Asked::Refused, _) => "האתר לא ענה כמו שצריך. כדאי לנסות שוב בעוד כמה דקות.".into(),
         (Asked::No, _) => String::new(),
     };
     let ui = app.ui();

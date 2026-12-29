@@ -17,6 +17,9 @@ use crate::download::{DownloadError, hex, matches_hash};
 use crate::web::{Query, Web, read};
 
 pub const LATEST: &str = "https://api.github.com/repos/7ilan/Bagrut-DB/releases/latest";
+/// The same about the latest release, as a file in the repository (`tools/release_file.py`). The API answers a network 60
+/// times an hour, which a school uses up in a minute; this has no such limit, but may be some minutes behind.
+pub const FILE: &str = "https://raw.githubusercontent.com/7ilan/Bagrut-DB/main/data/release.json";
 /// Every release must have its installer under this name.
 pub const ASSET: &str = "Bagrut-DB-Setup.exe";
 const DOWNLOADS: &str = "https://github.com/7ilan/Bagrut-DB/releases/download/";
@@ -107,6 +110,7 @@ struct Asset {
 #[derive(Debug, Clone)]
 pub struct Source {
     latest: String,
+    file: String,
     downloads: String,
     #[cfg(any(test, feature = "harness"))]
     local: bool,
@@ -116,6 +120,7 @@ impl Default for Source {
     fn default() -> Self {
         Source {
             latest: LATEST.into(),
+            file: FILE.into(),
             downloads: DOWNLOADS.into(),
             #[cfg(any(test, feature = "harness"))]
             local: false,
@@ -124,10 +129,15 @@ impl Default for Source {
 }
 
 impl Source {
-    /// A server on this computer, `http://127.0.0.1:1234`, with `/latest` and `/download/…`.
+    /// A server on this computer, `http://127.0.0.1:1234`, with `/latest`, `/release.json` and `/download/…`.
     #[cfg(any(test, feature = "harness"))]
     pub fn local(base: &str) -> Source {
-        Source { latest: format!("{base}/latest"), downloads: format!("{base}/download/"), local: true }
+        Source {
+            latest: format!("{base}/latest"),
+            file: format!("{base}/release.json"),
+            downloads: format!("{base}/download/"),
+            local: true,
+        }
     }
 
     /// Whether a redirect may lead there: to GitHub, or the servers on which it keeps the files.
@@ -192,7 +202,16 @@ fn look(
     cancel: &AtomicBool,
 ) -> Result<(), DownloadError> {
     let query = Query { url: &source.latest, etag: state.etag.as_deref(), ..Default::default() };
-    let (head, body) = read(web, query, 4 << 20)?;
+    let (mut head, mut body) = read(web, query, 4 << 20)?;
+    // Too many questions from this network.
+    if matches!(head.status, 403 | 429) {
+        (head, body) = read(web, Query { url: &source.file, ..Default::default() }, 1 << 20)?;
+        // The API is asked in full next time.
+        head.etag = None;
+        if body.is_none() {
+            return Err(DownloadError::Status(head.status));
+        }
+    }
     if head.status == 304 {
         return Ok(());
     }
@@ -345,6 +364,8 @@ mod tests {
     /// GitHub: the answer about the latest release, and a redirect to the file.
     struct Hub {
         latest: RefCell<String>,
+        /// The API has had enough; this is the file in the repository instead.
+        full: Option<String>,
         file: &'static [u8],
         to: &'static str,
         log: RefCell<Vec<String>>,
@@ -354,6 +375,14 @@ mod tests {
         fn send(&self, q: Query<'_>, sink: &mut Sink<'_>) -> Result<Head, DownloadError> {
             self.log.borrow_mut().push(q.url.into());
             let head = |status| Head { status, ..Default::default() };
+            if q.url == FILE {
+                let Some(body) = self.full.as_ref().filter(|b| !b.is_empty()) else { return Ok(head(404)) };
+                sink(body.as_bytes())?;
+                return Ok(Head { etag: Some("\"file\"".into()), ..head(200) });
+            }
+            if q.url == LATEST && self.full.is_some() {
+                return Ok(head(403));
+            }
             if q.url == LATEST {
                 let latest = self.latest.borrow();
                 if latest.is_empty() {
@@ -384,7 +413,7 @@ mod tests {
 
     fn hub(latest: String) -> Hub {
         let to = "https://release-assets.githubusercontent.com/a/b?c=d";
-        Hub { latest: RefCell::new(latest), file: b"installer", to, log: RefCell::default() }
+        Hub { latest: RefCell::new(latest), full: None, file: b"installer", to, log: RefCell::default() }
     }
     fn run(h: &Hub, dir: &Path) -> Result<(), DownloadError> {
         check(h, &Source::default(), dir, V1, NOW, &AtomicBool::new(false))
@@ -477,6 +506,34 @@ mod tests {
         assert_eq!(take(t.path(), V1), None);
         run(&h, t.path()).unwrap();
         assert!(take(t.path(), V1).is_some());
+    }
+
+    #[test]
+    fn a_network_that_asked_too_often_reads_the_file() {
+        let t = TempDir::new();
+        let good = release("v1.2.0", Some(b"installer"), 9);
+        let mut h = Hub { full: Some(good.clone()), ..hub(good) };
+        run(&h, t.path()).unwrap();
+        assert_eq!((waiting(t.path(), V1), load(t.path()).etag), (Some(Version([1, 2, 0])), None));
+        // Nor is it downloaded again.
+        run(&h, t.path()).unwrap();
+        assert_eq!(h.log.borrow().len(), 6);
+
+        // It is trusted no more than the API.
+        let t = TempDir::new();
+        h.full = Some(release("v1.2.0", Some(b"another"), 9));
+        assert_eq!(run(&h, t.path()), Err(DownloadError::Mismatch));
+        assert!(installers(t.path()).is_empty());
+        h.full = Some(String::new());
+        assert_eq!(run(&h, t.path()), Err(DownloadError::Status(404)));
+        assert_eq!(load(t.path()).checked, None);
+    }
+
+    /// `data/release.json` can be read by the program.
+    #[test]
+    fn the_file_in_the_repository() {
+        let r: Release = serde_json::from_str(include_str!("../../../data/release.json")).unwrap();
+        assert!(wanted(&r, &Source::default(), V1).is_some());
     }
 
     #[test]

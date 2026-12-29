@@ -43,6 +43,8 @@ after the user closes the program. So that a release reaches them:
 3. Build the exe and the installer, and run the tests.
 4. Publish a GitHub release with the tag `v` + version, for example `v1.2.0`, not as a draft or pre-release and marked as the
    latest, with the installer as an asset named exactly `Bagrut-DB-Setup.exe`.
+5. Then run `python tools/release_file.py VERSION` and push `data/release.json` to `main`. GitHub's API answers a network only 60 times
+   an hour; after that the program reads this file. If it is old, nothing breaks, but such a network hears of the version later.
 
 The program refuses an installer whose size or SHA-256 differs from what GitHub's API states, and versions that are not
 newer. An installer that fails is tried four times. Never change `Id` in `installer/bagrut-db.iss`. Version 1.1.0 and older do not
