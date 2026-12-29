@@ -20,7 +20,7 @@ use bagr_core::pdfs::{PdfFolders, PdfKind};
 use bagr_core::search::{Filter, SearchResults};
 use bagr_core::sheet::Item;
 use bagr_core::state::{Loaded, Settings, StateError, Store};
-use bagr_pdf::{PdfStore, QuestionSource};
+use bagr_pdf::{AnswerSource, PdfStore, QuestionSource, Resolver};
 use slint::{ComponentHandle, Model, Timer, TimerMode, VecModel};
 
 use crate::downloads::{Downloads, News};
@@ -171,6 +171,20 @@ fn start(store: Option<&Store>, last_test: Option<&str>) -> Start {
     }
 }
 
+struct TestSources {
+    questions: HashMap<String, QuestionSource>,
+    answers: HashMap<String, AnswerSource>,
+}
+
+impl Resolver for TestSources {
+    fn resolve(&self, id: &str) -> Option<QuestionSource> {
+        self.questions.get(id).cloned()
+    }
+    fn answer(&self, id: &str) -> AnswerSource {
+        self.answers.get(id).cloned().unwrap_or(AnswerSource::None)
+    }
+}
+
 /// The work on another thread broke off; the text is for the user.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Panicked;
@@ -188,7 +202,8 @@ fn caught<T>(work: impl FnOnce() -> T) -> Result<T, Panicked> {
 impl App {
     pub fn new(ui: &MainWindow, store: Option<Store>, settings: Option<Settings>) -> App {
         let folders = PdfFolders::from_env();
-        let files = Arc::new(PdfStore::new(8));
+        // A test with answers opens two for each question.
+        let files = Arc::new(PdfStore::new(24));
         let downloads = Downloads::new(folders.download_root().map(Into::into), |news| on_ui(|app| app.hear(news)));
         let library = Library::new(Catalog::new(Default::default()), TagOverlay::default());
         // Identical questions in two papers are counted in both, so that the title is the sum of the cells.
@@ -630,19 +645,28 @@ impl App {
         self.0.files.clone()
     }
 
-    /// Where the questions of the test are, as `bagr_pdf::export` wants it, to be moved to another thread.
-    pub fn test_sources(&self) -> impl Fn(&str) -> Option<QuestionSource> + Send + use<> {
+    /// Where the questions of the test and their answers are, as `bagr_pdf::export` wants it, to be moved to another thread.
+    pub fn test_sources(&self) -> impl Resolver + Send + use<> {
         let (test, lib) = (self.test(), self.library());
         let c = lib.catalog();
-        let mut map = HashMap::new();
+        let (mut map, mut answers) = (HashMap::new(), HashMap::new());
         for item in &test.sheet().items {
             let Item::Question { question_id: question, .. } = item else { continue };
             let Some(ix) = c.question_by_id(question) else { continue };
+            if let Some(s) = c.question_solution(ix)
+                && let Some(segments) = s.solution.answer_without_number(s.number)
+            {
+                let answer = match self.0.folders.find(PdfKind::Solution, &c.exam(s.exam).id) {
+                    Some(pdf) => AnswerSource::Here { pdf, segments },
+                    None => AnswerSource::Missing,
+                };
+                answers.insert(question.clone(), answer);
+            }
             let Some(pdf) = self.0.folders.find(PdfKind::Exam, &c.exam(c.question(ix).exam).id) else { continue };
             let segments = c.question(ix).segments.clone();
             map.insert(question.clone(), QuestionSource { pdf, segments, label: lib.source_label(ix) });
         }
-        move |id| map.get(id).cloned()
+        TestSources { questions: map, answers }
     }
 
     /// Downloads the PDF unless it is here or on its way. [`Event::PdfArrived`] or `PdfFailed` follows.

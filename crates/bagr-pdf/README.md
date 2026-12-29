@@ -29,11 +29,21 @@ that changed.
 - A question that is taller than a page is split between segments or in a white gap of at least 4.5 pt.
 - Letters David Libre lacks (Greek, some signs) come from Times New Roman of the system.
 
+- `Options.answers` adds the official answers on pages of their own (`Layout::answers_from`), short ones in two columns,
+  all in one type size. They are cut from the Ministry's files that `Resolver::answer` names.
+
+## Printing
+
+`print::printers()` lists, `print::abilities(name)` says what one can do, and `PrintJob` sends. All three may block for
+seconds and belong on another thread. `print::order` is the order of the sides, with empty backs so that the answers and
+every copy begin on a new sheet. Pages go out as pictures of up to 600 dpi, in bands that end between two lines.
+
 ## Known limits
 
 - An embedded page keeps its hidden text, so searching or "select all" in the PDF also finds text outside the cut.
 - A heading and question that together are taller than a page are split, even if the question alone would fit.
-- The print dialog itself is not covered by a test; the printing path is, through Microsoft Print to PDF.
+- Printing is tested through Microsoft Print to PDF, and what other printers can do only by asking them; no test sends a
+  job to a printer of paper. Two-sided output has not been seen on paper.
 
 ## Try it
 

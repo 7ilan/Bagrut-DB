@@ -74,7 +74,7 @@ pub fn hit(page: usize, x: f32, y: f32) -> Option<Part> {
 }
 
 fn is_text(part: Part) -> bool {
-    !matches!(part, Part::Question(_) | Part::PageNumber)
+    !matches!(part, Part::Question(_) | Part::Answer(_) | Part::AnswersTitle | Part::PageNumber)
 }
 
 /// The texts that can be changed, from the first page to the last.
@@ -168,7 +168,7 @@ pub fn show_marks(app: &App) {
         for item in &page.items {
             let [_, y0, _, y1] = text_rect(item.part, item.rect);
             let [x0, x1] = item.ink;
-            if let Part::Question(uid) | Part::QuestionTitle(uid) = item.part
+            if let Part::Question(uid) | Part::QuestionTitle(uid) | Part::Answer(uid) = item.part
                 && Some(uid) == selected
             {
                 let r = item.rect;
@@ -313,6 +313,11 @@ pub fn reveal(app: &App, uid: u64) {
         Some(p) if !with(|s| s.preview.running) => reveal_part(app, p),
         _ => with(|s| s.preview.awaited = part),
     }
+}
+
+/// Scrolls there when the pages that are being made now are done.
+pub fn reveal_next(part: Part) {
+    with(|s| s.preview.awaited = Some(part));
 }
 
 pub fn reveal_part(app: &App, part: Part) {

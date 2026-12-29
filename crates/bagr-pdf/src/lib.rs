@@ -20,11 +20,13 @@ mod layout;
 mod pdf;
 #[cfg(windows)]
 pub mod print;
+#[cfg(windows)]
+mod printers;
 mod text;
 
 pub use cache::BitmapCache;
 pub use export::{Exported, export};
-pub use layout::{Layout, PageLayout, Part, PlacedItem, QuestionSource, Resolver, layout};
+pub use layout::{AnswerSource, Layout, PageLayout, Part, PlacedItem, QuestionSource, Resolver, layout};
 pub use pdf::{Bitmap, PdfFile, PdfStore, QuestionBitmap, render_question};
 
 /// What can go wrong. A question that cannot be found or opened is not an error here: it is drawn as a
@@ -35,7 +37,6 @@ pub enum Error {
     /// The file is not a readable PDF.
     InvalidPdf(String),
     Export(String),
-    Print(String),
 }
 
 impl std::fmt::Display for Error {
@@ -44,7 +45,6 @@ impl std::fmt::Display for Error {
             Error::Io(e) => write!(f, "{e}"),
             Error::InvalidPdf(e) => write!(f, "invalid PDF: {e}"),
             Error::Export(e) => write!(f, "PDF export failed: {e}"),
-            Error::Print(e) => write!(f, "printing failed: {e}"),
         }
     }
 }
