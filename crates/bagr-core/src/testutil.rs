@@ -53,6 +53,7 @@ pub fn exam(code: &str, year: u16, month: u8) -> Exam {
         pages: 8,
         text_layer: TextLayer::Full,
         problem: None,
+        own: None,
     }
 }
 

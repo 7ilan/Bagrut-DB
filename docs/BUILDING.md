@@ -35,7 +35,7 @@ tests and settings and asks about the downloaded exams.
 
 ## Release a new version
 
-Installed copies look at the latest GitHub release every six hours, download its installer in the background, and install it
+Installed copies look at the latest GitHub release at every start and then every six hours, download its installer in the background, and install it
 after the user closes the program. So that a release reaches them:
 
 1. Raise `version` in `Cargo.toml`: three numbers, higher than before.

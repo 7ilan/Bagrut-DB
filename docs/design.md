@@ -181,7 +181,7 @@ The main surface has a border and no shadow: the picture of it would be as large
 
 ## Window and tabs
 
-Right to left. A 52 high bar, then one rounded surface with 12 around it. The active tab joins the surface: same fill, no line between them.
+Right to left. A 44 high bar with tabs and window buttons centred at 24, then one rounded surface with 12 around it. The active tab joins the surface: same fill, no line between them.
 
 | Position | Tab | Closable |
 |---|---|---|

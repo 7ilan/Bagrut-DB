@@ -1,5 +1,5 @@
 import { AboutSlint } from "std-widgets.slint";
-import { Theme, Txt, Btn, TextBtn, ScrollArea, Segmented, CheckRow, AppState } from "../components/all.slint";
+import { Theme, Txt, Btn, ButtonKind, TextBtn, ScrollArea, Segmented, CheckRow, AppState } from "../components/all.slint";
 
 export global SettingsView {
     // Exams and solutions that are not on this computer.
@@ -10,6 +10,13 @@ export global SettingsView {
     in property <bool> automatic;
     // When it last looked for something new, and what keeps the program itself from updating.
     in property <string> checked-text;
+    // It looks right now because somebody pressed the button, and what came of it.
+    in property <bool> checking;
+    in property <string> news;
+    // A newer version is on this computer and only needs to be installed.
+    in property <bool> update-ready;
+    callback check-now();
+    callback install-now();
     callback set-automatic(on: bool);
     callback open-changelog();
 }
@@ -69,7 +76,24 @@ export component SettingsScreen inherits Rectangle {
                     checked: SettingsView.automatic;
                     toggled(on) => { SettingsView.set-automatic(on); }
                 }
-                Para { text: "גרסה חדשה מותקנת לבד אחרי שסוגרים את התוכנה, ובגרויות חדשות נוספות לטבלה כשהן מתפרסמות."; }
+                Para { text: "בכל פתיחה התוכנה בודקת אם יש גרסה חדשה, ומתקינה אותה לבד אחרי שסוגרים. בגרויות חדשות נוספות לטבלה כשהן מתפרסמות."; }
+                HorizontalLayout {
+                    alignment: end;
+                    spacing: Theme.u(12px);
+                    if SettingsView.news != "": Txt { text: SettingsView.news; accessible-id: "update-news"; accessible-live-region: polite; vertical-alignment: center; }
+                    if SettingsView.update-ready: Btn {
+                        text: "התקנה עכשיו";
+                        kind: ButtonKind.primary;
+                        element-id: "install-now";
+                        clicked => { SettingsView.install-now(); }
+                    }
+                    if !SettingsView.update-ready: Btn {
+                        text: "בדיקת עדכונים";
+                        enabled: !SettingsView.checking;
+                        element-id: "check-now";
+                        clicked => { SettingsView.check-now(); }
+                    }
+                }
                 Txt { text: SettingsView.checked-text; font-size: Theme.text-tiny; color: Theme.ink3; wrap: word-wrap; }
                 HorizontalLayout {
                     alignment: end;

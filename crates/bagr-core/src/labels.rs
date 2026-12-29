@@ -69,7 +69,18 @@ impl Sitting {
 
 /// `חורף 2006`, `קיץ 2023`, `קיץ 2023, מועד ב`
 pub fn exam_label(exam: &Exam) -> String {
-    sitting_label(exam.year, Sitting::of(exam))
+    match &exam.own {
+        Some(name) => name.clone(),
+        None => sitting_label(exam.year, Sitting::of(exam)),
+    }
+}
+
+/// `572 • קיץ 2023 ב׳`, or the name of an exam that the user added. `isolate` is put around the code.
+pub fn short_exam(exam: &Exam, isolate: impl Fn(&str) -> String) -> String {
+    match &exam.own {
+        Some(name) => name.clone(),
+        None => format!("{} • {}", isolate(short_code(&exam.code)), short_sitting(exam)),
+    }
 }
 
 /// As [`exam_label`], for a table row.
@@ -116,7 +127,11 @@ pub fn question_label(number: impl std::fmt::Display, small: Option<Small>) -> S
 
 /// `קיץ 2023, מועד ב, שאלון 35582, שאלה 3`: for a source line.
 pub fn source_label(exam: &Exam, number: u32, small: Option<Small>) -> String {
-    format!("{}, שאלון {}, {}", exam_label(exam), exam.code, question_label(number, small))
+    let question = question_label(number, small);
+    match exam.own {
+        Some(_) => format!("{}, {question}", exam_label(exam)),
+        None => format!("{}, שאלון {}, {question}", exam_label(exam), exam.code),
+    }
 }
 
 /// The number `n` in Hebrew letters: א, ב, ... י, יא, ... טו, טז, ... כ, כא. 1 to 999.

@@ -1,0 +1,300 @@
+// Adding an exam of the user's own: its pages, and a box around each question that can be drawn, moved and resized.
+import { Theme, Txt, Card, Btn, ButtonKind, TextBtn, IconBtn, Pressable, Spinner, ScrollArea, HebrewField, Segmented } from "../components/all.slint";
+
+export struct OwnPage {
+    picture: image,
+    drawn: bool,
+    // Height for a width of 1, and that of all pages above it.
+    ratio: float,
+    above: float,
+}
+
+// Places are parts of the page's width and height.
+export struct OwnBox {
+    page: int,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    text: string,
+    selected: bool,
+}
+
+export struct OwnRow {
+    title: string,
+    note: string,
+    selected: bool,
+}
+
+export enum OwnCursor { draw, move, across, down, corner-a, corner-b }
+
+export global OwnView {
+    in property <bool> open;
+    // The file is being read; there is nothing else to see yet.
+    in property <bool> reading;
+    in property <bool> saving;
+    in property <bool> again;
+    in property <string> hint;
+    in property <string> name;
+    // 0 = not said, 1 to 3 = 5, 4 and 3 units.
+    in property <int> units;
+    in property <[OwnPage]> pages;
+    in property <float> total;
+    in property <[OwnBox]> boxes;
+    in property <[OwnRow]> rows;
+    in property <OwnCursor> cursor;
+    // About the selected box: "" = there is nothing to join or part.
+    in property <string> join;
+    in property <bool> selected;
+    in property <bool> first;
+    in property <bool> last;
+    in property <bool> can-undo;
+    in property <string> message;
+    // Where Rust wants to go; -1 = nowhere.
+    in-out property <float> wanted: -1;
+
+    callback set-name(text: string);
+    callback set-units(index: int);
+    callback leave-field();
+    callback press(page: int, x: float, y: float);
+    callback drag(page: int, x: float, y: float);
+    callback release();
+    callback hover(page: int, x: float, y: float);
+    callback select(row: int);
+    callback join-or-part();
+    callback shift(by: int);
+    callback remove();
+    callback undo();
+    callback save();
+    callback cancel();
+    // Rust draws only the pages that are seen.
+    callback seen(offset: length, height: length, page-width: length);
+}
+
+component Pages inherits Rectangle {
+    property <length> gap: 24px;
+    property <length> page-width: floor(min(860px, self.width - 56px) / 1px) * 1px;
+    property <length> left: (self.width - page-width) / 2;
+    background: Theme.desk;
+    clip: true;
+    for i in ceil(root.width / 24px): Rectangle { x: i * 24px; width: 1px; height: root.height; background: Theme.grid; }
+    for i in ceil(root.height / 24px) + 1: Rectangle { y: i * 24px - mod(area.offset, 24px); width: root.width; height: 1px; background: Theme.grid; }
+
+    property <length> at: area.offset;
+    changed at => { report(); }
+    changed page-width => { report(); }
+    changed height => { report(); }
+    init => { report(); }
+    function report() { OwnView.seen(area.offset, root.height, page-width); }
+    property <float> wanted: OwnView.wanted;
+    changed wanted => {
+        if (wanted >= 0) {
+            // The whole number is the page, the rest is the place on it.
+            area.jump(20px + go-above * page-width + floor(wanted) * gap + (wanted - floor(wanted)) * go-ratio * page-width - 60px);
+            OwnView.wanted = -1;
+        }
+    }
+    property <float> go-above: OwnView.pages[max(0, floor(wanted))].above;
+    property <float> go-ratio: OwnView.pages[max(0, floor(wanted))].ratio;
+
+    area := ScrollArea {
+        content-height: 40px + OwnView.total * root.page-width + OwnView.pages.length * root.gap;
+        for page[i] in OwnView.pages: Card {
+            level: 2;
+            x: root.left;
+            y: 20px + page.above * root.page-width + i * root.gap;
+            width: root.page-width;
+            height: page.ratio * root.page-width;
+            border-radius: Theme.r-paper;
+            border-width: 0px;
+            background: Theme.paper;
+            accessible-role: image;
+            accessible-label: "עמוד " + (i + 1);
+            accessible-id: "own-page-" + i;
+            if page.drawn: Image { width: parent.width; height: parent.height; source: page.picture; image-fit: fill; accessible-role: none; }
+            for b in OwnView.boxes: Rectangle {
+                visible: b.page == i;
+                x: b.x * parent.width;
+                y: b.y * parent.height;
+                width: b.w * parent.width;
+                height: b.h * parent.height;
+                border-width: b.selected ? 3px : 2px;
+                border-color: Theme.paperaccent;
+                border-radius: 4px;
+                background: Theme.paperaccent.with-alpha(b.selected ? 0.14 : 0.06);
+                // The number stands outside the box, or it would hide the text.
+                Rectangle {
+                    x: parent.width - self.width;
+                    y: -self.height + 2px;
+                    width: badge.preferred-width + 16px;
+                    height: Theme.u(22px);
+                    border-radius: 4px;
+                    background: Theme.paperaccent;
+                    badge := Text { text: b.text; color: white; font-size: Theme.text-small; font-weight: 700; accessible-role: AccessibleRole.none; }
+                }
+                for c in b.selected ? [0, 1, 2, 3, 4, 5, 6, 7] : []: Rectangle {
+                    property <float> across: c == 0 || c == 3 || c == 5 ? 0 : c == 1 || c == 6 ? 0.5 : 1;
+                    property <float> down: c < 3 ? 0 : c < 5 ? 0.5 : 1;
+                    x: across * parent.width - 5px;
+                    y: down * parent.height - 5px;
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 5px;
+                    border-width: 2px;
+                    border-color: Theme.paperaccent;
+                    background: white;
+                }
+            }
+            touch := TouchArea {
+                mouse-cursor: OwnView.cursor == OwnCursor.move ? MouseCursor.move
+                    : OwnView.cursor == OwnCursor.across ? MouseCursor.ew-resize
+                    : OwnView.cursor == OwnCursor.down ? MouseCursor.ns-resize
+                    : OwnView.cursor == OwnCursor.corner-a ? MouseCursor.nwse-resize
+                    : OwnView.cursor == OwnCursor.corner-b ? MouseCursor.nesw-resize : MouseCursor.crosshair;
+                pointer-event(e) => {
+                    if (e.button == PointerEventButton.left && e.kind == PointerEventKind.down) {
+                        OwnView.press(i, self.mouse-x / self.width, self.mouse-y / self.height);
+                    } else if (e.kind == PointerEventKind.up || e.kind == PointerEventKind.cancel) {
+                        OwnView.release();
+                    } else if (e.kind == PointerEventKind.move && !self.pressed) {
+                        OwnView.hover(i, self.mouse-x / self.width, self.mouse-y / self.height);
+                    }
+                }
+                moved => { OwnView.drag(i, self.mouse-x / self.width, self.mouse-y / self.height); }
+            }
+        }
+    }
+}
+
+component Label inherits Txt {
+    height: Theme.u(24px);
+    font-size: Theme.text-small;
+    font-weight: 700;
+    color: Theme.ink2;
+}
+
+export component OwnScreen inherits Rectangle {
+    property <length> side: max(root.width >= 1170px ? 320px : 288px, Theme.u(288px).min(root.width - 460px));
+    background: Theme.surface;
+    // Nothing under it can be reached.
+    TouchArea { }
+
+    header := Rectangle {
+        x: root.side;
+        y: 0px;
+        width: root.width - root.side;
+        height: Theme.u(76px);
+        Txt { x: Theme.u(20px); y: Theme.u(14px); width: parent.width - Theme.u(40px); height: Theme.u(28px); text: OwnView.again ? "עריכת המבחן" : "הוספת מבחן מקובץ"; font-size: Theme.text-title; font-weight: 700; accessible-id: "own-title"; }
+        Txt { x: Theme.u(20px); y: Theme.u(42px); width: parent.width - Theme.u(40px); height: Theme.u(20px); text: OwnView.hint; color: Theme.ink2; font-size: Theme.text-small; overflow: elide; accessible-id: "own-hint"; accessible-live-region: polite; }
+        Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+    }
+    if !OwnView.reading: Pages { x: root.side; y: header.height; width: root.width - root.side; height: root.height - self.y; }
+    if OwnView.reading: Rectangle { x: root.side; y: header.height; width: root.width - root.side; height: root.height - self.y; background: Theme.desk; Spinner { } }
+
+    Rectangle {
+        x: 0px;
+        width: root.side;
+        background: Theme.side;
+        top := VerticalLayout {
+            y: Theme.u(14px);
+            width: parent.width;
+            height: self.preferred-height;
+            padding-left: Theme.u(16px);
+            padding-right: Theme.u(16px);
+            Label { text: "שם המבחן"; }
+            HebrewField {
+                label: "שם המבחן";
+                element-id: "own-name";
+                placeholder: "למשל: מבחן מתכונת, כיתה יב";
+                enabled: !OwnView.reading && !OwnView.saving;
+                text: OwnView.name;
+                property <string> wanted: OwnView.name;
+                changed wanted => { if (self.text != self.wanted) { self.show(self.wanted); } }
+                edited(t) => { OwnView.set-name(t); }
+                accepted => { OwnView.leave-field(); }
+                cancelled => { OwnView.leave-field(); }
+                key(e) => { e.text == Key.Escape ? accept : reject }
+            }
+            Rectangle { height: Theme.u(12px); }
+            Label { text: "יחידות לימוד"; }
+            Segmented {
+                label: "יחידות לימוד";
+                element-id: "own-units";
+                options: ["בלי", "5", "4", "3"];
+                enabled: !OwnView.reading && !OwnView.saving;
+                current: OwnView.units;
+                property <int> chosen: OwnView.units;
+                changed chosen => { self.current = self.chosen; }
+                selected(i) => { OwnView.set-units(i); }
+            }
+            Rectangle { height: Theme.u(12px); }
+            HorizontalLayout {
+                height: Theme.u(28px);
+                TextBtn { text: "ביטול פעולה"; element-id: "own-undo"; enabled: OwnView.can-undo; opacity: self.enabled ? 1 : 0; clicked => { OwnView.undo(); } }
+                Label { horizontal-stretch: 1; height: Theme.u(28px); text: "שאלות"; }
+            }
+        }
+        ScrollArea {
+            y: top.y + top.height;
+            height: parent.height - self.y - foot.height;
+            content-height: OwnView.rows.length * Theme.u(40px) + Theme.u(12px);
+            for row[i] in OwnView.rows: Pressable {
+                x: Theme.u(10px);
+                y: i * Theme.u(40px);
+                width: parent.width - Theme.u(20px);
+                height: Theme.u(38px);
+                border-radius: Theme.r-icon;
+                background: row.selected ? Theme.soft : self.hover ? Theme.hover : transparent;
+                label: row.title + ", " + row.note;
+                element-id: "own-row-" + i;
+                clicked => { OwnView.select(i); }
+                Txt { x: Theme.u(10px); width: parent.width - Theme.u(20px); text: row.title; font-weight: row.selected ? 700 : 400; accessible-role: none; }
+                Txt { x: Theme.u(10px); width: parent.width - Theme.u(110px); text: row.note; horizontal-alignment: left; font-size: Theme.text-small; color: Theme.ink3; accessible-role: none; }
+            }
+            if OwnView.rows.length == 0 && !OwnView.reading: Txt {
+                x: Theme.u(16px);
+                y: Theme.u(4px);
+                width: parent.width - Theme.u(32px);
+                text: "עוד אין שאלות. גוררים עם העכבר מסגרת סביב כל שאלה בעמוד.";
+                wrap: word-wrap;
+                color: Theme.ink2;
+                accessible-id: "own-none";
+            }
+        }
+        foot := Rectangle {
+            y: parent.height - self.height;
+            height: about.preferred-height + Theme.u(64px);
+            background: Theme.side;
+            Rectangle { y: 0px; height: 1px; background: Theme.line; }
+            about := VerticalLayout {
+                y: 0px;
+                width: parent.width;
+                height: self.preferred-height;
+                padding-left: Theme.u(16px);
+                padding-right: Theme.u(16px);
+                padding-top: Theme.u(10px);
+                spacing: Theme.u(4px);
+                if OwnView.selected: HorizontalLayout {
+                    height: Theme.u(28px);
+                    spacing: Theme.u(4px);
+                    IconBtn { icon: @image-url("../../../../design/icons/trash.svg"); label: "מחיקת המסגרת"; element-id: "own-remove"; clicked => { OwnView.remove(); } }
+                    IconBtn { icon: @image-url("../../../../design/icons/chevron-down.svg"); label: "אחרי השאלה הבאה"; element-id: "own-down"; enabled: !OwnView.last; opacity: self.enabled ? 1 : 0.4; clicked => { OwnView.shift(1); } }
+                    IconBtn { icon: @image-url("../../../../design/icons/chevron-up.svg"); label: "לפני השאלה הקודמת"; element-id: "own-up"; enabled: !OwnView.first; opacity: self.enabled ? 1 : 0.4; clicked => { OwnView.shift(-1); } }
+                    Rectangle { horizontal-stretch: 1; }
+                    if OwnView.join != "": TextBtn { text: OwnView.join; element-id: "own-join"; clicked => { OwnView.join-or-part(); } }
+                }
+                if OwnView.message != "": Txt { text: OwnView.message; wrap: word-wrap; color: Theme.danger; accessible-id: "own-message"; accessible-live-region: polite; }
+            }
+            HorizontalLayout {
+                x: Theme.u(16px);
+                y: parent.height - Theme.u(50px);
+                width: parent.width - Theme.u(32px);
+                height: Theme.u(36px);
+                spacing: Theme.u(8px);
+                Btn { horizontal-stretch: 1; text: "ביטול"; element-id: "own-cancel"; enabled: !OwnView.saving; clicked => { OwnView.cancel(); } }
+                Btn { horizontal-stretch: 1; text: OwnView.saving ? "שומרים…" : "שמירה"; kind: ButtonKind.primary; element-id: "own-save"; enabled: OwnView.rows.length > 0 && !OwnView.saving && !OwnView.reading; clicked => { OwnView.save(); } }
+            }
+        }
+        Rectangle { x: parent.width - 1px; width: 1px; background: Theme.line; }
+    }
+}

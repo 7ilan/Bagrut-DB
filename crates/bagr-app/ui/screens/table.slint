@@ -1,5 +1,5 @@
 // The main screen: every exam in one table, and the filters beside it.
-import { Theme, Txt, Btn, TextBtn, Spinner, EmptyState, AppState } from "../components/all.slint";
+import { Theme, Txt, Pressable, ScrollArea, Btn, TextBtn, Spinner, EmptyState, AppState } from "../components/all.slint";
 import { TableView } from "table-view.slint";
 import { Filters } from "table-filters.slint";
 import { Grid } from "table-grid.slint";
@@ -25,9 +25,10 @@ export component TableScreen inherits Rectangle {
         // The answer in words.
         band := Rectangle {
             // With large text the buttons go under the title.
-            property <bool> stacked: tools.preferred-width + clear.preferred-width + Theme.u(360px) > self.width;
+            property <length> button: TableView.filtered ? clear.preferred-width : add.preferred-width;
+            property <bool> stacked: tools.preferred-width + button + Theme.u(360px) > self.width;
             property <length> middle: stacked ? Theme.u(82px) : self.height / 2;
-            property <length> text-from: stacked ? 20px : tools.x + tools.width + 16px;
+            property <length> text-from: stacked ? 20px : tools.x + tools.width + button + 26px;
             y: 0px;
             height: stacked ? Theme.u(110px) : Theme.u(64px);
             title := Txt {
@@ -68,14 +69,66 @@ export component TableScreen inherits Rectangle {
                 element-id: "clear-search";
                 clicked => { TableView.clear(); }
             }
+            add := Btn {
+                x: clear.x;
+                y: clear.y;
+                width: self.preferred-width;
+                visible: !TableView.filtered;
+                enabled: !TableView.filtered && AppState.ready;
+                text: "הוספת מבחן מקובץ";
+                icon: @image-url("../../../../design/icons/plus.svg");
+                element-id: "add-own";
+                clicked => { TableView.add-own(); }
+            }
+            Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+        }
+        // The exams that the user added, in one row or two; more of them scroll.
+        own := Rectangle {
+            property <length> head: Theme.u(136px);
+            property <length> least: Theme.u(200px);
+            property <length> room: self.width - head - 32px;
+            property <int> columns: max(1, floor((room + 8px) / (least + 8px)));
+            property <length> cell: min(Theme.u(300px), (room + 8px) / columns - 8px);
+            property <length> step: Theme.u(40px);
+            property <int> lines: ceil(TableView.own.length / columns);
+            y: band.height;
+            height: lines == 0 ? 0px : min(2, lines) * step + 14px;
+            visible: lines > 0;
+            clip: true;
+            Txt { x: parent.width - 20px - self.width; y: 7px; width: own.head - 8px; height: own.step; text: "מבחנים שהוספתי"; font-weight: 700; color: Theme.ink2; accessible-id: "own-heading"; }
+            ScrollArea {
+                x: 12px;
+                y: 7px;
+                width: own.room + 8px;
+                height: parent.height - 14px;
+                content-height: own.lines * own.step;
+                for e[i] in TableView.own: Pressable {
+                    // The first at the right.
+                    x: parent.width - (mod(i, own.columns) + 1) * (own.cell + 8px) + 8px;
+                    y: floor(i / own.columns) * own.step + 2px;
+                    width: own.cell;
+                    height: own.step - 4px;
+                    border-radius: Theme.r-button;
+                    border-width: 1px;
+                    border-color: e.match ? Theme.cellmarkline : Theme.cellline;
+                    background: e.match ? Theme.cellmark : self.hover ? Theme.hover : Theme.cell;
+                    label: e.name + ", " + e.text;
+                    element-id: "own-" + i;
+                    clicked => { TableView.open(e.id, false); }
+                    ctrl-clicked => { TableView.open(e.id, true); }
+                    middle-clicked => { TableView.open(e.id, true); }
+                    count := Txt { x: 10px; width: self.preferred-width; text: e.text; font-size: Theme.text-small; color: Theme.ink2; accessible-role: none; }
+                    Txt { x: count.x + count.width + 8px; width: parent.width - self.x - 10px; text: e.name; font-weight: 700; overflow: elide; accessible-role: none; }
+                }
+            }
             Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
         }
         if AppState.ready && !TableView.empty: Grid {
-            y: band.height;
+            y: band.height + own.height;
             height: parent.height - self.y - footer.height;
         }
         if TableView.empty: EmptyState {
-            y: band.height;
+            y: band.height + own.height;
             height: parent.height - self.y - footer.height;
             icon: @image-url("../../../../design/icons/search.svg");
             title: "לא נמצאו שאלות";

@@ -62,13 +62,19 @@ with a preview inside the program. One switch adds a last page with the official
 
 <sub>The questions in these pictures were written for this page. They are not from a real exam.</sub>
 
+### Add your own exams
+
+Have a mock exam as a PDF? Add it, and the program finds the questions in it. Fix a box or draw one with the mouse, which
+also works for scans. The questions then show up in the search and go into your tests like all the others.
+Your files stay on your PC.
+
 ## Also inside
 
 | | |
 |---|---|
 | **Light and dark** | Follows Windows, or choose yourself |
 | **Bigger text** | Up to 150% for all buttons and menus |
-| **Always up to date** | New versions and new exams arrive by themselves |
+| **Always up to date** | Looks for a new version every time you open it, and installs it when you close it. New exams arrive by themselves |
 | **Works offline** | Exams you opened stay on your PC, or download them all in the settings |
 | **Nothing gets lost** | Saves by itself, and Ctrl+Z undoes |
 | **Official answers** | For 323 of the exams; most are final answers only |
@@ -76,7 +82,7 @@ with a preview inside the program. One switch adds a last page with the official
 <details>
 <summary><b>Questions and answers</b></summary>
 
-**Where are my tests saved?** On your PC only, in `%APPDATA%\Bagrut DB`. Copy that folder to back them up.
+**Where are my tests saved?** On your PC only, in `%APPDATA%\Bagrut DB`. Copy that folder to back them up. Exams you added yourself are in `%LOCALAPPDATA%\Bagrut DB\own`.
 
 **How do I update?** You don't have to. When there is a new version it is installed after you close the program, and new
 exams appear in the table when the Ministry publishes them. You can switch this off in the settings. (From 1.1.0, install once by hand.)

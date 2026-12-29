@@ -13,7 +13,7 @@ use std::time::Duration;
 use bagr_core::catalog::{ExamIx, QuestionIx, Small};
 use bagr_core::data::Exam;
 use bagr_core::download::DownloadError;
-use bagr_core::labels::{chapter_label, exam_label, letter, question_label, short_code, short_sitting};
+use bagr_core::labels::{chapter_label, exam_label, letter, question_label, short_code, short_exam};
 use bagr_core::library::{Library, ReviewReason};
 use bagr_core::pdfs::PdfKind;
 use bagr_core::search::Filter;
@@ -133,6 +133,16 @@ pub fn wire(app: &App) {
     on!(on_resized, |a, width| resized(&a, width));
     on!(on_near, |a, row, page, near| came_near(&a, row, page, near));
     on!(on_retry, |a, row, page| retry(&a, row, page));
+    on!(on_change_own, |a| {
+        if let Some(exam) = with(|s| s.exam) {
+            super::own::change(&a, exam);
+        }
+    });
+    on!(on_delete_own, |a| {
+        if let Some(exam) = with(|s| s.exam) {
+            super::own::remove(&a, exam);
+        }
+    });
     on!(on_add, |a, row| {
         if let Some(q) = with(|s| s.question(row)) {
             a.add_to_test(q);
@@ -307,11 +317,16 @@ fn fill(app: &App, tab: TabId) {
                 }
             }
         });
-        view.set_title(format!("בגרות {}", sitting(e)).into());
+        view.set_own(e.own.is_some());
+        view.set_title(if e.own.is_some() { sitting(e) } else { format!("בגרות {}", sitting(e)) }.into());
         let count = c.question_count(exam);
         let pages = c.questions_of(exam).next().is_some_and(|q| c.question(q).is_page());
         let count = if pages { UNDIVIDED.into() } else { questions(count) };
-        let sub = format!("שאלון {} • {} יחידות לימוד • {}", num(short_code(&e.code)), num(e.units), count);
+        let sub = match (&e.own, e.units) {
+            (None, units) => format!("שאלון {} • {} יחידות לימוד • {}", num(short_code(&e.code)), num(units), count),
+            (_, 0) => format!("מבחן שהוספתי • {count}"),
+            (_, units) => format!("מבחן שהוספתי • {} יחידות לימוד • {count}", num(units)),
+        };
         view.set_subtitle(sub.into());
     }
     measure(app);
@@ -502,7 +517,7 @@ fn short_source(lib: &Library, id: &str) -> String {
     let c = lib.catalog();
     let Some(q) = c.question_by_id(id) else { return String::new() };
     let e = c.exam(c.question(q).exam);
-    format!("{} • {}", num(short_code(&e.code)), short_sitting(e))
+    short_exam(e, |c| num(c))
 }
 
 fn fill_side(app: &App) {

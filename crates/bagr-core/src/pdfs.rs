@@ -42,6 +42,10 @@ impl PdfFolders {
     }
 
     pub fn find(&self, kind: PdfKind, exam_id: &str) -> Option<PathBuf> {
+        if crate::own::is_own(exam_id) {
+            let own = crate::own::OwnExams::at(self.download_root()?).pdf(exam_id);
+            return Some(own).filter(|p| kind == PdfKind::Exam && p.is_file());
+        }
         let name = format!("{exam_id}.pdf");
         self.roots.iter().map(|r| r.join(kind.folder()).join(&name)).find(|p| p.is_file())
     }

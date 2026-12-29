@@ -154,4 +154,9 @@ start page), `show_pages` `[first, last]` 0-based inclusive, optional `show_bott
 - `crates/bagr-pdf/README.md` has the API. `export(&sheet, &resolver, &store)` gives `Exported { layout, pdf() }`; about 17 ms.
 - Unavailable questions print a placeholder: check `Layout::missing` and `missing_answers` before saving or printing.
 - `Layout::{find, hit}` map items to places on a page and back. `BitmapCache` is memory-bounded.
+- Exams of the user (`bagr-core/src/own.rs`): `%LOCALAPPDATA%\Bagrut DB\own\own-<ms>.pdf` and `.json` (name, units, boxes,
+  guessed tags). `merge` adds them to the archive after the supplement, `Exam.own` holds the name. They have no code column,
+  so the table shows them in a strip above it. Question ids never change when boxes are edited, so tests keep working.
+  `bagr_cut::cut_whole` finds the questions: in a sample of 152 archive exams the count was right for all 116 from 2011
+  on, and for 11 of 36 older ones; the rest, and scans, are drawn by hand.
 - Printing: the app has its own screen (`src/screens/my_test/print.rs`); see "Printing" in the README of bagr-pdf.

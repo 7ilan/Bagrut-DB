@@ -82,7 +82,19 @@ export struct Pill { id: string, text: string, on: bool, dim: bool, tip: string 
 export struct PillGroup { title: string, pills: [Pill] }
 export struct Choice { id: string, text: string, count: string, on: bool, dim: bool }
 
+// An exam that the user added.
+export struct OwnExam {
+    id: string,
+    name: string,
+    // How many questions, or how many of them match.
+    text: string,
+    match: bool,
+}
+
 export global TableView {
+    // Those that the search leaves.
+    in property <[OwnExam]> own;
+    callback add-own();
     in property <[Paper]> papers;
     in property <[UnitBand]> bands;
     in property <[Sitting]> sittings;

@@ -25,10 +25,10 @@ use crate::app::{App, on_ui};
 use crate::{Frame, MainWindow, screens, theme};
 
 /// Heights and places in the bar, in logical pixels, as in ui/components/tabs.slint.
-const BAR: i32 = 52;
+const BAR: i32 = 44;
 const BUTTON: i32 = 40;
 /// Above the tabs everything right of the buttons drags the window.
-const ABOVE_TABS: i32 = 12;
+const ABOVE_TABS: i32 = 4;
 const BUTTONS_END: i32 = 192;
 /// Set in a wheel message while Ctrl is down, or for a pinch.
 const MK_CONTROL: usize = 8;
@@ -226,7 +226,7 @@ fn hit(x: i32, y: i32, width: i32, maximized: bool) -> Option<u32> {
     if y >= BAR {
         return None;
     }
-    if y < BUTTON && (BUTTON..2 * BUTTON).contains(&x) {
+    if (BUTTON..2 * BUTTON).contains(&x) {
         return Some(HTMAXBUTTON);
     }
     let empty = (DRAG_FROM.load(Relaxed)..DRAG_TO.load(Relaxed)).contains(&x) || x >= LOGO_FROM.load(Relaxed);
@@ -512,7 +512,12 @@ mod tests {
         assert_eq!((at(3, 2), at(700, 2), at(1438, 2)), (Some(HTTOPLEFT), Some(HTTOP), Some(HTTOPRIGHT)));
         assert_eq!((at(20, 20), at(60, 20), at(100, 20)), (None, Some(HTMAXBUTTON), None), "close, maximise, minimise");
         assert_eq!((at(500, 30), at(1400, 30)), (Some(HTCAPTION), Some(HTCAPTION)));
-        assert_eq!((at(800, 30), at(800, 8), at(150, 8)), (None, Some(HTCAPTION), None), "a tab, above it, a button");
+        assert_eq!(
+            (at(800, 30), hit(800, 3, 1440, true), at(150, 8)),
+            (None, Some(HTCAPTION), None),
+            "a tab, above it, a button"
+        );
+        assert_eq!(at(60, 42), Some(HTMAXBUTTON));
         assert_eq!((at(500, 60), hit(700, 2, 1440, true)), (None, Some(HTCAPTION)));
     }
 

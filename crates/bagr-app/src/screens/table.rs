@@ -18,7 +18,7 @@ use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 
 use crate::app::{App, Event};
 use crate::words::{num, questions};
-use crate::{CellLook, Choice, ExamCell, Paper, Pill, PillGroup, Sitting, TableSize, TableView, UnitBand};
+use crate::{CellLook, Choice, ExamCell, OwnExam, Paper, Pill, PillGroup, Sitting, TableSize, TableView, UnitBand};
 
 /// The contents that are offered at first.
 const COMMON: [&str; 10] = [
@@ -46,6 +46,7 @@ struct State {
     /// One per row of `table`.
     cells: Vec<Rc<VecModel<ExamCell>>>,
     sittings: Rc<VecModel<Sitting>>,
+    own: Rc<VecModel<OwnExam>>,
     bands: Rc<VecModel<UnitBand>>,
     papers: Rc<VecModel<Paper>>,
     pills: Vec<Rc<VecModel<Pill>>>,
@@ -70,6 +71,7 @@ pub fn wire(app: &App) {
     let view = ui.global::<TableView>();
     STATE.with_borrow(|s| {
         view.set_sittings(s.sittings.clone().into());
+        view.set_own(s.own.clone().into());
         view.set_bands(s.bands.clone().into());
         view.set_papers(s.papers.clone().into());
         view.set_contents(s.pill_groups.clone().into());
@@ -100,6 +102,8 @@ pub fn wire(app: &App) {
             a.open_exam(exam, background);
         }
     });
+    let a = app.clone();
+    view.on_add_own(move || super::own::add(&a));
     let a = app.clone();
     view.on_clear(move || clear(&a));
     let a = app.clone();
@@ -354,11 +358,19 @@ fn flip(set: &mut BTreeSet<String>, id: &str) {
 }
 
 fn units(lib: &bagr_core::library::Library) -> Vec<u8> {
-    lib.catalog().exams().iter().map(|e| e.units).collect::<BTreeSet<_>>().into_iter().rev().collect()
+    lib.catalog()
+        .exams()
+        .iter()
+        .filter(|e| e.own.is_none())
+        .map(|e| e.units)
+        .collect::<BTreeSet<_>>()
+        .into_iter()
+        .rev()
+        .collect()
 }
 
 fn years(c: &Catalog) -> (u16, u16) {
-    let all = || c.exams().iter().map(|e| e.year);
+    let all = || c.exams().iter().filter(|e| e.own.is_none()).map(|e| e.year);
     (all().min().unwrap_or_default(), all().max().unwrap_or_default())
 }
 
@@ -497,7 +509,22 @@ fn refresh(app: &App) {
         }
         let shown = s.sittings.iter().filter(|r| r.shown).count();
         view.set_rows(shown as i32);
-        view.set_empty(shown == 0);
+
+        let count = |e: ExamIx| results.exams.iter().find(|h| h.exam == e).map(|h| h.matched);
+        let of = |i: usize| ExamIx(i as u32);
+        let own = c.exams().iter().enumerate().filter(|(_, e)| e.own.is_some());
+        let own = own.filter_map(|(i, e)| {
+            let matched = count(of(i)).filter(|&n| !on || n > 0);
+            let n = if on { matched? as usize } else { c.question_count(of(i)) };
+            Some(OwnExam {
+                id: e.id.as_str().into(),
+                name: exam_label(e).into(),
+                text: questions(n).into(),
+                r#match: about_questions(&filter),
+            })
+        });
+        sync(&s.own, own.collect());
+        view.set_empty(shown == 0 && s.own.row_count() == 0);
 
         let hits = results.exams.iter().filter(|h| h.matched > 0);
         let (found, exams) = hits.fold((0, 0), |(q, e), h| (q + h.matched, e + 1));
@@ -646,7 +673,7 @@ impl State {
                     Season::SummerB => "קיץ ב׳",
                     // They have no room for more.
                     Season::WinterMissed => "נבצרים",
-                    Season::WinterLate => "חורף מאוחר",
+                    Season::WinterLate => "מאוחר",
                     Season::SummerSpecial => "קיץ מיוחד",
                 }
                 .into(),

@@ -244,6 +244,11 @@ pub fn matches_hash(path: &Path, sha256: &str) -> bool {
     fs::read(path).is_ok_and(|b| hex(&Sha256::digest(&b)).eq_ignore_ascii_case(sha256))
 }
 
+/// SHA-256 as hex digits.
+pub fn hash_of(bytes: &[u8]) -> String {
+    hex(&Sha256::digest(bytes))
+}
+
 pub(crate) fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
 }

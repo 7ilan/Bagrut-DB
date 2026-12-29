@@ -69,12 +69,19 @@ Name: "{autodesktop}\{#Name}"; Filename: "{app}\{#Exe}"; Tasks: desktopicon; Che
 
 [Run]
 Filename: "{app}\{#Exe}"; Description: "{cm:LaunchProgram,{#Name}}"; Flags: nowait postinstall skipifsilent
+; Asked for in the settings of the program, which closed for it.
+Filename: "{app}\{#Exe}"; Flags: nowait; Check: WantsReopen
 
 [Code]
 // The program updates itself with /AUTOUPDATE=1 when it closes, see crates/bagr-app/src/updates.rs.
 function IsAutoUpdate: Boolean;
 begin
   Result := ExpandConstant('{param:AUTOUPDATE|0}') = '1';
+end;
+
+function WantsReopen: Boolean;
+begin
+  Result := IsAutoUpdate and (ExpandConstant('{param:REOPEN|0}') = '1');
 end;
 
 // An icon that the user has deleted since does not come back by itself.

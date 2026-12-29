@@ -396,6 +396,7 @@ impl SheetEditor {
         // The first question names the paper, unless the line was already changed by hand.
         let paper = lib.catalog().exam(question.exam);
         let untouched = numbers_of(items).next().is_none()
+            && paper.own.is_none()
             && lib.catalog().exams().iter().any(|e| paper_line(e.units, &e.code) == self.doc.sheet.subtitle);
         let subtitle = untouched.then(|| paper_line(paper.units, &paper.code));
         let index = match at {

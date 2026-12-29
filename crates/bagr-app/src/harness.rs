@@ -327,6 +327,11 @@ fn run(app: &App, command: &str, rest: &str) -> Result<u64, String> {
             app.edit_filter(|f| f.text = rest.into());
             60
         }
+        // As after the dialog for choosing a file.
+        "add-own" => {
+            crate::screens::own::open_file(app, rest.into());
+            2500
+        }
         "click" | "middle-click" | "double-click" => {
             let at = centre(&find(app, rest)?);
             let button = if command == "middle-click" { PointerEventButton::Middle } else { PointerEventButton::Left };

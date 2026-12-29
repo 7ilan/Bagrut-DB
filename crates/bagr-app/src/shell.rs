@@ -135,6 +135,10 @@ fn shortcut(app: &App, text: &SharedString, ctrl: bool, shift: bool, alt: bool) 
     if !app.is_ready() {
         return false;
     }
+    // The undo of that screen, not of the test behind it.
+    if screens::own::is_open(app) && screens::own::on_key(app, text, ctrl, shift, alt) {
+        return true;
+    }
     if ctrl && !alt {
         // Shift+Tab arrives as a key of its own.
         if is(Key::Tab) || is(Key::Backtab) {

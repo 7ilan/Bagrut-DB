@@ -167,8 +167,11 @@ impl Catalog {
     /// Entries that refer to something unknown are left out; `validate` reports them.
     pub fn new(bundle: Bundle) -> Catalog {
         let mut exams = bundle.manifest.exams;
-        // Newest first; papers of one sitting side by side.
-        exams.sort_by(|a, b| (b.year, b.month).cmp(&(a.year, a.month)).then_with(|| a.code.cmp(&b.code)));
+        // Newest first; papers of one sitting side by side. Those of the user at the end, as they came.
+        exams.sort_by(|a, b| match (&a.own, &b.own) {
+            (None, None) => (b.year, b.month).cmp(&(a.year, a.month)).then_with(|| a.code.cmp(&b.code)),
+            _ => a.own.is_some().cmp(&b.own.is_some()),
+        });
         exams.dedup_by(|a, b| a.id == b.id);
         let exam_ids: HashMap<_, _> = exams.iter().enumerate().map(|(i, e)| (e.id.clone(), ExamIx(i as u32))).collect();
 

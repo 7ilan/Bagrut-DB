@@ -68,6 +68,18 @@ export component ExamScreen inherits Rectangle {
                     accessible-id: "found";
                 }
             }
+            if ExamView.own: Btn {
+                text: "עריכה";
+                icon: @image-url("../../../../design/icons/edit.svg");
+                element-id: "change-own";
+                clicked => { ExamView.change-own(); }
+            }
+            if ExamView.own: Btn {
+                text: "מחיקה";
+                icon: @image-url("../../../../design/icons/trash.svg");
+                element-id: "delete-own";
+                clicked => { ExamView.delete-own(); }
+            }
             if ExamView.whole-label != "": Btn {
                 text: ExamView.whole-label;
                 element-id: "whole-solution";

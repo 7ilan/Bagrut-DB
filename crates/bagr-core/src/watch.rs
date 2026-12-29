@@ -91,6 +91,7 @@ pub fn describe(id: &str, paper: Option<(u8, u8)>) -> Option<Exam> {
         pages: u32::MAX,
         text_layer: TextLayer::None,
         problem: None,
+        own: None,
     })
 }
 
@@ -111,7 +112,7 @@ pub struct Known {
 impl Known {
     pub fn of(c: &Catalog) -> Known {
         let mut k = Known { year: c.exams().first().map_or(0, |e| e.year.into()), ..Default::default() };
-        for (i, e) in c.exams().iter().enumerate() {
+        for (i, e) in c.exams().iter().enumerate().filter(|(_, e)| e.own.is_none()) {
             k.exams.insert(e.id.clone());
             k.codes.insert(e.code.clone(), (e.units, e.paper));
             if i64::from(e.year) + 1 >= k.year {

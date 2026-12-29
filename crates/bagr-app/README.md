@@ -10,6 +10,7 @@ PDFs. The look is decided in `docs/design.md`; its tokens are in `ui/theme.slint
 | Table and filters | `ui/screens/table.slint`, `src/screens/table.rs` | `on_key` |
 | Exam tab, tags, solutions | `ui/screens/exam.slint`, `src/screens/exam.rs` | `on_key` |
 | `המבחן שלי`, preview, export, print | `ui/screens/my-test.slint`, `src/screens/my_test.rs` | `on_key` |
+| Add an exam of the user | `ui/screens/own.slint`, `src/screens/own.rs`, boxes in `own/boxes.rs` | `on_key`, before the window shortcuts |
 | Settings, about | `ui/screens/settings.slint`, `src/screens/settings.rs` | |
 | What is new | `ui/screens/changelog.slint`, `src/screens/changelog.rs` | |
 

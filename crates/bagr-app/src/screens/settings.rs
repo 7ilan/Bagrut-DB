@@ -15,6 +15,10 @@ pub fn wire(app: &App) {
     view.on_download_all(move || a.fetch_missing());
     let a = app.clone();
     view.on_open_changelog(move || a.show(Content::Changelog, false));
+    let a = app.clone();
+    view.on_check_now(move || crate::updates::check_now(&a));
+    let a = app.clone();
+    view.on_install_now(move || crate::updates::install_now(&a));
     view.set_automatic(app.settings().automatic_updates);
     let a = app.clone();
     view.on_set_automatic(move |on| {

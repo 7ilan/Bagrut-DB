@@ -26,7 +26,7 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
-use bagr_core::data::{QuestionFile, TagFile, Taxonomy, TextLayer};
+use bagr_core::data::{QuestionFile, TagEntry, TagFile, Taxonomy, TextLayer};
 use hayro::RenderCache;
 use hayro::hayro_interpret::InterpreterCache;
 use hayro::hayro_syntax::Pdf;
@@ -93,6 +93,30 @@ impl std::error::Error for CutError {}
 /// Splits a paper into questions and guesses their tags. Look at `review` of each question: not empty means doubt.
 /// `same_as` stays empty.
 pub fn cut(pdf: &[u8], exam_id: &str, taxonomy: &Taxonomy) -> Result<Cut, CutError> {
+    cut_with(pdf, exam_id, taxonomy, true)
+}
+
+/// Like [`cut`], with every question in one piece, also one that consists of small questions.
+pub fn cut_whole(pdf: &[u8], exam_id: &str, taxonomy: &Taxonomy) -> Result<Cut, CutError> {
+    cut_with(pdf, exam_id, taxonomy, false)
+}
+
+/// Guesses topics from the words in the segments of `questions`, of a paper with this code if it has one. Questions without
+/// words, as in a scan, get none.
+pub fn guess(pdf: &[u8], questions: &QuestionFile, code: &str, taxonomy: &Taxonomy) -> Result<Vec<TagEntry>, CutError> {
+    /// Hebrew words that say something.
+    const LEAST: usize = 4;
+    with_pages(pdf, |pages| {
+        let texts = question_texts(&pages, questions);
+        let file = QuestionFile { exam_id: format!("{code:0>5}-0-0"), ..questions.clone() };
+        let words =
+            |t: &String| t.split_whitespace().filter(|w| w.chars().filter(|&c| text::is_heb(c)).count() > 1).count();
+        let guessed = tags::guess(&file, &texts, taxonomy).questions;
+        Ok(guessed.into_iter().zip(&texts).filter(|(_, t)| words(t) >= LEAST).map(|(g, _)| g).collect())
+    })
+}
+
+fn cut_with(pdf: &[u8], exam_id: &str, taxonomy: &Taxonomy, divide: bool) -> Result<Cut, CutError> {
     with_pages(pdf, |mut pages| {
         let with_text = pages.iter().filter(|p| p.has_text()).count();
         let text_layer = match with_text {
@@ -102,7 +126,9 @@ pub fn cut(pdf: &[u8], exam_id: &str, taxonomy: &Taxonomy) -> Result<Cut, CutErr
         };
         let paper = title_page::read(&pages);
         let mut questions = finder::Finder::new(exam_id, &mut pages).run()?;
-        small::divide(&pages, &mut questions);
+        if divide {
+            small::divide(&pages, &mut questions);
+        }
         let texts = question_texts(&pages, &questions);
         Ok(Cut {
             tags: tags::guess(&questions, &texts, taxonomy),

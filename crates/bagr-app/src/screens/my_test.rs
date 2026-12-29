@@ -4,7 +4,7 @@
 //! `my_test/list.rs` has the geometry of the list, `wording.rs` the texts, `preview.rs` the pages, `files.rs` saving and
 //! opening, `output.rs` what goes out, `print.rs` the print screen and `saved.rs` the list of saved tests.
 
-mod files;
+pub mod files;
 mod list;
 mod output;
 mod preview;
@@ -16,7 +16,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use bagr_core::editor::item_uid;
-use bagr_core::labels::{letter, question_label, short_code, short_sitting};
+use bagr_core::labels::{letter, question_label, short_exam};
 use bagr_core::pdfs::PdfKind;
 use bagr_core::sheet::{Item, Scaling, Sheet, auto_note};
 use bagr_pdf::Part;
@@ -346,9 +346,8 @@ fn origin(app: &App, question_id: &str) -> (String, bool) {
         return ("השאלה לא נמצאה".into(), true);
     };
     let exam = c.exam(q.exam);
-    let sitting = short_sitting(exam);
     let number = question_label(num(q.number), q.small);
-    let place = format!("{} • {sitting} • {number}", num(short_code(&exam.code)));
+    let place = format!("{} • {number}", short_exam(exam, |c| num(c)));
     let missing = !app.has_pdf(PdfKind::Exam, q.exam);
     (if missing { format!("עוד לא הורדה: {place}") } else { place }, missing)
 }

@@ -58,6 +58,31 @@ pub fn ask_where(owner: isize, dir: Option<&Path>, name: &str) -> Result<Option<
     Ok(Some(PathBuf::from(String::from_utf16_lossy(&file[..end]))))
 }
 
+/// Windows' dialog for choosing a PDF. Blocks like [`ask_where`].
+pub fn ask_which(owner: isize) -> Result<Option<PathBuf>, String> {
+    let (filter, title) = (wide("קובצי PDF\0*.pdf\0"), wide("בחירת מבחן להוספה"));
+    let mut file = vec![0u16; 4096];
+    // SAFETY: as in `ask_where`.
+    unsafe {
+        let mut o: OPENFILENAMEW = std::mem::zeroed();
+        o.lStructSize = size_of::<OPENFILENAMEW>() as u32;
+        o.hwndOwner = owner as HWND;
+        o.lpstrFilter = filter.as_ptr();
+        o.lpstrFile = file.as_mut_ptr();
+        o.nMaxFile = file.len() as u32;
+        o.lpstrTitle = title.as_ptr();
+        o.Flags = OFN_EXPLORER | OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_HIDEREADONLY | OFN_NOCHANGEDIR;
+        if GetOpenFileNameW(&mut o) == 0 {
+            return match CommDlgExtendedError() {
+                0 => Ok(None),
+                code => Err(format!("החלון לבחירת קובץ לא נפתח ({code:#x}).")),
+            };
+        }
+    }
+    let end = file.iter().position(|&c| c == 0).unwrap_or(file.len());
+    Ok(Some(PathBuf::from(String::from_utf16_lossy(&file[..end]))))
+}
+
 /// Writes beside the target and then takes its place, so that a failure never leaves half a file or destroys the old
 /// one. The error is a sentence for the user.
 pub fn write(path: &Path, bytes: &[u8]) -> Result<(), String> {

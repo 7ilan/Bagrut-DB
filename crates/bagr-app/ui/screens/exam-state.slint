@@ -65,6 +65,10 @@ export struct ExamSideItem { uid: string, number: string, title: string, source:
 export global ExamView {
     in property <string> title;
     in property <string> subtitle;
+    // The user added it.
+    in property <bool> own;
+    callback change-own();
+    callback delete-own();
     in property <string> found;
     in property <[ExamBox]> boxes;
     in property <ExamNotice> notice;

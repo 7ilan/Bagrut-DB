@@ -59,7 +59,7 @@ pub struct Table {
 impl Table {
     pub fn new(c: &Catalog) -> Table {
         let ixs = || (0..c.exams().len() as u32).map(ExamIx);
-        let listed = || ixs().filter(|&ix| c.is_listed(ix));
+        let listed = || ixs().filter(|&ix| c.is_listed(ix) && c.exam(ix).own.is_none());
 
         // Exams run newest first, so the last one seen of a paper is its first sitting.
         let mut first_sitting = BTreeMap::new();

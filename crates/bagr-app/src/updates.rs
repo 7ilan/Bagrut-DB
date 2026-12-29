@@ -31,7 +31,7 @@ const VERSION: &str = env!("CARGO_PKG_VERSION");
 const APP_ID: &str = "{6E0B4B0C-5F0D-4C0E-9A53-7C1B2D8E4F61}";
 /// The start of the program comes first.
 #[cfg_attr(feature = "harness", allow(dead_code))]
-const FIRST: Duration = Duration::from_secs(20);
+const FIRST: Duration = Duration::from_secs(5);
 const EVERY: Duration = Duration::from_secs(5 * 60);
 
 #[derive(Default)]
@@ -40,6 +40,12 @@ struct State {
     /// Nothing may be looked for: a test, or a round that broke off with a panic.
     off: bool,
     busy: bool,
+    /// The program was not looked for since it was opened: do it now, whenever the last time was.
+    opened: bool,
+    /// What came of the button in the settings.
+    asked: Asked,
+    /// Close, install and open again.
+    install: bool,
     cancel: Arc<AtomicBool>,
     /// This copy was installed by our installer.
     installed: bool,
@@ -47,6 +53,28 @@ struct State {
     running: Option<File>,
     /// Of the supplement that is on show.
     stamp: u64,
+}
+
+/// The button "check now".
+#[derive(Default, Clone, Copy, PartialEq)]
+enum Asked {
+    #[default]
+    No,
+    /// Looking for a new version.
+    Program,
+    /// The version is settled; looking for new exams.
+    Exams,
+    Done {
+        exams: usize,
+    },
+    NoAnswer,
+}
+
+/// How a round of [`work`] went.
+#[derive(Default, Clone, Copy)]
+struct Went {
+    exams: usize,
+    failed: bool,
 }
 
 thread_local!(static STATE: RefCell<State> = RefCell::default());
@@ -86,7 +114,7 @@ pub fn start(app: &App) {
     let running = running.filter(|f| f.try_lock_shared().is_ok());
     let app = app.clone();
     STATE.with_borrow_mut(|s| {
-        (s.off, s.installed, s.running) = (off, installed, running);
+        (s.off, s.installed, s.running, s.opened) = (off, installed, running, true);
         // From before the archive is read, so that nothing is missed.
         s.stamp = Supplement::at(&root).stamp();
         if !off {
@@ -113,34 +141,82 @@ fn tick(app: &App) {
     if STATE.with_borrow_mut(|s| std::mem::replace(&mut s.stamp, stamp)) != stamp {
         app.reload_archive();
     }
-    let (installed, idle, cancel) = STATE.with_borrow(|s| (s.installed, !s.busy && !s.off, s.cancel.clone()));
+    let (installed, idle, opened) = STATE.with_borrow(|s| (s.installed, !s.busy && !s.off, s.opened));
     if !idle || !app.settings().automatic_updates {
         return;
     }
     let now = now();
-    let update = installed && clock::due(update::load(&update_dir(&root)).next, now, update::LONGEST);
+    let update = installed && (opened || clock::due(update::load(&update_dir(&root)).next, now, update::LONGEST));
     let exams = clock::due(supplement.rounds().next, now, watch::LONGEST);
     if !update && !exams {
         return;
     }
-    STATE.with_borrow_mut(|s| s.busy = true);
+    begin(app, root, update, exams, opened);
+}
+
+fn begin(app: &App, root: PathBuf, update: bool, exams: bool, now: bool) {
+    let cancel = STATE.with_borrow_mut(|s| {
+        (s.busy, s.opened) = (true, false);
+        s.cancel.clone()
+    });
     cancel.store(false, Ordering::Relaxed);
     app.spawn(
-        move || work(&root, update, exams, &cancel),
+        move || work(&root, update, exams, now, &cancel),
         |app, result| {
             STATE.with_borrow_mut(|s| {
                 s.busy = false;
                 s.off |= result.is_err();
+                if s.asked != Asked::No {
+                    s.asked = match result {
+                        Ok(Went { exams, failed: false }) => Asked::Done { exams },
+                        _ => Asked::NoAnswer,
+                    };
+                }
             });
             describe(app);
         },
     );
 }
 
+/// The button in the settings: looks for a new version and new exams now, also when that is not automatic.
+pub fn check_now(app: &App) {
+    let Some(root) = app.root().filter(|_| app.is_ready()) else { return };
+    let (installed, busy, off) = STATE.with_borrow_mut(|s| {
+        s.asked = if s.off { Asked::NoAnswer } else { Asked::Program };
+        (s.installed, s.busy, s.off)
+    });
+    // A round that is on its way is as good as a new one.
+    if !busy && !off {
+        begin(app, root, installed, true, true);
+    }
+    describe(app);
+}
+
+/// The other button there: closes the program, installs the version that is waiting and opens the program again.
+pub fn install_now(app: &App) {
+    let Some(root) = app.root() else { return };
+    let dir = update_dir(&root);
+    let alone = STATE.with_borrow_mut(|s| {
+        // Our own share would be in the way of the question.
+        s.running = None;
+        let alone = lock_file(&dir, "running.lock").is_some_and(|f| f.try_lock().is_ok());
+        s.running = lock_file(&dir, "running.lock").filter(|f| f.try_lock_shared().is_ok());
+        alone
+    });
+    if !alone {
+        return app.toast("Bagrut DB פתוחה בעוד חלון. סוגרים אותו ומנסים שוב.");
+    }
+    STATE.with_borrow_mut(|s| s.install = true);
+    app.ui().global::<crate::Frame>().invoke_close();
+}
+
 /// On a thread of its own.
-fn work(root: &Path, update: bool, exams: bool, cancel: &AtomicBool) {
+fn work(root: &Path, update: bool, exams: bool, at_once: bool, cancel: &AtomicBool) -> Went {
+    let mut went = Went::default();
     // Another copy of the program is at it.
-    let Some(_lock) = lock_file(root, "updates.lock").filter(|f| f.try_lock().is_ok()) else { return };
+    let Some(_lock) = lock_file(root, "updates.lock").filter(|f| f.try_lock().is_ok()) else {
+        return Went { failed: true, ..went };
+    };
     let now = now();
     #[cfg(feature = "harness")]
     let (web, site, source) = {
@@ -151,11 +227,19 @@ fn work(root: &Path, update: bool, exams: bool, cancel: &AtomicBool) {
     let (web, site, source) = (WinHttp::default(), watch::SITE, Source::default());
 
     // It may have been done while this one waited for its turn.
-    if update && clock::due(update::load(&update_dir(root)).next, now, update::LONGEST) {
-        let _ = update::check(&web, &source, &update_dir(root), version(), now, cancel);
+    if update && (at_once || clock::due(update::load(&update_dir(root)).next, now, update::LONGEST)) {
+        went.failed = update::check(&web, &source, &update_dir(root), version(), now, cancel).is_err();
     }
+    on_ui(|app| {
+        STATE.with_borrow_mut(|s| {
+            if s.asked == Asked::Program {
+                s.asked = Asked::Exams;
+            }
+        });
+        describe(app);
+    });
     let supplement = Supplement::at(root);
-    if exams && clock::due(supplement.rounds().next, now, watch::LONGEST) {
+    if exams && (at_once || clock::due(supplement.rounds().next, now, watch::LONGEST)) {
         let archive = Archive::read(Some(root));
         let watch = Watch {
             web: &web,
@@ -173,7 +257,10 @@ fn work(root: &Path, update: bool, exams: bool, cancel: &AtomicBool) {
         if cfg!(feature = "harness") {
             println!("round: {found:?}");
         }
+        went.exams = found.exams.len();
+        went.failed |= found.stopped.is_some();
     }
+    went
 }
 
 /// Something was added to the supplement.
@@ -265,7 +352,23 @@ pub fn describe(app: &App) {
     if !installed {
         text += " העותק הזה לא הותקן עם קובץ ההתקנה, ולכן רק הבגרויות מתעדכנות לבד.";
     }
-    app.ui().global::<SettingsView>().set_checked_text(text.into());
+    let asked = STATE.with_borrow(|s| s.asked);
+    let waiting = update::waiting(&update_dir(&root), version()).filter(|_| installed);
+    let news = match (asked, &waiting) {
+        (Asked::Program, _) => "מחפשים גרסה חדשה…".into(),
+        (_, Some(v)) => format!("גרסה {} מוכנה להתקנה.", num(v)),
+        (Asked::Exams, _) => "מחפשים בגרויות חדשות…".into(),
+        (Asked::Done { exams: 0 }, _) => "הכול מעודכן.".into(),
+        (Asked::Done { exams }, _) => format!("בגרויות חדשות שנוספו לטבלה: {}.", num(exams)),
+        (Asked::NoAnswer, _) => "הבדיקה לא הצליחה. כדאי לבדוק את החיבור לאינטרנט ולנסות שוב.".into(),
+        (Asked::No, _) => String::new(),
+    };
+    let ui = app.ui();
+    let view = ui.global::<SettingsView>();
+    view.set_checking(matches!(asked, Asked::Program | Asked::Exams));
+    view.set_update_ready(waiting.is_some());
+    view.set_news(news.into());
+    view.set_checked_text(text.into());
 }
 
 // ---- installing ----
@@ -307,12 +410,12 @@ fn install_folder(app_id: &str) -> Option<PathBuf> {
 /// After everything is saved and the window is gone: starts the installer of a newer version, if one is waiting. It waits
 /// for this program to end, shows nothing, and does not start the program again.
 pub fn finish(app: &App) {
-    let (installed, running) = STATE.with_borrow_mut(|s| {
+    let (installed, running, now) = STATE.with_borrow_mut(|s| {
         s.timer = Timer::default();
         s.cancel.store(true, Ordering::Relaxed);
-        (s.installed, s.running.take())
+        (s.installed, s.running.take(), s.install)
     });
-    let Some(root) = app.root().filter(|_| installed && app.settings().automatic_updates) else { return };
+    let Some(root) = app.root().filter(|_| installed && (now || app.settings().automatic_updates)) else { return };
     let dir = update_dir(&root);
     let Some(mine) = running else { return };
     drop(mine);
@@ -324,6 +427,7 @@ pub fn finish(app: &App) {
         let _ = std::process::Command::new(installer)
             .args(["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/NOCANCEL", "/NOCLOSEAPPLICATIONS"])
             .arg("/AUTOUPDATE=1")
+            .args(now.then_some("/REOPEN=1"))
             .arg(log)
             .current_dir(&dir)
             .spawn();

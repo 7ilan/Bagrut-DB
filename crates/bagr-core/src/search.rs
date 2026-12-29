@@ -199,6 +199,7 @@ impl Index {
         for (i, e) in c.exams().iter().enumerate() {
             let sitting = Sitting::of(e);
             let moed = match sitting {
+                _ if e.own.is_some() => "מבחנים שהוספתי",
                 Sitting::SummerA => "מועד א",
                 // What teachers call them.
                 Sitting::WinterMissed => "מועד מיוחד, מועד נבצרים",
@@ -217,10 +218,10 @@ impl Index {
                 text: haystack(&[
                     &exam_label(e),
                     moed,
-                    &units_label(e.units),
-                    "יחידות",
-                    "שאלון",
-                    &format!("0{}", e.code),
+                    &if e.units > 0 { units_label(e.units) } else { String::new() },
+                    if e.units > 0 { "יחידות" } else { "" },
+                    if e.own.is_none() { "שאלון" } else { "" },
+                    &if e.code.is_empty() { String::new() } else { format!("0{}", e.code) },
                     &e.id,
                 ]),
                 hidden: !c.is_listed(ExamIx(i as u32)),
@@ -279,7 +280,10 @@ impl Index {
             let exam_fail = u16::from(!f.units.is_empty() && !f.units.contains(&exam.units))
                 | u16::from(!f.codes.is_empty() && !f.codes.contains(&exam.code)) << 1
                 | u16::from(!f.years.accepts(exam.year)) << 2
-                | u16::from(!f.sittings.is_empty() && !f.sittings.contains(&Sitting::ALL[row.values[3] as usize])) << 3;
+                | u16::from(
+                    !f.sittings.is_empty()
+                        && (exam.own.is_some() || !f.sittings.contains(&Sitting::ALL[row.values[3] as usize])),
+                ) << 3;
             for (found, term) in in_exam.iter_mut().zip(query.terms()) {
                 *found = term.find(row.text.as_bytes()).is_some();
             }

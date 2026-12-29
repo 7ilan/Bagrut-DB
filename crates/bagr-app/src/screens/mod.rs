@@ -4,6 +4,7 @@
 pub mod changelog;
 pub mod exam;
 pub mod my_test;
+pub mod own;
 pub mod settings;
 pub mod table;
 
@@ -18,6 +19,7 @@ pub fn wire(app: &App) {
     my_test::wire(app);
     settings::wire(app);
     changelog::wire(app);
+    own::wire(app);
 }
 
 pub fn on_event(app: &App, event: &Event) {
@@ -26,6 +28,7 @@ pub fn on_event(app: &App, event: &Event) {
     my_test::on_event(app, event);
     settings::on_event(app, event);
     changelog::on_event(app, event);
+    own::on_event(app, event);
 }
 
 /// For what is measured in Rust; the rest follows `Theme.scale` by itself.
@@ -36,6 +39,9 @@ pub fn text_size_changed(app: &App) {
 
 /// A key that no field, button or window shortcut wanted, for the screen on show. True = used.
 pub fn on_key(app: &App, text: &SharedString, ctrl: bool, shift: bool, alt: bool) -> bool {
+    if own::is_open(app) {
+        return own::on_key(app, text, ctrl, shift, alt);
+    }
     let content = app.tabs().active().content;
     match content {
         Content::Table => table::on_key(app, text, ctrl, shift, alt),

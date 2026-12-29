@@ -12,6 +12,7 @@ pub mod editor;
 pub mod geom;
 pub mod labels;
 pub mod library;
+pub mod own;
 pub mod pdfs;
 pub mod search;
 pub mod sheet;

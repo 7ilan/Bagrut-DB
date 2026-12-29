@@ -299,6 +299,15 @@ fn tidy(dir: &Path, state: &mut State, current: Version) {
     state.ready = ready;
 }
 
+/// The newer version whose installer is on the disk, if it may still be tried.
+pub fn waiting(dir: &Path, current: Version) -> Option<Version> {
+    let state = load(dir);
+    let ready = state.ready.as_ref()?;
+    let version = Version::parse(&ready.version).filter(|v| *v > current)?;
+    let tried = state.attempts.get(&version.to_string()).copied().unwrap_or(0);
+    (tried < ATTEMPTS && ready.path(dir)?.is_file()).then_some(version)
+}
+
 /// The installer to start now, while the program closes; that counts as an attempt. It is checked once more.
 pub fn take(dir: &Path, current: Version) -> Option<PathBuf> {
     let mut state = load(dir);

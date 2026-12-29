@@ -15,8 +15,9 @@ use std::time::{Duration, Instant};
 use bagr_core::catalog::{Bundle, Catalog, ExamIx, QuestionIx, embedded_bundle};
 use bagr_core::download::{DownloadError, Request};
 use bagr_core::editor::{Placement, SheetDoc, SheetEditor};
-use bagr_core::labels::{exam_label, short_code, short_sitting};
+use bagr_core::labels::{exam_label, short_exam};
 use bagr_core::library::{Library, TagOverlay};
+use bagr_core::own::{self, OwnExam, OwnExams};
 use bagr_core::pdfs::{PdfFolders, PdfKind};
 use bagr_core::search::{Filter, SearchResults};
 use bagr_core::sheet::Item;
@@ -116,6 +117,7 @@ pub struct Inner {
     next_job: Cell<u64>,
     /// What came after this version of the program and is part of `library`.
     supplement: RefCell<Vec<Entry>>,
+    own: RefCell<Vec<OwnExam>>,
     reload: Cell<Reload>,
 }
 
@@ -153,6 +155,7 @@ pub fn on_ui(f: impl FnOnce(&App) + Send + 'static) {
 pub struct Archive {
     pub catalog: Catalog,
     pub supplement: Vec<Entry>,
+    pub own: Vec<OwnExam>,
 }
 
 impl Archive {
@@ -161,7 +164,9 @@ impl Archive {
         let mut bundle = bundle();
         let supplement = root.map(|r| Supplement::at(r).load(&bundle.taxonomy)).unwrap_or_default();
         merge(&mut bundle, &supplement);
-        Archive { catalog: Catalog::new(bundle), supplement }
+        let own = root.map(|r| OwnExams::at(r).load(&bundle.taxonomy)).unwrap_or_default();
+        own::merge(&mut bundle, &own);
+        Archive { catalog: Catalog::new(bundle), supplement, own }
     }
 }
 
@@ -169,6 +174,7 @@ impl Archive {
 struct Start {
     library: Library,
     supplement: Vec<Entry>,
+    own: Vec<OwnExam>,
     test: SheetDoc,
     may_save_tags: bool,
     /// Something to tell the user.
@@ -218,6 +224,9 @@ fn start(store: Option<&Store>, root: Option<&Path>, last_test: Option<&str>) ->
         },
         _ => None,
     };
+    if let Some(root) = root {
+        OwnExams::at(root).sweep();
+    }
     let archive = Archive::read(root);
     let test = test.map(|mut t| {
         t.divide(&archive.catalog);
@@ -226,6 +235,7 @@ fn start(store: Option<&Store>, root: Option<&Path>, last_test: Option<&str>) ->
     Start {
         library: Library::new(archive.catalog, overlay),
         supplement: archive.supplement,
+        own: archive.own,
         test: test.unwrap_or_else(|| SheetDoc::new(5, DEFAULT_CODE)),
         may_save_tags,
         note: (!notes.is_empty()).then(|| notes.join(" ")),
@@ -302,6 +312,7 @@ impl App {
             jobs: Default::default(),
             next_job: Cell::new(0),
             supplement: Default::default(),
+            own: Default::default(),
             reload: Default::default(),
         }));
         APP.set(Some(app.clone()));
@@ -322,6 +333,7 @@ impl App {
                 };
                 app.0.library.replace(s.library);
                 app.0.supplement.replace(s.supplement);
+                app.0.own.replace(s.own);
                 app.0.test.replace(SheetEditor::new(s.test));
                 app.0.may_save_tags.set(s.may_save_tags);
                 app.0.ready.set(true);
@@ -356,16 +368,17 @@ impl App {
         self.spawn(
             move || {
                 let archive = Archive::read(root.as_deref());
-                (Library::new(archive.catalog, overlay), archive.supplement)
+                (Library::new(archive.catalog, overlay), archive.supplement, archive.own)
             },
             |app, new| {
                 let again = app.0.reload.take() == Reload::Again;
-                let Ok((library, supplement)) = new else { return };
+                let Ok((library, supplement, own)) = new else { return };
                 // The user changed tags in the meantime, or more was added.
                 if again || library.overlay() != app.library().overlay() {
                     return app.reload_archive();
                 }
                 app.0.supplement.replace(supplement);
+                app.0.own.replace(own);
                 app.replace_library(library);
             },
         );
@@ -406,6 +419,10 @@ impl App {
     /// Exams and solutions that are newer than the program, as they were added.
     pub fn supplement(&self) -> Ref<'_, Vec<Entry>> {
         self.0.supplement.borrow()
+    }
+    /// Exams that the user added, newest first.
+    pub fn own_exams(&self) -> Ref<'_, Vec<OwnExam>> {
+        self.0.own.borrow()
     }
     /// `%LOCALAPPDATA%\Bagrut DB`
     pub fn root(&self) -> Option<PathBuf> {
@@ -604,12 +621,14 @@ impl App {
             Content::Exam(ix) => {
                 let lib = self.library();
                 let exam = lib.catalog().exam(ix);
-                let short = short_sitting(exam);
                 TabInfo {
                     id: tab.id,
                     kind: TabKind::Exam,
-                    title: format!("{} • {}", num(short_code(&exam.code)), short).into(),
-                    tip: format!("{}, שאלון {}", exam_label(exam), num(&exam.code)).into(),
+                    title: short_exam(exam, |c| num(c)).into(),
+                    tip: match exam.own {
+                        Some(_) => exam_label(exam).into(),
+                        None => format!("{}, שאלון {}", exam_label(exam), num(&exam.code)).into(),
+                    },
                 }
             }
             Content::Changelog => {
@@ -791,7 +810,8 @@ impl App {
     fn request(&self, kind: PdfKind, exam: ExamIx) -> Option<Request> {
         let lib = self.library();
         match kind {
-            PdfKind::Exam => Some(lib.catalog().exam(exam).into()),
+            // Nobody else has those of the user.
+            PdfKind::Exam => Some(lib.catalog().exam(exam)).filter(|e| e.own.is_none()).map(Request::from),
             PdfKind::Solution => lib.catalog().exam_solution(exam).map(Request::from),
         }
     }

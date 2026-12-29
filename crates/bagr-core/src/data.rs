@@ -65,6 +65,9 @@ pub struct Exam {
     /// Set when the PDF is not what its URL says.
     #[serde(default)]
     pub problem: Option<String>,
+    /// The name of an exam that the user added, see [`crate::own`]. It has no sitting and no address.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub own: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
