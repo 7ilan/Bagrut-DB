@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35182-2021-2", "questions": [
+  {"id": "35182-2021-2-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages"], "summary": "מחיר ספר לימוד לפני הנחה באחוזים וסכום ההנחה", "confidence": "high", "note": ""},
+  {"id": "35182-2021-2-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "דיאגרמת פיזור של שעות לימוד וציון של שישה תלמידים", "confidence": "high", "note": ""},
+  {"id": "35182-2021-2-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית לפי האיבר השני והרביעי: הפרש, איבר ראשון וסכום", "confidence": "high", "note": ""},
+  {"id": "35182-2021-2-q4", "topics": ["analytic-geometry"], "contents": ["line"], "summary": "ישר מקביל לציר y, חיתוך עם ישר נתון, אמצע קטע ומשוואת ישר", "confidence": "high", "note": ""},
+  {"id": "35182-2021-2-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "משולש ישר זווית ונקודה על ניצב: אורכים וזווית", "confidence": "high", "note": ""},
+  {"id": "35182-2021-2-q6", "topics": ["probability"], "contents": ["simple-probability", "independent-events"], "summary": "הטלת קובייה פעם ופעמיים: הסתברויות", "confidence": "high", "note": ""}
+] }

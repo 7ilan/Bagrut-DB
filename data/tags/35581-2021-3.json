@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35581-2021-3", "questions": [
+  {"id": "35581-2021-3-q1", "topics": ["word-problems"], "contents": ["motion", "ratio"], "summary": "שני רוכבים הלוך וחזור במסלול: יחס מהירויות ומרחק", "confidence": "high", "note": ""},
+  {"id": "35581-2021-3-q2", "topics": ["sequences"], "contents": ["recursive-sequence", "geometric-sequence", "infinite-series", "sequence-sum"], "summary": "סדרות הנדסיות לפי כלל נסיגה ומכפלתן", "confidence": "high", "note": ""},
+  {"id": "35581-2021-3-q3", "topics": ["probability"], "contents": ["conditional-probability", "binomial", "tree-diagram", "quadratic-equation"], "summary": "כדורים בשלושה צבעים, מחוספסים וחלקים: מציאת הכמות", "confidence": "high", "note": ""},
+  {"id": "35581-2021-3-q4", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "trapezoid", "similarity", "proof"], "summary": "שני מעגלים משיקים זה לזה ומשיקים משותפים: טרפז ואורך", "confidence": "high", "note": ""},
+  {"id": "35581-2021-3-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "tangent-to-circle", "inscribed-circumscribed", "area-perimeter"], "summary": "משולש חסום ומשיק בקדקוד: ביטוי לפי רדיוס וזווית", "confidence": "high", "note": ""},
+  {"id": "35581-2021-3-q6", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "tangent-line", "area-integral", "parameter"], "summary": "מכפלת קוסינוס בחזקת שלוש בסינוס: קיצון, משיק ושטח", "confidence": "high", "note": ""},
+  {"id": "35581-2021-3-q7", "topics": ["root-functions"], "contents": ["function-investigation", "parameter", "extremum", "number-of-solutions", "graph-transformation"], "summary": "x ועוד פרמטר חלקי שורש: קיצון לפי הפרמטר והזזה", "confidence": "high", "note": ""},
+  {"id": "35581-2021-3-q8", "topics": ["root-functions"], "contents": ["even-odd", "optimization", "parameter", "area-perimeter"], "summary": "מכפלת x בשורש עם פרמטר ומשולשים בעלי סכום שטחים מרבי", "confidence": "high", "note": ""}
+] }

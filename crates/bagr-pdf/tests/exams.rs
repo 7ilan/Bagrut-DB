@@ -813,7 +813,11 @@ fn small_questions_get_new_letters() {
     let out = export(&s, &source, &store).unwrap();
     let l = &out.layout;
     assert!(l.missing.is_empty() && l.missing_answers.is_empty());
-    assert_eq!(parts(l, Part::QuestionTitle(1)).len(), 1, "one title for all");
+    assert_eq!(
+        parts(l, Part::QuestionTitle(1)).len(),
+        1,
+        "one title for all"
+    );
     assert_eq!(parts(l, Part::Note(1)).len(), 1);
     let place = |uid| l.find(Part::Question(uid)).unwrap();
     let order: Vec<_> = (100..104).map(place).chain([place(2)]).collect();
@@ -840,7 +844,11 @@ fn small_questions_get_new_letters() {
         height(first).abs_diff(height(second)) <= 2,
         "both letters stand on the line and have one height"
     );
-    assert_ne!(first[2] - first[0], second[2] - second[0], "א is wider than ב");
+    assert_ne!(
+        first[2] - first[0],
+        second[2] - second[0],
+        "א is wider than ב"
+    );
     // Every answer has its place on the last pages.
     let from = l.answers_from.unwrap();
     for uid in 100..104 {
@@ -867,7 +875,7 @@ fn small_questions_get_new_letters() {
         .filter(|q| q.small.is_some())
         .map(|q| q.id.as_str())
         .collect();
-    assert_eq!(all.len(), 60);
+    assert_eq!(all.len(), 64);
     let mut s = sheet(vec![small(1, &all[..25])]);
     s.options.answers = true;
     let l = layout(&s, &source, &store);

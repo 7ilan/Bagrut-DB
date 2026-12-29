@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35482-2021-2", "questions": [
+  {"id": "35482-2021-2-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "proof"], "summary": "סדרה חשבונית וסדרה המוגדרת לפיה: הוכחה, מספר איברים וסכום", "confidence": "high", "note": ""},
+  {"id": "35482-2021-2-q2", "topics": ["solid-trigonometry"], "contents": ["prism", "volume", "isosceles-triangle", "angle-in-space"], "summary": "מנסרה ישרה שבסיסה משולש שווה שוקיים: גובה וזוויות", "confidence": "high", "note": ""},
+  {"id": "35482-2021-2-q3", "topics": ["trigonometric-functions"], "contents": ["extremum", "tangent-line", "area-integral", "graph-transformation", "number-of-solutions"], "summary": "סינוס וקוסינוס של זווית כפולה: קיצון, משיק ושטח", "confidence": "high", "note": ""},
+  {"id": "35482-2021-2-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "area-integral"], "summary": "שתי פונקציות מעריכיות: חיתוך, מצב הדדי ושטח ביניהן", "confidence": "high", "note": ""},
+  {"id": "35482-2021-2-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "asymptote", "extremum", "graph-transformation"], "summary": "חקירת לוגריתם של x בריבוע ועוד ביטוי ליניארי", "confidence": "high", "note": ""}
+] }

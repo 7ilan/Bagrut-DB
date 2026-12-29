@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35381-2021-9", "questions": [
+  {"id": "35381-2021-9-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter"], "summary": "פרבולה וישר אופקי: חיתוכים, קדקוד, אנך ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35381-2021-9-q2", "topics": ["sequences", "financial-mathematics"], "contents": ["arithmetic-sequence", "sequence-sum", "system-of-equations"], "summary": "תשלומים חודשיים על שואב אבק כסדרה חשבונית", "confidence": "high", "note": ""},
+  {"id": "35381-2021-9-q3", "topics": ["growth-decay", "financial-mathematics"], "contents": ["percentages", "loan-saving"], "summary": "חוב לבנק שקטן באחוז קבוע בכל שנה", "confidence": "high", "note": ""},
+  {"id": "35381-2021-9-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "ריבוע וקטע מקדקוד לצלע: אלכסון, זוויות ושטח", "confidence": "high", "note": ""},
+  {"id": "35381-2021-9-q5", "topics": ["probability"], "contents": ["tree-diagram", "independent-events"], "summary": "הוצאת כדורים בשלושה צבעים עם החזרה", "confidence": "high", "note": ""},
+  {"id": "35381-2021-9-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "גובה תלמידים בהתפלגות נורמלית: סטיית תקן ואחוזים", "confidence": "high", "note": ""}
+] }

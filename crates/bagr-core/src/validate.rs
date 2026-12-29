@@ -2,7 +2,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use crate::data::{Bundle, Moed, Season, question_id};
+use crate::data::{Bundle, Season, question_id};
 use crate::geom::{Rect, Segment};
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -25,13 +25,7 @@ pub fn validate(b: &Bundle) -> Findings {
         if e.id != format!("{}-{}-{}", e.code, e.year, e.month) {
             err(format!("manifest: id {} does not match its code, year and month", e.id));
         }
-        let sitting = match e.month {
-            1 => Some((Season::Winter, Moed::A)),
-            6 => Some((Season::Summer, Moed::A)),
-            8 => Some((Season::Summer, Moed::B)),
-            _ => None,
-        };
-        if sitting != Some((e.season, e.moed)) {
+        if Season::of_month(e.month) != Some((e.season, e.moed)) {
             err(format!("manifest: {}: month, season and moed disagree", e.id));
         }
         if !e.url.starts_with("https://") {

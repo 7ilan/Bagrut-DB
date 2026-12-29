@@ -23,6 +23,9 @@ BY_HAND = {
     ]),
 }
 
+# Lower edge of a last segment: below it stands only that the next small question is on the next page.
+TRIM = {"35571-2022-2-q1-3": 556.5}
+
 
 def write(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", "utf8", newline="\n")
@@ -47,6 +50,9 @@ def main():
         file = found[eid]["questions"]
         if eid in BY_HAND:
             file = by_hand(file, *BY_HAND[eid])
+        for q in file["questions"]:
+            if q["id"] in TRIM:
+                q["segments"][-1]["rect"][3] = TRIM[q["id"]]
         n = sum(1 for q in file["questions"] if q.get("small"))
         print(eid, f"{n} small questions" if n else "left whole")
         if n:

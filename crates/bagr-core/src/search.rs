@@ -198,7 +198,14 @@ impl Index {
         };
         for (i, e) in c.exams().iter().enumerate() {
             let sitting = Sitting::of(e);
-            let moed = if sitting == Sitting::SummerA { "מועד א" } else { "" };
+            let moed = match sitting {
+                Sitting::SummerA => "מועד א",
+                // What teachers call them.
+                Sitting::WinterMissed => "מועד מיוחד, מועד נבצרים",
+                Sitting::WinterLate => "מועד מיוחד, חורף מאוחר",
+                Sitting::SummerSpecial => "מועד מיוחד, קיץ מיוחד, מועד ג",
+                _ => "",
+            };
             index.exams.push(ExamRow {
                 values: [
                     position(&index.units, &e.units),

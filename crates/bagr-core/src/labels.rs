@@ -8,18 +8,49 @@ use crate::data::{Exam, Moed, Season, Small};
 #[serde(rename_all = "snake_case")]
 pub enum Sitting {
     Winter,
+    /// For those who missed the winter one.
+    WinterMissed,
+    WinterLate,
     SummerA,
     SummerB,
+    SummerSpecial,
 }
 
 impl Sitting {
-    pub const ALL: [Sitting; 3] = [Sitting::Winter, Sitting::SummerA, Sitting::SummerB];
+    pub const ALL: [Sitting; 6] = [
+        Sitting::Winter,
+        Sitting::WinterMissed,
+        Sitting::WinterLate,
+        Sitting::SummerA,
+        Sitting::SummerB,
+        Sitting::SummerSpecial,
+    ];
+    /// Those that are held only in some years.
+    pub const SPECIAL: [Sitting; 3] = [Sitting::WinterMissed, Sitting::WinterLate, Sitting::SummerSpecial];
 
     pub fn of(exam: &Exam) -> Sitting {
         match (exam.season, exam.moed) {
+            (Season::Winter, Moed::Special) if exam.month == 3 => Sitting::WinterLate,
+            (Season::Winter, Moed::Special) => Sitting::WinterMissed,
             (Season::Winter, _) => Sitting::Winter,
             (Season::Summer, Moed::A) => Sitting::SummerA,
             (Season::Summer, Moed::B) => Sitting::SummerB,
+            (Season::Summer, Moed::Special) => Sitting::SummerSpecial,
+        }
+    }
+
+    pub fn is_winter(self) -> bool {
+        matches!(self, Sitting::Winter | Sitting::WinterMissed | Sitting::WinterLate)
+    }
+
+    /// What comes after the season, in full and in short. Empty for the first sitting.
+    pub fn moed(self) -> (&'static str, &'static str) {
+        match self {
+            Sitting::Winter | Sitting::SummerA => ("", ""),
+            Sitting::WinterMissed => ("נבצרים", "נבצרים"),
+            Sitting::WinterLate => ("מועד מאוחר", "מאוחר"),
+            Sitting::SummerB => ("מועד ב׳", "ב׳"),
+            Sitting::SummerSpecial => ("מועד מיוחד", "מיוחד"),
         }
     }
 
@@ -29,6 +60,9 @@ impl Sitting {
             Sitting::Winter => "חורף",
             Sitting::SummerA => "קיץ, מועד א",
             Sitting::SummerB => "קיץ, מועד ב",
+            Sitting::WinterMissed => "חורף, נבצרים",
+            Sitting::WinterLate => "חורף, מועד מאוחר",
+            Sitting::SummerSpecial => "קיץ, מועד מיוחד",
         }
     }
 }
@@ -44,7 +78,17 @@ pub fn sitting_label(year: u16, sitting: Sitting) -> String {
         Sitting::Winter => format!("חורף {year}"),
         Sitting::SummerA => format!("קיץ {year}"),
         Sitting::SummerB => format!("קיץ {year}, מועד ב"),
+        Sitting::WinterMissed => format!("חורף {year}, נבצרים"),
+        Sitting::WinterLate => format!("חורף {year}, מועד מאוחר"),
+        Sitting::SummerSpecial => format!("קיץ {year}, מועד מיוחד"),
     }
+}
+
+/// `קיץ 2023`, `קיץ 2023 ב׳`, `חורף 2021 נבצרים`: for a tab or a list.
+pub fn short_sitting(exam: &Exam) -> String {
+    let sitting = Sitting::of(exam);
+    let season = if sitting.is_winter() { "חורף" } else { "קיץ" };
+    format!("{season} {} {}", exam.year, sitting.moed().1).trim_end().to_owned()
 }
 
 /// `572` for 35572: the form everyone uses.
@@ -110,6 +154,14 @@ mod tests {
         assert_eq!(exam_label(&exam("35007", 2006, 1)), "חורף 2006");
         assert_eq!(exam_label(&exam("35582", 2023, 6)), "קיץ 2023");
         assert_eq!(exam_label(&exam("35582", 2023, 8)), "קיץ 2023, מועד ב");
+        let special = [("35582", 2021, 2), ("35582", 2021, 3), ("35582", 2021, 9)].map(|(c, y, m)| exam(c, y, m));
+        assert_eq!(
+            special.each_ref().map(exam_label),
+            ["חורף 2021, נבצרים", "חורף 2021, מועד מאוחר", "קיץ 2021, מועד מיוחד"]
+        );
+        assert_eq!(short_sitting(&special[0]), "חורף 2021 נבצרים");
+        assert_eq!(short_sitting(&exam("35582", 2023, 8)), "קיץ 2023 ב׳");
+        assert_eq!(short_sitting(&exam("35582", 2023, 6)), "קיץ 2023");
         assert_eq!(paper_label("35582", 5), "שאלון 35582, 5 יח״ל");
         assert_eq!(source_label(&exam("35582", 2023, 8), 3, None), "קיץ 2023, מועד ב, שאלון 35582, שאלה 3");
         assert_eq!(chapter_label(2), "פרק שני");

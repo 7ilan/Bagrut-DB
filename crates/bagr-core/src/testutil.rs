@@ -45,8 +45,8 @@ pub fn exam(code: &str, year: u16, month: u8) -> Exam {
         paper: 2,
         year,
         month,
-        season: if month == 1 { Season::Winter } else { Season::Summer },
-        moed: if month == 8 { Moed::B } else { Moed::A },
+        season: Season::of_month(month).unwrap().0,
+        moed: Season::of_month(month).unwrap().1,
         url: format!("https://example.test/{year}/{month}/HEB/{code}.PDF"),
         bytes: 3,
         sha256: "0".repeat(64),
@@ -113,7 +113,8 @@ pub fn small_bundle() -> Bundle {
     let mut twin = question("35582-2023-8", 1);
     twin.same_as = Some("35572-2023-8-q1".into());
     let tag = |exam: &str, t: Vec<TagEntry>| TagFile { schema: 1, exam_id: exam.into(), questions: t };
-    let part = |page| vec![Segment { page, column: [50.0, 530.0], rect: [300.0, 100.0, 520.0, 300.0], ..Default::default() }];
+    let part =
+        |page| vec![Segment { page, column: [50.0, 530.0], rect: [300.0, 100.0, 520.0, 300.0], ..Default::default() }];
     let solution = SolutionEntry {
         exam_id: "35582-2023-8".into(),
         url: "https://example.test/pitron.pdf".into(),

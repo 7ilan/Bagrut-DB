@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35182-2022-2", "questions": [
+  {"id": "35182-2022-2-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "מחיר כיסא במפעל ובחנות ומספר הכיסאות שנקנו בכל מקום", "confidence": "high", "note": ""},
+  {"id": "35182-2022-2-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "שתי קבוצות צועדים לפי גרף מרחק וזמן", "confidence": "high", "note": ""},
+  {"id": "35182-2022-2-q3", "topics": ["sequences", "financial-mathematics"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "משכורת שגדלה בסכום קבוע בכל חודש: סדרה חשבונית", "confidence": "high", "note": ""},
+  {"id": "35182-2022-2-q4", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram"], "summary": "מקבילית שבסיסה על ציר x: קדקודים ומשוואות", "confidence": "high", "note": ""},
+  {"id": "35182-2022-2-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "משולש ישר זווית וקטע מקדקוד: זווית ואורכים", "confidence": "high", "note": ""},
+  {"id": "35182-2022-2-q6", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "simple-probability"], "summary": "דיאגרמת מקלות של ציונים: מספר תלמידים, ממוצע והסתברות", "confidence": "high", "note": ""}
+] }

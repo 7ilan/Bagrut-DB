@@ -16,7 +16,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use bagr_core::editor::item_uid;
-use bagr_core::labels::{exam_label, letter, question_label, short_code};
+use bagr_core::labels::{letter, question_label, short_code, short_sitting};
 use bagr_core::pdfs::PdfKind;
 use bagr_core::sheet::{Item, Scaling, Sheet, auto_note};
 use bagr_pdf::Part;
@@ -346,7 +346,7 @@ fn origin(app: &App, question_id: &str) -> (String, bool) {
         return ("השאלה לא נמצאה".into(), true);
     };
     let exam = c.exam(q.exam);
-    let sitting = exam_label(exam).replace(", מועד ב", " ב׳");
+    let sitting = short_sitting(exam);
     let number = question_label(num(q.number), q.small);
     let place = format!("{} • {sitting} • {number}", num(short_code(&exam.code)));
     let missing = !app.has_pdf(PdfKind::Exam, q.exam);
@@ -839,7 +839,9 @@ mod tests {
 
     #[test]
     fn names_of_places() {
-        for part in [Part::Title, Part::Closing, Part::Field(1), Part::Chapter(7), Part::QuestionTitle(12), Part::Note(3)] {
+        for part in
+            [Part::Title, Part::Closing, Part::Field(1), Part::Chapter(7), Part::QuestionTitle(12), Part::Note(3)]
+        {
             assert_eq!(part_of(&id_of(part)), Some(part));
         }
         assert_eq!((part_of("page-number"), part_of("x")), (None, None));

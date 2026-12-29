@@ -187,7 +187,8 @@ pub fn parts(id: &str) -> Option<(&str, u16, u8)> {
         && code.len() == 5
         && year.len() == 4
         && [code, year, month].iter().all(|s| s.bytes().all(|b| b.is_ascii_digit()));
-    Some((code, year.parse().ok()?, month.parse().ok()?)).filter(|(_, _, m)| ok && [1, 6, 8].contains(m))
+    Some((code, year.parse().ok()?, month.parse().ok()?))
+        .filter(|(_, _, m)| ok && crate::data::Season::of_month(*m).is_some())
 }
 
 /// Whether [`Supplement::load`] will accept it; without the parts that it would drop.

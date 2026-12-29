@@ -346,10 +346,7 @@ impl Piece {
         Piece {
             file: self.file.clone(),
             segment,
-            letter: self
-                .letter
-                .clone()
-                .filter(|l| top < l.y && l.y <= bottom),
+            letter: self.letter.clone().filter(|l| top < l.y && l.y <= bottom),
             ..*self
         }
     }

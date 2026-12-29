@@ -38,6 +38,9 @@ PAPERS = {
 }
 CODES = {c: {"units": u, "paper": p} for c, (u, p, _, _) in PAPERS.items()}
 MONTHS = (1, 6, 8)
+# Other sittings: winter for those who missed it (2), late winter (3), special summer (9). All that the Ministry's list has;
+# on 2026-12-29 every other month from 2003 on was asked for as well, and there was nothing.
+SPECIAL = ((2021, 2), (2021, 3), (2021, 9), (2022, 2))
 # Probed by hand before this tool existed.
 KNOWN_MISSING = {"35007-2003-1", "35007-2003-6", "35007-2003-8", "35007-2004-1", "35007-2004-8",
                  "35807-2018-6", "35807-2018-8", "35807-2019-1", "35807-2019-6", "35807-2019-8"}
@@ -54,6 +57,10 @@ class Blocked(Exception):
 def split_id(exam_id):
     code, year, month = exam_id.split("-")
     return code, int(year), int(month)
+
+
+def month_of(exam_id):
+    return split_id(exam_id)[2]
 
 
 def url_of(exam_id):
@@ -123,7 +130,8 @@ def entry_for(exam_id, path, old):
     digest = sha256(data)
     pages, layer, encrypted = inspect(path)
     entry = {"id": exam_id, "code": code, **CODES[code], "year": year, "month": month,
-             "season": "winter" if month == 1 else "summer", "moed": "b" if month == 8 else "a",
+             "season": "winter" if month < 6 else "summer",
+             "moed": {1: "a", 6: "a", 8: "b"}.get(month, "special"),
              "url": url_of(exam_id), "bytes": len(data), "sha256": digest,
              "pages": pages, "text_layer": layer}
     if old and old["sha256"] == digest and "problem" in old:
@@ -143,7 +151,8 @@ def main():
     old_missing = set(old["missing"]) | KNOWN_MISSING
     exams, missing, encrypted, stopped = {}, set(), [], None
 
-    for exam_id in (f"{c}-{y}-{m}" for c, (_, _, a, b) in PAPERS.items() for y in range(a, b + 1) for m in MONTHS):
+    for exam_id in (f"{c}-{y}-{m}" for c, (_, _, a, b) in PAPERS.items() for y in range(a, b + 1)
+                    for m in sorted((*MONTHS, *(m for sy, m in SPECIAL if sy == y)))):
         path = PDF_DIR / f"{exam_id}.pdf"
         prev = known.get(exam_id)
         try:
@@ -154,7 +163,8 @@ def main():
                         missing.add(exam_id)
                         continue
                     if request(exam_id, "HEAD") is None:
-                        missing.add(exam_id)
+                        if month_of(exam_id) in MONTHS:     # not every paper was held in the others
+                            missing.add(exam_id)
                         continue
                 download(exam_id, path)
                 good = True

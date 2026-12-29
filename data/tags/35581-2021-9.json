@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35581-2021-9", "questions": [
+  {"id": "35581-2021-9-q1", "topics": ["word-problems"], "contents": ["motion", "quadratic-equation", "ratio"], "summary": "שתי רוכבות בין מטולה לטבריה: יחס מהירויות ומרחק", "confidence": "high", "note": ""},
+  {"id": "35581-2021-9-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "proof"], "summary": "סדרה חשבונית עם מספר אי־זוגי של איברים: הפרשי סכומים", "confidence": "high", "note": ""},
+  {"id": "35581-2021-9-q3", "topics": ["probability"], "contents": ["conditional-probability", "tree-diagram", "binomial"], "summary": "פרחים לבנים וסגולים בחממה: אחוזים והסתברויות", "confidence": "high", "note": ""},
+  {"id": "35581-2021-9-q4", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "circle-geometry", "similarity", "area-perimeter", "proof"], "summary": "שני משיקים ניצבים ומיתרים: הוכחת שוויון, דמיון ושטחים", "confidence": "high", "note": ""},
+  {"id": "35581-2021-9-q5", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "sine-law", "inscribed-circumscribed", "area-perimeter"], "summary": "משולש חסום במעגל לפי זווית: יחס רדיוסים ושטח", "confidence": "high", "note": ""},
+  {"id": "35581-2021-9-q6", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote", "inequality", "area-integral", "definite-integral"], "summary": "מנה עם שורש במונה: חקירה, השוואת אינטגרלים ושטח", "confidence": "high", "note": ""},
+  {"id": "35581-2021-9-q7", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "parameter", "extremum", "tangent-line", "even-odd", "antiderivative", "graph-matching"], "summary": "סכום קוסינוסים עם פרמטר והתאמת גרף לפונקציה קדומה", "confidence": "high", "note": ""},
+  {"id": "35581-2021-9-q8", "topics": ["rational-functions"], "contents": ["function-investigation", "optimization", "parallelogram", "area-perimeter"], "summary": "מלבן בין שתי פונקציות רציונליות לציר x: שטח מקסימלי", "confidence": "high", "note": ""}
+] }

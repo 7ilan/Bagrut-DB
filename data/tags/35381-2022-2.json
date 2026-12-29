@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35381-2022-2", "questions": [
+  {"id": "35381-2022-2-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "graph-matching", "area-perimeter"], "summary": "שתי פרבולות והתאמה לגרפים, חיתוכים ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35381-2022-2-q2", "topics": ["sequences", "financial-mathematics"], "contents": ["arithmetic-sequence", "sequence-sum", "system-of-equations"], "summary": "מקרר בתשלומים שווים מול תשלומים בסדרה חשבונית", "confidence": "high", "note": ""},
+  {"id": "35381-2022-2-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "מחיר קרקע שעולה באחוז קבוע בכל שנה", "confidence": "high", "note": ""},
+  {"id": "35381-2022-2-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "trapezoid", "area-perimeter"], "summary": "טרפז ישר זווית עם אלכסון וגובה: אורכים וזווית", "confidence": "high", "note": ""},
+  {"id": "35381-2022-2-q5", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "simple-probability"], "summary": "דיאגרמת עיגול של שעות התנדבות: ממוצע והסתברות", "confidence": "high", "note": ""},
+  {"id": "35381-2022-2-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "אורך חיי סוללות בהתפלגות נורמלית: סטיית תקן ופגומות", "confidence": "high", "note": ""}
+] }

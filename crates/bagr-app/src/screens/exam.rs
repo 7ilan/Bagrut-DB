@@ -13,7 +13,7 @@ use std::time::Duration;
 use bagr_core::catalog::{ExamIx, QuestionIx, Small};
 use bagr_core::data::Exam;
 use bagr_core::download::DownloadError;
-use bagr_core::labels::{chapter_label, exam_label, letter, question_label, short_code};
+use bagr_core::labels::{chapter_label, exam_label, letter, question_label, short_code, short_sitting};
 use bagr_core::library::{Library, ReviewReason};
 use bagr_core::pdfs::PdfKind;
 use bagr_core::search::Filter;
@@ -502,7 +502,7 @@ fn short_source(lib: &Library, id: &str) -> String {
     let c = lib.catalog();
     let Some(q) = c.question_by_id(id) else { return String::new() };
     let e = c.exam(c.question(q).exam);
-    format!("{} • {}", num(short_code(&e.code)), exam_label(e).replace(", מועד ב", " ב׳"))
+    format!("{} • {}", num(short_code(&e.code)), short_sitting(e))
 }
 
 fn fill_side(app: &App) {

@@ -26,7 +26,9 @@ mod text;
 
 pub use cache::BitmapCache;
 pub use export::{Exported, export};
-pub use layout::{AnswerSource, Layout, PageLayout, Part, PlacedItem, QuestionSource, Resolver, layout};
+pub use layout::{
+    AnswerSource, Layout, PageLayout, Part, PlacedItem, QuestionSource, Resolver, layout,
+};
 pub use pdf::{Bitmap, PdfFile, PdfStore, QuestionBitmap, render_question};
 
 /// What can go wrong. A question that cannot be found or opened is not an error here: it is drawn as a

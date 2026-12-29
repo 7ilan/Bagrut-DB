@@ -1037,6 +1037,36 @@
    "text_layer": "full"
   },
   {
+   "id": "35582-2021-2",
+   "code": "35582",
+   "units": 5,
+   "paper": 2,
+   "year": 2021,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/2/HEB/35582.PDF",
+   "bytes": 835836,
+   "sha256": "239d5d9f0bc9f9bf110d377a7cfcf8c9d59daa55d2cd69c7a95b5bbe6410a55c",
+   "pages": 4,
+   "text_layer": "full"
+  },
+  {
+   "id": "35582-2021-3",
+   "code": "35582",
+   "units": 5,
+   "paper": 2,
+   "year": 2021,
+   "month": 3,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/3/HEB/35582.PDF",
+   "bytes": 483308,
+   "sha256": "1fdc7f7c5c38477bd0486340a1f91c30c1e18bdcee48ef98a597a42c0b1eaba4",
+   "pages": 4,
+   "text_layer": "full"
+  },
+  {
    "id": "35582-2021-6",
    "code": "35582",
    "units": 5,
@@ -1067,6 +1097,21 @@
    "text_layer": "full"
   },
   {
+   "id": "35582-2021-9",
+   "code": "35582",
+   "units": 5,
+   "paper": 2,
+   "year": 2021,
+   "month": 9,
+   "season": "summer",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/9/HEB/35582.PDF",
+   "bytes": 923279,
+   "sha256": "ea0ddb85c8f6a304fd702fa72708b7df520130bb8655fd60b4a9940dcd9ac8a8",
+   "pages": 5,
+   "text_layer": "full"
+  },
+  {
    "id": "35582-2022-1",
    "code": "35582",
    "units": 5,
@@ -1079,6 +1124,21 @@
    "bytes": 2116022,
    "sha256": "c49679eb5ebedbe8a75f3787741026c657ff24793e1205df9aeeca09551c2b41",
    "pages": 5,
+   "text_layer": "full"
+  },
+  {
+   "id": "35582-2022-2",
+   "code": "35582",
+   "units": 5,
+   "paper": 2,
+   "year": 2022,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/2/HEB/35582.PDF",
+   "bytes": 480937,
+   "sha256": "ca4e089f9524dc7c8c1a44154cb32ceed36eaadd992801420f3066df1bdb69b0",
+   "pages": 4,
    "text_layer": "full"
   },
   {
@@ -1304,6 +1364,21 @@
    "bytes": 2180872,
    "sha256": "93633be459e1ad0f0ba74de633e4ccaa975528c45b2cf4b48147f4634e7d97b4",
    "pages": 5,
+   "text_layer": "full"
+  },
+  {
+   "id": "35572-2022-2",
+   "code": "35572",
+   "units": 5,
+   "paper": 2,
+   "year": 2022,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/2/HEB/35572.PDF",
+   "bytes": 1995844,
+   "sha256": "0e676eef97361a20b6607bcdc2a7ab5a3348f100879df08deb6fd58c3a30e452",
+   "pages": 4,
    "text_layer": "full"
   },
   {
@@ -2597,6 +2672,36 @@
    "text_layer": "full"
   },
   {
+   "id": "35581-2021-2",
+   "code": "35581",
+   "units": 5,
+   "paper": 1,
+   "year": 2021,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/2/HEB/35581.PDF",
+   "bytes": 643594,
+   "sha256": "3a4c6793007570714c6557755d9a008d2bb7f1d543769b7bd2c883fff734e60f",
+   "pages": 6,
+   "text_layer": "full"
+  },
+  {
+   "id": "35581-2021-3",
+   "code": "35581",
+   "units": 5,
+   "paper": 1,
+   "year": 2021,
+   "month": 3,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/3/HEB/35581.PDF",
+   "bytes": 744405,
+   "sha256": "a0153e1eb8a979aafe0a03d2fa5c181ef67e313dd7988bdbf45e10aa9577a708",
+   "pages": 6,
+   "text_layer": "full"
+  },
+  {
    "id": "35581-2021-6",
    "code": "35581",
    "units": 5,
@@ -2627,6 +2732,21 @@
    "text_layer": "full"
   },
   {
+   "id": "35581-2021-9",
+   "code": "35581",
+   "units": 5,
+   "paper": 1,
+   "year": 2021,
+   "month": 9,
+   "season": "summer",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/9/HEB/35581.PDF",
+   "bytes": 941157,
+   "sha256": "1dcc8871c1d2870979e28231dcb1a988b0ba3b5e90566eeb81c18df04c9a6d10",
+   "pages": 7,
+   "text_layer": "full"
+  },
+  {
    "id": "35581-2022-1",
    "code": "35581",
    "units": 5,
@@ -2639,6 +2759,21 @@
    "bytes": 2170180,
    "sha256": "d5336ff4e1a5c73d89d7ebfc733b0cff894cda39ed7c2ffdfa2148918935b355",
    "pages": 6,
+   "text_layer": "full"
+  },
+  {
+   "id": "35581-2022-2",
+   "code": "35581",
+   "units": 5,
+   "paper": 1,
+   "year": 2022,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/2/HEB/35581.PDF",
+   "bytes": 711453,
+   "sha256": "f11ec5ed8214207ba04afd73ac28e2eff8e183c13ecc2b35f6e2ca844541a7b4",
+   "pages": 7,
    "text_layer": "full"
   },
   {
@@ -2864,6 +2999,21 @@
    "bytes": 2211773,
    "sha256": "7cfddb20ee525c6062f807f95fae04b017049ee76b52ab557664d42c336d58d9",
    "pages": 6,
+   "text_layer": "full"
+  },
+  {
+   "id": "35571-2022-2",
+   "code": "35571",
+   "units": 5,
+   "paper": 1,
+   "year": 2022,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/2/HEB/35571.PDF",
+   "bytes": 2482928,
+   "sha256": "6d431356ae6c5155f8685a06ca95a98c6c2d6cdbb29844b31ac19c763b9d98d2",
+   "pages": 8,
    "text_layer": "full"
   },
   {
@@ -4157,6 +4307,36 @@
    "text_layer": "full"
   },
   {
+   "id": "35481-2021-2",
+   "code": "35481",
+   "units": 4,
+   "paper": 1,
+   "year": 2021,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/2/HEB/35481.PDF",
+   "bytes": 691042,
+   "sha256": "4232e6b73363cb26ee5972816dd61eec4634c612cb6185ff3982de273b590d7a",
+   "pages": 6,
+   "text_layer": "full"
+  },
+  {
+   "id": "35481-2021-3",
+   "code": "35481",
+   "units": 4,
+   "paper": 1,
+   "year": 2021,
+   "month": 3,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/3/HEB/35481.PDF",
+   "bytes": 752312,
+   "sha256": "39ab5975eeaf47bee9d2160fc23b5c24feb1a1bacd13991615cec73916715e39",
+   "pages": 6,
+   "text_layer": "full"
+  },
+  {
    "id": "35481-2021-6",
    "code": "35481",
    "units": 4,
@@ -4187,6 +4367,21 @@
    "text_layer": "full"
   },
   {
+   "id": "35481-2021-9",
+   "code": "35481",
+   "units": 4,
+   "paper": 1,
+   "year": 2021,
+   "month": 9,
+   "season": "summer",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/9/HEB/35481.PDF",
+   "bytes": 793423,
+   "sha256": "81e748b752ed1526b6f93d49d37d8722614c4510072fbe6ab81b93facca3462c",
+   "pages": 6,
+   "text_layer": "full"
+  },
+  {
    "id": "35481-2022-1",
    "code": "35481",
    "units": 4,
@@ -4199,6 +4394,21 @@
    "bytes": 2261875,
    "sha256": "9767c7740827d7d17c002e38c47330575596e97110cf4b1c96f459162b129013",
    "pages": 6,
+   "text_layer": "full"
+  },
+  {
+   "id": "35481-2022-2",
+   "code": "35481",
+   "units": 4,
+   "paper": 1,
+   "year": 2022,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/2/HEB/35481.PDF",
+   "bytes": 732876,
+   "sha256": "439188591f80d349b35649a638d4582096d0e0ea494b95918d102f2a82abf1ea",
+   "pages": 7,
    "text_layer": "full"
   },
   {
@@ -4423,6 +4633,21 @@
    "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/1/HEB/35471.PDF",
    "bytes": 2180858,
    "sha256": "72ff4a7a13e81ccc2e192c9a2a3abed228eac9f3a3aef2dc0dd3a36c5b3e5312",
+   "pages": 6,
+   "text_layer": "full"
+  },
+  {
+   "id": "35471-2022-2",
+   "code": "35471",
+   "units": 4,
+   "paper": 1,
+   "year": 2022,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/2/HEB/35471.PDF",
+   "bytes": 241626,
+   "sha256": "2bcec7fb2dabc435a7e390b36a5fd1d9f9218be999d46ff8480531c9979a747d",
    "pages": 6,
    "text_layer": "full"
   },
@@ -5672,6 +5897,36 @@
    "text_layer": "full"
   },
   {
+   "id": "35482-2021-2",
+   "code": "35482",
+   "units": 4,
+   "paper": 2,
+   "year": 2021,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/2/HEB/35482.PDF",
+   "bytes": 503679,
+   "sha256": "a51a35a39d701509230ab9adac8bfbe8eef8f2ecfa6b1004155f00b8ce86cebf",
+   "pages": 4,
+   "text_layer": "full"
+  },
+  {
+   "id": "35482-2021-3",
+   "code": "35482",
+   "units": 4,
+   "paper": 2,
+   "year": 2021,
+   "month": 3,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/3/HEB/35482.PDF",
+   "bytes": 455526,
+   "sha256": "d5b81a7376b0cc246ad491596b0930d92390d543237b681fd9e48c8e55e8c39d",
+   "pages": 4,
+   "text_layer": "full"
+  },
+  {
    "id": "35482-2021-6",
    "code": "35482",
    "units": 4,
@@ -5702,6 +5957,21 @@
    "text_layer": "full"
   },
   {
+   "id": "35482-2021-9",
+   "code": "35482",
+   "units": 4,
+   "paper": 2,
+   "year": 2021,
+   "month": 9,
+   "season": "summer",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/9/HEB/35482.PDF",
+   "bytes": 511742,
+   "sha256": "7ab48bbf66b25ab0279a64eb64c98219ed5d8ec3b958d062eecf18ac9fe7831d",
+   "pages": 5,
+   "text_layer": "full"
+  },
+  {
    "id": "35482-2022-1",
    "code": "35482",
    "units": 4,
@@ -5713,6 +5983,21 @@
    "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/1/HEB/35482.PDF",
    "bytes": 480981,
    "sha256": "cb00f0f5bda3b63b50f3179e3b5f737a231dc9c3af04d54e9e1c952d7763a1de",
+   "pages": 4,
+   "text_layer": "full"
+  },
+  {
+   "id": "35482-2022-2",
+   "code": "35482",
+   "units": 4,
+   "paper": 2,
+   "year": 2022,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/2/HEB/35482.PDF",
+   "bytes": 561796,
+   "sha256": "7186150becd8b53a63fb48cbd38bbbd6d0bedffbf58715df57f7682f749fb9c9",
    "pages": 4,
    "text_layer": "full"
   },
@@ -5939,6 +6224,21 @@
    "bytes": 2047297,
    "sha256": "ede5bbfb6e252dd3f37cf6aed4b4a8dd493b9e9bb32ea2c5d5fc05410b375e43",
    "pages": 5,
+   "text_layer": "full"
+  },
+  {
+   "id": "35472-2022-2",
+   "code": "35472",
+   "units": 4,
+   "paper": 2,
+   "year": 2022,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/2/HEB/35472.PDF",
+   "bytes": 267334,
+   "sha256": "7657d4a81e1d7b1eefe805f0ff000d6fb3b60add29fd1014774c9cec37812727",
+   "pages": 4,
    "text_layer": "full"
   },
   {
@@ -7262,6 +7562,36 @@
    "text_layer": "full"
   },
   {
+   "id": "35182-2021-2",
+   "code": "35182",
+   "units": 3,
+   "paper": 1,
+   "year": 2021,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/2/HEB/35182.PDF",
+   "bytes": 4277170,
+   "sha256": "1beecfa21b53e9316c0e443b577d66ab50b74a0a1272997d58f051acc3b144b5",
+   "pages": 20,
+   "text_layer": "full"
+  },
+  {
+   "id": "35182-2021-3",
+   "code": "35182",
+   "units": 3,
+   "paper": 1,
+   "year": 2021,
+   "month": 3,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/3/HEB/35182.PDF",
+   "bytes": 4283845,
+   "sha256": "d84716c79777031b7d5557e53f1029f2d5e8c7ad47bd1ceeefa8f3ffe16c5689",
+   "pages": 20,
+   "text_layer": "full"
+  },
+  {
    "id": "35182-2021-6",
    "code": "35182",
    "units": 3,
@@ -7292,6 +7622,21 @@
    "text_layer": "full"
   },
   {
+   "id": "35182-2021-9",
+   "code": "35182",
+   "units": 3,
+   "paper": 1,
+   "year": 2021,
+   "month": 9,
+   "season": "summer",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/9/HEB/35182.PDF",
+   "bytes": 482612,
+   "sha256": "77324ed70a4c97936b6b7b7ecc40c18586c66b9ed9c4c7ccd0067313c2fe748c",
+   "pages": 5,
+   "text_layer": "full"
+  },
+  {
    "id": "35182-2022-1",
    "code": "35182",
    "units": 3,
@@ -7304,6 +7649,21 @@
    "bytes": 2164784,
    "sha256": "23e00b1043b76bb5e84a9b7b4a41ca1d54971e645004b237fc0d0cdaa8b003a9",
    "pages": 20,
+   "text_layer": "full"
+  },
+  {
+   "id": "35182-2022-2",
+   "code": "35182",
+   "units": 3,
+   "paper": 1,
+   "year": 2022,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/2/HEB/35182.PDF",
+   "bytes": 3398382,
+   "sha256": "f59107521a20f7765652526e51ff33457808cc773bd0e692d82dfea8946ffa05",
+   "pages": 19,
    "text_layer": "full"
   },
   {
@@ -8807,6 +9167,36 @@
    "text_layer": "full"
   },
   {
+   "id": "35381-2021-2",
+   "code": "35381",
+   "units": 3,
+   "paper": 2,
+   "year": 2021,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/2/HEB/35381.PDF",
+   "bytes": 3067540,
+   "sha256": "eaf360bee965ede941269d2c7d995a2cc1e27c811cb8639afa54296fda9fc975",
+   "pages": 20,
+   "text_layer": "full"
+  },
+  {
+   "id": "35381-2021-3",
+   "code": "35381",
+   "units": 3,
+   "paper": 2,
+   "year": 2021,
+   "month": 3,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/3/HEB/35381.PDF",
+   "bytes": 3431431,
+   "sha256": "e42808325c9eef68763a2a09a36a8eb7dbad8b52489c1db0f59c26710a9a01fd",
+   "pages": 20,
+   "text_layer": "full"
+  },
+  {
    "id": "35381-2021-6",
    "code": "35381",
    "units": 3,
@@ -8837,6 +9227,21 @@
    "text_layer": "full"
   },
   {
+   "id": "35381-2021-9",
+   "code": "35381",
+   "units": 3,
+   "paper": 2,
+   "year": 2021,
+   "month": 9,
+   "season": "summer",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/9/HEB/35381.PDF",
+   "bytes": 429999,
+   "sha256": "573b3616df74c60bbc60030db504e25b4fe460a5865313030893159a9307416a",
+   "pages": 4,
+   "text_layer": "full"
+  },
+  {
    "id": "35381-2022-1",
    "code": "35381",
    "units": 3,
@@ -8849,6 +9254,21 @@
    "bytes": 2622817,
    "sha256": "1b86b799d46939768d8e0030777d1b42638aa72b295df7cbdfc396f2c89dd559",
    "pages": 20,
+   "text_layer": "full"
+  },
+  {
+   "id": "35381-2022-2",
+   "code": "35381",
+   "units": 3,
+   "paper": 2,
+   "year": 2022,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/2/HEB/35381.PDF",
+   "bytes": 4358530,
+   "sha256": "5f3ce0207a42b88306cfef0276430e3882815666fb5ae3a21e64c2b60b3c55ff",
+   "pages": 18,
    "text_layer": "full"
   },
   {
@@ -9074,6 +9494,21 @@
    "bytes": 4480903,
    "sha256": "d614bb79fd315c3ab88e24ab6ef92f1df78b06cf3dac47900ff4cd2305de43d6",
    "pages": 20,
+   "text_layer": "full"
+  },
+  {
+   "id": "35371-2022-2",
+   "code": "35371",
+   "units": 3,
+   "paper": 2,
+   "year": 2022,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/2/HEB/35371.PDF",
+   "bytes": 268684,
+   "sha256": "e0266af96c815f1bacf1f29d04a0a65717cc22e5669e36cafde8e16717d0c9d5",
+   "pages": 5,
    "text_layer": "full"
   },
   {
@@ -10352,6 +10787,36 @@
    "text_layer": "full"
   },
   {
+   "id": "35382-2021-2",
+   "code": "35382",
+   "units": 3,
+   "paper": 3,
+   "year": 2021,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/2/HEB/35382.PDF",
+   "bytes": 824647,
+   "sha256": "6771d34ec5c6c5de2136789092d4262b1a228f6f01ef7ba8d1b75b92cf95593d",
+   "pages": 4,
+   "text_layer": "full"
+  },
+  {
+   "id": "35382-2021-3",
+   "code": "35382",
+   "units": 3,
+   "paper": 3,
+   "year": 2021,
+   "month": 3,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/3/HEB/35382.PDF",
+   "bytes": 564693,
+   "sha256": "33b370b237bc2302687011aabd94c210585c2ca48a37fad0afa264fc680b259f",
+   "pages": 4,
+   "text_layer": "full"
+  },
+  {
    "id": "35382-2021-6",
    "code": "35382",
    "units": 3,
@@ -10382,6 +10847,21 @@
    "text_layer": "full"
   },
   {
+   "id": "35382-2021-9",
+   "code": "35382",
+   "units": 3,
+   "paper": 3,
+   "year": 2021,
+   "month": 9,
+   "season": "summer",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2021/9/HEB/35382.PDF",
+   "bytes": 690526,
+   "sha256": "c2b4037c6a60b6d12a6fc770c2e326ba218bb4dd23ba0c4b8830d21d4fb37d43",
+   "pages": 4,
+   "text_layer": "full"
+  },
+  {
    "id": "35382-2022-1",
    "code": "35382",
    "units": 3,
@@ -10394,6 +10874,21 @@
    "bytes": 653513,
    "sha256": "1eacd715c06b417628e4c38f824697ff8319287e381d703570b8934a93fb0044",
    "pages": 5,
+   "text_layer": "full"
+  },
+  {
+   "id": "35382-2022-2",
+   "code": "35382",
+   "units": 3,
+   "paper": 3,
+   "year": 2022,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/2/HEB/35382.PDF",
+   "bytes": 680855,
+   "sha256": "d5ceb01316814ea13269e5b06e15c71167950fbe39d32045b9910ac70800723b",
+   "pages": 6,
    "text_layer": "full"
   },
   {
@@ -10619,6 +11114,21 @@
    "bytes": 3850888,
    "sha256": "2f40003ca84568efff55f42491f444362bdf99c09b6a8776dd8df6b736370c8a",
    "pages": 16,
+   "text_layer": "full"
+  },
+  {
+   "id": "35372-2022-2",
+   "code": "35372",
+   "units": 3,
+   "paper": 3,
+   "year": 2022,
+   "month": 2,
+   "season": "winter",
+   "moed": "special",
+   "url": "https://meyda.education.gov.il/sheeloney_bagrut/2022/2/HEB/35372.PDF",
+   "bytes": 208278,
+   "sha256": "6fe44e2343d4830ee3030932ff26f42b556b3196f11caf9571d4411c32fcbc89",
+   "pages": 4,
    "text_layer": "full"
   },
   {

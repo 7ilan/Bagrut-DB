@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35382-2021-2", "questions": [
+  {"id": "35382-2021-2-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "מארזי שוקולד פשוטים ומיוחדים: כמויות ואחוז רווח", "confidence": "high", "note": ""},
+  {"id": "35382-2021-2-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "מלבן לפי שני קדקודים ומשוואת אלכסון: צלעות ושטח", "confidence": "high", "note": ""},
+  {"id": "35382-2021-2-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל המשיק לישר: נקודת השקה, משוואה ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35382-2021-2-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "graph-matching"], "summary": "פונקציה עם x במכנה: אסימפטוטה, קיצון והתאמת גרף", "confidence": "high", "note": ""},
+  {"id": "35382-2021-2-q5", "topics": ["polynomial-functions"], "contents": ["tangent-line", "area-integral"], "summary": "פרבולה, משיק בנקודה ושטח בינה לבין המשיק", "confidence": "high", "note": ""},
+  {"id": "35382-2021-2-q6", "topics": ["polynomial-functions"], "contents": ["optimization", "parabola-graph"], "summary": "נקודה על פרבולה ברביע הראשון ומכפלת קטעים מרבית", "confidence": "high", "note": ""}
+] }

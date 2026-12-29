@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35382-2021-3", "questions": [
+  {"id": "35382-2021-3-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "שמיכה וכריות במבצע: מחירים לפני ההנחה ואחריה", "confidence": "high", "note": ""},
+  {"id": "35382-2021-3-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "median-midsegment"], "summary": "משולש שצלעו על ציר x: קדקודים, תיכון, ניצבות ושטח", "confidence": "high", "note": ""},
+  {"id": "35382-2021-3-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל וישר חותך: רדיוס, משיק ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35382-2021-3-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "number-of-solutions"], "summary": "חקירת סכום של מנה וריבוע והתאמת גרף", "confidence": "high", "note": ""},
+  {"id": "35382-2021-3-q5", "topics": ["polynomial-functions"], "contents": ["area-integral", "parabola-graph"], "summary": "פרבולה וישר נחתכים: קדקוד, אנך ושטח בין הגרפים", "confidence": "high", "note": ""},
+  {"id": "35382-2021-3-q6", "topics": ["rational-functions"], "contents": ["optimization"], "summary": "נקודה על גרף שסכום שיעוריה מינימלי", "confidence": "high", "note": ""}
+] }

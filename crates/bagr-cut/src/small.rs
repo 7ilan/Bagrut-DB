@@ -63,16 +63,8 @@ fn text(pages: &[Page], s: &Segment) -> String {
 
 /// How many small questions there are, and how many of them to answer, from the first lines of a question.
 fn instruction(text: &str) -> Option<(usize, Option<u32>)> {
-    const COUNTS: [(&str, u32); 8] = [
-        ("אחד", 1),
-        ("אחת", 1),
-        ("שני", 2),
-        ("שתי", 2),
-        ("שלוש", 3),
-        ("ארבע", 4),
-        ("חמש", 5),
-        ("שש", 6),
-    ];
+    const COUNTS: [(&str, u32); 8] =
+        [("אחד", 1), ("אחת", 1), ("שני", 2), ("שתי", 2), ("שלוש", 3), ("ארבע", 4), ("חמש", 5), ("שש", 6)];
     let head: String = text.lines().take(3).collect::<Vec<_>>().join(" ");
     let start = ["ענו על ", "ענה על "].iter().filter_map(|w| Some(head.find(w)? + w.len())).min()?;
     // Before the first full stop, which ends the instruction.

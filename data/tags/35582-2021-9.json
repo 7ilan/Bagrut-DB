@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35582-2021-9", "questions": [
+  {"id": "35582-2021-9-q1", "topics": ["analytic-geometry"], "contents": ["locus", "line", "circle", "tangent-to-conic", "parameter"], "summary": "מקום גאומטרי של נקודות במרחקים שווים ומעגלים המשיקים לישרים", "confidence": "high", "note": ""},
+  {"id": "35582-2021-9-q2", "topics": ["vectors"], "contents": ["algebraic-vectors", "geometric-vectors", "prism", "line-in-space", "plane-equation", "angle-in-space", "inscribed-circumscribed"], "summary": "מנסרה ישרה וישרים במרחב: פרמטר, מישור, זווית ומעגל חוסם", "confidence": "high", "note": ""},
+  {"id": "35582-2021-9-q3", "topics": ["complex-numbers"], "contents": ["complex-equation", "complex-roots", "gauss-plane", "de-moivre", "circle"], "summary": "משוואה ריבועית ומשוואה ממעלה שלישית במרוכבים ומשולש", "confidence": "high", "note": ""},
+  {"id": "35582-2021-9-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "asymptote", "even-odd", "area-integral", "tangent-line"], "summary": "מנה של הפרש וסכום מעריכיים: אי־זוגיות, משיק ושטח", "confidence": "high", "note": ""},
+  {"id": "35582-2021-9-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "parameter", "extremum", "graph-matching", "area-integral", "reciprocal-function"], "summary": "משפחת פונקציות של x כפול לוגריתם בחזקת n והתאמת גרפים", "confidence": "high", "note": ""}
+] }

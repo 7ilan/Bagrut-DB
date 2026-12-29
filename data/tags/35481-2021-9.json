@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35481-2021-9", "questions": [
+  {"id": "35481-2021-9-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations"], "summary": "שתי רכבות באותו מסלול עם עצירה ושינוי מהירות", "confidence": "high", "note": ""},
+  {"id": "35481-2021-9-q2", "topics": ["analytic-geometry"], "contents": ["line", "circle", "inscribed-circumscribed", "isosceles-triangle"], "summary": "משולש במערכת צירים: ניצבות, משיק ומעגל חוסם", "confidence": "high", "note": ""},
+  {"id": "35481-2021-9-q3", "topics": ["probability"], "contents": ["conditional-probability", "tree-diagram", "quadratic-equation"], "summary": "סוכריות בשקית ללא החזרה: מציאת הכמות והסתברויות", "confidence": "high", "note": ""},
+  {"id": "35481-2021-9-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "similarity", "angle-bisector", "proof"], "summary": "מיתרים ומשולשים במעגל: דמיון, חוצה זווית ואורך", "confidence": "high", "note": ""},
+  {"id": "35481-2021-9-q5", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "sine-law", "isosceles-triangle", "area-perimeter"], "summary": "משולש שווה שוקיים וקטע מקביל: זווית ושטחים", "confidence": "high", "note": ""},
+  {"id": "35481-2021-9-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "number-of-solutions"], "summary": "מנת פולינומים עם פרמטר: אסימפטוטה וישר מקביל לציר", "confidence": "high", "note": ""},
+  {"id": "35481-2021-9-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "graph-matching", "area-integral"], "summary": "שורש של פונקציה ריבועית: חקירה, גרף הנגזרת ושטח", "confidence": "high", "note": ""},
+  {"id": "35481-2021-9-q8", "topics": ["polynomial-functions"], "contents": ["optimization", "parallelogram", "area-perimeter", "parameter"], "summary": "ריבוע ומלבן שסכום היקפיהם נתון: סכום שטחים מינימלי", "confidence": "high", "note": ""}
+] }

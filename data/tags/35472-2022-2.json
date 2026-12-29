@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35472-2022-2", "questions": [
+  {"id": "35472-2022-2-q1", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "prism", "volume", "area-perimeter"], "summary": "מנסרה שבסיסה מעוין: ביטוי וקטורים, ניצבות ואורכים", "confidence": "high", "note": ""},
+  {"id": "35472-2022-2-q2", "topics": ["statistics"], "contents": ["regression", "standard-deviation"], "summary": "טמפרטורת הים וכמות מדוזות: מתאם וישר רגרסיה", "confidence": "high", "note": ""},
+  {"id": "35472-2022-2-q3", "topics": ["growth-decay"], "contents": ["population-growth", "percentages", "graph-matching"], "summary": "מספר נדבקים בשלושה יישובים והתאמה לגרפים מעריכיים", "confidence": "high", "note": ""},
+  {"id": "35472-2022-2-q4", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "parameter", "asymptote", "graph-transformation", "even-odd"], "summary": "חקירת לוגריתם של פונקציה ריבועית עם פרמטר והזזה", "confidence": "high", "note": ""},
+  {"id": "35472-2022-2-q5", "topics": ["exponential-functions"], "contents": ["derivative-graph", "function-investigation", "parameter", "asymptote", "area-integral"], "summary": "מנה מעריכית לפי גרף הנגזרת: פרמטר, קיצון ושטח", "confidence": "high", "note": ""}
+] }

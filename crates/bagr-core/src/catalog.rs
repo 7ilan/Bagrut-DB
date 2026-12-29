@@ -3,8 +3,8 @@
 use std::collections::{BTreeMap, HashMap};
 use std::ops::{Range, RangeInclusive};
 
-pub use crate::data::{Bundle, Confidence, Exam, Moed, Season, SolutionKind, Taxonomy, TextLayer};
 pub use crate::data::Small;
+pub use crate::data::{Bundle, Confidence, Exam, Moed, Season, SolutionKind, Taxonomy, TextLayer};
 use crate::data::{QuestionEntry, QuestionFile, SolutionEntry, TagEntry};
 use crate::geom::Segment;
 

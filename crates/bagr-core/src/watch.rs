@@ -74,6 +74,7 @@ pub fn paper_of(code: &str) -> Option<(u8, u8)> {
 /// An exam as its id describes it, without what only the PDF can tell. `paper` for codes that are known already.
 pub fn describe(id: &str, paper: Option<(u8, u8)>) -> Option<Exam> {
     let (code, year, month) = parts(id)?;
+    let (season, moed) = Season::of_month(month)?;
     let (units, paper) = paper.or_else(|| paper_of(code)).unwrap_or((5, 1));
     Some(Exam {
         id: id.into(),
@@ -82,8 +83,8 @@ pub fn describe(id: &str, paper: Option<(u8, u8)>) -> Option<Exam> {
         paper,
         year,
         month,
-        season: if month == 1 { Season::Winter } else { Season::Summer },
-        moed: if month == 8 { Moed::B } else { Moed::A },
+        season,
+        moed,
         url: exam_url(SITE, id),
         bytes: 0,
         sha256: "0".repeat(64),
@@ -464,7 +465,7 @@ impl Watch<'_> {
         if let Ok(d) = self.reader.divide(pdf, id, self.taxonomy) {
             // Not every summer paper says that it is of the second sitting. Papers of a new programme may be printed with the
             // code of the old one, as in winter 2018.
-            let winter = |m: u8| m == 1;
+            let winter = |m: u8| m < 6;
             let same_sitting = d.year == Some(year) && d.month.is_some_and(|m| winter(m) == winter(month));
             let another = d.year.is_some_and(|y| y != year)
                 || d.month.is_some_and(|m| winter(m) != winter(month))

@@ -107,10 +107,9 @@ fn new_id() -> String {
 
 pub fn item_uid(item: &Item) -> u64 {
     match item {
-        Item::Chapter { uid, .. }
-        | Item::Question { uid, .. }
-        | Item::Small { uid, .. }
-        | Item::PageBreak { uid } => *uid,
+        Item::Chapter { uid, .. } | Item::Question { uid, .. } | Item::Small { uid, .. } | Item::PageBreak { uid } => {
+            *uid
+        }
     }
 }
 

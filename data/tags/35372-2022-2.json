@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35372-2022-2", "questions": [
+  {"id": "35372-2022-2-q1", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "זמן המתנה בתור לבדיקה בהתפלגות נורמלית", "confidence": "high", "note": ""},
+  {"id": "35372-2022-2-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter", "isosceles-triangle"], "summary": "מקבילית לפי משוואות אלכסונים: קדקודים ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35372-2022-2-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "זרי פרחים משני סוגים: אילוצים והכנסה מרבית", "confidence": "high", "note": ""},
+  {"id": "35372-2022-2-q4", "topics": ["solid-trigonometry"], "contents": ["box", "pyramid", "volume"], "summary": "נרות בצורת קובייה ופירמידה: נפח שעווה ואורך צלע", "confidence": "high", "note": ""},
+  {"id": "35372-2022-2-q5", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "מבנה קוביות: מבטים ותרשים מספרי", "confidence": "high", "note": ""}
+] }

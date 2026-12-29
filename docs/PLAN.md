@@ -21,7 +21,7 @@ Change a contract only through the coordinator, and update this file in the same
 | `crates/bagr-pdf/` page/region rendering, sheet layout, PDF export | 5b | yes |
 | `crates/bagr-app/` the window | 5c, 6 | yes |
 
-`exam_id` = `{code}-{year}-{month}`, e.g. `35007-2006-1`. Code has five digits. Month is 1, 6 or 8.
+`exam_id` = `{code}-{year}-{month}`, e.g. `35007-2006-1`. Code has five digits. Month is 1, 6 or 8, or that of a sitting held only in some years: 2 (winter, for those who missed it), 3 (late winter), 9 (special summer).
 
 ## Coordinates
 
@@ -40,7 +40,7 @@ Pages count from 0.
 } ] }
 ```
 
-- `season`: `winter` | `summer`. `moed`: `a` | `b` (month 8 = summer, moed b).
+- `season`: `winter` | `summer`. `moed`: `a` | `b` (month 8 = summer, moed b) | `special` (months 2, 3 and 9).
 - `text_layer`: `full` | `partial` | `none` (some pages / no page has text).
 - A PDF whose content is not the sitting its URL says, or not a maths exam, gets `"problem": "..."`.
 - A sitting that was probed and not found is listed in a top-level `"missing": ["35807-2018-6", ...]`.

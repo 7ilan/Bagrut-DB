@@ -35,7 +35,7 @@ const COMMON: [&str; 10] = [
 ];
 const FIRST_TOPICS: usize = 7;
 /// In the order of the buttons.
-const SEASONS: [Season; 3] = [Season::Winter, Season::SummerA, Season::SummerB];
+const SEASONS: [&[Season]; 4] = [&[Season::Winter], &[Season::SummerA], &[Season::SummerB], &Season::SPECIAL];
 
 /// What the models show now. Models are changed row by row, so that only what differs is drawn again.
 #[derive(Default)]
@@ -148,8 +148,8 @@ pub fn wire(app: &App) {
     });
     let a = app.clone();
     view.on_pick_season(move |i| {
-        let season = usize::try_from(i - 1).ok().and_then(|i| SEASONS.get(i).copied());
-        a.edit_filter(|f| f.sittings = season.into_iter().collect());
+        let season = usize::try_from(i - 1).ok().and_then(|i| SEASONS.get(i).copied()).unwrap_or_default();
+        a.edit_filter(|f| f.sittings = season.iter().copied().collect());
     });
     let a = app.clone();
     view.on_pick_code(move |i| {
@@ -452,7 +452,8 @@ fn begin(app: &App) {
         view.set_units(ModelRc::new(VecModel::from(names)));
     }
     if view.get_seasons().row_count() == 0 {
-        view.set_seasons(ModelRc::new(VecModel::from_iter([all, "חורף".into(), "קיץ".into(), "קיץ ב׳".into()])));
+        let kinds = ["חורף", "קיץ", "קיץ ב׳", "מיוחד"].map(SharedString::from);
+        view.set_seasons(ModelRc::new(VecModel::from_iter(std::iter::once(all).chain(kinds))));
     }
     STATE.with_borrow_mut(|s| {
         s.table = Table::new(lib.catalog());
@@ -520,7 +521,7 @@ fn refresh(app: &App) {
         let at = |p: Option<usize>| p.map_or(0, |p| p as i32 + 1);
         view.set_code(at(codes.iter().position(|c| filter.codes.contains(c))));
         view.set_unit(at(units(&lib).iter().position(|u| filter.units.contains(u))));
-        view.set_season(at(SEASONS.iter().position(|x| filter.sittings.contains(x))));
+        view.set_season(at(SEASONS.iter().position(|x| x.iter().any(|s| filter.sittings.contains(s)))));
         let (from, to) = chosen_years(&filter, years(c));
         view.set_from_year(from.into());
         view.set_to_year(to.into());
@@ -637,12 +638,16 @@ impl State {
             let first = shown && last_year.replace(row.year) != Some(row.year);
             rows.push(Sitting {
                 year: if first { row.year.to_string() } else { String::new() }.into(),
-                season: if row.sitting == Season::Winter { "חורף" } else { "קיץ" }.into(),
-                second: if row.sitting == Season::SummerB { "מועד ב׳" } else { "" }.into(),
+                season: if row.sitting.is_winter() { "חורף" } else { "קיץ" }.into(),
+                second: row.sitting.moed().0.into(),
                 brief: match row.sitting {
                     Season::Winter => "חורף",
                     Season::SummerA => "קיץ",
                     Season::SummerB => "קיץ ב׳",
+                    // They have no room for more.
+                    Season::WinterMissed => "נבצרים",
+                    Season::WinterLate => "חורף מאוחר",
+                    Season::SummerSpecial => "קיץ מיוחד",
                 }
                 .into(),
                 place,

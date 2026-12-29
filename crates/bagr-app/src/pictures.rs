@@ -248,7 +248,11 @@ impl Pictures {
                     done(Err(NoPicture::Hidden));
                     return ticket;
                 };
-                (key(3, e.0, number + 1000 * small.map_or(0, |s| s.n)), exam_pdf(PdfKind::Solution, e), What::Question(parts.to_vec()))
+                (
+                    key(3, e.0, number + 1000 * small.map_or(0, |s| s.n)),
+                    exam_pdf(PdfKind::Solution, e),
+                    What::Question(parts.to_vec()),
+                )
             }
             Subject::TestPage(test, page) => (None, None, What::Test(test, page)),
         };

@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35481-2021-3", "questions": [
+  {"id": "35481-2021-3-q1", "topics": ["word-problems"], "contents": ["motion", "percentages", "ratio"], "summary": "שני הולכים בפער של זמן ומהירות: מסלול ומרחק", "confidence": "high", "note": ""},
+  {"id": "35481-2021-3-q2", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל המשיק לישר אופקי: משוואה, משיק ושטח מרובע", "confidence": "high", "note": ""},
+  {"id": "35481-2021-3-q3", "topics": ["probability"], "contents": ["conditional-probability", "two-way-table", "binomial"], "summary": "רישיון נהיגה בקרב מבוגרים וצעירים בעיר", "confidence": "high", "note": ""},
+  {"id": "35481-2021-3-q4", "topics": ["plane-geometry"], "contents": ["parallelogram", "median-midsegment", "similarity", "area-perimeter", "proof"], "summary": "אמצעי צלעות במעוין: דמיון, ניצבות ואורכים", "confidence": "high", "note": ""},
+  {"id": "35481-2021-3-q5", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "sine-law", "median-midsegment", "inscribed-circumscribed", "area-perimeter"], "summary": "תיכון במשולש חד זוויות עם פרמטר ומעגל חוסם", "confidence": "high", "note": ""},
+  {"id": "35481-2021-3-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "area-integral"], "summary": "חקירת הפרש של מנה וריבוע ושטח מתחת לגרף", "confidence": "high", "note": ""},
+  {"id": "35481-2021-3-q7", "topics": ["root-functions"], "contents": ["function-investigation", "parameter", "extremum", "graph-transformation"], "summary": "מכפלת x בשורש עם פרמטר והזזה המשיקה לציר x", "confidence": "high", "note": ""},
+  {"id": "35481-2021-3-q8", "topics": ["rational-functions"], "contents": ["optimization", "parallelogram", "area-perimeter"], "summary": "ריבוע ומלבן צמודים בשטח נתון והיקף מינימלי", "confidence": "high", "note": ""}
+] }

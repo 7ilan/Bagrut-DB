@@ -312,7 +312,8 @@ fn scroll_to(app: &App, offset: f32) {
 
 /// Scrolls to an item unless its heading is in view.
 pub fn reveal(app: &App, uid: u64) {
-    let part = [Part::QuestionTitle(uid), Part::Chapter(uid), Part::Question(uid)].into_iter().find(|&p| place(p).is_some());
+    let part =
+        [Part::QuestionTitle(uid), Part::Chapter(uid), Part::Question(uid)].into_iter().find(|&p| place(p).is_some());
     match part {
         // It will move if the pages are being made now.
         Some(p) if !with(|s| s.preview.running) => reveal_part(app, p),

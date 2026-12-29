@@ -90,7 +90,9 @@ class Finder:
                 y = hdr[0]
                 box = p.ink_box(0, y.y0 - 1, p.w * .5, y.y1 + 3)
                 lefts.append(min(c.x0 for c in y.chars) if box is None else box[0])
-        left = float(np.median(lefts))
+        self.header = bool(lefts)
+        # Four papers of winter 2022 were set in Word and have no header.
+        left = float(np.median(lefts)) if lefts else body - 458
         # The header gives the left margin, a few points off now and then: use the layout family's width.
         for width in FAMILY_WIDTHS:
             if -11 < body - left - width < 3:
@@ -375,7 +377,7 @@ class Finder:
                     keep = p.ink[int(nb[1] * SCALE):int(np.ceil(nb[3] * SCALE)), int(nb[0] * SCALE):int(np.ceil(nb[2] * SCALE))].copy()
                     p.ink[int(nb[1] * SCALE):int(np.ceil(nb[3] * SCALE)), int(nb[0] * SCALE):int(np.ceil(nb[2] * SCALE))] = False
                 box = p.ink_box(max(0, L - 12), y0, min(p.w, R + 6), y1)
-                if box and box[0] < L - 11.5: box = p.ink_box(max(0, L - 40), y0, min(p.w, R + 6), y1)   # a figure in the margin
+                if box and box[0] < L - 11.5: box = p.ink_box(max(0, L - (40 if self.header else 70)), y0, min(p.w, R + 6), y1)   # a figure in the margin
                 room = self.room(p, box[1], box[3]) if box else None
                 if isnum:
                     p.ink[int(nb[1] * SCALE):int(np.ceil(nb[3] * SCALE)), int(nb[0] * SCALE):int(np.ceil(nb[2] * SCALE))] = keep
@@ -404,7 +406,7 @@ class Finder:
             rev = self.review.get(i, [])
             rev = ov.get("review", rev)
             out.append({"id": f"{self.id}-q{i+1}", "number": i + 1, "chapter": ov.get("chapter", q["chapter"]),
-                        "chapter_title": ov.get("title") or self.title(titles.get(q["chapter"], "")), "points": self.points(q["chapter"]),
+                        "chapter_title": ov.get("title") or self.title(titles.get(q["chapter"], "")), "points": ov.get("points") or self.points(q["chapter"]),
                         "segments": segs, "review": list(rev), "same_as": None})
         for n, q in self.ov.get("more", {}).items():        # questions whose number is not in the gutter
             out.append({"id": f"{self.id}-q{n}", "number": int(n), "chapter": out[-1]["chapter"], "chapter_title": out[-1]["chapter_title"],

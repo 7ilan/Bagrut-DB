@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "exam_id": "35382-2021-2",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה מזכה ב־30 נקודות.\nמותר לך לענות, באופן מלא או חלקי, על מספר שאלות כרצונך, אך סך הנקודות שתוכל לצבור בשאלון זה לא יעלה על.1 00\nשים לב: הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.",
+ "questions": [
+  {
+   "id": "35382-2021-2-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      43.14,
+      501.14
+     ],
+     "rect": [
+      39.75,
+      203.25,
+      504.75,
+      379.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35382-2021-2-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 1,
+     "column": [
+      43.14,
+      501.14
+     ],
+     "rect": [
+      39.5,
+      443.0,
+      504.5,
+      593.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35382-2021-2-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      43.14,
+      501.14
+     ],
+     "rect": [
+      40.14,
+      58.75,
+      504.5,
+      282.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35382-2021-2-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 2,
+     "column": [
+      43.14,
+      501.14
+     ],
+     "rect": [
+      40.14,
+      300.75,
+      504.5,
+      551.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35382-2021-2-q5",
+   "number": 5,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      43.14,
+      501.14
+     ],
+     "rect": [
+      40.14,
+      71.75,
+      504.5,
+      252.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35382-2021-2-q6",
+   "number": 6,
+   "chapter": 2,
+   "chapter_title": "חשבון דיפרנציאלי ואינטגרלי",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      43.14,
+      501.14
+     ],
+     "rect": [
+      40.14,
+      288.5,
+      504.5,
+      431.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

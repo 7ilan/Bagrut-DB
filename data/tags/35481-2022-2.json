@@ -1,0 +1,10 @@
+{ "schema": 1, "exam_id": "35481-2022-2", "questions": [
+  {"id": "35481-2022-2-q1", "topics": ["word-problems"], "contents": ["motion", "percentages", "quadratic-equation"], "summary": "שני הולכים זה לקראת זה עם מנוחה ושינוי מהירות", "confidence": "high", "note": ""},
+  {"id": "35481-2022-2-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "inscribed-circumscribed", "area-perimeter"], "summary": "משולש ישר זווית במערכת צירים ומעגל חוסם", "confidence": "high", "note": ""},
+  {"id": "35481-2022-2-q3", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "tree-diagram"], "summary": "מועמדים בבחינות במתמטיקה ובאנגלית: הסתברות מותנית", "confidence": "high", "note": ""},
+  {"id": "35481-2022-2-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "similarity", "proof", "area-perimeter"], "summary": "משיק למעגל וקטע מקביל: דמיון, קוטר ויחס שטחים", "confidence": "high", "note": ""},
+  {"id": "35481-2022-2-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "angle-bisector", "area-perimeter"], "summary": "חוצה זווית במשולש: זוויות ואורכים לפי יחס ושטח", "confidence": "high", "note": ""},
+  {"id": "35481-2022-2-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "antiderivative", "tangent-line"], "summary": "חקירת מנה עם x בריבוע במכנה ומשיקים לפונקציה קדומה", "confidence": "high", "note": ""},
+  {"id": "35481-2022-2-q7", "topics": ["root-functions"], "contents": ["function-investigation", "parameter", "extremum", "derivative-graph", "graph-matching", "area-integral"], "summary": "מכפלת x בשורש עם פרמטר: חקירה, גרף הנגזרת ושטח", "confidence": "high", "note": ""},
+  {"id": "35481-2022-2-q8", "topics": ["polynomial-functions"], "contents": ["optimization", "parabola-graph", "right-triangle", "area-perimeter"], "summary": "משולש בין שתי פרבולות בעל שטח מקסימלי", "confidence": "high", "note": ""}
+] }

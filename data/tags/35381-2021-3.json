@@ -1,0 +1,8 @@
+{ "schema": 1, "exam_id": "35381-2021-3", "questions": [
+  {"id": "35381-2021-3-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter"], "summary": "פרבולה: חיתוכים, קדקוד, ישרים מקבילים לצירים ושטח", "confidence": "high", "note": ""},
+  {"id": "35381-2021-3-q2", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "אוכלוסיית עיר שגדלה באחוז קבוע, קדימה ואחורה בזמן", "confidence": "high", "note": ""},
+  {"id": "35381-2021-3-q3", "topics": ["sequences"], "contents": ["geometric-sequence"], "summary": "סדרה הנדסית חיובית לפי שני איברים: מנה ומיקום איבר", "confidence": "high", "note": ""},
+  {"id": "35381-2021-3-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה ישרה שבסיסה מלבן: אלכסון, גובה וזוויות", "confidence": "high", "note": ""},
+  {"id": "35381-2021-3-q5", "topics": ["statistics", "probability"], "contents": ["mean", "standard-deviation", "simple-probability"], "summary": "ציוני חמישה תלמידים, הוספת ציון ושינוי בסטיית התקן", "confidence": "high", "note": ""},
+  {"id": "35381-2021-3-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציוני מבחן ארצי בהתפלגות נורמלית: ממוצע, אחוזים ומספר נבחנים", "confidence": "high", "note": ""}
+] }

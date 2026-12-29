@@ -15,7 +15,7 @@ use std::time::{Duration, Instant};
 use bagr_core::catalog::{Bundle, Catalog, ExamIx, QuestionIx, embedded_bundle};
 use bagr_core::download::{DownloadError, Request};
 use bagr_core::editor::{Placement, SheetDoc, SheetEditor};
-use bagr_core::labels::{exam_label, short_code};
+use bagr_core::labels::{exam_label, short_code, short_sitting};
 use bagr_core::library::{Library, TagOverlay};
 use bagr_core::pdfs::{PdfFolders, PdfKind};
 use bagr_core::search::{Filter, SearchResults};
@@ -604,7 +604,7 @@ impl App {
             Content::Exam(ix) => {
                 let lib = self.library();
                 let exam = lib.catalog().exam(ix);
-                let short = exam_label(exam).replace(", מועד ב", " ב׳");
+                let short = short_sitting(exam);
                 TabInfo {
                     id: tab.id,
                     kind: TabKind::Exam,

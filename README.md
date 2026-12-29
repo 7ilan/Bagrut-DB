@@ -17,7 +17,7 @@
 
 ## What it does
 
-Bagrut DB puts 722 Israeli maths bagrut exams (3, 4 and 5 units, 2003 to 2026) in one table, and lets you build your own
+Bagrut DB puts 756 Israeli maths bagrut exams (3, 4 and 5 units, 2003 to 2026) in one table, and lets you build your own
 test out of their questions. The program is in Hebrew.
 
 ### All the exams in one table
@@ -33,7 +33,7 @@ Zoom out to see everything at once. When the Ministry publishes a new exam, it a
 ### Search by what is in the question
 
 Type "אליפסה" and every exam with an ellipse question lights up, even if the word itself is never written in it.
-4,468 questions are tagged by topic and content.
+4,684 questions are tagged by topic and content.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/search-dark.png">
@@ -71,7 +71,7 @@ with a preview inside the program. One switch adds a last page with the official
 | **Always up to date** | New versions and new exams arrive by themselves |
 | **Works offline** | Exams you opened stay on your PC, or download them all in the settings |
 | **Nothing gets lost** | Saves by itself, and Ctrl+Z undoes |
-| **Official answers** | For 316 of the exams; most are final answers only |
+| **Official answers** | For 323 of the exams; most are final answers only |
 
 <details>
 <summary><b>Questions and answers</b></summary>

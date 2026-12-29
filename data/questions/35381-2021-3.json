@@ -1,0 +1,157 @@
+{
+ "schema": 1,
+ "exam_id": "35381-2021-3",
+ "instructions": "בשאלון זה שש שאלות. תשובה מלאה על שאלה מזכה ב־30 נקודות. מותר לך לענות, באופן מלא או חלקי, על מספר\nשאלות כרצונך, אך סך הנקודות שתוכל לצבור לא יעלה על.1 00\nכתוב את כל החישובים והתשובות בגוף השאלון.\nשים לב: הסבר את כל פעולותיך, כולל חישובים, בפירוט ובצורה ברורה.",
+ "questions": [
+  {
+   "id": "35381-2021-3-q1",
+   "number": 1,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 3,
+     "column": [
+      80.01,
+      538.01
+     ],
+     "rect": [
+      81.25,
+      260.25,
+      541.01,
+      439.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35381-2021-3-q2",
+   "number": 2,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 5,
+     "column": [
+      80.01,
+      538.01
+     ],
+     "rect": [
+      81.25,
+      101.25,
+      541.5,
+      220.5
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35381-2021-3-q3",
+   "number": 3,
+   "chapter": 1,
+   "chapter_title": "אלגברה",
+   "points": null,
+   "segments": [
+    {
+     "page": 7,
+     "column": [
+      80.01,
+      538.01
+     ],
+     "rect": [
+      81.25,
+      104.0,
+      541.5,
+      180.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35381-2021-3-q4",
+   "number": 4,
+   "chapter": 2,
+   "chapter_title": "טריגונומטריה",
+   "points": null,
+   "segments": [
+    {
+     "page": 9,
+     "column": [
+      80.01,
+      538.01
+     ],
+     "rect": [
+      81.25,
+      129.75,
+      541.01,
+      286.75
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35381-2021-3-q5",
+   "number": 5,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה והסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 11,
+     "column": [
+      80.01,
+      538.01
+     ],
+     "rect": [
+      81.25,
+      124.0,
+      541.5,
+      260.0
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  },
+  {
+   "id": "35381-2021-3-q6",
+   "number": 6,
+   "chapter": 3,
+   "chapter_title": "סטטיסטיקה והסתברות",
+   "points": null,
+   "segments": [
+    {
+     "page": 13,
+     "column": [
+      80.01,
+      538.01
+     ],
+     "rect": [
+      81.25,
+      107.5,
+      541.75,
+      391.25
+     ],
+     "masks": []
+    }
+   ],
+   "review": [],
+   "same_as": null
+  }
+ ]
+}

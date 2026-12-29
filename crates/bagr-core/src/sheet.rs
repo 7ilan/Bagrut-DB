@@ -77,10 +77,8 @@ impl Item {
 
 /// What a question of `of` small ones says about them: `ענו על __שניים__ מארבעת הסעיפים א–ד.` Nothing for a single one.
 pub fn auto_note(choose: Option<u32>, of: usize) -> String {
-    const COUNTS: [&str; 10] =
-        ["אחד", "שניים", "שלושה", "ארבעה", "חמישה", "שישה", "שבעה", "שמונה", "תשעה", "עשרה"];
-    const FROM: [&str; 10] =
-        ["", "משני", "משלושת", "מארבעת", "מחמשת", "מששת", "משבעת", "משמונת", "מתשעת", "מעשרת"];
+    const COUNTS: [&str; 10] = ["אחד", "שניים", "שלושה", "ארבעה", "חמישה", "שישה", "שבעה", "שמונה", "תשעה", "עשרה"];
+    const FROM: [&str; 10] = ["", "משני", "משלושת", "מארבעת", "מחמשת", "מששת", "משבעת", "משמונת", "מתשעת", "מעשרת"];
     let last = crate::labels::letter(of as u32);
     let pick = |names: [&'static str; 10], n: usize| names.get(n.wrapping_sub(1)).copied();
     match choose.map(|n| n as usize).filter(|&n| n > 0 && n < of) {

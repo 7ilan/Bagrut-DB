@@ -1,0 +1,7 @@
+{ "schema": 1, "exam_id": "35582-2021-3", "questions": [
+  {"id": "35582-2021-3-q1", "topics": ["analytic-geometry"], "contents": ["parabola", "foci", "directrix", "line", "locus"], "summary": "שתי פרבולות וישר דרך הראשית: מקום גאומטרי של אמצע קטע", "confidence": "high", "note": ""},
+  {"id": "35582-2021-3-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "algebraic-vectors", "dot-product", "box", "plane-equation", "mutual-position"], "summary": "תיבה ונקודות על מקצועותיה: ניצבות למישור ומשוואתו", "confidence": "high", "note": ""},
+  {"id": "35582-2021-3-q3", "topics": ["complex-numbers"], "contents": ["complex-equation", "complex-roots", "regular-polygon", "gauss-plane", "de-moivre", "polar-form"], "summary": "פתרונות משוואה ריבועית כקדקודי מצולע משוכלל", "confidence": "high", "note": ""},
+  {"id": "35582-2021-3-q4", "topics": ["exponential-functions"], "contents": ["composite-function", "function-investigation", "asymptote", "extremum", "derivative-graph"], "summary": "פונקציה לפי תכונותיה, וחקירת המעריכית שלה פחות הפונקציה", "confidence": "high", "note": ""},
+  {"id": "35582-2021-3-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "parameter", "extremum", "area-integral"], "summary": "ביטוי ליניארי פחות לוגריתם עם פרמטר: משפחת פונקציות ושטח", "confidence": "high", "note": ""}
+] }

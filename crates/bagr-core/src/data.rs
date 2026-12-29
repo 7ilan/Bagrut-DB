@@ -19,6 +19,22 @@ pub enum Season {
 pub enum Moed {
     A,
     B,
+    /// Winter for those who missed it (month 2), late winter (3), special summer (9).
+    Special,
+}
+
+impl Season {
+    /// Season and moed by the month in the exam's id. `None` = there is no such sitting.
+    pub fn of_month(month: u8) -> Option<(Season, Moed)> {
+        Some(match month {
+            1 => (Season::Winter, Moed::A),
+            2 | 3 => (Season::Winter, Moed::Special),
+            6 => (Season::Summer, Moed::A),
+            8 => (Season::Summer, Moed::B),
+            9 => (Season::Summer, Moed::Special),
+            _ => return None,
+        })
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]

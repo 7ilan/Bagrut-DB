@@ -67,11 +67,12 @@ fn describe(f: &Filter, lib: &Library) -> String {
     }
     parts.extend(f.codes.iter().map(|x| format!("שאלון {}", num(short_code(x)))));
     parts.extend(f.units.iter().map(|&u| units(u)));
-    parts.extend(f.sittings.iter().map(|s| match s {
-        Sitting::Winter => "חורף".into(),
-        Sitting::SummerA => "קיץ".into(),
-        Sitting::SummerB => "קיץ מועד ב׳".into(),
-    }));
+    if f.sittings.iter().eq(&Sitting::SPECIAL) {
+        parts.push("מועדים מיוחדים".into());
+    } else {
+        let season = |s: &Sitting| if s.is_winter() { "חורף" } else { "קיץ" };
+        parts.extend(f.sittings.iter().map(|s| format!("{} {}", season(s), s.moed().0).trim_end().to_owned()));
+    }
     match f.years {
         YearFilter::Range { from: Some(a), to: Some(b) } => parts.push(span(a, b)),
         YearFilter::Range { from: Some(a), to: None } => parts.push(format!("משנת {}", num(a))),
