@@ -1,12 +1,17 @@
 //! Checks against real exams. The PDFs are not in git; without them these tests say so and pass.
 
+use bagr_core::catalog::{Catalog, QuestionIx};
 use bagr_core::geom::{Rect, Segment};
 use bagr_core::sheet::{Item, Options, Scaling, Sheet};
 use bagr_pdf::*;
 use std::path::{Path, PathBuf};
 
 fn pdf_dir() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/pdf")
+    // A git worktree inside the project finds the files of the project.
+    let here = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let mut all = here.ancestors().map(|d| d.join("data/pdf"));
+    all.find(|d| d.is_dir())
+        .unwrap_or(here.join("../../data/pdf"))
 }
 
 /// The real regions of `data/questions`, and `long`: two questions as one, taller than a page.
@@ -58,6 +63,32 @@ fn question(uid: u64, id: &str) -> Item {
     }
 }
 
+/// Questions and answers as the app finds them.
+struct WithAnswers(Catalog);
+
+impl WithAnswers {
+    fn new() -> Option<Self> {
+        (have_exams() && pdf_dir().join("../solutions").is_dir())
+            .then(|| WithAnswers(Catalog::embedded()))
+    }
+}
+
+impl Resolver for WithAnswers {
+    fn resolve(&self, id: &str) -> Option<QuestionSource> {
+        regions(id)
+    }
+    fn answer(&self, id: &str) -> AnswerSource {
+        let c = &self.0;
+        let Some(s) = c.question_solution(c.question_by_id(id).unwrap()) else {
+            return AnswerSource::None;
+        };
+        AnswerSource::Here {
+            pdf: pdf_dir().join(format!("../solutions/{}.pdf", c.exam(s.exam).id)),
+            segments: s.solution.answer_without_number(s.number).unwrap(),
+        }
+    }
+}
+
 fn chapter(uid: u64) -> Item {
     Item::Chapter {
         uid,
@@ -82,6 +113,7 @@ fn sheet(items: Vec<Item>) -> Sheet {
             question_per_page: false,
             margin_mm: 20.0,
             scaling: Scaling::FillWidth,
+            answers: false,
         },
     }
 }
@@ -417,10 +449,18 @@ fn prints_to_microsoft_print_to_pdf() {
         &PdfStore::new(8),
     )
     .unwrap();
-    let job = match print::printer("Microsoft Print to PDF", out.page_count()) {
-        Ok(job) => job,
+    const NAME: &str = "Microsoft Print to PDF";
+    let abilities = match print::abilities(NAME) {
+        Ok(a) => a,
         Err(e) => return eprintln!("skipped: {e}"),
     };
+    let choice = print::Choice {
+        sides: print::Sides::One,
+        gray: true,
+        copies: 1,
+    };
+    let pages: Vec<usize> = (0..out.page_count()).collect();
+    let job = print::PrintJob::new(NAME, &abilities, choice, &pages, None).unwrap();
     let path = std::env::temp_dir().join(format!("bagr-print-test-{}.pdf", std::process::id()));
     assert!(
         job.run(out.pdf(), "Bagrut DB test", Some(&path), &mut |_| true)
@@ -458,6 +498,199 @@ fn prints_to_microsoft_print_to_pdf() {
             "{a:?} {b:?}"
         );
     }
+}
+
+#[test]
+fn answers_start_a_page_of_their_own() {
+    let mut s = sheet(vec![chapter(1), question(2, "x"), question(3, "x")]);
+    s.options.page_numbers = true;
+    assert_eq!(lay(&s).answers_from, None);
+    s.options.answers = true;
+    let l = lay(&s);
+    assert_eq!((l.pages.len(), l.answers_from), (2, Some(1)));
+    assert!(
+        l.missing_answers.is_empty(),
+        "an answer that does not exist is not missing"
+    );
+    assert_eq!(l.find(Part::Closing).unwrap().0, 0);
+    assert_eq!(l.find(Part::AnswersTitle).unwrap().0, 1);
+    // Beside each other, the first at the right.
+    let (a, b) = (
+        l.find(Part::Answer(2)).unwrap().1,
+        l.find(Part::Answer(3)).unwrap().1,
+    );
+    assert!(a[0] > b[2] && a[1] == b[1], "{a:?} {b:?}");
+
+    struct Lost;
+    impl Resolver for Lost {
+        fn resolve(&self, _: &str) -> Option<QuestionSource> {
+            None
+        }
+        fn answer(&self, _: &str) -> AnswerSource {
+            AnswerSource::Missing
+        }
+    }
+    let l = layout(&s, &Lost, &PdfStore::new(1));
+    assert_eq!(l.missing_answers, [2, 3]);
+    s.items.clear();
+    assert_eq!(lay(&s).answers_from, None);
+}
+
+#[test]
+fn answers_are_whole_in_order_and_do_not_overlap() {
+    let Some(source) = WithAnswers::new() else {
+        return;
+    };
+    // Final answers of all years, worked solutions of 2013 and 2014, and questions without any.
+    let ids = [
+        "35582-2018-6-q1",
+        "35581-2019-6-q3",
+        "35007-2004-6-q2",
+        "35582-2023-6-q2",
+        "35582-2025-6-q4",
+        "35571-2026-1-q2",
+        "35382-2024-1-q5",
+        "35482-2019-8-q3",
+        "35807-2013-6-q2",
+        "35803-2013-6-q3",
+        "35371-2024-6-q1",
+        "35182-2022-6-q3",
+        "35801-2014-1-q2",
+        "35582-2016-6-q1",
+        "35471-2024-8-q8",
+    ];
+    for margin in [10.0, 20.0, 40.0] {
+        for scaling in [Scaling::SameType, Scaling::FillWidth] {
+            let items = ids.iter().enumerate().map(|(i, id)| question(i as u64, id));
+            let mut s = sheet(items.collect());
+            (s.options.answers, s.options.margin_mm, s.options.scaling) = (true, margin, scaling);
+            let l = layout(&s, &source, &PdfStore::new(40));
+            assert!(l.missing.is_empty() && l.missing_answers.is_empty());
+            let from = l.answers_from.unwrap();
+            let mm = 72.0 / 25.4;
+            let mut before = (0, false, 0.0);
+            for (page, p) in l.pages.iter().enumerate().skip(from) {
+                for (i, a) in p.items.iter().enumerate() {
+                    let r = a.rect;
+                    assert!(
+                        r[0] >= margin * mm - 1.0 && r[2] <= l.page_size.0 - margin * mm + 1.0,
+                        "{a:?}"
+                    );
+                    assert!(r[3] <= l.page_size.1 - margin * mm + 1.0, "{a:?}");
+                    for b in &p.items[..i] {
+                        let q = b.rect;
+                        let apart = r[0] >= q[2] - 0.6
+                            || q[0] >= r[2] - 0.6
+                            || r[1] >= q[3] - 0.1
+                            || q[1] >= r[3] - 0.1;
+                        assert!(apart, "page {page}: {a:?} over {b:?}");
+                    }
+                }
+            }
+            for i in 0..ids.len() as u64 {
+                let (page, r) = l.find(Part::Answer(i)).unwrap();
+                let place = (page, r[2] < l.page_size.0 / 2.0 + 1.0, r[1]);
+                // Down the right column, then the left one; after two columns a wide answer goes on below.
+                assert!(
+                    place.0 > before.0 || place.1 >= before.1 || place.2 > before.2,
+                    "{i}"
+                );
+                before = place;
+            }
+        }
+    }
+}
+
+/// The pages of answers against the Ministry's files: the same ink, but for the number. A sample; all with `ALL=1`.
+#[test]
+fn answers_look_as_in_their_source() {
+    let Some(source) = WithAnswers::new() else {
+        return;
+    };
+    let c = &source.0;
+    let all = (0..c.questions().len() as u32).map(QuestionIx);
+    let ids: Vec<&str> = all
+        .filter(|&q| c.question_solution(q).is_some())
+        .map(|q| c.question(q).id.as_str())
+        .collect();
+    let step = if std::env::var_os("ALL").is_some() {
+        1
+    } else {
+        37
+    };
+    let ids: Vec<&str> = ids.into_iter().step_by(step).collect();
+    const PX: f32 = 3.0;
+    let dark_in = |b: &Bitmap, r: Rect| -> f32 {
+        let [x0, y0, x1, y1] = r.map(|v| (v * PX).round().max(0.0) as u32);
+        let row = |y| (x0..x1.min(b.width)).map(move |x| (x, y));
+        let light = |(x, y)| 255.0 - b.rgba[((y * b.width + x) * 4) as usize] as f32;
+        (y0..y1.min(b.height)).flat_map(row).map(light).sum::<f32>() / 255.0
+    };
+    let check = |ids: &[&str]| {
+        let store = PdfStore::new(60);
+        let items = ids.iter().enumerate().map(|(i, id)| question(i as u64, id));
+        let mut s = sheet(items.collect());
+        s.options.answers = true;
+        // The questions themselves are not needed here.
+        struct Only<'a>(&'a WithAnswers);
+        impl Resolver for Only<'_> {
+            fn resolve(&self, _: &str) -> Option<QuestionSource> {
+                None
+            }
+            fn answer(&self, id: &str) -> AnswerSource {
+                self.0.answer(id)
+            }
+        }
+        let out = export(&s, &Only(&source), &store).unwrap();
+        assert!(out.layout.missing_answers.is_empty());
+        let mut ink = vec![0.0; ids.len()];
+        for page in out.layout.answers_from.unwrap()..out.page_count() {
+            let bmp = out
+                .render_page(page, (out.layout.page_size.0 * PX) as u32)
+                .unwrap();
+            let mut titles = std::collections::HashSet::new();
+            for item in &out.layout.pages[page].items {
+                let Part::Answer(uid) = item.part else {
+                    continue;
+                };
+                // The heading comes first, on the page where the answer begins.
+                let first = out.layout.find(item.part) == Some((page, item.rect));
+                if !(first && titles.insert(uid)) {
+                    let r = item.rect;
+                    ink[uid as usize] +=
+                        dark_in(&bmp, [r[0] - 0.5, r[1] - 0.3, r[2] + 0.5, r[3] + 0.3]);
+                }
+            }
+        }
+        for (id, ink) in ids.iter().zip(ink) {
+            let AnswerSource::Here { pdf, segments } = source.answer(id) else {
+                unreachable!()
+            };
+            let file = store.open(&pdf).unwrap();
+            // At the size it has on the sheet, 482 of 480 to 525 points.
+            let widest = ids.iter().flat_map(|id| match source.answer(id) {
+                AnswerSource::Here { segments, .. } => segments,
+                _ => Vec::new(),
+            });
+            let widest = widest
+                .map(|s| s.column[1] - s.column[0])
+                .fold(0.0, f32::max);
+            let text = out.layout.page_size.0 - 2.0 * 20.0 * 72.0 / 25.4;
+            let own = segments[0].column[1] - segments[0].column[0];
+            let alone = render_question(&file, &segments, (text * PX * own / widest) as u32).bitmap;
+            let whole = [0.0, 0.0, alone.width as f32 / PX, alone.height as f32 / PX];
+            let wanted = dark_in(&alone, whole);
+            assert!(
+                (ink - wanted).abs() < 0.03 * wanted + 25.0,
+                "{id}: {ink} instead of {wanted}"
+            );
+        }
+    };
+    std::thread::scope(|scope| {
+        for part in ids.chunks(ids.len().div_ceil(3)) {
+            scope.spawn(|| part.chunks(20).for_each(check));
+        }
+    });
 }
 
 #[test]

@@ -46,6 +46,7 @@ impl SheetDoc {
                     question_per_page: false,
                     margin_mm: 20.0,
                     scaling: Scaling::SameType,
+                    answers: false,
                 },
             },
             name: String::new(),
@@ -499,6 +500,18 @@ mod tests {
         let mut e = plain();
         let uids = (0..n).map(|_| e.add_question_anyway(&l, q(&l, "35007-2006-1-q1"), Placement::End).uid).collect();
         (e, uids)
+    }
+
+    #[test]
+    fn tests_saved_before_there_were_answers() {
+        let mut doc = SheetDoc::new(5, "35582");
+        assert!(!doc.sheet.options.answers);
+        doc.sheet.options.answers = true;
+        let json = serde_json::to_string(&doc).unwrap();
+        assert!(serde_json::from_str::<SheetDoc>(&json).unwrap().sheet.options.answers);
+        let old = json.replace(r#","answers":true"#, "");
+        assert_ne!(old, json);
+        assert!(!serde_json::from_str::<SheetDoc>(&old).unwrap().sheet.options.answers);
     }
 
     #[test]

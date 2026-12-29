@@ -134,6 +134,6 @@ start page), `show_pages` `[first, last]` 0-based inclusive, optional `show_bott
 ## Notes from bagr-pdf for the UI author
 
 - `crates/bagr-pdf/README.md` has the API. `export(&sheet, &resolver, &store)` gives `Exported { layout, pdf() }`; about 17 ms.
-- Unavailable questions print a placeholder: check `Layout::missing` before saving or printing.
+- Unavailable questions print a placeholder: check `Layout::missing` and `missing_answers` before saving or printing.
 - `Layout::{find, hit}` map items to places on a page and back. `BitmapCache` is memory-bounded.
-- `print::dialog(hwnd, pages)` then `PrintJob::run`. The dialog itself has not been opened in tests.
+- Printing: the app has its own screen (`src/screens/my_test/print.rs`); see "Printing" in the README of bagr-pdf.

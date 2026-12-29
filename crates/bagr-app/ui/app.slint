@@ -11,10 +11,11 @@ import { Card } from "components/basics.slint";
 import { TableScreen, TableView } from "screens/table.slint";
 import { ExamScreen, ExamView } from "screens/exam.slint";
 import { TestScreen, TestView } from "screens/my-test.slint";
+import { PrintView } from "screens/my-test-print.slint";
 import { SettingsScreen, SettingsView } from "screens/settings.slint";
 
 // What Rust can reach.
-export { Theme, Tabs, AppState, Overlay, Frame, Editing, TableView, ExamView, TestView, SettingsView }
+export { Theme, Tabs, AppState, Overlay, Frame, Editing, TableView, ExamView, TestView, PrintView, SettingsView }
 
 // A screen fades in and rises 6 px. Hidden screens are not drawn.
 component Stage inherits Rectangle {

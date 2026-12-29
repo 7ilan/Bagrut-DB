@@ -6,7 +6,7 @@ use bagr_core::geom::{Rect, Segment};
 use bagr_core::sheet::{Item, Scaling, Sheet};
 use std::collections::HashMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// Where a question's content comes from.
 #[derive(Debug, Clone, PartialEq)]
@@ -17,9 +17,27 @@ pub struct QuestionSource {
     pub label: String,
 }
 
-/// Finds the source of a question id. Any `Fn(&str) -> Option<QuestionSource>` will do.
+/// The official answer to a question.
+#[derive(Debug, Clone, PartialEq)]
+pub enum AnswerSource {
+    /// There is none.
+    None,
+    /// There is one, but its file is not here.
+    Missing,
+    Here {
+        pdf: PathBuf,
+        segments: Vec<Segment>,
+    },
+}
+
+/// Finds the source of a question id. Any `Fn(&str) -> Option<QuestionSource>` will do where no answers are printed.
 pub trait Resolver {
     fn resolve(&self, question_id: &str) -> Option<QuestionSource>;
+
+    /// Asked only for a sheet with answers.
+    fn answer(&self, _question_id: &str) -> AnswerSource {
+        AnswerSource::None
+    }
 }
 
 impl<F: Fn(&str) -> Option<QuestionSource>> Resolver for F {
@@ -41,6 +59,10 @@ pub enum Part {
     /// The body of a question. One that is split has several.
     Question(u64),
     Closing,
+    /// The heading of the answers, and the title of the test under it.
+    AnswersTitle,
+    /// The answer to a question, with its heading.
+    Answer(u64),
     PageNumber,
 }
 
@@ -67,6 +89,10 @@ pub struct Layout {
     pub pages: Vec<PageLayout>,
     /// `uid`s of questions whose source was not found or could not be read. They are drawn as a placeholder.
     pub missing: Vec<u64>,
+    /// The same for questions whose official answer exists but could not be read.
+    pub missing_answers: Vec<u64>,
+    /// The first of the pages with answers. They are the last ones.
+    pub answers_from: Option<usize>,
 }
 
 impl Layout {
@@ -194,6 +220,11 @@ const CLOSING: Style = Style {
     bold: true,
     gray: BLACK,
 };
+const ANSWER: Style = Style {
+    size: 13.0,
+    bold: true,
+    gray: BLACK,
+};
 const PAGE_NUMBER: Style = Style {
     size: 10.5,
     bold: false,
@@ -206,6 +237,10 @@ const BEFORE_QUESTION: f32 = 20.0;
 const AFTER_CHAPTER: f32 = 14.0;
 const AFTER_QUESTION_TITLE: f32 = 7.0;
 const BEFORE_CLOSING: f32 = 22.0;
+const BEFORE_ANSWER: f32 = 16.0;
+const AFTER_ANSWER_TITLE: f32 = 4.0;
+/// Between two columns of short answers.
+const GUTTER: f32 = 20.0;
 
 /// A block of text with its place in the sheet.
 struct TextBlock {
@@ -256,6 +291,10 @@ impl Piece {
         (self.segment.rect[3] - self.segment.rect[1]) * self.scale
     }
 
+    fn width(&self) -> f32 {
+        (self.segment.rect[2] - self.segment.rect[0]) * self.scale
+    }
+
     fn slice(&self, top: f32, bottom: f32) -> Piece {
         let mut segment = self.segment.clone();
         segment.rect[1] = top;
@@ -273,7 +312,8 @@ impl Piece {
 struct Group {
     /// Text and the space under it.
     heads: Vec<(TextBlock, f32)>,
-    question: Option<u64>,
+    /// What the pieces are.
+    body: Part,
     pieces: Vec<Piece>,
     space_before: f32,
     new_page: bool,
@@ -375,7 +415,7 @@ impl Pager {
         });
     }
 
-    fn exam(&mut self, uid: u64, pieces: Vec<Piece>, gap: f32) {
+    fn exam(&mut self, part: Part, pieces: Vec<Piece>, gap: f32) {
         if pieces.is_empty() {
             return;
         }
@@ -385,7 +425,7 @@ impl Pager {
             self.y += if i > 0 { gap } else { 0.0 };
             let h = p.height();
             x0 = x0.min(p.x);
-            x1 = x1.max(p.x + (p.segment.rect[2] - p.segment.rect[0]) * p.scale);
+            x1 = x1.max(p.x + p.width());
             let y = self.y;
             self.page().ops.push(Op::Exam {
                 file: p.file,
@@ -398,10 +438,25 @@ impl Pager {
         }
         let rect = [x0, from, x1, self.y];
         self.page().items.push(PlacedItem {
-            part: Part::Question(uid),
+            part,
             rect,
             ink: [x0, x1],
         });
+    }
+}
+
+impl Pager {
+    /// A group that fits here.
+    fn group(&mut self, g: Group, gap: f32) {
+        for (b, after) in &g.heads {
+            self.text(b);
+            self.y += after;
+        }
+        if g.pieces.is_empty() {
+            self.y -= g.heads.last().map_or(0.0, |h| h.1);
+        } else {
+            self.exam(g.body, g.pieces, gap);
+        }
     }
 }
 
@@ -431,7 +486,8 @@ pub fn layout(sheet: &Sheet, resolver: &dyn Resolver, store: &PdfStore) -> Layou
     let mut missing = Vec::new();
 
     header(sheet, &mut p);
-    let groups = groups(sheet, resolver, store, &p, &mut missing);
+    let sources = open_sources(sheet, resolver, store);
+    let groups = groups(sheet, &sources, &p, &mut missing);
     let closing = (!sheet.closing.trim().is_empty())
         .then(|| TextBlock::new(Part::Closing, &sheet.closing, CLOSING, width, Align::Center));
     let closing_space = closing
@@ -469,15 +525,25 @@ pub fn layout(sheet: &Sheet, resolver: &dyn Resolver, store: &PdfStore) -> Layou
         p.y = p.bottom - c.height();
         p.text(&c);
     }
+    let mut missing_answers = Vec::new();
+    let answers_from = (o.answers && count > 0).then(|| {
+        answers(
+            sheet,
+            resolver,
+            store,
+            &sources,
+            &mut p,
+            &mut missing_answers,
+        )
+    });
     if o.page_numbers {
         for (i, page) in p.pages.iter_mut().enumerate() {
-            let block = TextBlock::new(
-                Part::PageNumber,
-                &(i + 1).to_string(),
-                PAGE_NUMBER,
-                width,
-                Align::Center,
-            );
+            // The answers are counted on their own: they are handed out apart from the test, or not at all.
+            let text = match answers_from {
+                Some(from) if i >= from => format!("תשובות, עמוד {}", i - from + 1),
+                _ => (i + 1).to_string(),
+            };
+            let block = TextBlock::new(Part::PageNumber, &text, PAGE_NUMBER, width, Align::Center);
             let line = block.lines[0].clone();
             let top = A4.1 - foot / 2.0 - line.height() / 2.0;
             page.items.push(PlacedItem {
@@ -497,6 +563,8 @@ pub fn layout(sheet: &Sheet, resolver: &dyn Resolver, store: &PdfStore) -> Layou
         page_size: A4,
         pages: p.pages,
         missing,
+        missing_answers,
+        answers_from,
     }
 }
 
@@ -611,13 +679,11 @@ fn fields(labels: &[String], p: &mut Pager) {
 
 fn groups(
     sheet: &Sheet,
-    resolver: &dyn Resolver,
-    store: &PdfStore,
+    sources: &HashMap<&str, Opened>,
     p: &Pager,
     missing: &mut Vec<u64>,
 ) -> Vec<Group> {
     let width = p.width;
-    let sources = open_sources(sheet, resolver, store);
     // With one type size, the widest column on the sheet fills the width and decides the scale for all.
     let widest = match sheet.options.scaling {
         Scaling::FillWidth => 0.0,
@@ -696,7 +762,7 @@ fn groups(
                 out.push(Group {
                     space_before: before(&heads),
                     heads,
-                    question: Some(*uid),
+                    body: Part::Question(*uid),
                     pieces,
                     new_page,
                 });
@@ -707,7 +773,7 @@ fn groups(
         out.push(Group {
             space_before: before(&heads),
             heads,
-            question: None,
+            body: Part::Question(0),
             pieces: Vec::new(),
             new_page,
         });
@@ -738,26 +804,182 @@ fn open_sources<'a>(
         let Some(source) = resolver.resolve(question_id) else {
             continue;
         };
-        let Ok(file) = store.open(&source.pdf) else {
-            continue;
-        };
-        let segments: Vec<_> = source
-            .segments
-            .into_iter()
-            .filter(|s| is_usable(s, &file))
-            .collect();
-        if !segments.is_empty() && file.embeddable().is_some() {
-            out.insert(
-                question_id.as_str(),
-                Opened {
-                    file,
-                    segments,
-                    label: source.label,
-                },
-            );
+        if let Some(opened) = open(store, &source.pdf, source.segments, source.label) {
+            out.insert(question_id.as_str(), opened);
         }
     }
     out
+}
+
+fn open(store: &PdfStore, pdf: &Path, segments: Vec<Segment>, label: String) -> Option<Opened> {
+    let file = store.open(pdf).ok()?;
+    let segments: Vec<_> = segments
+        .into_iter()
+        .filter(|s| is_usable(s, &file))
+        .collect();
+    (!segments.is_empty() && file.embeddable().is_some()).then_some(Opened {
+        file,
+        segments,
+        label,
+    })
+}
+
+/// Pages with the answer to every question in order, starting on a new one. Short answers stand in two columns, the
+/// right one first; worked solutions take the full width and may go on over the page. Returns the first page.
+fn answers(
+    sheet: &Sheet,
+    resolver: &dyn Resolver,
+    store: &PdfStore,
+    questions: &HashMap<&str, Opened>,
+    p: &mut Pager,
+    missing: &mut Vec<u64>,
+) -> usize {
+    p.next();
+    let from = p.pages.len() - 1;
+    let (width, gap) = (p.width, SEGMENT_GAP * p.width);
+    let title = |text, style| TextBlock::new(Part::AnswersTitle, text, style, width, Align::Center);
+    p.text(&title("תשובות", TITLE));
+    if !sheet.title.trim().is_empty() {
+        p.y += 4.0;
+        p.text(&title(&sheet.title, SUBTITLE));
+    }
+
+    let mut found = Vec::new();
+    for item in &sheet.items {
+        let Item::Question {
+            uid,
+            question_id,
+            number,
+            ..
+        } = item
+        else {
+            continue;
+        };
+        let answer = match resolver.answer(question_id) {
+            AnswerSource::None => Err("אין פתרון רשמי"),
+            AnswerSource::Missing => Err("[התשובה אינה זמינה כרגע]"),
+            AnswerSource::Here { pdf, segments } => {
+                open(store, &pdf, segments, String::new()).ok_or("[התשובה אינה זמינה כרגע]")
+            }
+        };
+        if matches!(answer, Err(note) if note.starts_with('[')) {
+            missing.push(*uid);
+        }
+        found.push((*uid, *number, answer));
+    }
+    // One type size for all answers, not larger than that of the questions.
+    let widest = (questions.values())
+        .chain(found.iter().filter_map(|f| f.2.as_ref().ok()))
+        .flat_map(|s| &s.segments)
+        .map(|s| s.column[1] - s.column[0])
+        .fold(0.0, f32::max);
+    let column = (width - GUTTER) / 2.0;
+    let page = p.bottom - p.top;
+    let mut short: Vec<Group> = Vec::new();
+    for (uid, number, answer) in found {
+        let group = |width: f32| {
+            let text = |text: &str, style| {
+                TextBlock::new(Part::Answer(uid), text, style, width, Align::Right)
+            };
+            let mut heads = vec![(text(&format!("שאלה {number}"), ANSWER), AFTER_ANSWER_TITLE)];
+            let pieces = match &answer {
+                Ok(a) => answer_pieces(a, p.width / widest, width),
+                Err(note) => {
+                    heads.push((text(note, BODY), 0.0));
+                    Vec::new()
+                }
+            };
+            Group {
+                heads,
+                body: Part::Answer(uid),
+                pieces,
+                space_before: BEFORE_ANSWER,
+                new_page: false,
+            }
+        };
+        let narrow = group(column);
+        let fits = |piece: &Piece| piece.width() <= column + 0.5;
+        if narrow.pieces.iter().all(fits) && narrow.height(gap) <= page {
+            short.push(narrow);
+            continue;
+        }
+        let mut wide = group(width);
+        wide.pieces.iter_mut().for_each(|piece| piece.x += p.left);
+        two_columns(p, std::mem::take(&mut short), column, gap);
+        let room = p.left_over() - wide.space_before;
+        if wide.height(gap) > room && room < wide.heads_height() + 0.35 * page {
+            p.next();
+        }
+        place(p, wide, gap);
+    }
+    two_columns(p, short, column, gap);
+    from
+}
+
+/// `x` counts from the left edge of the area that the answer gets, until it is placed.
+fn answer_pieces(source: &Opened, scale: f32, width: f32) -> Vec<Piece> {
+    // White that all parts have at their right.
+    let spare = (source.segments.iter())
+        .map(|s| s.column[1] - s.rect[2])
+        .fold(f32::MAX, f32::min);
+    let fit = |s: &Segment| Piece {
+        file: source.file.clone(),
+        segment: s.clone(),
+        scale,
+        x: width - (s.column[1] - spare - s.rect[0]) * scale,
+    };
+    source.segments.iter().map(fit).collect()
+}
+
+/// Fills the right column and then the left one; the last page gets columns of about the same height.
+fn two_columns(p: &mut Pager, mut groups: Vec<Group>, column: f32, gap: f32) {
+    let (left, width) = (p.left, p.width);
+    while !groups.is_empty() {
+        p.space(BEFORE_ANSWER);
+        let (top, room) = (p.y, p.left_over() + 0.01);
+        let heights: Vec<f32> = groups.iter().map(|g| g.height(gap)).collect();
+        let stack =
+            |h: &[f32]| h.iter().sum::<f32>() + BEFORE_ANSWER * h.len().saturating_sub(1) as f32;
+        let fill = |h: &[f32]| {
+            (0..=h.len())
+                .rfind(|&n| stack(&h[..n]) <= room)
+                .unwrap_or(0)
+        };
+        let mut right = fill(&heights);
+        let count = right + fill(&heights[right..]);
+        if count == 0 {
+            // Every answer fits on an empty page.
+            p.next();
+            continue;
+        }
+        if count == heights.len() || count == right {
+            let height = |n: usize| stack(&heights[..n]).max(stack(&heights[n..count]));
+            right = (1..=count)
+                .min_by(|&a, &b| height(a).total_cmp(&height(b)))
+                .unwrap_or(right);
+        }
+        let mut lowest = top;
+        p.width = column;
+        for (i, mut g) in groups.drain(..count).enumerate() {
+            if i == 0 || i == right {
+                p.y = top;
+            } else {
+                p.y += BEFORE_ANSWER;
+            }
+            p.left = if i < right {
+                left + width - column
+            } else {
+                left
+            };
+            g.pieces.iter_mut().for_each(|piece| piece.x += p.left);
+            p.group(g, gap);
+            lowest = p.y.max(lowest);
+        }
+        (p.left, p.width, p.y) = (left, width, lowest);
+        if !groups.is_empty() {
+            p.next();
+        }
+    }
 }
 
 /// Scales the segments so that a column of `widest` points, or their own column if that is wider, fills the width.
@@ -785,15 +1007,7 @@ fn place(p: &mut Pager, g: Group, gap: f32) {
     p.space(before);
     let whole = g.height(gap) <= p.left_over() + 0.01;
     if whole {
-        for (b, after) in &g.heads {
-            p.text(b);
-            p.y += after;
-        }
-        if g.pieces.is_empty() {
-            p.y -= g.heads.last().map_or(0.0, |h| h.1);
-        } else {
-            p.exam(g.question.unwrap_or_default(), g.pieces, gap);
-        }
+        p.group(g, gap);
         return;
     }
 
@@ -821,7 +1035,7 @@ fn place(p: &mut Pager, g: Group, gap: f32) {
         if i > 0 {
             p.next();
         }
-        p.exam(g.question.unwrap_or_default(), part, gap);
+        p.exam(g.body, part, gap);
     }
 }
 

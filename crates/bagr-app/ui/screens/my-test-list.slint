@@ -189,6 +189,7 @@ component PageSettings inherits VerticalLayout {
     SwitchRow { text: "כל שאלה בעמוד חדש"; element-id: "option-question-per-page"; on: TestView.question-per-page; toggled(on) => { TestView.set-option("question-per-page", on); } }
     SwitchRow { text: "מספרי עמודים"; element-id: "option-page-numbers"; on: TestView.page-numbers; toggled(on) => { TestView.set-option("page-numbers", on); } }
     SwitchRow { text: "„בהצלחה!” בסוף"; element-id: "option-closing"; on: TestView.closing; toggled(on) => { TestView.set-option("closing", on); } }
+    SwitchRow { text: "תשובות בסוף, בעמוד נפרד"; element-id: "option-answers"; on: TestView.answer-pages; toggled(on) => { TestView.set-option("answers", on); } }
 }
 
 export component TestList inherits Rectangle {
@@ -313,6 +314,6 @@ export component TestList inherits Rectangle {
             PageSettings { }
         }
         // Measures the height also while it is closed.
-        settings := Rectangle { visible: false; width: 0px; height: 0px; preferred-height: (TestView.answers > 0 ? 7 : 6) * Theme.u(32px) + Theme.u(54px); }
+        settings := Rectangle { visible: false; width: 0px; height: 0px; preferred-height: (TestView.answers > 0 ? 8 : 7) * Theme.u(32px) + Theme.u(54px); }
     }
 }
