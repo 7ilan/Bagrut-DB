@@ -460,9 +460,13 @@ impl Watch<'_> {
         let mut entry = Entry { made_by: self.version.into(), added: Some(self.now), ..Entry::new(id) };
         // Dividing is the difficult part; whatever goes wrong there, the exam itself can be shown.
         if let Ok(d) = self.reader.divide(pdf, id, self.taxonomy) {
-            let another = d.code.as_ref().is_some_and(|c| c != code)
-                || d.year.is_some_and(|y| y != year)
-                || d.month.is_some_and(|m| m != month);
+            // Not every summer paper says that it is of the second sitting. Papers of a new programme may be printed with the
+            // code of the old one, as in winter 2018.
+            let winter = |m: u8| m == 1;
+            let same_sitting = d.year == Some(year) && d.month.is_some_and(|m| winter(m) == winter(month));
+            let another = d.year.is_some_and(|y| y != year)
+                || d.month.is_some_and(|m| winter(m) != winter(month))
+                || d.code.as_ref().is_some_and(|c| c != code && !same_sitting);
             if another {
                 return None;
             }
@@ -636,7 +640,9 @@ mod tests {
     #[derive(Default)]
     struct Fake {
         fail: bool,
+        code: Option<&'static str>,
         year: Option<u16>,
+        month: Option<u8>,
     }
     impl Reader for Fake {
         fn pages(&self, _: &[u8]) -> Result<Vec<(f32, f32)>, String> {
@@ -651,9 +657,9 @@ mod tests {
                 questions: e.questions.unwrap(),
                 tags: e.tags.unwrap(),
                 text_layer: TextLayer::Full,
-                code: None,
+                code: self.code.map(Into::into),
                 year: self.year,
-                month: None,
+                month: self.month,
             })
         }
         fn answers(&self, _: &[u8], _: &QuestionFile) -> Result<Answers, String> {
@@ -805,7 +811,9 @@ mod tests {
         for (body, reader) in [
             (&PDF[..12], Fake::default()),
             (&b"<html> %%EOF"[..], Fake::default()),
-            (PDF, Fake { year: Some(2023), fail: false }),
+            (PDF, Fake { year: Some(2023), ..Fake::default() }),
+            (PDF, Fake { month: Some(6), ..Fake::default() }),
+            (PDF, Fake { code: Some("35804"), ..Fake::default() }),
         ] {
             let b = Bench { reader, ..Bench::new(Date::new(2024, 3, 20)) };
             b.site.list(1, &[("35572-2024-1", false), ("35572-2023-8", false)]);
@@ -814,6 +822,15 @@ mod tests {
             assert_eq!((found.exams.len(), found.stopped), (0, None));
             assert!(b.rounds().later.contains_key("35572-2024-1") && !b.dir.path().join("pdf").exists());
         }
+    }
+
+    #[test]
+    fn a_new_programme_may_print_the_old_code() {
+        let reader = Fake { code: Some("35807"), year: Some(2024), month: Some(1), fail: false };
+        let b = Bench { reader, ..Bench::new(Date::new(2024, 3, 20)) };
+        b.site.list(1, &[("35572-2024-1", false), ("35572-2023-8", false)]);
+        b.site.put(exam_url(SITE, "35572-2024-1"), Answer::Pdf(PDF));
+        assert_eq!(b.round().exams, ["35572-2024-1"]);
     }
 
     #[test]
