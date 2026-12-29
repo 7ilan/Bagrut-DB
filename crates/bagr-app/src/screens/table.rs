@@ -165,10 +165,7 @@ pub fn wire(app: &App) {
 
 pub fn on_event(app: &App, event: &Event) {
     match event {
-        Event::Ready => {
-            begin(app);
-            refresh(app);
-        }
+        Event::Ready => rebuild(app),
         Event::TagsChanged(_) => find_used(app),
         // Before the start is complete there is nothing to show.
         Event::FilterChanged if app.is_ready() => refresh(app),
@@ -386,6 +383,56 @@ fn sync<T: Clone + PartialEq + 'static>(model: &VecModel<T>, new: Vec<T>) {
     }
 }
 
+/// Makes the table anew from the archive: at the start, and whenever exams came or went while the program runs. `App` must
+/// already have the new library and the results of the search in it. The search, the zoom, the exam with the keyboard and
+/// what is seen of the table stay; only at the very top does a new sitting come into view.
+pub fn rebuild(app: &App) {
+    let ui = app.ui();
+    let view = ui.global::<TableView>();
+    let (old, before) = (view_of(&view), size_now(&view, text_scale(app)));
+    let (current, had) = (view.get_current(), STATE.with_borrow(State::keys));
+    begin(app);
+    STATE.with_borrow_mut(|s| {
+        s.current = app.library().catalog().exam_by_id(&current).and_then(|e| place_of(&s.table, e));
+        // The place to go back to is one in the table without a search.
+        s.place = kept(&had.all, &s.keys().all, s.place / before.row) * before.row;
+    });
+    refresh(app);
+
+    let (now, after) = (STATE.with_borrow(State::keys), size_now(&view, text_scale(app)));
+    let bottom = now.rows.len() as f32 * after.row + zoom::EDGE - old.height;
+    let hidden = now.papers.len() as f32 * after.column + after.year + after.sitting + zoom::EDGE - old.width;
+    let offset = kept(&had.rows, &now.rows, old.offset / before.row) * after.row;
+    let from_right = kept(&had.papers, &now.papers, old.from_right / before.column) * after.column;
+    view.set_offset(offset.min(bottom).max(0.0));
+    view.set_from_right(from_right.min(hidden).max(0.0));
+}
+
+/// The rows and papers by name, because their numbers change with the archive.
+#[derive(Default)]
+struct Keys {
+    /// All rows, and those on show.
+    all: Vec<(u16, Season)>,
+    rows: Vec<(u16, Season)>,
+    papers: Vec<String>,
+}
+
+/// Where the place `at`, counted in rows or papers, is after some were added or taken away. The beginning stays the
+/// beginning.
+fn kept<K: PartialEq>(old: &[K], new: &[K], at: f32) -> f32 {
+    let whole = at.max(0.0).floor();
+    let found = old.get(whole as usize).and_then(|key| new.iter().position(|k| k == key));
+    if at <= 0.0 { 0.0 } else { found.map_or(at, |i| i as f32 + at - whole) }
+}
+
+/// The years that the filter lets through. An end that the user did not move is open, so it follows the archive.
+fn chosen_years(f: &Filter, (first, last): (u16, u16)) -> (u16, u16) {
+    match f.years {
+        YearFilter::Range { from, to } => (from.unwrap_or(first), to.unwrap_or(last)),
+        _ => (first, last),
+    }
+}
+
 /// Everything that depends on the archive only.
 fn begin(app: &App) {
     find_used(app);
@@ -397,9 +444,20 @@ fn begin(app: &App) {
     view.set_last_year(last.into());
     let all = SharedString::from("הכול");
     let names = units(&lib).into_iter().map(|u| u.to_string().into());
-    view.set_units(ModelRc::new(VecModel::from_iter([all.clone()].into_iter().chain(names))));
-    view.set_seasons(ModelRc::new(VecModel::from_iter([all, "חורף".into(), "קיץ".into(), "קיץ ב׳".into()])));
-    STATE.with_borrow_mut(|s| s.table = Table::new(lib.catalog()));
+    let names: Vec<SharedString> = [all.clone()].into_iter().chain(names).collect();
+    // New buttons would lose the keyboard, so only if there is something new.
+    if !view.get_units().iter().eq(names.iter().cloned()) {
+        view.set_unit_levels(ModelRc::new(VecModel::from_iter(units(&lib).into_iter().map(i32::from))));
+        view.set_units(ModelRc::new(VecModel::from(names)));
+    }
+    if view.get_seasons().row_count() == 0 {
+        view.set_seasons(ModelRc::new(VecModel::from_iter([all, "חורף".into(), "קיץ".into(), "קיץ ב׳".into()])));
+    }
+    STATE.with_borrow_mut(|s| {
+        s.table = Table::new(lib.catalog());
+        // The numbers of the columns mean something else now; without cells `show_columns` starts over.
+        s.cells.clear();
+    });
 }
 
 fn find_used(app: &App) {
@@ -462,11 +520,7 @@ fn refresh(app: &App) {
         view.set_code(at(codes.iter().position(|c| filter.codes.contains(c))));
         view.set_unit(at(units(&lib).iter().position(|u| filter.units.contains(u))));
         view.set_season(at(SEASONS.iter().position(|x| filter.sittings.contains(x))));
-        let (first, last) = years(c);
-        let (from, to) = match filter.years {
-            YearFilter::Range { from, to } => (from.unwrap_or(first), to.unwrap_or(last)),
-            _ => (first, last),
-        };
+        let (from, to) = chosen_years(&filter, years(c));
         view.set_from_year(from.into());
         view.set_to_year(to.into());
         view.set_search_text(filter.text.as_str().into());
@@ -486,6 +540,16 @@ fn refresh(app: &App) {
 }
 
 impl State {
+    fn keys(&self) -> Keys {
+        let key = |r: &bagr_core::table::Row| (r.year, r.sitting);
+        let shown = self.table.rows.iter().zip(self.sittings.iter()).filter(|(_, s)| s.shown);
+        Keys {
+            all: self.table.rows.iter().map(key).collect(),
+            rows: shown.map(|(r, _)| key(r)).collect(),
+            papers: self.papers.iter().map(|p| p.code.into()).collect(),
+        }
+    }
+
     fn show_columns(&mut self, c: &Catalog, f: &Filter) {
         let table = &self.table;
         let fits = |&i: &usize| {
@@ -501,7 +565,7 @@ impl State {
             let text: SharedString = words::units(table.columns[i].units).into();
             match bands.last_mut().filter(|b| b.text == text) {
                 Some(b) => b.count += 1,
-                None => bands.push(UnitBand { text, from: at as i32, count: 1 }),
+                None => bands.push(UnitBand { text, units: table.columns[i].units.into(), from: at as i32, count: 1 }),
             }
         }
         let paper = |&i: &usize| {
@@ -551,6 +615,7 @@ impl State {
                     let name = words::cell(&exam_label(exam), &exam.code, &text, look, solution);
                     ExamCell {
                         exam: exam.id.as_str().into(),
+                        units: exam.units.into(),
                         column: at as i32,
                         text: text.into(),
                         short: short.into(),
@@ -759,6 +824,25 @@ mod tests {
         assert!(
             shown(&s).iter().all(|r| r.cells.row_count() == 1 && r.cells.row_data(0).unwrap().look == CellLook::Plain)
         );
+    }
+
+    #[test]
+    fn places_in_a_table_that_changed() {
+        let rows = [(2026, Season::SummerA), (2026, Season::Winter), (2025, Season::SummerB)];
+        let new = [&[(2027, Season::Winter)], &rows[..]].concat();
+        assert_eq!(kept(&rows, &new, 0.0), 0.0, "at the top the new row is seen");
+        assert_eq!(kept(&rows, &new, 1.25), 2.25);
+        assert_eq!(kept(&new, &rows, 2.25), 1.25);
+        assert_eq!((kept(&new, &rows, 0.5), kept(&rows, &new, 9.5)), (0.5, 9.5), "a row that is gone");
+    }
+
+    #[test]
+    fn an_open_end_follows_the_archive() {
+        let years = |from, to| Filter { years: YearFilter::Range { from, to }, ..nothing() };
+        assert_eq!(chosen_years(&nothing(), (2003, 2027)), (2003, 2027));
+        assert_eq!(chosen_years(&years(Some(2020), None), (2003, 2026)), (2020, 2026));
+        assert_eq!(chosen_years(&years(Some(2020), None), (2003, 2027)), (2020, 2027));
+        assert_eq!(chosen_years(&years(None, Some(2024)), (2003, 2027)), (2003, 2024), "chosen, so it stays");
     }
 
     #[test]

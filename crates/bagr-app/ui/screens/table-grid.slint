@@ -3,7 +3,7 @@
 // cells that are not made yet.
 import { Theme, Motion } from "../theme.slint";
 import { Txt, FocusRing, ScrollArea, Overlay } from "../components/all.slint";
-import { TableView, ExamCell, CellLook, CellFace, TableSize, Sitting } from "table-view.slint";
+import { TableView, ExamCell, CellLook, CellFace, TableSize, Sitting, Level } from "table-view.slint";
 
 component Cell inherits Rectangle {
     in property <ExamCell> cell;
@@ -30,8 +30,8 @@ component Cell inherits Rectangle {
 
     border-radius: min(Theme.r-button, self.height / 4);
     border-width: 1px;
-    border-color: hot ? Theme.accent : hit ? Theme.cellmarkline : cell.look == CellLook.faded ? Theme.ctl : Theme.cellline;
-    background: hot ? Theme.accent : hit ? Theme.cellmark : cell.look == CellLook.faded ? Theme.side : Theme.cell;
+    border-color: hot ? Level.ink(cell.units) : hit ? Theme.cellmarkline : cell.look == CellLook.faded ? Theme.ctl : Level.outline(cell.units);
+    background: hot ? Level.ink(cell.units) : hit ? Theme.cellmark : cell.look == CellLook.faded ? Theme.side : Level.fill(cell.units);
     transform-scale: ta.pressed ? 0.98 : 1;
     animate background, border-color, transform-scale { duration: Theme.d-hover; }
     accessible-role: button;
@@ -126,7 +126,7 @@ component Cell inherits Rectangle {
             y: parent.height - 3px;
             width: parent.width * root.cell.part;
             height: 3px;
-            background: root.hot ? Theme.on : Theme.accent;
+            background: root.hot ? Theme.on : Level.ink(root.cell.units);
         }
     }
     if root.focused: FocusRing { shown: true; radius: root.border-radius; }
@@ -177,6 +177,10 @@ export component Grid inherits Rectangle {
     changed sweeps => { sweep-runs = false; again.running = true; }
     again := Timer { running: false; interval: 1ms; triggered => { self.running = false; root.sweep-runs = true; } }
 
+    // The rules between rows, in whole pixels of the screen, so that no zoom or scale of Windows blurs them.
+    property <length> year-rule: max(1phx, round(2px / 1phx) * 1phx);
+    property <length> sitting-rule: max(1phx, floor(1px / 1phx) * 1phx);
+
     // In whole pixels, for sharp edges.
     pure function right-of(index: int) -> length { return round((content-width - labels - index * column) / 1px) * 1px; }
 
@@ -205,8 +209,8 @@ export component Grid inherits Rectangle {
                 width: band.count * root.column - 12px;
                 height: root.m.band;
                 // Over the first column, where it is seen however wide the group is.
-                Text { x: parent.width - max(self.width, (root.column - 12px + self.width) / 2); y: parent.height - 6px - self.height; height: 1.35 * root.m.small; text: band.text; font-size: root.m.small; color: Theme.ink2; vertical-alignment: center; }
-                Rectangle { y: parent.height - 2px; height: 2px; background: Theme.line2; }
+                Text { x: parent.width - max(self.width, (root.column - 12px + self.width) / 2); y: parent.height - 6px - self.height; height: 1.35 * root.m.small; text: band.text; font-size: root.m.small; font-weight: 700; color: Level.ink(band.units); vertical-alignment: center; }
+                Rectangle { y: parent.height - 3px; height: 3px; border-radius: 1.5px; background: Level.outline(band.units); }
             }
             for paper[i] in TableView.papers: Rectangle {
                 x: root.right-of(i + 1);
@@ -317,12 +321,16 @@ export component Grid inherits Rectangle {
                             Txt { x: 0px; y: parent.two ? (parent.height - parent.first - parent.second) / 2 - 1px : (parent.height - self.height) / 2; width: root.m.sitting - 2px; height: parent.first; text: root.m.brief-sittings ? row.brief : row.season; font-size: root.m.text; }
                             if self.two: Txt { x: 0px; y: (parent.height + parent.first - parent.second) / 2; width: root.m.sitting - 2px; height: parent.second; text: row.second; font-size: root.m.small; color: Theme.ink3; }
                         }
-                        if row.year != "" && row.place > 0: Rectangle {
+                        // Thick above a year. Thin above another sitting of the same year, where it stops short of the
+                        // years, so that a year with its sittings is one block.
+                        if row.place > 0: Rectangle {
+                            property <bool> new-year: row.year != "";
+                            property <length> top: root.area-y + row.place * root.m.row - area.offset;
                             x: area.offset-x + root.left-edge;
-                            y: 0px;
-                            width: area.width - root.left-edge;
-                            height: 1px;
-                            background: Theme.line2;
+                            y: round((self.top - self.height / 2) / 1phx) * 1phx - self.top;
+                            width: area.width - root.left-edge - (self.new-year ? 0px : root.m.year);
+                            height: self.new-year ? root.year-rule : root.sitting-rule;
+                            background: self.new-year ? Theme.yearline : Theme.sittingline;
                         }
                     }
                 }

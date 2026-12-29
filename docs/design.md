@@ -155,7 +155,7 @@ Right to left. A 52 high bar, then one rounded surface with 12 around it. The ac
 
 | Position | Tab | Closable |
 |---|---|---|
-| First, at the right | `כל הבגרויות` | no |
+| First, at the right | the logo and `Bagrut DB`: the table, the main page | no |
 | Next, in the order opened | each open exam: `572 · קיץ 2023 ב׳` | yes |
 | Last, pinned at the left | `המבחן שלי` with a count of its questions | no |
 
@@ -164,7 +164,7 @@ Right to left. A 52 high bar, then one rounded surface with 12 around it. The ac
 - Exam tabs are 190 wide and shrink to 150 (13 px type), where `582 • קיץ 2018 ב׳` still fits in full; then the strip scrolls. Only the exam tabs shrink, never the two fixed ones.
 - Restore open tabs on the next start.
 - Window buttons sit at the far left, close outermost, after the theme button. If the toolkit cannot draw its own title bar well (snap layouts, resize edges, caption hit-testing), keep the system title bar and put the tab bar under it.
-- Minimum window 1024 x 600 (a 1080p screen at 150% has about 670 above the taskbar), default 1440 x 900. Below 1200 the app name is dropped and only the mark stays. Nothing else hides: there are no drawers.
+- Minimum window 1024 x 600 (a 1080p screen at 150% has about 670 above the taskbar), default 1440 x 900. Nothing hides: there are no drawers.
 
 ## Screen 1: כל הבגרויות
 
@@ -177,6 +177,10 @@ Filters at the right (256; 232 below 1200), table in the rest.
 - Order: units ascending, and inside a unit the newest paper first, so the top rows are filled next to their labels. With more than one unit, a band above the codes names the units and the header keeps only the years.
 - Columns share the width, at least 96 each, then the table scrolls sideways. Header, year and sitting stay in place.
 - A paper that did not exist in that sitting is blank: no box, no dash.
+- Rules between rows: `yearline`, 2 px, above each year, under everything; `sittingline`, 1 px, between the sittings of a year, only
+  as far as the year column. Both are rounded to whole pixels of the screen, so they are sharp at every zoom and scale.
+- Colour says the level: 5, 4 and 3 units have their own button fill, outline, hover and heading (`u5`, `u4`, `u3`). The same colour is
+  under the number in the units filter. A match is always marker yellow and one that does not match has no level colour.
 
 ### Zoom
 

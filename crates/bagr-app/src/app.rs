@@ -258,6 +258,20 @@ impl App {
         );
     }
 
+    /// For the harness: other exams while the program runs, as far as the table goes. Open exam tabs are closed, because
+    /// they hold numbers of the old archive.
+    #[cfg(feature = "harness")]
+    pub fn swap_archive(&self, bundle: bagr_core::data::Bundle) {
+        for tab in self.tabs().open().to_vec() {
+            self.close_tab(tab.id);
+        }
+        let overlay = self.library().overlay().clone();
+        self.0.library.replace(Library::new(Catalog::new(bundle), overlay));
+        let results = self.library().search(&self.filter());
+        self.0.results.replace(results);
+        screens::table::rebuild(self);
+    }
+
     pub fn ui(&self) -> MainWindow {
         self.0.ui.upgrade().expect("the window lives as long as the event loop")
     }

@@ -1,8 +1,9 @@
 // What the table screen shows and asks for. Filled by src/screens/table.rs.
+import { Theme } from "../theme.slint";
 
 export struct Paper { code: string, short: string, years: string, brief-years: string, tip: string }
 // Neighbouring columns with the same number of units.
-export struct UnitBand { text: string, from: int, count: int }
+export struct UnitBand { text: string, units: int, from: int, count: int }
 
 // What a cell of the table has room for:
 // `line`   "5 שאלות  יש פתרון"
@@ -39,6 +40,8 @@ export enum CellLook { plain, match, faded }
 
 export struct ExamCell {
     exam: string,
+    // The level of the paper: 5, 4 or 3.
+    units: int,
     // Counted from the right.
     column: int,
     text: string,
@@ -66,6 +69,13 @@ export struct Sitting {
     // False when the search leaves the row out.
     shown: bool,
     cells: [ExamCell],
+}
+
+// The colours of a level: 5 units, 4, and 3 for the rest. Exam buttons, headings and the filter share them.
+export global Level {
+    public pure function ink(units: int) -> color { return units == 5 ? Theme.u5 : units == 4 ? Theme.u4 : Theme.u3; }
+    public pure function fill(units: int) -> color { return units == 5 ? Theme.u5soft : units == 4 ? Theme.u4soft : Theme.u3soft; }
+    public pure function outline(units: int) -> color { return units == 5 ? Theme.u5line : units == 4 ? Theme.u4line : Theme.u3line; }
 }
 
 export struct Pill { id: string, text: string, on: bool, dim: bool, tip: string }
@@ -122,6 +132,8 @@ export global TableView {
     callback search(text: string);
     callback leave-search();
     in property <[string]> units;
+    // The levels of all but the first of them.
+    in property <[int]> unit-levels;
     in-out property <int> unit;
     callback pick-unit(index: int);
     in property <[PillGroup]> contents;

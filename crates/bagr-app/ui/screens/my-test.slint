@@ -94,7 +94,7 @@ export component TestScreen inherits Rectangle {
         icon: @image-url("../../../../design/icons/sheet.svg");
         title: "המבחן עוד ריק";
         body: "פותחים בגרות ולוחצים על „הוספה למבחן” ליד כל שאלה שרוצים.\nכאן מסדרים, משנים כותרות ומדפיסים.";
-        Btn { text: "לכל הבגרויות"; kind: ButtonKind.primary; element-id: "empty-to-table"; clicked => { TestView.to-table(); } }
+        Btn { text: "לבחירת בגרות"; kind: ButtonKind.primary; element-id: "empty-to-table"; clicked => { TestView.to-table(); } }
     }
     if !root.empty: Desk { x: root.side; y: header.height; width: root.right; height: root.height - header.height; }
 

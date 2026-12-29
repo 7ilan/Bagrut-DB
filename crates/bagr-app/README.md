@@ -104,6 +104,8 @@ For the test tab: `add QUESTION_ID`, `press|move|release X Y` for dragging, `lat
 save dialog writes a real file**, to `export_dir` of settings.json or else the user's Documents: put `export_dir` in
 the state folder first. Windows 11 shows the print dialog from another process, so `dialog` cannot reach it.
 
+`archive FILE.json` puts another archive in while the program runs (the format of `BAGRUT_DB_BUNDLE`).
+
 `text-size PERCENT`, `zoom PERCENT|fit`, `ctrl-wheel X Y NOTCHES`, `view` (prints the table's zoom and sizes) and
 `paint-time table|zoom` are for the table and the text size.
 

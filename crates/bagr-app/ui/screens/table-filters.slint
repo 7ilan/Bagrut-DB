@@ -1,7 +1,7 @@
 // The panel at the right of the table: what are we looking for?
 import { Theme, Txt, TextBtn, ScrollArea, HebrewField, Chip, CheckRow, Segmented, Dropdown } from "../components/all.slint";
 import { RangeSlider } from "../components/range-slider.slint";
-import { TableView } from "table-view.slint";
+import { TableView, Level } from "table-view.slint";
 
 component Section inherits VerticalLayout {
     in property <string> title;
@@ -61,13 +61,26 @@ export component Filters inherits Rectangle {
             }
             if TableView.units.length > 2: Section {
                 title: "יחידות לימוד";
-                Segmented {
-                    label: "יחידות לימוד";
-                    element-id: "units";
-                    min-width: 0px;
-                    options: TableView.units;
-                    current <=> TableView.unit;
-                    selected(i) => { TableView.pick-unit(i); }
+                Rectangle {
+                    height: units.height;
+                    units := Segmented {
+                        label: "יחידות לימוד";
+                        element-id: "units";
+                        min-width: 0px;
+                        options: TableView.units;
+                        current <=> TableView.unit;
+                        selected(i) => { TableView.pick-unit(i); }
+                    }
+                    // Under each number the colour that its exams have in the table.
+                    for level[i] in TableView.unit-levels: Rectangle {
+                        property <length> part: (parent.width - 6px) / TableView.units.length;
+                        x: parent.width - 3px - (i + 1.5) * self.part - self.width / 2;
+                        y: parent.height - 9px;
+                        width: Theme.u(18px);
+                        height: 3px;
+                        border-radius: 1.5px;
+                        background: Level.outline(level);
+                    }
                 }
             }
             Section {

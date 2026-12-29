@@ -17,7 +17,7 @@ const HELP: &str = "wait MS | theme light|dark | size W H | open EXAM_ID | bg EX
 search TEXT | click ID | middle-click ID | double-click ID | hover ID | click-at X Y | drag X1 Y1 X2 Y2 | scroll ID DY | \
 type TEXT | key ctrl+shift+Left | clip TEXT | expect ID TEXT | expect-clip TEXT | gone ID | hit X Y CODE | nc-click CODE | \
 frame-time COMMAND | panic N | panic-export N | place | smallest | ids [PART] | stats | shot FILE.png | press X Y | move X Y | release X Y | add QUESTION_ID | \
-export FILE.pdf | latency | dialog ok|cancel | text-size PERCENT | zoom PERCENT|fit | ctrl-wheel X Y NOTCHES | paint-time table|zoom | view | quit";
+export FILE.pdf | latency | dialog ok|cancel | text-size PERCENT | zoom PERCENT|fit | ctrl-wheel X Y NOTCHES | paint-time table|zoom | view | archive FILE.json | quit";
 
 thread_local!(static ASKED: std::cell::Cell<Option<Instant>> = const { std::cell::Cell::new(None) });
 
@@ -245,6 +245,12 @@ fn run(app: &App, command: &str, rest: &str) -> Result<u64, String> {
             }
             times.sort_by(f32::total_cmp);
             println!("paint-time {first}: median {:.1} ms, worst {:.1} ms", times[20], times[39]);
+            100
+        }
+        // Another archive while the program runs, in the format of BAGRUT_DB_BUNDLE.
+        "archive" => {
+            let text = std::fs::read_to_string(rest).map_err(|e| e.to_string())?;
+            app.swap_archive(serde_json::from_str(&text).map_err(|e| e.to_string())?);
             100
         }
         // Zoom and scroll of the table.
