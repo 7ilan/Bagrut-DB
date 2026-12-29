@@ -21,7 +21,8 @@ test out of their questions. The program is in Hebrew.
 
 ### All the exams in one table
 
-Years down the side, papers across the top. Zoom out to see everything at once.
+Years down the side, papers across the top, and a colour for each level: green for 5 units, orange for 4, plum for 3.
+Zoom out to see everything at once. When the Ministry publishes a new exam, it appears here by itself.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/fit-dark.png">
@@ -49,7 +50,8 @@ Every question sits in its own box, with its topics. Where the Ministry publishe
 
 ### Get a finished test
 
-Questions line up in one style. Click any title to change it, drag to reorder, then save as PDF or print.
+Questions line up in one style. Click any title to change it, drag to reorder, then save as PDF or print,
+with a preview inside the program. One switch adds a last page with the official answers to the questions you picked.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/test-dark.png">
@@ -64,6 +66,7 @@ Questions line up in one style. Click any title to change it, drag to reorder, t
 |---|---|
 | **Light and dark** | Follows Windows, or choose yourself |
 | **Bigger text** | Up to 150% for all buttons and menus |
+| **Always up to date** | New versions and new exams arrive by themselves |
 | **Works offline** | Exams you opened stay on your PC, or download them all in the settings |
 | **Nothing gets lost** | Saves by itself, and Ctrl+Z undoes |
 | **Official answers** | For 316 of the exams; most are final answers only |
