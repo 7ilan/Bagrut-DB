@@ -10,64 +10,64 @@ export global Theme {
 
     // Paper, ink and coloured pencils; in the dark theme slate, chalk and a blackboard. docs/design.md says what each hue
     // means. After a change run design/colours/check.py: it knows which pairs have to be told apart.
-    out property <color> bg: dark ? #10151D : #E6DDCD; // window and tab bar
-    out property <color> side: dark ? #1C222B : #F9F5EE; // filters, side lists, opened parts of a box
-    out property <color> surface: dark ? #232A34 : #FFFEFB; // main surface, table, boxes
-    out property <color> raised: dark ? #313A47 : #FFFFFF; // dragged row
-    out property <color> well: dark ? #141A22 : #EBE4D9; // segmented control, tags, exam tabs
-    out property <color> hover: dark ? #2D3643 : #F4F0E7; // hover fill
-    out property <color> desk: dark ? #13221F : #EDE6DA; // behind pages
-    out property <color> grid: dark ? #1F322E : #BAD4DF; // squares on the desk
-    out property <color> line: dark ? #3A424D : #E0DBD1; // dividing rules
-    out property <color> line2: dark ? #545D6A : #C1B9AD; // button outlines
-    out property <color> hair: dark ? #2D333D : #F0ECE5; // reserve: very light rule
-    out property <color> ctl: dark ? #848D9A : #857C6F; // checkbox outline, switch off, grips
-    out property <color> ink: dark ? #F1ECE3 : #19202A; // text
-    out property <color> ink2: dark ? #C6C0B6 : #444B57; // secondary text, icons
-    out property <color> ink3: dark ? #ABA69B : #595F6B; // counts, hints, no match
-    out property <color> accent: dark ? #76BEE9 : #0C5788; // primary buttons, hovered exam
-    out property <color> accent2: dark ? #93D1F4 : #06426F; // primary hover
-    out property <color> accentink: dark ? #83C7F0 : #0C5788; // blue text and links
-    out property <color> on: dark ? #0B1C2C : #FFFFFF; // text on accent
-    out property <color> soft: dark ? #27445C : #CEE8F9; // selected fill, input halo
+    out property <color> bg: dark ? #0B1613 : #C5DBCF; // window and tab bar
+    out property <color> side: dark ? #14241F : #F1F7F1; // filters, side lists, opened parts of a box
+    out property <color> surface: dark ? #1B2F28 : #FFFFFC; // main surface, table, boxes
+    out property <color> raised: dark ? #2A443A : #FFFFFF; // dragged row
+    out property <color> well: dark ? #0D1B17 : #D9E8DF; // segmented control, tags, exam tabs
+    out property <color> hover: dark ? #254036 : #EAF4ED; // hover fill
+    out property <color> desk: dark ? #0F211C : #DCEBE1; // behind pages
+    out property <color> grid: dark ? #1E3E34 : #A6CDBA; // squares on the desk
+    out property <color> line: dark ? #32493F : #D3E1D8; // dividing rules
+    out property <color> line2: dark ? #4E6A5E : #A9C3B6; // button outlines
+    out property <color> hair: dark ? #273B33 : #E6F0E9; // reserve: very light rule
+    out property <color> ctl: dark ? #7F9A8D : #648375; // checkbox outline, switch off, grips
+    out property <color> ink: dark ? #F1ECE0 : #13241D; // text
+    out property <color> ink2: dark ? #C5CDBF : #3D5449; // secondary text, icons
+    out property <color> ink3: dark ? #A3B2A4 : #495F54; // counts, hints, no match
+    out property <color> accent: dark ? #5FD3A5 : #0A6A4F; // primary buttons, hovered exam
+    out property <color> accent2: dark ? #86E5BF : #054F3A; // primary hover
+    out property <color> accentink: dark ? #8BEBC3 : #0A6A4F; // green text and links
+    out property <color> on: dark ? #05241A : #FFFFFF; // text on accent
+    out property <color> soft: dark ? #1F5542 : #BFEAD5; // selected fill, input halo
     out property <color> mark: dark ? #F6D34A : #FFDE3B; // search match
     out property <color> onmark: dark ? #2A2100 : #332A00; // text on a match
     out property <color> markline: dark ? #D9B52E : #DDB100; // outline of a match
-    out property <color> bars: dark ? #426882 : #83AAC7; // reserve: quiet blue
+    out property <color> bars: dark ? #3F7365 : #83BDA5; // reserve: quiet green
     // The buttons of the table: edges reach 3:1 on the surface and on a hovered row, texts 4.5:1 on the fill.
     out property <color> cell: dark ? #264939 : #D1EFDF; // an exam
     out property <color> cellline: dark ? #5DA182 : #338F69;
     out property <color> cellmark: dark ? #524815 : #FFF2A6; // an exam with matches
     out property <color> cellmarkline: dark ? #CDAE3A : #8E7005;
     // The three levels of the archive: `u5` text and heading rule, `u5soft` fill of an exam button, `u5line` its outline.
-    out property <color> u5: dark ? #88DCB5 : #036B49;
-    out property <color> u5soft: dark ? #264939 : #D1EFDF;
-    out property <color> u5line: dark ? #5DA182 : #338F69;
-    out property <color> u4: dark ? #FEAE74 : #924B02;
+    out property <color> u5: dark ? #A3D3FB : #065C97;
+    out property <color> u5soft: dark ? #204663 : #D3E8FB;
+    out property <color> u5line: dark ? #5B96C4 : #3D7FB8;
+    out property <color> u4: dark ? #FEAE74 : #8C4802;
     out property <color> u4soft: dark ? #593820 : #FDE0CC;
-    out property <color> u4line: dark ? #BE7D4E : #B56B31;
-    out property <color> u3: dark ? #E090C4 : #6B2456;
-    out property <color> u3soft: dark ? #56344A : #FADCEE;
-    out property <color> u3line: dark ? #AD6C96 : #954F7E;
+    out property <color> u4line: dark ? #C2814F : #B56B31;
+    out property <color> u3: dark ? #E08ABF : #6B2456;
+    out property <color> u3soft: dark ? #503046 : #FADCEE;
+    out property <color> u3line: dark ? #B8769F : #954F7E;
     // Rules of the table: between years, and between the sittings of one year.
-    out property <color> yearline: dark ? #76818F : #7C8795;
-    out property <color> sittingline: dark ? #46505C : #D3CBBE;
-    out property <color> pen: dark ? #A690EA : #6E54B1; // doubtful, focus ring
+    out property <color> yearline: dark ? #7E9E90 : #5C8573;
+    out property <color> sittingline: dark ? #456055 : #BFD3C8;
+    out property <color> pen: dark ? #A78DF0 : #7049BC; // doubtful, focus ring
     out property <color> pensoft: dark ? #312C45 : #F0EEFD; // doubtful note fill
     out property <color> penline: dark ? #605584 : #C9C1E8; // doubtful note border
     out property <color> danger: dark ? #FB8C8E : #B3202F; // errors, close hover
     out property <color> ondanger: dark ? #2B0A08 : #FFFFFF; // text on danger
-    out property <color> skel: dark ? #3A424D : #E0DBD1; // placeholder lines
-    out property <color> tbg: dark ? #F1ECE3 : #19202A; // toast fill
-    out property <color> tink: dark ? #232A34 : #FFFEFB; // toast text
-    out property <color> tact: dark ? #0C5788 : #83C7F0; // toast action
+    out property <color> skel: dark ? #32493F : #D3E1D8; // placeholder lines
+    out property <color> tbg: dark ? #F1ECE0 : #13241D; // toast fill
+    out property <color> tink: dark ? #1B2F28 : #FFFFFC; // toast text
+    out property <color> tact: dark ? #0A6A4F : #7ADDB4; // toast action
 
     // Exam and test pages are white paper in both themes.
     out property <color> paper: #ffffff;
-    out property <color> paperink: #16181c;
+    out property <color> paperink: #16201c;
     // On the paper, so also in the dark theme: the outline of a text that can be changed, and the same when it is used.
-    out property <color> paperline: #c0d4e3;
-    out property <color> paperaccent: #0c5788;
+    out property <color> paperline: #b9d8ca;
+    out property <color> paperaccent: #0a6a4f;
 
     // Type: sizes in px, weights 400 and 700 only.
     out property <string> ui-font: "Rubik";

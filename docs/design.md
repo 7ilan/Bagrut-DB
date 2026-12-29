@@ -2,22 +2,21 @@
 
 Interactive reference: `design/mockup.html` (open in a browser; URL options are listed at the top of the file).
 Screenshots of every state: `design/screenshots/`. Where this file and the mockup disagree, this file wins.
-The mockup and its screenshots still have the green colours of versions 1.0 and 1.1.
+The mockup and its screenshots have the flatter greens of versions 1.0 and 1.1.
 The mockup uses the project's real exams, tags and solution coverage. Question pictures load from `data/cuts` when it
 exists; without it, grey lines stand in. The 3 and 4 unit papers in `all=1` are invented, to test many columns.
 
 ## Idea
 
-Paper, ink and coloured pencils. Light theme = cream squared paper, blue ink and pencils. Dark theme = slate, chalk, and a
-blackboard behind the pages. The hues come from Oliver Byrne's coloured Euclid of 1847 (Prussian blue, yellow, red, cream),
-with green, orange and plum pencils beside them. The neutrals have no green in them any more. In light they are warm, in dark they are
-a cool slate with warm chalk text; neither pure white behind text nor pure black is used, apart from the exam pages.
+A green school board and squared paper, with coloured pencils. The app is green, as the user wants, and the depth comes from
+clear steps between the greens (`bg`, `side`, `surface`, `well`, `desk`) and from the pencils: blue, orange and plum for the
+levels, marker yellow, violet. Light theme = squared paper with green ink. Dark theme = green board with warm chalk.
 Every accent colour has one job, everywhere:
 
 | Colour | Means | Never used for |
 |---|---|---|
-| Blue ink (`accent`) | things you do, what is selected, and "already in my test" | decoration |
-| Green pencil (`u5`) | 5 units | "fine", "done" |
+| Green ink (`accent`) | things you do, what is selected, and "already in my test" | decoration |
+| Blue pencil (`u5`) | 5 units | links, "information" |
 | Orange pencil (`u4`) | 4 units | warnings |
 | Plum pencil (`u3`) | 3 units | errors |
 | Marker yellow (`mark`) | "this matches your filter" | warnings, buttons |
@@ -38,104 +37,104 @@ code. Do not use "דף", "ארכיון" or "גיליון" in the interface. Pref
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `bg` | `#E6DDCD` | `#10151D` | window and tab bar |
-| `side` | `#F9F5EE` | `#1C222B` | filters, side lists, opened parts of a box |
-| `surface` | `#FFFEFB` | `#232A34` | main surface, table, boxes |
-| `raised` | `#FFFFFF` | `#313A47` | dragged row |
-| `well` | `#EBE4D9` | `#141A22` | segmented control, tags, exam tabs |
-| `hover` | `#F4F0E7` | `#2D3643` | hover fill |
-| `desk` | `#EDE6DA` | `#13221F` | behind pages |
-| `grid` | `#BAD4DF` | `#1F322E` | squares on the desk |
-| `line` | `#E0DBD1` | `#3A424D` | dividing rules |
-| `line2` | `#C1B9AD` | `#545D6A` | button outlines |
-| `hair` | `#F0ECE5` | `#2D333D` | reserve: very light rule |
-| `u5` | `#036B49` | `#88DCB5` | 5 units: heading, its rule |
-| `u5soft` | `#D1EFDF` | `#264939` | exam button in the table |
-| `u5line` | `#338F69` | `#5DA182` | its outline |
-| `u4` | `#924B02` | `#FEAE74` | 4 units |
+| `bg` | `#C5DBCF` | `#0B1613` | window and tab bar |
+| `side` | `#F1F7F1` | `#14241F` | filters, side lists, opened parts of a box |
+| `surface` | `#FFFFFC` | `#1B2F28` | main surface, table, boxes |
+| `raised` | `#FFFFFF` | `#2A443A` | dragged row |
+| `well` | `#D9E8DF` | `#0D1B17` | segmented control, tags, exam tabs |
+| `hover` | `#EAF4ED` | `#254036` | hover fill |
+| `desk` | `#DCEBE1` | `#0F211C` | behind pages |
+| `grid` | `#A6CDBA` | `#1E3E34` | squares on the desk |
+| `line` | `#D3E1D8` | `#32493F` | dividing rules |
+| `line2` | `#A9C3B6` | `#4E6A5E` | button outlines |
+| `hair` | `#E6F0E9` | `#273B33` | reserve: very light rule |
+| `u5` | `#065C97` | `#A3D3FB` | 5 units: heading, its rule |
+| `u5soft` | `#D3E8FB` | `#204663` | exam button in the table |
+| `u5line` | `#3D7FB8` | `#5B96C4` | its outline |
+| `u4` | `#8C4802` | `#FEAE74` | 4 units |
 | `u4soft` | `#FDE0CC` | `#593820` | exam button |
-| `u4line` | `#B56B31` | `#BE7D4E` | its outline |
-| `u3` | `#6B2456` | `#E090C4` | 3 units |
-| `u3soft` | `#FADCEE` | `#56344A` | exam button |
-| `u3line` | `#954F7E` | `#AD6C96` | its outline |
-| `yearline` | `#7C8795` | `#76818F` | table: rule between years |
-| `sittingline` | `#D3CBBE` | `#46505C` | table: rule between the sittings of a year |
+| `u4line` | `#B56B31` | `#C2814F` | its outline |
+| `u3` | `#6B2456` | `#E08ABF` | 3 units |
+| `u3soft` | `#FADCEE` | `#503046` | exam button |
+| `u3line` | `#954F7E` | `#B8769F` | its outline |
+| `yearline` | `#5C8573` | `#7E9E90` | table: rule between years |
+| `sittingline` | `#BFD3C8` | `#456055` | table: rule between the sittings of a year |
 | `cellmark` | `#FFF2A6` | `#524815` | exam button with a match |
 | `cellmarkline` | `#8E7005` | `#CDAE3A` | its outline |
-| `ctl` | `#857C6F` | `#848D9A` | checkbox outline, switch off, grips |
-| `ink` | `#19202A` | `#F1ECE3` | text |
-| `ink2` | `#444B57` | `#C6C0B6` | secondary text, icons |
-| `ink3` | `#595F6B` | `#ABA69B` | counts, hints, no match |
-| `accent` | `#0C5788` | `#76BEE9` | primary buttons, hovered exam |
-| `accent2` | `#06426F` | `#93D1F4` | primary hover |
-| `accentink` | `#0C5788` | `#83C7F0` | blue text and links |
-| `on` | `#FFFFFF` | `#0B1C2C` | text on accent |
-| `soft` | `#CEE8F9` | `#27445C` | selected fill, input halo |
+| `ctl` | `#648375` | `#7F9A8D` | checkbox outline, switch off, grips |
+| `ink` | `#13241D` | `#F1ECE0` | text |
+| `ink2` | `#3D5449` | `#C5CDBF` | secondary text, icons |
+| `ink3` | `#495F54` | `#A3B2A4` | counts, hints, no match |
+| `accent` | `#0A6A4F` | `#5FD3A5` | primary buttons, hovered exam |
+| `accent2` | `#054F3A` | `#86E5BF` | primary hover |
+| `accentink` | `#0A6A4F` | `#8BEBC3` | green text and links |
+| `on` | `#FFFFFF` | `#05241A` | text on accent |
+| `soft` | `#BFEAD5` | `#1F5542` | selected fill, input halo |
 | `mark` | `#FFDE3B` | `#F6D34A` | search match |
 | `onmark` | `#332A00` | `#2A2100` | text on a match |
 | `markline` | `#DDB100` | `#D9B52E` | outline of a match |
-| `bars` | `#83AAC7` | `#426882` | reserve: quiet blue |
-| `pen` | `#6E54B1` | `#A690EA` | doubtful, focus ring |
+| `bars` | `#83BDA5` | `#3F7365` | reserve: quiet green |
+| `pen` | `#7049BC` | `#A78DF0` | doubtful, focus ring |
 | `pensoft` | `#F0EEFD` | `#312C45` | doubtful note fill |
 | `penline` | `#C9C1E8` | `#605584` | doubtful note border |
 | `danger` | `#B3202F` | `#FB8C8E` | errors, close hover |
 | `ondanger` | `#FFFFFF` | `#2B0A08` | text on danger |
-| `skel` | `#E0DBD1` | `#3A424D` | placeholder lines |
-| `tbg` | `#19202A` | `#F1ECE3` | toast fill |
-| `tink` | `#FFFEFB` | `#232A34` | toast text |
-| `tact` | `#83C7F0` | `#0C5788` | toast action |
+| `skel` | `#D3E1D8` | `#32493F` | placeholder lines |
+| `tbg` | `#13241D` | `#F1ECE0` | toast fill |
+| `tink` | `#FFFFFC` | `#1B2F28` | toast text |
+| `tact` | `#7ADDB4` | `#0A6A4F` | toast action |
 
-Exam and sheet pages are white paper (`#FFFFFF`, ink `#16181C`) in both themes, because they show what will be printed.
-`cell` and `cellline` are the same as `u5soft` and `u5line`, for a table without levels.
+Exam and sheet pages are white paper (`#FFFFFF`, ink `#16201C`) in both themes, because they show what will be printed.
+`cell` and `cellline` are a green pair for a table without levels.
 
 ### Contrast and colour blindness
 
 `python design/colours/check.py` reads `ui/theme.slint` and checks every pair that is used (text 4.5, control outlines 3), and that
 colours with different meanings are told apart, also with protan, deutan and tritan vision. It must pass after every change
-of a colour. The three levels differ in lightness as well as in hue, because green and plum are one hue to a deutan eye.
+of a colour. The three levels differ in lightness as well as in hue, because blue and plum are close to a deutan eye.
 
 | Pair | Light | Dark |
 |---|---|---|
-| `ink` on `surface` | 16.2 | 12.3 |
-| `ink2` on `surface` | 8.7 | 8.0 |
-| `ink2` on `bg` | 6.5 | 10.1 |
-| `ink2` on `well` | 7.0 | 9.7 |
-| `ink2` on `cellmark` | 7.7 | 5.1 |
-| `ink3` on `surface` | 6.4 | 6.0 |
-| `ink3` on `side` | 5.9 | 6.6 |
-| `ink3` on `bg` | 4.8 | 7.5 |
-| `ink3` on `hover` | 5.6 | 5.0 |
-| `accentink` on `surface` | 7.6 | 7.8 |
-| `accentink` on `side` | 7.1 | 8.7 |
-| `accentink` on `soft` | 6.0 | 5.5 |
-| `on` on `accent` | 7.7 | 8.5 |
-| `on` on `accent2` | 10.4 | 10.4 |
+| `ink` on `surface` | 16.2 | 12.0 |
+| `ink2` on `surface` | 8.2 | 8.7 |
+| `ink2` on `bg` | 5.6 | 11.3 |
+| `ink2` on `well` | 6.5 | 10.8 |
+| `ink2` on `cellmark` | 7.2 | 5.6 |
+| `ink3` on `surface` | 6.9 | 6.4 |
+| `ink3` on `side` | 6.3 | 7.3 |
+| `ink3` on `bg` | 4.7 | 8.3 |
+| `ink3` on `hover` | 6.1 | 5.1 |
+| `accentink` on `surface` | 6.6 | 10.0 |
+| `accentink` on `side` | 6.1 | 11.3 |
+| `accentink` on `soft` | 5.0 | 6.1 |
+| `on` on `accent` | 6.6 | 8.9 |
+| `on` on `accent2` | 9.6 | 11.0 |
 | `onmark` on `mark` | 10.7 | 10.9 |
-| `pen` on `surface` | 5.8 | 5.4 |
-| `pen` on `pensoft` | 5.1 | 4.9 |
-| `danger` on `surface` | 6.6 | 6.4 |
+| `pen` on `surface` | 6.2 | 5.2 |
+| `pen` on `pensoft` | 5.4 | 4.9 |
+| `danger` on `surface` | 6.6 | 6.2 |
 | `ondanger` on `danger` | 6.6 | 8.0 |
-| `tact` on `tbg` | 8.9 | 6.5 |
-| `u5` on `surface` | 6.5 | 8.9 |
-| `u5` on `u5soft` | 5.3 | 6.2 |
-| `u4` on `surface` | 6.4 | 7.9 |
-| `u4` on `u4soft` | 5.2 | 5.7 |
-| `u3` on `surface` | 10.3 | 6.2 |
-| `u3` on `u3soft` | 8.2 | 4.5 |
-| `ink` on `u5soft` | 13.4 | 8.5 |
-| `ink2` on `u5soft` | 7.2 | 5.5 |
-| `ink2` on `u4soft` | 7.0 | 5.8 |
-| `ink2` on `u3soft` | 6.9 | 5.8 |
-| `ctl` on `surface` | 4.1 | 4.3 |
-| `ctl` on `hover` | 3.6 | 3.6 |
-| `accent` on `bg` | 5.7 | 9.0 |
-| `cellmarkline` on `surface` | 4.7 | 6.7 |
-| `u5line` on `surface` | 3.9 | 4.7 |
-| `u5line` on `hover` | 3.5 | 4.0 |
-| `u4line` on `surface` | 4.1 | 4.3 |
-| `u4line` on `hover` | 3.6 | 3.6 |
-| `u3line` on `surface` | 5.6 | 3.7 |
-| `u3line` on `hover` | 5.0 | 3.1 |
+| `tact` on `tbg` | 9.9 | 5.6 |
+| `u5` on `surface` | 7.0 | 8.9 |
+| `u5` on `u5soft` | 5.6 | 6.3 |
+| `u4` on `surface` | 6.9 | 7.8 |
+| `u4` on `u4soft` | 5.5 | 5.7 |
+| `u3` on `surface` | 10.4 | 5.8 |
+| `u3` on `u3soft` | 8.2 | 4.6 |
+| `ink` on `u5soft` | 12.9 | 8.4 |
+| `ink2` on `u5soft` | 6.5 | 6.1 |
+| `ink2` on `u4soft` | 6.5 | 6.4 |
+| `ink2` on `u3soft` | 6.5 | 6.9 |
+| `ctl` on `surface` | 4.2 | 4.7 |
+| `ctl` on `hover` | 3.7 | 3.7 |
+| `accent` on `bg` | 4.5 | 10.0 |
+| `cellmarkline` on `surface` | 4.7 | 6.5 |
+| `u5line` on `surface` | 4.3 | 4.5 |
+| `u5line` on `hover` | 3.8 | 3.5 |
+| `u4line` on `surface` | 4.1 | 4.4 |
+| `u4line` on `hover` | 3.7 | 3.5 |
+| `u3line` on `surface` | 5.7 | 4.1 |
+| `u3line` on `hover` | 5.0 | 3.3 |
 
 Never put `mark` on `accent`: in dark they are equally light. `line`, `line2`, `sittingline` and `hair` are decorative. State is never
 shown by colour alone: a match says how many questions, an added question says `נוסף` with a check, a doubtful tag says so in words,
@@ -271,7 +270,7 @@ Under it, a squared desk (24 px grid, `grid` on `desk`) with one column of quest
 
 The A4 preview at the left of centre, the list and the options beside it (320; 288 below 1200). `הדפסה` and `שמירה כ־PDF` in the header.
 
-- Titles are edited on the page. Editable text has a thin blue outline at all times, so it is clear what can be changed; the outline is never printed.
+- Titles are edited on the page. Editable text has a thin green outline at all times, so it is clear what can be changed; the outline is never printed.
 - Drag a question by its grip. The numbers stay in place while the questions move, so a deliberate gap (1, 3, 4) survives. Click a number to change it; the questions right after it move on if their numbers would collide (3 instead of 2 in 1, 2, 3, 4 gives 1, 3, 4, 5). A question dropped into another chapter joins it.
 - A new question goes to the end of its chapter with the next number; later numbers move only when they would collide. `מספור מחדש` appears only when the numbers are not 1, 2, 3.
 - Options: how many questions to answer, name and date lines, source beside each question, `בהצלחה!`. The instruction line follows the numbers and the choice.
@@ -354,7 +353,7 @@ The mockup implements only Ctrl+F, Ctrl+Tab, Ctrl+W and Enter, and a browser may
 
 ## Logo
 
-A ב, the first letter of בגרות, sitting on rows of data. The yellow square inside it is the dagesh that turns the letter into a B, and also one marked question. "Bagrut" is in ink, "DB" in blue.
+A ב, the first letter of בגרות, sitting on rows of data. The yellow square inside it is the dagesh that turns the letter into a B, and also one marked question. "Bagrut" is in ink, "DB" in green.
 
 | File in `design/logo` | Use |
 |---|---|

@@ -21,7 +21,7 @@ test out of their questions. The program is in Hebrew.
 
 ### All the exams in one table
 
-Years down the side, papers across the top, and a colour for each level: green for 5 units, orange for 4, plum for 3.
+Years down the side, papers across the top, and a colour for each level: blue for 5 units, orange for 4, plum for 3.
 Zoom out to see everything at once. When the Ministry publishes a new exam, it appears here by itself.
 
 <picture>
