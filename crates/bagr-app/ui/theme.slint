@@ -3,8 +3,8 @@
 export global Theme {
     // Set from Rust (src/theme.rs), which follows the user's choice or Windows.
     in property <bool> dark;
-    // The theme changes in one frame. A fade would draw everything again for every step of it, with new pictures of all
-    // icons and shadows, and each hover animation would run behind it. So nothing that `d-hover` times may move while the
+    // The colours change in one frame, under a picture of the old look that fades (`Before`). Fading the colours themselves
+    // would draw everything again for every step of it, with new pictures of all icons and shadows. So nothing that `d-hover` times may move while the
     // colours change, or while a screen comes back that has not seen the change yet: Rust sets this for that moment.
     in property <bool> still;
 
@@ -116,6 +116,7 @@ export global Theme {
     out property <duration> d-toast: 200ms;
     out property <duration> d-arrive: 240ms;
     out property <duration> d-marker: 260ms;
+    out property <duration> d-theme: 260ms; // the old look fades; src/theme.rs takes it away afterwards
 }
 
 // A global of its own because Rust cannot have easings.

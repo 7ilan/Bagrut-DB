@@ -18,6 +18,13 @@ export global Tabs {
     callback open-favourites();
 }
 
+// How the window looked before the theme changed. It lies over everything and fades.
+export global Before {
+    in property <image> picture;
+    in property <bool> shown;
+    in property <bool> leaving;
+}
+
 export global AppState {
     // False until the archive and the saved work are loaded, a moment after the window appears.
     in property <bool> ready;

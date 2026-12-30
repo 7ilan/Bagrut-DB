@@ -6,9 +6,41 @@ use bagr_core::state::{Settings, Theme as Choice};
 use slint::{ComponentHandle, Timer, TimerMode};
 
 use crate::app::App;
-use crate::{AppState, Theme, frame, screens};
+use crate::{AppState, Before, Splash, Theme, frame, screens};
 
-thread_local!(static STILL: Timer = Timer::default());
+thread_local! {
+    static STILL: Timer = Timer::default();
+    static FADE: Timer = Timer::default();
+}
+
+/// Lays a picture of the window as it is now over everything, and lets it fade once the new colours are drawn below it.
+/// During such a fade the picture has the fade in it, so another change goes on from there.
+fn fade_from_here(app: &App) {
+    let ui = app.ui();
+    if !ui.window().is_visible() || ui.window().is_minimized() || ui.global::<Splash>().get_open() {
+        return;
+    }
+    // Without a picture the change is only sudden.
+    let Ok(picture) = ui.window().take_snapshot() else { return };
+    let before = ui.global::<Before>();
+    before.set_picture(slint::Image::from_rgba8(picture));
+    before.set_leaving(false);
+    before.set_shown(true);
+    let app = app.clone();
+    let start = move || {
+        app.ui().global::<Before>().set_leaving(true);
+        let app = app.clone();
+        let end = move || {
+            let ui = app.ui();
+            let before = ui.global::<Before>();
+            before.set_shown(false);
+            before.set_picture(Default::default());
+        };
+        FADE.with(|t| t.start(TimerMode::SingleShot, Duration::from_millis(340), end));
+    };
+    // The first frame in new colours takes the longest and is still hidden.
+    FADE.with(|t| t.start(TimerMode::SingleShot, Duration::from_millis(40), start));
+}
 
 /// The next frame shows all colours at once, without the short animations of hovered things. Otherwise every button would
 /// start one when the theme changes, and one on a hidden screen would do it later, when that screen is shown again.
@@ -28,6 +60,7 @@ pub fn apply(app: &App) {
     };
     let ui = app.ui();
     if ui.global::<Theme>().get_dark() != dark {
+        fade_from_here(app);
         hold_still(app);
     }
     ui.global::<Theme>().set_dark(dark);

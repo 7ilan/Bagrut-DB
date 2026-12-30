@@ -318,8 +318,9 @@ Curve `cubic-bezier(0.2, 0.8, 0.2, 1)` unless noted. Animate position, size and 
 | Rows making way while dragging | 160 |
 | Toast in | 200 |
 | Opening: the logo draws itself, the name rises, the window's content follows | 2350 + 350 |
+| Light to dark and back: a picture of the old look fades over the new one | 260 |
 
-- **The theme changes in one frame**, without a fade: a click gives the new colours at once, and Windows' own frame changes with them.
+- **The colours change in one frame**, under a picture of the old look that fades (`Before`, `src/theme.rs`).
   `Theme.still` holds the hover animations meanwhile. Never animate a colour that comes straight from `Theme`
   with anything but `d-hover`.
 - What makes a frame slow is making textures. So icons are lines (`design/icons/paths.py`), large shadows do not change with the

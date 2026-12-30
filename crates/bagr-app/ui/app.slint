@@ -4,7 +4,7 @@ import "../../../design/fonts/DavidLibre-Regular.ttf";
 import "../../../design/fonts/DavidLibre-Bold.ttf";
 import { Palette } from "std-widgets.slint";
 import { Theme, Motion } from "theme.slint";
-import { Tabs, TabKind, AppState, Overlay, Frame, Editing } from "state.slint";
+import { Tabs, TabKind, AppState, Before, Overlay, Frame, Editing } from "state.slint";
 import { TitleBar } from "components/tabs.slint";
 import { ToastLayer, TooltipLayer } from "components/overlays.slint";
 import { Card } from "components/basics.slint";
@@ -20,7 +20,7 @@ import { ChangelogScreen, ChangelogView } from "screens/changelog.slint";
 
 // What Rust can reach.
 export {
-    Theme, Tabs, AppState, Overlay, Frame, Editing, TableView, ExamView, TestView, PrintView, BuildView, SettingsView, ChangelogView, OwnView, Splash
+    Theme, Tabs, AppState, Before, Overlay, Frame, Editing, TableView, ExamView, TestView, PrintView, BuildView, SettingsView, ChangelogView, OwnView, Splash
 }
 
 // A screen fades in and rises 6 px. Hidden screens are not drawn.
@@ -91,6 +91,15 @@ export component MainWindow inherits Window {
         TooltipLayer { }
     }
     if Splash.open: SplashScreen { }
+    if Before.shown: Image {
+        width: parent.width;
+        height: parent.height;
+        source: Before.picture;
+        image-fit: fill;
+        opacity: Before.leaving ? 0 : 1;
+        animate opacity { duration: Before.leaving ? Theme.d-theme : 0ms; easing: ease-in-out; }
+        accessible-role: none;
+    }
     // The keyboard goes back to the program.
     property <bool> opening: Splash.open;
     changed opening => { if (!opening) { keys.focus(); } }
