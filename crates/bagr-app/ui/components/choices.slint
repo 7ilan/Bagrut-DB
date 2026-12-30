@@ -7,6 +7,8 @@ export component Chip inherits Pressable {
     in property <bool> selected;
     // Nothing would match: quieter, but still clickable.
     in property <bool> dim;
+    // One of them is always chosen, so a click does not take it away.
+    in property <bool> fixed;
     label: text;
     accessible-role: checkbox;
     accessible-checkable: true;
@@ -18,17 +20,17 @@ export component Chip inherits Pressable {
     border-radius: self.height / 2;
     border-width: selected ? 0px : 1px;
     border-color: Theme.line2;
-    background: selected ? Theme.mark : self.hover ? Theme.hover : Theme.surface;
+    background: selected ? Theme.accent : self.hover ? Theme.hover : Theme.surface;
     animate background { duration: Theme.d-hover; }
     row := HorizontalLayout {
         alignment: center;
         spacing: Theme.u(6px);
-        if root.selected: VerticalLayout { alignment: center; Icon { source: @image-url("../../../../design/icons/close.svg"); size: Theme.u(14px); tint: Theme.onmark; } }
+        if root.selected && !root.fixed: VerticalLayout { alignment: center; Icon { source: @image-url("../../../../design/icons/close.svg"); size: Theme.u(14px); tint: Theme.on; } }
         Text {
             text: root.text;
             font-size: Theme.text-small;
             font-weight: root.selected ? 700 : 400;
-            color: root.selected ? Theme.onmark : root.dim ? Theme.ink3 : root.hover ? Theme.ink : Theme.ink2;
+            color: root.selected ? Theme.on : root.dim ? Theme.ink3 : root.hover ? Theme.ink : Theme.ink2;
             vertical-alignment: center;
         }
     }
@@ -43,14 +45,14 @@ export component Tag inherits Rectangle {
     preferred-width: self.min-width;
     horizontal-stretch: 0;
     border-radius: Theme.r-tag;
-    background: match ? Theme.mark : Theme.well;
+    background: match ? Theme.mark : Theme.sand;
     accessible-role: AccessibleRole.text;
     accessible-label: text;
     t := Text {
         text: root.text;
         font-size: Theme.text-tiny;
         font-weight: root.match ? 700 : 400;
-        color: root.match ? Theme.onmark : Theme.ink2;
+        color: root.match ? Theme.onmark : Theme.onsand;
     }
 }
 
@@ -59,8 +61,6 @@ export component CheckRow inherits Pressable {
     in property <string> text;
     in property <string> count;
     in-out property <bool> checked;
-    // Yellow when it filters, blue when it is an option.
-    in property <bool> filter;
     // Nothing would match: quieter, but still clickable.
     in property <bool> dim;
     callback toggled(checked: bool);
@@ -83,11 +83,11 @@ export component CheckRow inherits Pressable {
         border-radius: Theme.r-check;
         border-width: root.checked ? 0px : 1.5px;
         border-color: Theme.ctl;
-        background: root.checked ? (root.filter ? Theme.mark : Theme.accent) : Theme.surface;
+        background: root.checked ? Theme.accent : Theme.surface;
         if root.checked: Icon {
             source: @image-url("../../../../design/icons/check.svg");
             size: Theme.u(14px);
-            tint: root.filter ? Theme.onmark : Theme.on;
+            tint: Theme.on;
         }
     }
     Txt {
@@ -135,7 +135,7 @@ export component Segmented inherits Rectangle {
         animate x { duration: Theme.d-switch; easing: Motion.ease; }
         // Its shadow, too small to need a blurred one.
         Rectangle { y: 1.5px; border-radius: Theme.r-icon; background: Theme.sh1; }
-        Rectangle { border-radius: Theme.r-icon; background: Theme.surface; }
+        Rectangle { border-radius: Theme.r-icon; background: Theme.accent; }
     }
     for text[i] in root.options: Pressable {
         x: 3px + (root.n - 1 - i) * root.cell;
@@ -160,7 +160,7 @@ export component Segmented inherits Rectangle {
             text: text;
             font-size: Theme.text-small;
             font-weight: i == root.current ? 700 : 400;
-            color: i == root.current ? Theme.accentink : parent.hover ? Theme.ink : Theme.ink2;
+            color: i == root.current ? Theme.on : parent.hover ? Theme.ink : Theme.ink2;
         }
     }
 }

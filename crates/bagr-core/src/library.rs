@@ -92,6 +92,10 @@ impl Library {
     pub fn overlay(&self) -> &TagOverlay {
         &self.overlay
     }
+    pub fn set_overlay(&mut self, overlay: TagOverlay) {
+        let catalog = std::mem::take(&mut self.catalog);
+        *self = Library::new(catalog, overlay);
+    }
     pub fn search(&self, filter: &Filter) -> SearchResults {
         self.index.search(&self.catalog, filter, |q| tagged(&self.catalog, &self.overlay, q))
     }

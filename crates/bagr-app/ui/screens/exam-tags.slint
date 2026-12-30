@@ -17,13 +17,13 @@ component EditTag inherits Rectangle {
     preferred-width: self.min-width;
     horizontal-stretch: 0;
     border-radius: Theme.r-tag;
-    background: Theme.well;
+    background: Theme.sand;
     if root.tip != "": Pressable {
         border-radius: Theme.r-tag;
         label: root.text + ", " + root.tip;
         tip: root.tip;
         element-id: root.element-id + "-choose";
-        background: self.hover ? Theme.line : transparent;
+        background: self.hover ? Theme.onsand.with-alpha(0.14) : transparent;
         clicked => { root.chosen(); }
     }
     name := Text {
@@ -32,7 +32,7 @@ component EditTag inherits Rectangle {
         text: root.text;
         font-size: Theme.text-small;
         font-weight: root.strong ? 700 : 400;
-        color: Theme.ink;
+        color: Theme.onsand;
         accessible-role: AccessibleRole.text;
         accessible-label: self.text;
         accessible-id: root.element-id;

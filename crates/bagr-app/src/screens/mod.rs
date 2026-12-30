@@ -45,7 +45,7 @@ pub fn on_key(app: &App, text: &SharedString, ctrl: bool, shift: bool, alt: bool
     let content = app.tabs().active().content;
     match content {
         Content::Table => table::on_key(app, text, ctrl, shift, alt),
-        Content::Exam(_) => exam::on_key(app, text, ctrl, shift, alt),
+        Content::Exam(_) | Content::Similar(_) | Content::Favourites => exam::on_key(app, text, ctrl, shift, alt),
         Content::Test => my_test::on_key(app, text, ctrl, shift, alt),
         Content::Settings | Content::Changelog => false,
     }

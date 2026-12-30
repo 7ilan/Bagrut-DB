@@ -133,6 +133,19 @@ pub fn new_test(app: &App, code: Option<&str>) {
     });
 }
 
+/// A test that the program put together, under a free name. The one that it takes the place of is let go.
+pub fn open_new(app: &App, mut doc: SheetDoc, instead: Option<String>, then: impl FnOnce(&App) + 'static) {
+    with_names(app, instead.clone(), move |app, names| {
+        doc.name = free_name(&names);
+        replace(app, doc, true);
+        show(app, false);
+        if let Some(id) = instead {
+            app.with_store(move |store| drop(store.delete_sheet(&id)), |app, ()| list(app));
+        }
+        then(app);
+    });
+}
+
 /// The papers a new test can be laid out after, for the panel.
 pub fn show_templates(app: &App) {
     let all = templates(app.library().catalog());

@@ -1,6 +1,6 @@
 //! Which tabs are open, without any UI.
 
-use bagr_core::catalog::ExamIx;
+use bagr_core::catalog::{ExamIx, QuestionIx};
 
 pub type TabId = i32;
 /// The tab that is always first.
@@ -12,6 +12,10 @@ pub const TEST: TabId = 1;
 pub enum Content {
     Table,
     Exam(ExamIx),
+    /// Questions like this one.
+    Similar(QuestionIx),
+    /// `השאלות ששמרתי`
+    Favourites,
     Test,
     Settings,
     /// `מה חדש`
@@ -107,10 +111,11 @@ impl Tabs {
         }
     }
 
-    /// After the archive changed: `to` gives each exam its new number. Tabs of an exam that is gone must be closed before.
-    pub fn renumber(&mut self, to: impl Fn(ExamIx) -> Option<ExamIx>) {
+    /// After the archive changed: `to` and `question` give each exam and question its new number. Tabs of an exam that is gone must be closed before.
+    pub fn renumber(&mut self, to: impl Fn(ExamIx) -> Option<ExamIx>, question: impl Fn(QuestionIx) -> Option<QuestionIx>) {
         let new = |c: Content| match c {
             Content::Exam(ix) => to(ix).map(Content::Exam),
+            Content::Similar(q) => question(q).map(Content::Similar),
             other => Some(other),
         };
         self.open.retain_mut(|t| new(t.content).map(|c| t.content = c).is_some());
@@ -172,7 +177,7 @@ mod tests {
         t.close(ids[0]);
         t.close(ids[1]);
         t.show(Content::Changelog, true);
-        t.renumber(|ix| (ix.0 != 1).then_some(ExamIx(ix.0 + 10)));
+        t.renumber(|ix| (ix.0 != 1).then_some(ExamIx(ix.0 + 10)), Some);
         let open: Vec<_> = t.open().iter().map(|t| t.content).collect();
         assert_eq!(open, [exam(12), exam(13), Content::Changelog]);
         assert_eq!((t.active().id, t.active().content), (ids[3], exam(13)));

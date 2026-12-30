@@ -1,8 +1,9 @@
 // One exam: a box per question on a squared desk, and beside it the test being built.
-import { Theme, Motion, Txt, Btn, ButtonKind, ScrollArea } from "exam-imports.slint";
+import { Theme, Motion, Txt, Btn, ButtonKind, ScrollArea, EmptyState } from "exam-imports.slint";
 import { ExamView, ExamFile } from "exam-state.slint";
 import { QuestionCard } from "exam-box.slint";
 import { FileLine, SolutionPanel } from "exam-parts.slint";
+import { FolderBar } from "exam-extras.slint";
 import { SideList } from "exam-side.slint";
 
 export { ExamView }
@@ -88,9 +89,16 @@ export component ExamScreen inherits Rectangle {
         }
         Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
     }
-    if ExamView.notice.file != ExamFile.here: Rectangle {
+    folders := FolderBar {
         x: header.x;
         y: header.height;
+        width: header.width;
+        visible: ExamView.kept;
+    }
+    property <length> under-header: header.height + (ExamView.kept ? folders.height : 0px);
+    if ExamView.notice.file != ExamFile.here: Rectangle {
+        x: header.x;
+        y: root.under-header;
         width: header.width;
         height: Theme.u(52px);
         FileLine { notice: ExamView.notice; element-id: "exam-file"; action => { ExamView.file-action(-2); } }
@@ -99,7 +107,7 @@ export component ExamScreen inherits Rectangle {
 
     desk := ScrollArea {
         x: header.x;
-        y: header.height + (ExamView.notice.file != ExamFile.here ? Theme.u(52px) : 0px);
+        y: root.under-header + (ExamView.notice.file != ExamFile.here ? Theme.u(52px) : 0px);
         width: header.width;
         height: parent.height - self.y;
         background: Theme.desk;
@@ -157,6 +165,16 @@ export component ExamScreen inherits Rectangle {
                 flown(x, y) => { root.fly(x - root.absolute-position.x, y - root.absolute-position.y, q.number); }
             }
         }
+    }
+
+    if ExamView.list && ExamView.boxes.length == 0: EmptyState {
+        x: header.x;
+        y: root.under-header;
+        width: header.width;
+        height: parent.height - self.y;
+        icon: @image-url("../../../../design/icons/star.svg");
+        title: ExamView.kept ? "עוד אין כאן שאלות" : "לא נמצאו שאלות דומות";
+        body: ExamView.kept ? "בכל בגרות, לוחצים על \"שמירה\" מתחת לשאלה, והיא מחכה כאן." : "";
     }
 
     SideList { x: 0px; width: root.side-width; }

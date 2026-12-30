@@ -19,6 +19,12 @@ export global SettingsView {
     callback install-now();
     callback set-automatic(on: bool);
     callback open-changelog();
+    // A backup is being written or read; what came of it, and whether that is an error.
+    in property <bool> backing-up;
+    in property <string> backup-news;
+    in property <bool> backup-failed;
+    callback save-backup();
+    callback read-backup();
 }
 
 component Section inherits VerticalLayout {
@@ -113,6 +119,19 @@ export component SettingsScreen inherits Rectangle {
                         clicked => { SettingsView.download-all(); }
                     }
                 }
+            }
+            Line { }
+            Section {
+                title: "גיבוי ומעבר למחשב אחר";
+                Para { text: "קובץ אחד עם כל מה שיצרתם: המבחנים, המבחנים שהוספתם, התשובות שלכם, השאלות ששמרתם ושינויים בתגיות. במחשב השני פותחים אותו מכאן. הבגרויות עצמן לא בפנים, והן יורדות שם לבד."; }
+                Para { text: "קריאה של גיבוי מוסיפה למה שכבר יש במחשב, ולא מוחקת מבחנים."; }
+                HorizontalLayout {
+                    alignment: end;
+                    spacing: Theme.u(12px);
+                    Btn { text: "פתיחת גיבוי"; element-id: "read-backup"; enabled: !SettingsView.backing-up; clicked => { SettingsView.read-backup(); } }
+                    Btn { text: "שמירת גיבוי"; element-id: "save-backup"; enabled: !SettingsView.backing-up; clicked => { SettingsView.save-backup(); } }
+                }
+                if SettingsView.backup-news != "": Txt { text: SettingsView.backup-news; accessible-id: "backup-news"; accessible-live-region: polite; wrap: word-wrap; color: SettingsView.backup-failed ? Theme.danger : Theme.accentink; }
             }
             Line { }
             Section {

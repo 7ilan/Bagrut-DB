@@ -29,8 +29,19 @@ pub fn free_name(dir: Option<&Path>, name: &str) -> String {
 
 /// The save dialog of Windows. Blocks until it is closed, so not for the UI thread. `Ok(None)` = cancelled.
 pub fn ask_where(owner: isize, dir: Option<&Path>, name: &str) -> Result<Option<PathBuf>, String> {
-    let filter = wide("קובץ PDF\0*.pdf\0");
-    let (title, extension) = (wide("שמירת המבחן כ־PDF"), wide("pdf"));
+    ask_where_of(owner, dir, name, "שמירת המבחן כ־PDF", ("קובץ PDF", "pdf"))
+}
+
+/// `kind`: what such files are called, and their ending.
+pub fn ask_where_of(
+    owner: isize,
+    dir: Option<&Path>,
+    name: &str,
+    title: &str,
+    (kind, ending): (&str, &str),
+) -> Result<Option<PathBuf>, String> {
+    let filter = wide(&format!("{kind}\0*.{ending}\0"));
+    let (title, extension) = (wide(title), wide(ending));
     // The folder goes in with the name: `lpstrInitialDir` gives way to the last folder that Windows remembers for a program
     // of this name. Slashes are not understood.
     let path = dir.map_or(name.into(), |d| d.join(name));
@@ -59,9 +70,14 @@ pub fn ask_where(owner: isize, dir: Option<&Path>, name: &str) -> Result<Option<
 }
 
 /// Windows' dialog for choosing a PDF or photos; none = cancelled. Blocks like [`ask_where`].
-pub fn ask_which(owner: isize) -> Result<Vec<PathBuf>, String> {
-    let filter = wide("PDF או תמונות\0*.pdf;*.jpg;*.jpeg;*.png\0");
-    let title = wide("בחירת מבחן להוספה: קובץ PDF, או תמונה של כל עמוד");
+pub fn ask_which(owner: isize, title: &str) -> Result<Vec<PathBuf>, String> {
+    ask_which_of(owner, title, "PDF או תמונות\0*.pdf;*.jpg;*.jpeg;*.png\0", true)
+}
+
+/// `filter` as Windows wants it: a name, a zero, patterns, a zero.
+pub fn ask_which_of(owner: isize, title: &str, filter: &str, several: bool) -> Result<Vec<PathBuf>, String> {
+    let filter = wide(filter);
+    let title = wide(title);
     let mut file = vec![0u16; 32 * 1024];
     // SAFETY: as in `ask_where`.
     unsafe {
@@ -73,7 +89,7 @@ pub fn ask_which(owner: isize) -> Result<Vec<PathBuf>, String> {
         o.nMaxFile = file.len() as u32;
         o.lpstrTitle = title.as_ptr();
         o.Flags = OFN_EXPLORER
-            | OFN_ALLOWMULTISELECT
+            | if several { OFN_ALLOWMULTISELECT } else { 0 }
             | OFN_FILEMUSTEXIST
             | OFN_PATHMUSTEXIST
             | OFN_HIDEREADONLY

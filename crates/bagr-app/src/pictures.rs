@@ -26,6 +26,8 @@ pub enum Subject {
     /// The official answer to the question with this number in that exam, without the answers beside it. Hidden if there is
     /// none.
     Answer(ExamIx, u32, Option<Small>),
+    /// One part of the user's own answer to a question, counted from 0: the file and the place in it.
+    OwnAnswer(QuestionIx, u32, PathBuf, Segment),
     /// A page of the test as it will be printed.
     TestPage(Arc<Exported>, usize),
 }
@@ -159,6 +161,8 @@ struct Job {
     cancelled: Arc<AtomicBool>,
     key: Option<Key>,
     pdf: Option<(PdfKind, String)>,
+    /// The file itself, when it is none of the archive.
+    path: Option<PathBuf>,
     what: What,
     width: u32,
 }
@@ -213,6 +217,14 @@ impl Pictures {
         cache.bytes = 0;
     }
 
+    /// The pictures of own answers are of files that are not the same any more.
+    pub fn answer_changed(&self) {
+        let mut cache = self.shared.cache.lock().unwrap();
+        let gone: usize = cache.entries.iter().filter(|(k, _)| k.kind == 4).map(|(_, (_, p))| p.bytes()).sum();
+        cache.entries.retain(|k, _| k.kind != 4);
+        cache.bytes -= gone;
+    }
+
     /// `width` in pixels of the screen. `done` is called at once if the picture is in the cache, else later, on this
     /// thread; it is not called if the ticket is dropped first.
     pub fn request(
@@ -230,7 +242,12 @@ impl Pictures {
         let archive = self.archive.get();
         let key = |kind, of, page| Some(Key { archive, kind, of, page, width });
         let exam_pdf = |kind, exam: ExamIx| Some((kind, catalog.exam(exam).id.clone()));
+        let mut path = None;
         let (key, pdf, what) = match subject {
+            Subject::OwnAnswer(q, part, file, segment) => {
+                path = Some(file);
+                (key(4, q.0, part), None, What::Question(vec![segment]))
+            }
             Subject::Question(q) => {
                 let question = catalog.question(q);
                 (key(0, q.0, 0), exam_pdf(PdfKind::Exam, question.exam), What::Question(question.segments.clone()))
@@ -261,7 +278,7 @@ impl Pictures {
             return ticket;
         }
         WAITING.with_borrow_mut(|w| w.insert(id, Box::new(done)));
-        self.shared.queue.lock().unwrap().push(Job { id, cancelled, key, pdf, what, width });
+        self.shared.queue.lock().unwrap().push(Job { id, cancelled, key, pdf, path, what, width });
         self.shared.wake.notify_one();
         ticket
     }
@@ -319,6 +336,9 @@ impl Shared {
             return Ok(p);
         }
         let file = || {
+            if let Some(path) = &job.path {
+                return self.files.open(path).map_err(|e| NoPicture::Broken(e.to_string()));
+            }
             let (kind, id) = job.pdf.as_ref().ok_or(NoPicture::NotHere)?;
             let path: PathBuf = self.folders.find(*kind, id).ok_or(NoPicture::NotHere)?;
             self.files.open(&path).map_err(|e| NoPicture::Broken(e.to_string()))
@@ -391,7 +411,7 @@ mod tests {
             wake: Condvar::new(),
         };
         let what = What::Question(Vec::new());
-        let job = Job { id: 0, cancelled: Arc::default(), key: Some(key(1)), pdf: None, what, width: 10 };
+        let job = Job { id: 0, cancelled: Arc::default(), key: Some(key(1)), pdf: None, path: None, what, width: 10 };
         PANICS.store(1, Ordering::Relaxed);
         assert!(matches!(shared.draw_safely(&job), Err(NoPicture::Broken(_))));
         assert!(shared.draw_safely(&job).is_ok(), "the next one is drawn, and no lock is poisoned");

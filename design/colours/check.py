@@ -14,23 +14,23 @@ LEVELS = ("u5", "u4", "u3")
 
 # text on ground, 4.5
 TEXT = [
-    *[(t, g) for t in ("ink", "ink2") for g in ("surface", "side", "bg", "hover", "well", "soft", "raised", "cellmark", "pensoft")],
-    *[("ink3", g) for g in ("surface", "side", "bg", "hover")],
-    *[("accentink", g) for g in ("surface", "side", "hover", "soft", "bg")],
-    ("on", "accent"), ("on", "accent2"), ("onmark", "mark"),
+    *[(t, g) for t in ("ink", "ink2") for g in ("surface", "side", "bg", "hover", "well", "soft", "raised", "cellmark", "pensoft", "main")],
+    *[("ink3", g) for g in ("surface", "side", "bg", "hover", "main")],
+    *[("accentink", g) for g in ("surface", "main", "side", "hover", "soft", "bg")],
+    ("on", "accent"), ("onsand", "sand"), ("on", "accent2"), ("onmark", "mark"),
     ("pen", "surface"), ("pen", "side"), ("pen", "pensoft"),
     ("danger", "surface"), ("danger", "side"), ("ondanger", "danger"),
     ("tink", "tbg"), ("tact", "tbg"),
-    *[(u, g) for u in LEVELS for g in ("surface", "hover", "side", "bg", u + "soft")],
+    *[(u, g) for u in LEVELS for g in ("surface", "main", "hover", "side", "bg", u + "soft")],
     *[(t, u + "soft") for u in LEVELS for t in ("ink", "ink2")],
     ("ink", "cell"), ("ink2", "cell"),
     ("paperaccent", "paper"),
 ]
 # edge of a control on what is around it, 3
 EDGES = [
-    *[("ctl", g) for g in ("surface", "side", "hover")],
+    *[("ctl", g) for g in ("surface", "side", "hover", "main")],
     *[("accent", g) for g in ("surface", "side", "bg", "desk")],
-    *[(e, g) for e in ("cellline", "cellmarkline", *[u + "line" for u in LEVELS]) for g in ("surface", "hover")],
+    *[(e, g) for e in ("cellline", "cellmarkline", *[u + "line" for u in LEVELS]) for g in ("surface", "hover", "main")],
     *[("pen", g) for g in ("bg", "desk", "well")],
 ]
 # Pairs that must not be taken for each other, with the least distance: for full colour vision, and colour blind.

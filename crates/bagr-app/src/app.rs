@@ -15,9 +15,11 @@ use std::time::{Duration, Instant};
 use bagr_core::catalog::{Bundle, Catalog, ExamIx, QuestionIx, embedded_bundle};
 use bagr_core::download::{DownloadError, Request};
 use bagr_core::editor::{Placement, SheetDoc, SheetEditor, free_name};
-use bagr_core::labels::{exam_label, short_exam};
+use bagr_core::favourites::Favourites;
+use bagr_core::labels::{exam_label, question_label, short_exam};
 use bagr_core::library::{Library, TagOverlay};
 use bagr_core::own::{self, OwnExam, OwnExams};
+use bagr_core::own_answers::{OwnAnswer, OwnAnswers};
 use bagr_core::pdfs::{PdfFolders, PdfKind};
 use bagr_core::search::{Filter, SearchResults};
 use bagr_core::sheet::Item;
@@ -48,6 +50,10 @@ pub enum Event {
     TestChanged,
     /// Tags of this question, and of its identical twins.
     TagsChanged(QuestionIx),
+    /// Questions were put into folders or taken out, or the folders changed.
+    FavouritesChanged,
+    /// The user's own answer to this question, or to its twins, is another one now.
+    AnswerChanged(QuestionIx),
     PdfArrived(PdfKind, ExamIx),
     PdfFailed(PdfKind, ExamIx, DownloadError),
     /// Exams or solutions were added, and exams and questions have new numbers. `FilterChanged` follows.
@@ -86,6 +92,7 @@ struct Dirty {
     settings: bool,
     tags: bool,
     test: bool,
+    favourites: bool,
     since: Option<Instant>,
 }
 
@@ -108,6 +115,7 @@ pub struct Inner {
     dirty: Cell<Dirty>,
     /// False when a file could not be read: writing would destroy what is there.
     may_save_tags: Cell<bool>,
+    may_save_favourites: Cell<bool>,
     may_save_settings: Cell<bool>,
     ready: Cell<bool>,
     toast_action: RefCell<Option<Undo>>,
@@ -118,6 +126,9 @@ pub struct Inner {
     /// What came after this version of the program and is part of `library`.
     supplement: RefCell<Vec<Entry>>,
     own: RefCell<Vec<OwnExam>>,
+    favourites: RefCell<Favourites>,
+    /// By the id of the first of identical questions.
+    answers: RefCell<HashMap<String, OwnAnswer>>,
     reload: Cell<Reload>,
 }
 
@@ -177,6 +188,9 @@ struct Start {
     own: Vec<OwnExam>,
     test: SheetDoc,
     may_save_tags: bool,
+    favourites: Favourites,
+    may_save_favourites: bool,
+    answers: HashMap<String, OwnAnswer>,
     /// Something to tell the user.
     note: Option<String>,
 }
@@ -210,6 +224,19 @@ fn start(store: Option<&Store>, root: Option<&Path>, last_test: Option<&str>) ->
             TagOverlay::default()
         }
     };
+    let (favourites, may_save_favourites) = match store.map(Store::load_favourites) {
+        None => (Favourites::default(), true),
+        Some(Ok(Loaded { value, set_aside })) => {
+            if set_aside.is_some() {
+                notes.push("קובץ השאלות ששמרת היה פגום. עותק שלו נשמר, והרשימה התחילה מחדש.");
+            }
+            (value.settle(), true)
+        }
+        Some(Err(_)) => {
+            notes.push("לא הצלחנו לקרוא את השאלות ששמרת. שינויים בהן לא יישמרו.");
+            (Favourites::default(), false)
+        }
+    };
     let saved = store.and_then(|s| s.name_old_sheets().or_else(|_| s.list_sheets()).ok());
     let saved = saved.unwrap_or_default();
     let told = notes.len();
@@ -238,6 +265,7 @@ fn start(store: Option<&Store>, root: Option<&Path>, last_test: Option<&str>) ->
     };
     if let Some(root) = root {
         OwnExams::at(root).sweep();
+        OwnAnswers::at(root).sweep();
     }
     let archive = Archive::read(root);
     let test = test.map(|mut t| {
@@ -254,6 +282,9 @@ fn start(store: Option<&Store>, root: Option<&Path>, last_test: Option<&str>) ->
             doc
         }),
         may_save_tags,
+        favourites,
+        may_save_favourites,
+        answers: root.map(|r| OwnAnswers::at(r).load()).unwrap_or_default(),
         note: (!notes.is_empty()).then(|| notes.join(" ")),
     }
 }
@@ -321,6 +352,7 @@ impl App {
             save_timer: Timer::default(),
             dirty: Default::default(),
             may_save_tags: Cell::new(false),
+            may_save_favourites: Cell::new(false),
             ready: Cell::new(false),
             toast_action: Default::default(),
             events: Default::default(),
@@ -329,6 +361,8 @@ impl App {
             next_job: Cell::new(0),
             supplement: Default::default(),
             own: Default::default(),
+            favourites: Default::default(),
+            answers: Default::default(),
             reload: Default::default(),
         }));
         APP.set(Some(app.clone()));
@@ -352,6 +386,9 @@ impl App {
                 app.0.own.replace(s.own);
                 app.0.test.replace(SheetEditor::new(s.test));
                 app.0.may_save_tags.set(s.may_save_tags);
+                app.0.favourites.replace(s.favourites);
+                app.0.may_save_favourites.set(s.may_save_favourites);
+                app.0.answers.replace(s.answers);
                 app.0.ready.set(true);
                 app.0.results.replace(app.library().search(&app.filter()));
                 app.ui().global::<AppState>().set_ready(true);
@@ -402,11 +439,15 @@ impl App {
 
     fn replace_library(&self, new: Library) {
         let moved = Rc::new(Renumbered::new(self.library().catalog(), new.catalog()));
-        let gone = |t: &crate::tabs::Tab| matches!(t.content, Content::Exam(ix) if moved.exam(ix).is_none());
+        let gone = |t: &crate::tabs::Tab| match t.content {
+            Content::Exam(ix) => moved.exam(ix).is_none(),
+            Content::Similar(q) => moved.question(q).is_none(),
+            _ => false,
+        };
         for tab in self.tabs().open().iter().filter(|t| gone(t)) {
             self.close_tab(tab.id);
         }
-        self.0.tabs.borrow_mut().renumber(|ix| moved.exam(ix));
+        self.0.tabs.borrow_mut().renumber(|ix| moved.exam(ix), |q| moved.question(q));
         self.0.library.replace(new);
         self.0.pictures.renumbered();
         let results = self.library().search(&self.filter());
@@ -450,10 +491,35 @@ impl App {
             self.0.files.forget(&OwnExams::at(&root).pdf(id));
         }
     }
-    /// Ids of the questions in the user's tests, the open one too.
+    pub fn favourites(&self) -> Ref<'_, Favourites> {
+        self.0.favourites.borrow()
+    }
+    /// Ids of the question and its identical twins. What belongs to all of them is kept under the first.
+    pub fn same_questions(&self, q: QuestionIx) -> Vec<String> {
+        let lib = self.library();
+        let c = lib.catalog();
+        let mut all = vec![c.question(c.question(q).canonical).id.clone()];
+        for t in c.twins(q).iter().chain([&q]) {
+            let id = &c.question(*t).id;
+            if !all.contains(id) {
+                all.push(id.clone());
+            }
+        }
+        all
+    }
+    /// The answer that the user gave to the question or to an identical one.
+    pub fn own_answer(&self, q: QuestionIx) -> Option<OwnAnswer> {
+        let answers = self.0.answers.borrow();
+        self.same_questions(q).iter().find_map(|id| answers.get(id).cloned())
+    }
+    pub fn own_answer_pdf(&self, answer: &OwnAnswer) -> Option<PathBuf> {
+        (!answer.segments.is_empty()).then(|| Some(OwnAnswers::at(&self.root()?).pdf(&answer.question)))?
+    }
+    /// Ids of the questions in the user's tests, the open one too, and of those in folders.
     pub fn used_questions(&self) -> Result<HashSet<String>, StateError> {
         let mut used = self.0.store.as_ref().map_or(Ok(HashSet::new()), |s| s.used_questions())?;
         used.extend(self.test().doc().sheet.question_ids());
+        used.extend(self.favourites().questions().cloned());
         Ok(used)
     }
     /// The test being built.
@@ -520,6 +586,51 @@ impl App {
             self.search_again();
         }
         out
+    }
+
+    pub fn edit_favourites<T>(&self, edit: impl FnOnce(&mut Favourites) -> T) -> T {
+        let before = self.favourites().clone();
+        let out = edit(&mut self.0.favourites.borrow_mut());
+        if *self.favourites() != before {
+            self.mark_dirty(|d| d.favourites = true);
+            self.emit(Event::FavouritesChanged);
+        }
+        out
+    }
+
+    /// Writes the user's own answer to a question, or takes it away when nothing is in it. `pdf` when it is a new one.
+    pub fn set_own_answer(&self, q: QuestionIx, mut answer: OwnAnswer, pdf: Option<Vec<u8>>) {
+        let Some(root) = self.root() else { return };
+        let store = OwnAnswers::at(&root);
+        // One that hangs on a twin stays there.
+        let id = self.own_answer(q).map_or_else(|| self.same_questions(q).remove(0), |a| a.question);
+        (answer.schema, answer.question) = (1, id.clone());
+        let done = if answer.is_empty() { store.remove(&id) } else { store.save(&answer, pdf.as_deref()) };
+        if let Err(e) = done {
+            return self.toast(format!("השמירה נכשלה: {e}"));
+        }
+        if pdf.is_some() {
+            self.0.files.forget(&store.pdf(&id));
+            self.0.pictures.answer_changed();
+        }
+        if answer.is_empty() {
+            self.0.answers.borrow_mut().remove(&id);
+        } else {
+            self.0.answers.borrow_mut().insert(id, answer);
+        }
+        self.emit(Event::AnswerChanged(q));
+    }
+
+    /// After a backup was read: what it brought is on disk, and takes the place of what is in memory.
+    pub fn take_restored(&self, tags: TagOverlay, favourites: Favourites) {
+        self.0.library.borrow_mut().set_overlay(tags);
+        self.0.may_save_tags.set(true);
+        self.0.favourites.replace(favourites);
+        self.0.may_save_favourites.set(true);
+        self.0.answers.replace(self.root().map(|r| OwnAnswers::at(&r).load()).unwrap_or_default());
+        self.0.files.forget_all();
+        self.emit(Event::FavouritesChanged);
+        self.reload_archive();
     }
 
     pub fn edit_settings(&self, edit: impl FnOnce(&mut Settings)) {
@@ -659,6 +770,20 @@ impl App {
                     },
                 }
             }
+            Content::Similar(q) => {
+                let lib = self.library();
+                let question = lib.catalog().question(q);
+                let label = question_label(num(question.number), question.small);
+                TabInfo {
+                    id: tab.id,
+                    kind: TabKind::Exam,
+                    title: format!("דומות ל{label}").into(),
+                    tip: format!("שאלות דומות: {}", lib.source_label(q)).into(),
+                }
+            }
+            Content::Favourites => {
+                TabInfo { id: tab.id, kind: TabKind::Favourites, title: "שאלות ששמרתי".into(), tip: "".into() }
+            }
             Content::Changelog => {
                 TabInfo { id: tab.id, kind: TabKind::Changelog, title: "מה חדש".into(), tip: "".into() }
             }
@@ -692,7 +817,8 @@ impl App {
         global.set_active(active.id);
         global.set_active_kind(match active.content {
             Content::Table => TabKind::Table,
-            Content::Exam(_) => TabKind::Exam,
+            Content::Exam(_) | Content::Similar(_) => TabKind::Exam,
+            Content::Favourites => TabKind::Favourites,
             Content::Test => TabKind::Test,
             Content::Settings => TabKind::Settings,
             Content::Changelog => TabKind::Changelog,
@@ -811,7 +937,11 @@ impl App {
         let (mut map, mut answers) = (HashMap::new(), HashMap::new());
         for (_, question) in test.sheet().items.iter().flat_map(Item::questions) {
             let Some(ix) = c.question_by_id(question) else { continue };
-            if let Some(s) = c.question_solution(ix)
+            if let Some(own) = self.own_answer(ix) {
+                let pdf = self.own_answer_pdf(&own);
+                let answer = AnswerSource::Own { text: own.text, pdf, segments: own.segments };
+                answers.insert(question.to_owned(), answer);
+            } else if let Some(s) = c.question_solution(ix)
                 && let Some(segments) = s.solution.answer_without_number(s.number, s.small)
             {
                 let answer = match self.0.folders.find(PdfKind::Solution, &c.exam(s.exam).id) {
@@ -979,6 +1109,9 @@ impl App {
         }
         if dirty.tags && self.0.may_save_tags.get() {
             saver.save(Job::Tags(self.library().overlay().clone()));
+        }
+        if dirty.favourites && self.0.may_save_favourites.get() {
+            saver.save(Job::Favourites(self.favourites().clone()));
         }
         if dirty.settings && self.0.may_save_settings.get() {
             saver.save(Job::Settings(self.settings().clone()));

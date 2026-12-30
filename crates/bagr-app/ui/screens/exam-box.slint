@@ -3,6 +3,7 @@ import { Theme, Txt, Btn, ButtonKind, TextBtn, Tag } from "exam-imports.slint";
 import { ExamView, ExamBox } from "exam-state.slint";
 import { Nearness, Snapped, Skeleton, Broken, SolutionPanel } from "exam-parts.slint";
 import { LevelTag } from "../components/levels.slint";
+import { KeepStrip, AnswerPanel } from "exam-extras.slint";
 import { TagEditor } from "exam-tags.slint";
 
 export component QuestionCard inherits Rectangle {
@@ -196,15 +197,17 @@ export component QuestionCard inherits Rectangle {
                 opened => { root.show(card.y + solution.y, solution.height); }
             }
 
+            if root.box.answering: answer := AnswerPanel { nr: root.nr; text: root.box.answer-text; pages: root.box.answer-pages; }
+            if root.box.keeping: KeepStrip { nr: root.nr; folders: root.box.folders; }
+
             Rectangle {
-                // Nothing is left in it while the tags of a question without a solution are edited.
-                height: root.box.editing && root.box.solution-label == "" ? Theme.u(14px) : Theme.u(44px);
-                if root.box.editing || root.box.solution.shown: Rectangle { y: 0px; height: 1px; background: Theme.line; }
-                FlexboxLayout {
-                    x: Theme.u(10px);
+                height: foot.preferred-height + Theme.u(16px);
+                if root.box.editing || root.box.solution.shown || root.box.answering || root.box.keeping: Rectangle { y: 0px; height: 1px; background: Theme.line; }
+                foot := FlexboxLayout {
+                    x: Theme.u(10px) + (root.box.doubtful && !root.box.editing ? Theme.u(170px) : 0px);
                     y: Theme.u(8px);
-                    width: parent.width - Theme.u(20px);
-                    height: Theme.u(28px);
+                    width: parent.width - self.x - Theme.u(10px);
+                    height: self.preferred-height;
                     flex-direction: row-reverse;
                     alignment: start;
                     spacing: Theme.u(6px);
@@ -212,6 +215,29 @@ export component QuestionCard inherits Rectangle {
                         text: root.box.solution-label;
                         element-id: "solution-" + root.nr;
                         clicked => { ExamView.solution(root.nr); }
+                    }
+                    TextBtn {
+                        text: root.box.answering ? "סגירת התשובה שלי" : root.box.answered ? "התשובה שלי" : "הוספת תשובה";
+                        element-id: "answer-" + root.nr;
+                        clicked => { ExamView.answer(root.nr); }
+                    }
+                    if root.box.similar: TextBtn {
+                        text: "שאלות דומות";
+                        element-id: "similar-" + root.nr;
+                        clicked => { ExamView.similar(root.nr); }
+                    }
+                    TextBtn {
+                        text: root.box.kept ? "נשמרה ✓" : "שמירה";
+                        label: root.box.kept ? "השאלה שמורה, בחירת תיקייה" : "שמירת השאלה";
+                        icon: @image-url("../../../../design/icons/star.svg");
+                        element-id: "keep-" + root.nr;
+                        clicked => { ExamView.keep(root.nr); }
+                    }
+                    if ExamView.list: TextBtn {
+                        text: "לבגרות";
+                        label: "פתיחת הבגרות של השאלה";
+                        element-id: "source-" + root.nr;
+                        clicked => { ExamView.open-source(root.nr); }
                     }
                     if !root.box.editing: TextBtn {
                         text: "עריכת תגיות";

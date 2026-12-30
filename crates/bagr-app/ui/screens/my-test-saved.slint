@@ -1,6 +1,7 @@
 // All saved tests, in the place of the list.
 import { Theme, Motion, Txt, FitTxt, Icon, Pressable, Btn, TextBtn, IconBtn, ScrollArea, HebrewField } from "../components/all.slint";
 import { TestView } from "my-test-view.slint";
+import { BuildView } from "my-test-build.slint";
 
 export component SavedTests inherits Rectangle {
     property <string> renaming;
@@ -16,10 +17,19 @@ export component SavedTests inherits Rectangle {
         element-id: "new-test";
         clicked => { TestView.new-test(); }
     }
+    Btn {
+        x: Theme.u(12px);
+        y: Theme.u(92px);
+        width: parent.width - Theme.u(24px);
+        text: "בניית מבחן בשבילי";
+        icon: @image-url("../../../../design/icons/build.svg");
+        element-id: "build-test";
+        clicked => { BuildView.show(true); }
+    }
     // Laid out like a real exam: its chapters and its instructions.
     Pressable {
         x: Theme.u(12px);
-        y: Theme.u(92px);
+        y: Theme.u(134px);
         width: parent.width - Theme.u(24px);
         height: Theme.u(32px);
         border-radius: Theme.r-icon;
@@ -34,7 +44,7 @@ export component SavedTests inherits Rectangle {
     }
     if TestView.templates-open: Rectangle {
         x: Theme.u(12px);
-        y: Theme.u(128px);
+        y: Theme.u(170px);
         width: parent.width - Theme.u(24px);
         height: root.papers;
         for row[r] in TestView.templates: Rectangle {
@@ -60,7 +70,7 @@ export component SavedTests inherits Rectangle {
     }
     property <length> papers: TestView.templates.length * Theme.u(58px);
     ScrollArea {
-        y: Theme.u(130px) + (TestView.templates-open ? root.papers : 0px);
+        y: Theme.u(172px) + (TestView.templates-open ? root.papers : 0px);
         animate y { duration: Theme.d-view; easing: Motion.ease; }
         height: parent.height - self.y;
         content-height: TestView.saved.length * Theme.u(62px) + Theme.u(12px);

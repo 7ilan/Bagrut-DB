@@ -1,0 +1,164 @@
+// In a question box: the folders in which it is kept, and the user's own answer. Over the list of kept questions: the
+// folders to choose from.
+import { Theme, Txt, Icon, Pressable, Btn, ButtonKind, TextBtn, IconBtn, HebrewField } from "exam-imports.slint";
+import { ExamView, ExamFolder, ExamPage } from "exam-state.slint";
+import { SolutionPage } from "exam-parts.slint";
+
+component FolderChip inherits Pressable {
+    in property <ExamFolder> folder;
+    in property <bool> check;
+    label: folder.name;
+    height: Theme.u(32px);
+    min-width: words.preferred-width + Theme.u(28px);
+    preferred-width: self.min-width;
+    horizontal-stretch: 0;
+    border-radius: self.height / 2;
+    border-width: folder.on ? 0px : 1px;
+    border-color: self.hover ? Theme.accent : Theme.line2;
+    background: folder.on ? Theme.accent : self.hover ? Theme.hover : Theme.surface;
+    animate background { duration: Theme.d-hover; }
+    words := HorizontalLayout {
+        x: Theme.u(14px);
+        width: parent.width - Theme.u(28px);
+        spacing: Theme.u(7px);
+        if root.folder.count != "": Text { text: root.folder.count; font-size: Theme.text-tiny; color: root.folder.on ? Theme.on : Theme.ink3; vertical-alignment: center; }
+        Text { text: root.folder.name; font-size: Theme.text-small; font-weight: root.folder.on ? 700 : 400; color: root.folder.on ? Theme.on : Theme.ink; vertical-alignment: center; }
+        if root.check && root.folder.on: VerticalLayout { alignment: center; Icon { source: @image-url("../../../../design/icons/check.svg"); size: Theme.u(14px); tint: Theme.on; } }
+    }
+}
+
+component NewFolder inherits HebrewField {
+    callback made(name: string);
+    width: Theme.u(170px);
+    height: Theme.u(32px);
+    placeholder: "תיקייה חדשה…";
+    label: "שם של תיקייה חדשה";
+    accepted(t) => { self.text = ""; if (t != "") { root.made(t); } }
+    cancelled => { self.text = ""; ExamView.leave-field(); }
+    key(e) => { e.text == Key.Escape ? accept : reject }
+}
+
+export component KeepStrip inherits Rectangle {
+    in property <int> nr;
+    in property <[ExamFolder]> folders;
+    background: Theme.side;
+    height: row.preferred-height + Theme.u(24px);
+    Rectangle { y: 0px; height: 1px; background: Theme.line; }
+    title := Txt { x: parent.width - self.width - Theme.u(16px); y: Theme.u(12px); width: Theme.u(92px); height: Theme.u(32px); text: "באיזו תיקייה?"; font-size: Theme.text-small; font-weight: 700; }
+    row := FlexboxLayout {
+        x: done.width + Theme.u(28px);
+        y: Theme.u(12px);
+        width: title.x - self.x - Theme.u(8px);
+        height: self.preferred-height;
+        flex-direction: row-reverse;
+        alignment: start;
+        spacing: Theme.u(6px);
+        for folder[i] in root.folders: FolderChip {
+            folder: folder;
+            check: true;
+            element-id: "keep-" + root.nr + "-" + i;
+            accessible-role: checkbox;
+            accessible-checkable: true;
+            accessible-checked: folder.on;
+            clicked => { ExamView.folder-toggle(root.nr, i, !folder.on); }
+        }
+        NewFolder { element-id: "keep-new-" + root.nr; made(name) => { ExamView.folder-with(root.nr, name); } }
+    }
+    done := Btn { x: Theme.u(16px); y: Theme.u(12px); height: Theme.u(32px); width: self.preferred-width; text: "סיום"; element-id: "keep-done-" + root.nr; clicked => { ExamView.keep-done(root.nr); } }
+}
+
+export component AnswerPanel inherits Rectangle {
+    in property <int> nr;
+    in property <string> text;
+    in property <[ExamPage]> pages;
+    background: Theme.side;
+    height: list.preferred-height;
+    changed text => { if (words.text != text) { words.text = text; } }
+    Rectangle { y: 0px; height: 1px; background: Theme.line; }
+    list := VerticalLayout {
+        y: 0px;
+        height: self.preferred-height;
+        padding: 16px;
+        spacing: Theme.u(10px);
+        Txt { text: "התשובה שלי"; font-size: Theme.text-small; font-weight: 700; }
+        words := HebrewField {
+            height: Theme.u(84px);
+            multi-line: true;
+            label: "התשובה שלי, במילים";
+            placeholder: "כותבים כאן תשובה, או מצרפים צילום או PDF של הפתרון";
+            element-id: "answer-text-" + root.nr;
+            text: root.text;
+            edited(t) => { ExamView.answer-typed(root.nr, t); }
+            finished => { ExamView.answer-typed-all(); }
+            cancelled => { ExamView.leave-field(); }
+            key(e) => { e.text == Key.Escape ? accept : reject }
+        }
+        for p[i] in root.pages: SolutionPage { nr: root.nr; index: 1000 + i; page: p; }
+        Rectangle {
+            height: Theme.u(36px);
+            Txt {
+                x: buttons.x + buttons.width + Theme.u(12px);
+                width: parent.width - self.x;
+                text: "נשמרת לבד, ומודפסת בדף התשובות במקום הרשמית.";
+                font-size: Theme.text-tiny;
+                color: Theme.ink3;
+                wrap: word-wrap;
+            }
+            buttons := HorizontalLayout {
+                x: 0px;
+                width: self.preferred-width;
+                spacing: Theme.u(8px);
+                Btn { text: root.pages.length > 0 ? "החלפת הקובץ" : "צירוף קובץ או צילום"; element-id: "answer-file-" + root.nr; clicked => { ExamView.answer-file(root.nr); } }
+                if root.pages.length > 0: Btn { text: "הסרת הקובץ"; element-id: "answer-no-file-" + root.nr; clicked => { ExamView.answer-without-file(root.nr); } }
+            }
+        }
+    }
+}
+
+export component FolderBar inherits Rectangle {
+    property <bool> renaming;
+    background: Theme.side;
+    height: row.preferred-height + Theme.u(20px);
+    row := FlexboxLayout {
+        x: tools.width + Theme.u(28px);
+        y: Theme.u(10px);
+        width: parent.width - self.x - Theme.u(20px);
+        height: self.preferred-height;
+        flex-direction: row-reverse;
+        alignment: start;
+        spacing: Theme.u(6px);
+        for folder[i] in ExamView.folders: FolderChip {
+            folder: folder;
+            element-id: "folder-" + i;
+            accessible-role: tab;
+            accessible-item-selectable: true;
+            accessible-item-selected: folder.on;
+            clicked => { root.renaming = false; ExamView.folder-chosen(i); }
+        }
+        if !root.renaming: NewFolder { element-id: "folder-new"; made(name) => { ExamView.folder-add(name); } }
+        if root.renaming: HebrewField {
+            property <bool> done;
+            width: Theme.u(170px);
+            height: Theme.u(32px);
+            label: "שם התיקייה";
+            element-id: "folder-name";
+            text: ExamView.folder-name;
+            start-selected: true;
+            init => { self.focus(); }
+            accepted(t) => { self.done = true; ExamView.folder-rename(t); root.renaming = false; }
+            cancelled => { self.done = true; ExamView.leave-field(); root.renaming = false; }
+            finished(t) => { if (!self.done) { ExamView.folder-rename(t); root.renaming = false; } }
+            key(e) => { e.text == Key.Escape ? accept : reject }
+        }
+    }
+    tools := HorizontalLayout {
+        x: Theme.u(16px);
+        y: Theme.u(12px);
+        width: self.preferred-width;
+        height: Theme.u(28px);
+        spacing: Theme.u(4px);
+        IconBtn { icon: @image-url("../../../../design/icons/edit.svg"); label: "שינוי שם התיקייה"; element-id: "folder-rename"; clicked => { root.renaming = true; } }
+        if ExamView.folders.length > 1: IconBtn { icon: @image-url("../../../../design/icons/trash.svg"); label: "מחיקת התיקייה"; element-id: "folder-delete"; clicked => { root.renaming = false; ExamView.folder-delete(); } }
+    }
+    Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+}

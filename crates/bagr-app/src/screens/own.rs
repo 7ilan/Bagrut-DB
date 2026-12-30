@@ -247,7 +247,7 @@ pub fn add(app: &App) {
     }
     let owner = frame::handle();
     app.spawn(
-        move || files::ask_which(owner),
+        move || files::ask_which(owner, "בחירת מבחן להוספה: קובץ PDF, או תמונה של כל עמוד"),
         |app, chosen| {
             with(|s| s.dialog = false);
             match chosen {
@@ -536,6 +536,36 @@ fn read(paths: &[PathBuf], look: Option<&Taxonomy>) -> Result<Read, &'static str
     let paper = Paper::new(file, looks)?;
     let (code, year, found) = look.map(|t| find(&paper.file, t)).unwrap_or_default();
     Ok(Read { papers: vec![paper], sha256, code, year, found })
+}
+
+/// An answer out of a PDF or photos: the file to keep, and what is on each of its pages.
+pub fn read_answer(paths: &[PathBuf]) -> Result<(Vec<u8>, Vec<Segment>), &'static str> {
+    const MOST: usize = 12;
+    let read = read(paths, None)?;
+    let paper = &read.papers[0];
+    if paper.sizes.len() > MOST {
+        return Err("התשובה ארוכה מדי: אפשר לצרף עד 12 עמודים.");
+    }
+    let mut out = Vec::new();
+    for (page, &(w, h)) in paper.sizes.iter().enumerate() {
+        const SCALE: f32 = 1.5;
+        let Some(b) = paper.file.render_page(page, (w * SCALE) as u32) else { continue };
+        let ink = |x: u32, y: u32| {
+            let at = ((y * b.width + x) * 4) as usize;
+            x < b.width && y < b.height && b.rgba[at..at + 3].iter().any(|v| *v < 200)
+        };
+        if let Some(rect) = bagr_core::own::trim([0.0, 0.0, w, h], b.width as f32 / w, ink) {
+            out.push(Segment { page: page as u32, rect, column: [rect[0], rect[2]], ..Default::default() });
+        }
+    }
+    if out.is_empty() {
+        return Err("הקובץ ריק.");
+    }
+    // One column for all, so that every page is as large as the others.
+    let left = out.iter().map(|s| s.rect[0]).fold(f32::MAX, f32::min);
+    let right = out.iter().map(|s| s.rect[2]).fold(f32::MIN, f32::max).max(left + 60.0);
+    out.iter_mut().for_each(|s| s.column = [left, right]);
+    Ok((paper.file.bytes().to_vec(), out))
 }
 
 fn find(file: &PdfFile, taxonomy: &Taxonomy) -> (String, Option<u16>, Vec<Vec<Segment>>) {

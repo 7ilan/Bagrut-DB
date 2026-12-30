@@ -8,9 +8,10 @@ exists; without it, grey lines stand in. The 3 and 4 unit papers in `all=1` are 
 
 ## Idea
 
-A green school board and squared paper, with coloured pencils. The app is green, as the user wants, and the depth comes from
-clear steps between the greens (`bg`, `side`, `surface`, `well`, `desk`) and from the pencils: blue, orange and plum for the
-levels, marker yellow, violet. Light theme = squared paper with green ink. Dark theme = green board with warm chalk.
+Graphite and emerald, with sand beside them: the palette is the user's own (2026-12-30), light and dark. Green title bar, a
+quiet filter panel, a neutral background and cards on it. The levels keep blue, orange and plum, and a search match stays
+marker yellow. `ink3` in light and the green text (`accentink`) are a little stronger than the user's table, for contrast and
+for colour blind people.
 Every accent colour has one job, everywhere:
 
 | Colour | Means | Never used for |
@@ -19,6 +20,7 @@ Every accent colour has one job, everywhere:
 | Blue pencil (`u5`) | 5 units | links, "information" |
 | Orange pencil (`u4`) | 4 units | warnings |
 | Plum pencil (`u3`) | 3 units | errors |
+| Sand (`sand`) | tags of a question, the rule between years | buttons |
 | Marker yellow (`mark`) | "this matches your filter" | warnings, buttons |
 | Violet pen (`pen`) | "someone should check this" (doubtful tag), keyboard focus | links |
 | Red (`danger`) | window close hover, errors, destructive confirm | anything else |
@@ -37,17 +39,20 @@ code. Do not use "דף", "ארכיון" or "גיליון" in the interface. Pref
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `bg` | `#C5DBCF` | `#0B1613` | window and tab bar |
-| `side` | `#F1F7F1` | `#14241F` | filters, side lists, opened parts of a box |
-| `surface` | `#FFFFFC` | `#1B2F28` | main surface, table, boxes |
-| `raised` | `#FFFFFF` | `#2A443A` | dragged row |
-| `well` | `#D9E8DF` | `#0D1B17` | segmented control, tags, exam tabs |
-| `hover` | `#EAF4ED` | `#254036` | hover fill |
-| `desk` | `#DCEBE1` | `#0F211C` | behind pages |
-| `grid` | `#A6CDBA` | `#1E3E34` | squares on the desk |
-| `line` | `#D3E1D8` | `#32493F` | dividing rules |
-| `line2` | `#A9C3B6` | `#4E6A5E` | button outlines |
-| `hair` | `#E6F0E9` | `#273B33` | reserve: very light rule |
+| `bg` | `#DCE6DB` | `#20352B` | window and tab bar |
+| `side` | `#F0F2EB` | `#1D231F` | filters, side lists, opened parts of a box |
+| `surface` | `#FFFFFF` | `#282D2A` | boxes, buttons, fields |
+| `main` | `#FAF8F3` | `#141816` | the window behind them: headers, table, open tab |
+| `sand` | `#DCD0BC` | `#D9C4A2` | tags of a question |
+| `onsand` | `#24352C` | `#2B2416` | text on sand |
+| `raised` | `#FFFFFF` | `#353C38` | dragged row |
+| `well` | `#E1E8DF` | `#343B37` | segmented control |
+| `hover` | `#EBF1EA` | `#333A36` | hover fill |
+| `desk` | `#FAF8F3` | `#141816` | behind pages |
+| `grid` | `#EAE7DC` | `#1F2622` | squares on the desk |
+| `line` | `#D8DED5` | `#414B44` | dividing rules |
+| `line2` | `#B3C0B4` | `#5C6A61` | button outlines |
+| `hair` | `#E8ECE5` | `#313833` | reserve: very light rule |
 | `u5` | `#065C97` | `#A3D3FB` | 5 units: heading, its rule |
 | `u5soft` | `#D3E8FB` | `#204663` | exam button in the table |
 | `u5line` | `#3D7FB8` | `#5B96C4` | its outline |
@@ -57,32 +62,32 @@ code. Do not use "דף", "ארכיון" or "גיליון" in the interface. Pref
 | `u3` | `#6B2456` | `#E08ABF` | 3 units |
 | `u3soft` | `#FADCEE` | `#503046` | exam button |
 | `u3line` | `#954F7E` | `#B8769F` | its outline |
-| `yearline` | `#5C8573` | `#7E9E90` | table: rule between years |
-| `sittingline` | `#BFD3C8` | `#456055` | table: rule between the sittings of a year |
+| `yearline` | `#DCD0BC` | `#D9C4A2` | table: rule between years |
+| `sittingline` | `#D8DED5` | `#414B44` | table: rule between the sittings of a year |
 | `cellmark` | `#FFF2A6` | `#524815` | exam button with a match |
 | `cellmarkline` | `#8E7005` | `#CDAE3A` | its outline |
-| `ctl` | `#648375` | `#7F9A8D` | checkbox outline, switch off, grips |
-| `ink` | `#13241D` | `#F1ECE0` | text |
-| `ink2` | `#3D5449` | `#C5CDBF` | secondary text, icons |
-| `ink3` | `#495F54` | `#A3B2A4` | counts, hints, no match |
-| `accent` | `#0A6A4F` | `#5FD3A5` | primary buttons, hovered exam |
-| `accent2` | `#054F3A` | `#86E5BF` | primary hover |
-| `accentink` | `#0A6A4F` | `#8BEBC3` | green text and links |
-| `on` | `#FFFFFF` | `#05241A` | text on accent |
-| `soft` | `#BFEAD5` | `#1F5542` | selected fill, input halo |
+| `ctl` | `#6A7C6F` | `#86958B` | checkbox outline, switch off, grips |
+| `ink` | `#24352C` | `#EDF2EE` | text |
+| `ink2` | `#46574C` | `#BAC6BE` | secondary text, icons |
+| `ink3` | `#56675B` | `#9BAAA0` | counts, hints, no match |
+| `accent` | `#16805B` | `#4ADE80` | primary buttons, hovered exam |
+| `accent2` | `#0F6A4A` | `#7CEBA4` | primary hover |
+| `accentink` | `#0A6A4F` | `#7AEDBB` | green text and links |
+| `on` | `#FFFFFF` | `#0C2416` | text on accent |
+| `soft` | `#CDE6D8` | `#1F4A33` | selected fill, input halo |
 | `mark` | `#FFDE3B` | `#F6D34A` | search match |
 | `onmark` | `#332A00` | `#2A2100` | text on a match |
 | `markline` | `#DDB100` | `#D9B52E` | outline of a match |
-| `bars` | `#83BDA5` | `#3F7365` | reserve: quiet green |
+| `bars` | `#86C0A4` | `#3F7355` | reserve: quiet green |
 | `pen` | `#7049BC` | `#A78DF0` | doubtful, focus ring |
 | `pensoft` | `#F0EEFD` | `#312C45` | doubtful note fill |
 | `penline` | `#C9C1E8` | `#605584` | doubtful note border |
 | `danger` | `#B3202F` | `#FB8C8E` | errors, close hover |
 | `ondanger` | `#FFFFFF` | `#2B0A08` | text on danger |
-| `skel` | `#D3E1D8` | `#32493F` | placeholder lines |
-| `tbg` | `#13241D` | `#F1ECE0` | toast fill |
-| `tink` | `#FFFFFC` | `#1B2F28` | toast text |
-| `tact` | `#7ADDB4` | `#0A6A4F` | toast action |
+| `skel` | `#D8DED5` | `#414B44` | placeholder lines |
+| `tbg` | `#24352C` | `#EDF2EE` | toast fill |
+| `tink` | `#FFFFFF` | `#282D2A` | toast text |
+| `tact` | `#7ADDB4` | `#0F6A4A` | toast action |
 
 Exam and sheet pages are white paper (`#FFFFFF`, ink `#16201C`) in both themes, because they show what will be printed.
 `cell` and `cellline` are a green pair for a table without levels.

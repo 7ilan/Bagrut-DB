@@ -249,7 +249,7 @@ component Label inherits Txt {
 
 export component OwnScreen inherits Rectangle {
     property <length> side: max(root.width >= 1170px ? 320px : 288px, Theme.u(288px).min(root.width - 460px));
-    background: Theme.surface;
+    background: Theme.main;
     // Nothing under it can be reached.
     TouchArea { }
 

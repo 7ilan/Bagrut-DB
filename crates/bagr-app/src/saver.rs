@@ -4,12 +4,14 @@ use std::sync::mpsc::{Sender, channel};
 use std::thread::JoinHandle;
 
 use bagr_core::editor::SheetDoc;
+use bagr_core::favourites::Favourites;
 use bagr_core::library::TagOverlay;
 use bagr_core::state::{Settings, StateError, Store};
 
 pub enum Job {
     Settings(Settings),
     Tags(TagOverlay),
+    Favourites(Favourites),
     Sheet(Box<SheetDoc>),
     /// Anything else with the user's files, in turn with the saves, so that it finds what was saved before it.
     Run(Box<dyn FnOnce(&Store) + Send>),
@@ -20,6 +22,7 @@ impl Job {
         match self {
             Job::Settings(s) => store.save_settings(&s),
             Job::Tags(t) => store.save_tag_edits(&t),
+            Job::Favourites(f) => store.save_favourites(&f),
             Job::Sheet(d) => store.save_sheet(&d),
             Job::Run(work) => {
                 work(store);

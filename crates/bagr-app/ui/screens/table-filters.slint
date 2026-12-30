@@ -132,7 +132,6 @@ export component Filters inherits Rectangle {
                         text: topic.text;
                         count: topic.count;
                         dim: topic.dim;
-                        filter: true;
                         checked <=> topic.on;
                         element-id: "topic-" + topic.id;
                         toggled => { TableView.toggle-topic(topic.id); }
@@ -182,7 +181,6 @@ export component Filters inherits Rectangle {
                 CheckRow {
                     text: "רק עם פתרון רשמי";
                     count: TableView.solution-count;
-                    filter: true;
                     checked <=> TableView.with-solution;
                     element-id: "with-solution";
                     toggled(on) => { TableView.toggle-solution(on); }
@@ -190,7 +188,6 @@ export component Filters inherits Rectangle {
                 if TableView.doubtful || TableView.doubtful-count != "0": CheckRow {
                     text: "רק עם תיוג לא ודאי";
                     count: TableView.doubtful-count;
-                    filter: true;
                     checked <=> TableView.doubtful;
                     element-id: "doubtful";
                     toggled(on) => { TableView.toggle-doubtful(on); }

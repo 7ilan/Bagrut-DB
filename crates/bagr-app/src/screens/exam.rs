@@ -1,6 +1,8 @@
 //! One exam: a box per question, tag editing, solutions, and beside it what is in the test. The screen exists once;
-//! what it shows changes with the active tab, and what a tab has to remember is in [`Memory`].
+//! what it shows changes with the active tab, and what a tab has to remember is in [`Memory`]. It also shows questions of
+//! many exams: those like another one, and those that the user kept.
 
+mod extras;
 mod find;
 mod geometry;
 mod solution;
@@ -33,6 +35,10 @@ use solution::Plan;
 /// The row number of the solution of the whole exam, and of the exam's own PDF.
 const WHOLE: i32 = -1;
 const EXAM_FILE: i32 = -2;
+/// The pages of the user's own answer are counted from here.
+const MINE: i32 = 1000;
+/// How many similar questions are shown.
+const SIMILAR: usize = 24;
 const UNDIVIDED: &str = "לא חולקה לשאלות, לכן מוצגים העמודים כמו שהם";
 const NOT_DIVIDED: &str = "לא הצלחנו לחלק את הבגרות הזאת לשאלות, לכן מוצגים העמודים שלה כמו שהם.";
 /// Tags in the head of a box before "ועוד 3".
@@ -48,6 +54,10 @@ struct Memory {
     /// Open solutions by row, with the last page that is shown.
     solutions: HashMap<i32, u32>,
     editing: Option<usize>,
+    /// Boxes in which folders are being chosen.
+    keeping: HashSet<usize>,
+    /// Boxes in which the user's own answer is open.
+    answers: HashSet<usize>,
 }
 
 /// A solution that is open.
@@ -68,6 +78,7 @@ struct Row {
     q: QuestionIx,
     picture: Slot,
     solution: Option<Open>,
+    mine: Option<extras::Mine>,
 }
 
 #[derive(Default)]
@@ -75,6 +86,15 @@ struct State {
     /// The tab the screen was filled for; 0 when no exam is on show.
     tab: TabId,
     exam: Option<ExamIx>,
+    /// Or these are questions of many exams.
+    list: Option<Content>,
+    /// The folder on show, and the one that a question was put into last.
+    folder: usize,
+    last_folder: usize,
+    /// Words of an own answer that are not written yet.
+    typed: Option<(QuestionIx, String)>,
+    typing: Timer,
+    dialog: bool,
     rows: Vec<Row>,
     boxes: Rc<VecModel<ExamBox>>,
     whole: Option<Open>,
@@ -84,6 +104,8 @@ struct State {
     column: Column,
     side: Rc<VecModel<ExamSideItem>>,
     tabs: HashMap<TabId, Memory>,
+    /// The question to go to in the tab that is about to be filled.
+    wanted: Option<QuestionIx>,
     /// This tab was just asked for from the table, so it starts at the first match.
     asked: Option<TabId>,
     /// Downloads that failed, until they are tried again.
@@ -100,6 +122,15 @@ impl State {
     }
     fn open(&mut self, row: i32) -> Option<&mut Open> {
         if row == WHOLE { self.whole.as_mut() } else { self.rows.get_mut(row as usize)?.solution.as_mut() }
+    }
+    fn slot(&mut self, row: i32, page: i32) -> Option<&mut Slot> {
+        if page < 0 {
+            self.rows.get_mut(row as usize).map(|r| &mut r.picture)
+        } else if page >= MINE {
+            self.rows.get_mut(row as usize)?.mine.as_mut()?.slots.get_mut((page - MINE) as usize)
+        } else {
+            self.open(row)?.slots.get_mut(page as usize)
+        }
     }
     fn question(&self, row: i32) -> Option<QuestionIx> {
         self.rows.get(row as usize).map(|r| r.q)
@@ -163,6 +194,7 @@ pub fn wire(app: &App) {
     on!(on_leave_field, |a| a.ui().invoke_drop_focus());
     view.on_scrolled(|| with(|s| s.at = None));
 
+    extras::wire(app);
     on!(on_solution, |a, row| toggle_solution(&a, row));
     on!(on_more_pages, |a, row| more_pages(&a, row));
     on!(on_file_action, |a, row| file_action(&a, row));
@@ -204,7 +236,24 @@ pub fn wire(app: &App) {
 pub fn on_event(app: &App, event: &Event) {
     match event {
         Event::ExamOpened(id) => with(|s| s.asked = Some(*id)),
-        Event::TabActivated(id) => fill(app, *id),
+        Event::TabActivated(id) => {
+            extras::flush(app);
+            fill(app, *id);
+        }
+        Event::FavouritesChanged => {
+            extras::show_folders(app);
+            refresh(app);
+        }
+        Event::AnswerChanged(q) => {
+            let (lib, c) = (app.library(), with(|s| s.rows.iter().map(|r| r.q).collect::<Vec<_>>()));
+            let first = |q: QuestionIx| lib.catalog().question(q).canonical;
+            let same: Vec<_> = (0..c.len()).filter(|&i| first(c[i]) == first(*q)).collect();
+            for i in same {
+                let open = with(|s| s.memory().answers.contains(&i));
+                extras::update(app, i, open, app.own_answer(*q).as_ref(), true);
+            }
+            refresh(app);
+        }
         Event::TabClosed(id) => with(|s| _ = s.tabs.remove(id)),
         Event::Ready => fill_side(app),
         Event::TestChanged => {
@@ -293,23 +342,36 @@ fn fill(app: &App, tab: TabId) {
         s.at = None;
         s.tabs.contains_key(&tab)
     });
-    let Some(Content::Exam(exam)) = content else {
-        view.set_boxes(Default::default());
-        view.set_whole(Default::default());
-        return;
+    with(|s| s.list = None);
+    let exam = match content {
+        Some(Content::Exam(exam)) => Some(exam),
+        Some(Content::Similar(_) | Content::Favourites) => None,
+        _ => {
+            view.set_boxes(Default::default());
+            view.set_whole(Default::default());
+            return;
+        }
     };
+    let list = content.filter(|_| exam.is_none());
+    view.set_list(list.is_some());
+    view.set_kept(list == Some(Content::Favourites));
     {
         let lib = app.library();
         let c = lib.catalog();
-        let e = c.exam(exam);
+        let rows = on_show(app, content);
         with(|s| {
             s.tab = tab;
-            s.exam = Some(exam);
-            let row = |q| Row { q, picture: Slot::default(), solution: None };
-            s.rows = c.questions_of(exam).map(row).collect();
+            s.exam = exam;
+            s.list = list;
+            if list.is_some() {
+                // They may be others than before.
+                *s.memory() = Memory { offset: s.memory().offset, ..Default::default() };
+            }
+            let row = |q| Row { q, picture: Slot::default(), solution: None, mine: None };
+            s.rows = rows.into_iter().map(row).collect();
             s.boxes = Rc::new(VecModel::from(vec![ExamBox::default(); s.rows.len()]));
             let (plans, whole): (Vec<_>, _) =
-                (s.rows.iter().map(|r| solution::of_question(c, r.q)).collect(), solution::of_exam(c, exam));
+                (s.rows.iter().map(|r| solution::of_question(c, r.q)).collect(), exam.and_then(|e| solution::of_exam(c, e)));
             let open = s.memory().solutions.clone();
             let again = |row: i32, plan: Option<Plan>| Some(Open::new(plan?, *open.get(&row)?));
             s.whole = again(WHOLE, whole);
@@ -322,7 +384,18 @@ fn fill(app: &App, tab: TabId) {
                 }
             }
         });
-        view.set_own(e.own.is_some());
+        view.set_own(exam.is_some_and(|e| c.exam(e).own.is_some()));
+        if let Some(Content::Similar(q)) = list {
+            view.set_title("שאלות דומות".into());
+            view.set_subtitle(format!("דומות ל: {}", lib.source_label(q)).into());
+        } else if list.is_some() {
+            view.set_title("שאלות ששמרתי".into());
+        }
+    }
+    if let Some(exam) = exam {
+        let lib = app.library();
+        let c = lib.catalog();
+        let e = c.exam(exam);
         view.set_title(if e.own.is_some() { sitting(e) } else { format!("בגרות {}", sitting(e)) }.into());
         let count = c.question_count(exam);
         let pages = c.questions_of(exam).next().is_some_and(|q| c.question(q).is_page());
@@ -334,23 +407,66 @@ fn fill(app: &App, tab: TabId) {
         };
         view.set_subtitle(sub.into());
     }
+    extras::show_folders(app);
     measure(app);
     refresh(app);
     view.set_wanted(-1);
     view.set_top(-1);
     view.set_boxes(with(|s| s.boxes.clone()).into());
     view.set_offset(with(|s| s.memory().offset));
-    if asked || !known {
+    if let Some(q) = with(|s| s.wanted.take()) {
+        let row = with(|s| s.rows.iter().position(|r| r.q == q));
+        if let Some(i) = row {
+            go_to(app, i, false);
+        }
+    } else if (asked || !known) && exam.is_some() {
         let first = with(|s| s.boxes.iter().position(|b| b.r#match));
         if let Some(i) = first {
             go_to(app, i, false);
         }
     }
     // One that failed waits for the user to try again.
-    if !with(|s| s.failed.contains_key(&(PdfKind::Exam, exam))) {
+    if let Some(exam) = exam.filter(|e| !with(|s| s.failed.contains_key(&(PdfKind::Exam, *e)))) {
         app.fetch(PdfKind::Exam, exam);
     }
     show_files(app);
+}
+
+/// The questions of the tab, in order.
+fn on_show(app: &App, content: Option<Content>) -> Vec<QuestionIx> {
+    let lib = app.library();
+    let c = lib.catalog();
+    match content {
+        Some(Content::Exam(exam)) => c.questions_of(exam).collect(),
+        Some(Content::Similar(q)) => lib.similar(q, SIMILAR),
+        Some(Content::Favourites) => {
+            let favourites = app.favourites();
+            let folder = with(|s| {
+                s.folder = s.folder.min(favourites.folders.len() - 1);
+                s.folder
+            });
+            // The last one kept comes first.
+            favourites.folders[folder].questions.iter().rev().filter_map(|id| c.question_by_id(id)).collect()
+        }
+        _ => Vec::new(),
+    }
+}
+
+/// Reads the questions of the tab on show again.
+fn refill(app: &App) {
+    let tab = with(|s| std::mem::take(&mut s.tab));
+    if tab != 0 {
+        fill(app, tab);
+    }
+}
+
+/// After its exam was opened, or while it is being opened.
+fn go_to_question(app: &App, q: QuestionIx) {
+    let row = with(|s| s.rows.iter().position(|r| r.q == q).filter(|_| s.exam.is_some()));
+    match row {
+        Some(i) => go_to(app, i, false),
+        None => with(|s| s.wanted = Some(q)),
+    }
 }
 
 /// The archive changed. What is on show stays as it is, unless this exam itself is another one now.
@@ -359,6 +475,10 @@ fn renumber(app: &App, moved: &Renumbered) {
     let offset = app.ui().global::<ExamView>().get_offset();
     let refill = with(|s| {
         s.failed = s.failed.drain().filter_map(|((k, e), why)| Some(((k, moved.exam(e)?), why))).collect();
+        s.typed = s.typed.take().and_then(|(q, text)| Some((moved.question(q)?, text)));
+        if s.list.is_some() {
+            return Some(std::mem::take(&mut s.tab));
+        }
         let old = s.exam?;
         let mut same = true;
         let mut open = |o: &mut Option<Open>| {
@@ -420,12 +540,15 @@ fn keep(old: &ModelRc<ExamTag>, new: Vec<ExamTag>) -> ModelRc<ExamTag> {
 
 /// Everything but pictures and downloads, from the archive, the search and the test.
 fn refresh(app: &App) {
-    let Some(exam) = with(|s| s.exam) else { return };
+    if with(|s| s.tab) == 0 {
+        return;
+    }
+    let (exam, in_list) = with(|s| (s.exam, s.list.is_some()));
     let ui = app.ui();
     let view = ui.global::<ExamView>();
     let (lib, filter, results) = (app.library(), app.filter(), app.results());
     let c = lib.catalog();
-    let words = find::words_about_questions(c, exam, &filter.text);
+    let words = exam.map(|e| find::words_about_questions(c, e, &filter.text)).unwrap_or_default();
     let count = with(|s| s.rows.len());
     let mut matches = 0;
     let (mut last_chapter, mut last_match) = (None, None);
@@ -437,7 +560,7 @@ fn refresh(app: &App) {
         });
         let question = c.question(q);
         let tags = lib.tags(q);
-        let is_match = filter.is_active() && find::question_matches(&lib, &filter, &results, q);
+        let is_match = !in_list && filter.is_active() && find::question_matches(&lib, &filter, &results, q);
         // Small questions count as the one question that they make.
         if is_match && question.small.is_none_or(|_| last_match != Some(question.number)) {
             matches += 1;
@@ -466,7 +589,8 @@ fn refresh(app: &App) {
         let here = (question.chapter, question.chapter_title.as_deref());
         let (name, about) = if last_chapter == Some(here) { Default::default() } else { chapter(here.0, here.1) };
         last_chapter = Some(here);
-        let about = match question.small {
+        let (name, about) = if in_list { source(&lib, q) } else { (name, about) };
+        let about = match question.small.filter(|_| !in_list) {
             Some(Small { n: 1, of, choose: Some(choose) }) => {
                 let about = if about.is_empty() { about } else { about + " • " };
                 format!("{about}בשאלה {} עונים על {} מתוך {} סעיפים", num(question.number), num(choose), num(of))
@@ -480,7 +604,25 @@ fn refresh(app: &App) {
             ReviewReason::Untagged => Some("לשאלה הזאת עוד אין תגיות.".into()),
             ReviewReason::Cut(_) => None,
         });
+        let ids = app.same_questions(q);
+        let folders = extras::folders_of(app, &ids);
+        let answer = app.own_answer(q);
+        let (keeping, answering) =
+            with(|s| (s.memory().keeping.contains(&i), s.memory().answers.contains(&i)));
+        extras::update(app, i, answering, answer.as_ref(), false);
+        let typed = with(|s| s.typed.as_ref().filter(|t| t.0 == q).map(|t| t.1.clone()));
         let new = ExamBox {
+            similar: !question.is_page() && !tags.topics.is_empty() && with(|s| s.list) != Some(Content::Similar(q)),
+            kept: folders.iter().any(|f| f.on),
+            keeping,
+            folders: match old.folders.iter().eq(folders.iter().cloned()) {
+                true => old.folders.clone(),
+                false => ModelRc::new(VecModel::from(folders)),
+            },
+            answered: answer.is_some(),
+            answering,
+            answer_text: typed.or(answer.map(|a| a.text)).unwrap_or_default().into(),
+            answer_pages: with(|s| s.rows[i].mine.as_ref().map(|m| m.pages.clone().into())).unwrap_or_default(),
             number: match question.is_page() {
                 true => format!("עמוד {}", num(question.number)),
                 false => question_label(num(question.number), question.small),
@@ -516,8 +658,19 @@ fn refresh(app: &App) {
         1 => "שאלה אחת מתאימה לחיפוש".into(),
         n => format!("{} שאלות מתאימות לחיפוש", num(n)).into(),
     });
-    let whole = solution::of_exam(c, exam).map(|p| p.button(with(|s| s.whole.is_some())));
+    let whole = exam.and_then(|e| solution::of_exam(c, e)).map(|p| p.button(with(|s| s.whole.is_some())));
     view.set_whole_label(whole.unwrap_or_default().into());
+}
+
+/// Over a question in a list: where it is from.
+fn source(lib: &Library, q: QuestionIx) -> (String, String) {
+    let c = lib.catalog();
+    let e = c.exam(c.question(q).exam);
+    let about = match (&e.own, e.units) {
+        (None, units) => format!("שאלון {} • {} יחידות לימוד", num(short_code(&e.code)), num(units)),
+        _ => "מבחן שהוספתי".into(),
+    };
+    (sitting(e), about)
 }
 
 /// `572 • קיץ 2023 ב׳`
@@ -613,14 +766,17 @@ fn resized(app: &App, width: f32) {
 
 /// Places the text column and sets the heights of all boxes. True if there was a size before.
 fn measure(app: &App) -> bool {
-    let Some(exam) = with(|s| s.exam) else { return false };
+    if with(|s| s.tab) == 0 {
+        return false;
+    }
     let lib = app.library();
     let c = lib.catalog();
+    let rows: Vec<_> = with(|s| s.rows.iter().map(|r| r.q).collect());
     let (column, scale, before) = with(|s| {
         if s.box_width <= 0.0 {
             return (Column::default(), 1.0, s.column);
         }
-        let over = geometry::overhang(c.questions_of(exam).flat_map(|q| &c.question(q).segments));
+        let over = geometry::overhang(rows.iter().flat_map(|q| &c.question(*q).segments));
         let before = s.column;
         s.column = geometry::column(s.inside(), s.scale, over);
         (s.column, s.scale, before)
@@ -633,7 +789,7 @@ fn measure(app: &App) -> bool {
     view.set_column_x(column.x as i32);
     view.set_column_w(column.width as i32);
     let boxes = with(|s| s.boxes.clone());
-    for (i, q) in c.questions_of(exam).enumerate() {
+    for (i, q) in rows.into_iter().enumerate() {
         let height = geometry::height(&c.question(q).segments, column.width, scale) as i32;
         if let Some(b) = boxes.row_data(i).filter(|b| b.height != height) {
             boxes.set_row_data(i, ExamBox { height, ..b });
@@ -644,12 +800,7 @@ fn measure(app: &App) -> bool {
 
 fn came_near(app: &App, row: i32, page: i32, near: bool) {
     let known = with(|s| {
-        let slot = if page < 0 {
-            s.rows.get_mut(row as usize).map(|r| &mut r.picture)
-        } else {
-            s.open(row).and_then(|o| o.slots.get_mut(page as usize))
-        };
-        slot.map(|slot| {
+        s.slot(row, page).map(|slot| {
             slot.near = near;
             slot.ticket = None;
         })
@@ -672,6 +823,14 @@ fn draw(app: &App, row: i32, page: i32) {
             let r = s.rows.get(row as usize).filter(|r| r.picture.near)?;
             return Some((Subject::Question(r.q), question_width, tab));
         }
+        if page >= MINE {
+            s.slot(row, page).filter(|slot| slot.near)?;
+            let r = &s.rows[row as usize];
+            let mine = r.mine.as_ref()?;
+            let at = (page - MINE) as usize;
+            let subject = Subject::OwnAnswer(r.q, at as u32, mine.pdf.clone()?, mine.answer.segments.get(at)?.clone());
+            return Some((subject, page_width, tab));
+        }
         let o = s.open(row)?;
         o.slots.get(page as usize).filter(|slot| slot.near)?;
         let subject = match o.plan.number {
@@ -681,34 +840,55 @@ fn draw(app: &App, row: i32, page: i32) {
         Some((subject, page_width, tab))
     });
     let Some((subject, width, tab)) = wanted else { return };
-    let ticket = app.picture(subject, width, move |_, result| {
+    let ticket = app.picture(subject, width, move |app, result| {
         if with(|s| s.tab) == tab {
+            if page < 0 && matches!(result, Err(NoPicture::NotHere)) {
+                fetch_for(app, row);
+            }
             if page < 0 { show_question(row, result) } else { show_page(row, page, result) }
         }
     });
     with(|s| {
-        let slot = if page < 0 {
-            s.rows.get_mut(row as usize).map(|r| &mut r.picture)
-        } else {
-            s.open(row).and_then(|o| o.slots.get_mut(page as usize))
-        };
-        if let Some(slot) = slot {
+        if let Some(slot) = s.slot(row, page) {
             slot.ticket = Some(ticket);
         }
     });
 }
 
+/// In a list every question may need another exam. It is downloaded when the question comes near.
+fn fetch_for(app: &App, row: i32) {
+    let Some(q) = with(|s| s.question(row).filter(|_| s.list.is_some())) else { return };
+    let exam = app.library().catalog().question(q).exam;
+    if !with(|s| s.failed.contains_key(&(PdfKind::Exam, exam))) {
+        app.fetch(PdfKind::Exam, exam);
+        show_files(app);
+    }
+}
+
+/// The first question near the visible part whose exam is not here.
+fn waiting(app: &App) -> Option<ExamIx> {
+    let near: Vec<_> = with(|s| s.rows.iter().filter(|r| r.picture.near).map(|r| r.q).collect());
+    let lib = app.library();
+    near.into_iter().map(|q| lib.catalog().question(q).exam).find(|&e| !app.has_pdf(PdfKind::Exam, e))
+}
+
 /// After a change of the size, or when a file has arrived.
 fn draw_all(app: &App) {
-    let (rows, pages) = with(|s| {
+    let (rows, (pages, mine)) = with(|s| {
         let pages = |o: &Option<Open>| o.as_ref().map_or(0, |o| o.slots.len());
         let mut all = vec![(WHOLE, pages(&s.whole))];
         all.extend(s.rows.iter().enumerate().map(|(i, r)| (i as i32, pages(&r.solution))));
-        (s.rows.len() as i32, all)
+        let mine = |(i, r): (usize, &Row)| (i as i32, r.mine.as_ref().map_or(0, |m| m.slots.len()));
+        (s.rows.len() as i32, (all, s.rows.iter().enumerate().map(mine).collect::<Vec<_>>()))
     });
     for (row, count) in pages {
         for page in 0..count as i32 {
             again(app, row, page);
+        }
+    }
+    for (row, count) in mine {
+        for page in 0..count as i32 {
+            again(app, row, MINE + page);
         }
     }
     for row in 0..rows {
@@ -717,18 +897,16 @@ fn draw_all(app: &App) {
 }
 
 fn again(app: &App, row: i32, page: i32) {
-    let near = with(|s| {
-        if page < 0 {
-            s.rows.get(row as usize).is_some_and(|r| r.picture.near)
-        } else {
-            s.open(row).is_some_and(|o| o.slots[page as usize].near)
-        }
-    });
+    let near = with(|s| s.slot(row, page).is_some_and(|slot| slot.near));
     if near { draw(app, row, page) } else { forget(row, page) }
 }
 
-fn page_model(row: i32) -> Option<Rc<VecModel<ExamPage>>> {
-    with(|s| s.open(row).map(|o| o.pages.clone()))
+/// The pages that this one is among, and its place there.
+fn page_model(row: i32, page: i32) -> Option<(Rc<VecModel<ExamPage>>, usize)> {
+    with(|s| match page {
+        MINE.. => Some((s.rows.get(row as usize)?.mine.as_ref()?.pages.clone(), (page - MINE) as usize)),
+        _ => s.open(row).map(|o| (o.pages.clone(), page as usize)),
+    })
 }
 
 /// Gives the memory of a picture back.
@@ -738,10 +916,10 @@ fn forget(row: i32, page: i32) {
         if let Some(b) = boxes.row_data(row as usize).filter(|b| b.loaded) {
             boxes.set_row_data(row as usize, ExamBox { loaded: false, picture: Image::default(), ..b });
         }
-    } else if let Some(pages) = page_model(row)
-        && let Some(p) = pages.row_data(page as usize).filter(|p| p.loaded)
+    } else if let Some((pages, at)) = page_model(row, page)
+        && let Some(p) = pages.row_data(at).filter(|p| p.loaded)
     {
-        pages.set_row_data(page as usize, ExamPage { loaded: false, picture: Image::default(), ..p });
+        pages.set_row_data(at, ExamPage { loaded: false, picture: Image::default(), ..p });
     }
 }
 
@@ -772,8 +950,8 @@ fn show_question(row: i32, result: Result<Picture, NoPicture>) {
 }
 
 fn show_page(row: i32, page: i32, result: Result<Picture, NoPicture>) {
-    let Some(pages) = page_model(row) else { return };
-    let Some(old) = pages.row_data(page as usize) else { return };
+    let Some((pages, at)) = page_model(row, page) else { return };
+    let Some(old) = pages.row_data(at) else { return };
     let new = match result {
         Ok(p) => ExamPage {
             ratio: p.height as f32 / p.width.max(1) as f32,
@@ -789,7 +967,7 @@ fn show_page(row: i32, page: i32, result: Result<Picture, NoPicture>) {
             ..old
         },
     };
-    pages.set_row_data(page as usize, new);
+    pages.set_row_data(at, new);
 }
 
 fn retry(app: &App, row: i32, page: i32) {
@@ -799,10 +977,10 @@ fn retry(app: &App, row: i32, page: i32) {
         if let Some(b) = boxes.row_data(row as usize) {
             boxes.set_row_data(row as usize, ExamBox { problem: "".into(), ..b });
         }
-    } else if let Some(pages) = page_model(row)
-        && let Some(p) = pages.row_data(page as usize)
+    } else if let Some((pages, at)) = page_model(row, page)
+        && let Some(p) = pages.row_data(at)
     {
-        pages.set_row_data(page as usize, ExamPage { problem: "".into(), ..p });
+        pages.set_row_data(at, ExamPage { problem: "".into(), ..p });
     }
     draw(app, row, page);
 }
@@ -920,10 +1098,13 @@ fn notice(app: &App, kind: PdfKind, exam: ExamIx) -> ExamNotice {
 
 /// Where the exam and the open solutions are: here, on their way, failed or not asked for.
 fn show_files(app: &App) {
-    let Some(exam) = with(|s| s.exam) else { return };
+    if with(|s| s.tab) == 0 {
+        return;
+    }
     let ui = app.ui();
     let view = ui.global::<ExamView>();
-    view.set_notice(notice(app, PdfKind::Exam, exam));
+    let file = with(|s| s.exam).or_else(|| waiting(app));
+    view.set_notice(file.map(|e| notice(app, PdfKind::Exam, e)).unwrap_or_default());
     // `describe` asks the state itself, so the solutions are taken out for a moment.
     let whole = with(|s| s.whole.take());
     view.set_whole(whole.as_ref().map(|o| o.describe(app)).unwrap_or_default());
@@ -941,7 +1122,7 @@ fn show_files(app: &App) {
 
 fn file_action(app: &App, row: i32) {
     let file = if row == EXAM_FILE {
-        with(|s| s.exam).map(|e| (PdfKind::Exam, e))
+        with(|s| s.exam).or_else(|| waiting(app)).map(|e| (PdfKind::Exam, e))
     } else {
         with(|s| s.open(row).map(|o| (PdfKind::Solution, o.plan.exam)))
     };
@@ -951,9 +1132,22 @@ fn file_action(app: &App, row: i32) {
     } else {
         with(|s| s.failed.remove(&(kind, exam)));
         app.fetch(kind, exam);
+        if with(|s| s.list.is_some()) && kind == PdfKind::Exam {
+            // The others failed for the same reason.
+            with(|s| s.failed.retain(|(k, _), _| *k != PdfKind::Exam));
+            draw_all(app);
+        }
     }
     show_files(app);
 }
+
+/// Before the program ends.
+pub fn finish(app: &App) {
+    extras::flush(app);
+}
+
+#[cfg(feature = "harness")]
+pub use extras::attach as attach_answer;
 
 // ---- tags ----
 

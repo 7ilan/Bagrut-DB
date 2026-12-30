@@ -9,6 +9,10 @@ component Row inherits Rectangle {
     in property <bool> numbering;
     callback number-clicked();
     callback number-done();
+    in property <bool> pointing;
+    callback points-clicked();
+    callback points-done();
+    property <length> points-room: item.points != "" ? Theme.u(52px) : 0px;
     // Its top while it is dragged.
     out property <length> top: dragged ? drag-top : item.y;
     out property <bool> dragged;
@@ -108,18 +112,51 @@ component Row inherits Rectangle {
         finished(t) => { if (root.numbering) { TestView.set-number(item.uid, t); root.number-done(); } }
         key(e) => { e.text == Key.Escape ? accept : reject }
     }
-    if item.kind == ItemKind.question: FitTxt {
+    if item.points != "" && !root.pointing: Pressable {
         x: Theme.u(40px);
+        y: Theme.u(12px);
+        width: Theme.u(46px);
+        height: Theme.u(28px);
+        border-radius: self.height / 2;
+        border-width: 1px;
+        border-color: self.hover ? Theme.accent : item.given ? Theme.accentink : Theme.line2;
+        background: root.selected ? Theme.surface : transparent;
+        label: "ניקוד השאלה";
+        accessible-value: item.points;
+        tip: item.given ? "שינוי הניקוד. מוחקים כדי שיחושב לבד" : "שינוי הניקוד";
+        element-id: "points-" + item.place;
+        tab-stop: false;
+        clicked => { root.points-clicked(); }
+        Text { text: item.points; font-size: Theme.text-small; font-weight: item.given ? 700 : 400; color: item.given ? Theme.accentink : Theme.ink2; accessible-role: none; }
+    }
+    if item.points != "" && root.pointing: HebrewField {
+        x: Theme.u(38px);
+        y: Theme.u(9px);
+        width: Theme.u(50px);
+        height: Theme.u(34px);
+        label: "ניקוד השאלה";
+        element-id: "points-field";
+        text: item.points;
+        align: center;
+        start-selected: true;
+        init => { self.focus(); }
+        accepted(t) => { TestView.set-points(item.uid, t); root.points-done(); TestView.end-edit(); }
+        cancelled => { self.text = item.points; root.points-done(); TestView.end-edit(); }
+        finished(t) => { if (root.pointing) { TestView.set-points(item.uid, t); root.points-done(); } }
+        key(e) => { e.text == Key.Escape ? accept : reject }
+    }
+    if item.kind == ItemKind.question: FitTxt {
+        x: Theme.u(40px) + root.points-room;
         y: Theme.u(7px);
-        width: parent.width - Theme.u(122px);
+        width: parent.width - Theme.u(122px) - root.points-room;
         height: Theme.u(20px);
         text: item.title;
         accessible-role: none;
     }
     if item.kind == ItemKind.question: FitTxt {
-        x: Theme.u(40px);
+        x: Theme.u(40px) + root.points-room;
         y: Theme.u(28px);
-        width: parent.width - Theme.u(122px);
+        width: parent.width - Theme.u(122px) - root.points-room;
         height: Theme.u(16px);
         text: item.source;
         font-size: Theme.text-tiny;
@@ -253,11 +290,12 @@ export component TestList inherits Rectangle {
     // Open unless the window is low.
     in-out property <bool> settings-open: true;
     property <int> numbering: -1;
+    property <int> pointing: -1;
     property <length> foot-height: foot.preferred-height;
     background: Theme.side;
 
     Txt { x: Theme.u(16px); y: Theme.u(14px); width: parent.width - Theme.u(32px); height: Theme.u(24px); text: TestView.summary; font-size: Theme.text-heading; font-weight: 700; accessible-id: "summary"; }
-    Txt { x: Theme.u(16px); y: Theme.u(40px); width: parent.width - Theme.u(32px); height: Theme.u(18px); text: "גוררים כדי לשנות את הסדר"; font-size: Theme.text-small; color: Theme.ink3; }
+    Txt { x: Theme.u(16px); y: Theme.u(40px); width: parent.width - Theme.u(32px); height: Theme.u(18px); property <bool> total: TestView.points && TestView.points-total >= 0; text: total ? "סך הכול \u{2066}" + TestView.points-total + "\u{2069} נקודות" + (TestView.points-total == 100 ? "" : " (צריך 100)") : "גוררים כדי לשנות את הסדר"; font-size: Theme.text-small; font-weight: total ? 700 : 400; color: !total ? Theme.ink3 : TestView.points-total == 100 ? Theme.accentink : Theme.danger; accessible-id: "points-total"; }
 
     // One stop for the Tab key; the arrows choose a row.
     keys := FocusScope {
@@ -291,6 +329,9 @@ export component TestList inherits Rectangle {
                 numbering: root.numbering == item.uid;
                 number-clicked => { TestView.select(item.uid); root.numbering = item.uid; }
                 number-done => { root.numbering = -1; }
+                pointing: root.pointing == item.uid;
+                points-clicked => { TestView.select(item.uid); root.pointing = item.uid; }
+                points-done => { root.pointing = -1; }
                 changed dragged => { area.dragging = self.dragged; }
                 changed top => { if (self.dragged) { area.pointer = self.top + self.height / 2 - area.offset; } }
             }

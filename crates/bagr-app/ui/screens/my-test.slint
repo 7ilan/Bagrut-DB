@@ -5,6 +5,7 @@ import { Notice } from "my-test-parts.slint";
 import { TestList } from "my-test-list.slint";
 import { SavedTests } from "my-test-saved.slint";
 import { Desk } from "my-test-page.slint";
+import { BuildScreen, BuildView } from "my-test-build.slint";
 import { PrintScreen, PrintView } from "my-test-print.slint";
 
 export { TestView }
@@ -20,7 +21,7 @@ export component TestScreen inherits Rectangle {
 
     // Not reached by the Tab key either while the print screen is there.
     Rectangle {
-        visible: !PrintView.open;
+        visible: !PrintView.open && !BuildView.open;
         header := Rectangle {
             x: root.side;
             y: 0px;
@@ -99,6 +100,7 @@ export component TestScreen inherits Rectangle {
             title: "המבחן עוד ריק";
             body: "פותחים בגרות ולוחצים על \"הוספה למבחן\" ליד כל שאלה שרוצים.\nכאן מסדרים, משנים כותרות ומדפיסים.";
             Btn { text: "לבחירת בגרות"; kind: ButtonKind.primary; element-id: "empty-to-table"; clicked => { TestView.to-table(); } }
+            Btn { text: "בניית מבחן בשבילי"; icon: @image-url("../../../../design/icons/build.svg"); element-id: "empty-to-build"; clicked => { BuildView.show(true); } }
             Btn { text: "מבחן במבנה של בגרות"; element-id: "empty-to-templates"; clicked => { TestView.templates-open = true; TestView.show-saved(true); } }
         }
         if !root.empty: Desk { x: root.side; y: header.height; width: root.right; height: root.height - header.height; }
@@ -123,4 +125,5 @@ export component TestScreen inherits Rectangle {
         }
     }
     if PrintView.open: PrintScreen { }
+    if BuildView.open: BuildScreen { }
 }

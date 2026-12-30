@@ -29,6 +29,12 @@ pub enum AnswerSource {
         pdf: PathBuf,
         segments: Vec<Segment>,
     },
+    /// The user wrote it: words, a file, or both.
+    Own {
+        text: String,
+        pdf: Option<PathBuf>,
+        segments: Vec<Segment>,
+    },
 }
 
 /// Finds the source of a question id. Any `Fn(&str) -> Option<QuestionSource>` will do where no answers are printed.
@@ -1000,7 +1006,13 @@ fn answers(
     });
     let mut found = Vec::new();
     for (uid, question_id, heading) in asked {
+        let mut words = None;
         let answer = match resolver.answer(question_id) {
+            AnswerSource::Own { text, pdf, segments } => {
+                words = Some(text.trim().to_owned());
+                let file = pdf.map(|pdf| open(store, &pdf, segments, String::new()));
+                file.map_or(Err(""), |f| f.ok_or("[התשובה אינה זמינה כרגע]"))
+            }
             AnswerSource::None => Err("אין פתרון רשמי"),
             AnswerSource::Missing => Err("[התשובה אינה זמינה כרגע]"),
             AnswerSource::Here { pdf, segments } => {
@@ -1010,25 +1022,34 @@ fn answers(
         if matches!(answer, Err(note) if note.starts_with('[')) {
             missing.push(uid);
         }
-        found.push((uid, heading, answer));
+        found.push((uid, heading, words, answer));
     }
     // One type size for all answers, not larger than that of the questions.
     let widest = (questions.values())
-        .chain(found.iter().filter_map(|f| f.2.as_ref().ok()))
+        // The user's own files, such as photos, have a size of their own.
+        .chain(found.iter().filter(|f| f.2.is_none()).filter_map(|f| f.3.as_ref().ok()))
         .flat_map(|s| &s.segments)
         .map(|s| s.column[1] - s.column[0])
         .fold(0.0, f32::max);
     let column = (width - GUTTER) / 2.0;
     let page = p.bottom - p.top;
     let mut short: Vec<Group> = Vec::new();
-    for (uid, heading, answer) in found {
+    for (uid, heading, words, answer) in found {
         let group = |width: f32| {
             let text = |text: &str, style| {
                 TextBlock::new(Part::Answer(uid), text, style, width, Align::Right)
             };
             let mut heads = vec![(text(&heading, ANSWER), AFTER_ANSWER_TITLE)];
+            if let Some(words) = words.as_deref().filter(|w| !w.is_empty()) {
+                heads.push((text(words, BODY), AFTER_ANSWER_TITLE));
+            }
             let pieces = match &answer {
+                Ok(a) if words.is_some() => {
+                    let own = a.segments.iter().map(|s| s.column[1] - s.column[0]).fold(1.0, f32::max);
+                    answer_pieces(a, p.width / own.max(widest), width)
+                }
                 Ok(a) => answer_pieces(a, p.width / widest, width),
+                Err("") => Vec::new(),
                 Err(note) => {
                     heads.push((text(note, BODY), 0.0));
                     Vec::new()

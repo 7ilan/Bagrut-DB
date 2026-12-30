@@ -21,6 +21,9 @@ export struct TestItem {
     source: string,
     // The exam is not on this computer.
     missing: bool,
+    // Points of the question, if they are printed; `given` = by the user and not by the program.
+    points: string,
+    given: bool,
 }
 
 // Places on a page are in points, as in the PDF.
@@ -78,6 +81,8 @@ export global TestView {
     callback drop(uid: int);
     callback remove(uid: int);
     callback set-number(uid: int, text: string);
+    // Nothing in the text: its share of what the others leave.
+    callback set-points(uid: int, text: string);
     callback step-choose(uid: int, by: int);
     callback add-chapter();
     callback add-page-break();

@@ -898,7 +898,7 @@ fn empty_chapters_points_and_the_line_at_the_foot() {
         uid,
         text: format!("פרק {uid}"),
     };
-    let mut s = sheet(vec![chapter(101), chapter(102), question(1, 1), chapter(103)]);
+    let mut s = sheet(vec![chapter(101), chapter(102), question(1, "35582-2024-8-q1"), chapter(103)]);
     let l = lay(&s);
     let printed = |n| !parts(&l, Part::Chapter(n)).is_empty();
     assert_eq!((printed(101), printed(102), printed(103)), (false, true, false));

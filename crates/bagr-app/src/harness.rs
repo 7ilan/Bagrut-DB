@@ -327,6 +327,17 @@ fn run(app: &App, command: &str, rest: &str) -> Result<u64, String> {
             app.edit_filter(|f| f.text = rest.into());
             60
         }
+        "backup" | "restore" => {
+            use crate::screens::settings::{restore_backup, write_backup};
+            if command == "backup" { write_backup(app, rest.into()) } else { restore_backup(app, rest.into()) }
+            1200
+        }
+        // The same for an own answer: the question, then the files.
+        "add-answer" => {
+            let (id, paths) = rest.split_once(' ').ok_or("question and file expected")?;
+            crate::screens::exam::attach_answer(app, id, paths.split('|').map(Into::into).collect());
+            1500
+        }
         // As after the dialog for choosing a file.
         "add-own" => {
             crate::screens::own::open_files(app, rest.split('|').map(Into::into).collect());

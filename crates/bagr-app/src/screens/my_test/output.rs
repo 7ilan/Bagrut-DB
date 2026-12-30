@@ -54,7 +54,7 @@ pub fn files(app: &App) -> Vec<(PdfKind, ExamIx)> {
     for (_, id) in test.sheet().items.iter().flat_map(Item::questions) {
         if let Some(q) = lib.catalog().question_by_id(id) {
             let exam = Some((PdfKind::Exam, lib.catalog().question(q).exam));
-            let answer = lib.catalog().question_solution(q).filter(|_| test.sheet().options.answers);
+            let answer = lib.catalog().question_solution(q).filter(|_| test.sheet().options.answers && app.own_answer(q).is_none());
             for file in exam.into_iter().chain(answer.map(|a| (PdfKind::Solution, a.exam))) {
                 if !out.contains(&file) {
                     out.push(file);

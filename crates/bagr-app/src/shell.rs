@@ -90,6 +90,7 @@ pub fn run() -> Result<(), PlatformError> {
     ready.map_err(|e| PlatformError::Other(e.to_string()))?;
 
     slint::run_event_loop()?;
+    screens::exam::finish(&app);
     app.finish();
     screens::my_test::print::finish();
     crate::updates::finish(&app);
@@ -117,6 +118,9 @@ fn wire(app: &App, ui: &MainWindow) {
     tabs.on_close(move |id| a.close_tab(id));
     let a = app.clone();
     tabs.on_open_settings(move || a.show(Content::Settings, false));
+
+    let a = app.clone();
+    tabs.on_open_favourites(move || a.show(Content::Favourites, false));
 
     let state = ui.global::<AppState>();
     state.set_version(format!("גרסה {}", crate::words::num(env!("CARGO_PKG_VERSION"))).into());

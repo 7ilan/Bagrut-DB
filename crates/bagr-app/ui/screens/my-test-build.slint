@@ -1,0 +1,125 @@
+// "Build a test for me": what should be in it, in the place of the whole screen of the test.
+import { Theme, Txt, Pressable, Btn, ButtonKind, IconBtn, ScrollArea, Chip, CheckRow } from "../components/all.slint";
+import { LevelSteps, LevelStep } from "../components/levels.slint";
+
+export struct BuildTopic { id: string, name: string, on: bool }
+export struct BuildPaper { units: string, codes: [string] }
+
+export global BuildView {
+    in property <bool> open;
+    in property <[BuildPaper]> papers;
+    // `572`
+    in property <string> paper;
+    in property <int> count;
+    in property <int> most;
+    in property <[BuildTopic]> topics;
+    in property <[LevelStep]> levels;
+    in property <bool> any-level;
+    in property <bool> with-solution;
+    in property <bool> fresh;
+    in property <bool> busy;
+    callback show(on: bool);
+    callback choose-paper(code: string);
+    callback set-count(count: int);
+    callback toggle-topic(id: string);
+    callback toggle-level(level: int);
+    callback set-with-solution(on: bool);
+    callback set-fresh(on: bool);
+    callback build();
+}
+
+component Section inherits VerticalLayout {
+    in property <string> title;
+    in property <string> hint;
+    spacing: Theme.u(8px);
+    Txt { text: root.title; font-size: Theme.text-heading; font-weight: 700; }
+    if root.hint != "": Txt { text: root.hint; font-size: Theme.text-small; color: Theme.ink3; wrap: word-wrap; }
+    @children
+}
+
+export component BuildScreen inherits Rectangle {
+    background: Theme.main;
+    header := Rectangle {
+        y: 0px;
+        height: Theme.u(76px);
+        IconBtn { x: Theme.u(20px); y: Theme.u(24px); icon: @image-url("../../../../design/icons/close.svg"); icon-size: Theme.u(16px); label: "חזרה למבחן"; element-id: "build-close"; clicked => { BuildView.show(false); } }
+        Txt { x: Theme.u(64px); y: Theme.u(14px); width: parent.width - Theme.u(84px); height: Theme.u(28px); text: "מבחן מוכן"; font-size: Theme.text-title; font-weight: 700; }
+        Txt { x: Theme.u(64px); y: Theme.u(42px); width: parent.width - Theme.u(84px); height: Theme.u(18px); text: "בוחרים מה יהיה בו, והתוכנה אוספת שאלות מהבגרויות. אחר כך אפשר לשנות הכול."; font-size: Theme.text-small; color: Theme.ink3; overflow: elide; }
+        Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
+    }
+    ScrollArea {
+        y: header.height;
+        height: parent.height - self.y;
+        content-height: list.preferred-height;
+        list := VerticalLayout {
+            x: (parent.width - self.width) / 2;
+            y: 0px;
+            width: min(Theme.u(640px), parent.width - Theme.u(60px));
+            height: self.preferred-height;
+            padding-top: Theme.u(24px);
+            padding-bottom: Theme.u(28px);
+            spacing: Theme.u(24px);
+            Section {
+                title: "לאיזה שאלון?";
+                for row in BuildView.papers: HorizontalLayout {
+                    alignment: end;
+                    spacing: Theme.u(6px);
+                    for i in row.codes.length: Chip {
+                        property <string> code: row.codes[row.codes.length - 1 - i];
+                        text: code;
+                        fixed: true;
+                        selected: code == BuildView.paper;
+                        element-id: "build-paper-" + code;
+                        clicked => { BuildView.choose-paper(code); }
+                    }
+                    Txt { width: Theme.u(72px); text: row.units; font-size: Theme.text-small; color: Theme.ink2; vertical-alignment: center; }
+                }
+            }
+            Section {
+                title: "כמה שאלות?";
+                HorizontalLayout {
+                    alignment: end;
+                    spacing: Theme.u(8px);
+                    IconBtn { icon: @image-url("../../../../design/icons/plus.svg"); label: "עוד שאלה"; element-id: "build-more"; enabled: BuildView.count < BuildView.most; opacity: self.enabled ? 1 : 0.4; clicked => { BuildView.set-count(BuildView.count + 1); } }
+                    Text { width: Theme.u(36px); text: BuildView.count; font-size: Theme.text-heading; font-weight: 700; color: Theme.ink; horizontal-alignment: center; vertical-alignment: center; accessible-id: "build-count"; }
+                    IconBtn { icon: @image-url("../../../../design/icons/minimize.svg"); label: "פחות שאלה"; element-id: "build-fewer"; enabled: BuildView.count > 1; opacity: self.enabled ? 1 : 0.4; clicked => { BuildView.set-count(BuildView.count - 1); } }
+                }
+            }
+            Section {
+                title: "באילו נושאים?";
+                hint: "בלי בחירה, מכל הנושאים של השאלון.";
+                FlexboxLayout {
+                    flex-direction: row-reverse;
+                    alignment: start;
+                    spacing: Theme.u(6px);
+                    for topic in BuildView.topics: Chip {
+                        text: topic.name;
+                        selected: topic.on;
+                        element-id: "build-topic-" + topic.id;
+                        clicked => { BuildView.toggle-topic(topic.id); }
+                    }
+                }
+            }
+            Section {
+                title: "באיזו רמת קושי?";
+                hint: "בלי בחירה, מכל הרמות.";
+                LevelSteps {
+                    words: true;
+                    any-on: BuildView.any-level;
+                    steps: BuildView.levels;
+                    element-id: "build-level";
+                    clicked(level) => { BuildView.toggle-level(level); }
+                }
+            }
+            VerticalLayout {
+                spacing: Theme.u(4px);
+                CheckRow { text: "רק שאלות שיש להן פתרון רשמי"; element-id: "build-with-solution"; checked: BuildView.with-solution; toggled(on) => { BuildView.set-with-solution(on); } }
+                CheckRow { text: "בלי שאלות שכבר נמצאות במבחנים שלי"; element-id: "build-fresh"; checked: BuildView.fresh; toggled(on) => { BuildView.set-fresh(on); } }
+            }
+            HorizontalLayout {
+                alignment: end;
+                Btn { text: "בניית המבחן"; kind: ButtonKind.primary; element-id: "build"; enabled: !BuildView.busy; clicked => { BuildView.build(); } }
+            }
+        }
+    }
+}

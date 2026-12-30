@@ -4,6 +4,7 @@
 //! `my_test/list.rs` has the geometry of the list, `wording.rs` the texts, `preview.rs` the pages, `files.rs` saving and
 //! opening, `output.rs` what goes out, `print.rs` the print screen and `saved.rs` the list of saved tests.
 
+mod build;
 pub mod files;
 mod list;
 mod output;
@@ -13,6 +14,7 @@ mod saved;
 mod wording;
 
 use std::cell::RefCell;
+use std::collections::HashMap;
 use std::rc::Rc;
 
 use bagr_core::editor::item_uid;
@@ -54,6 +56,7 @@ struct State {
     preview: preview::Preview,
     output: output::Output,
     print: print::Print,
+    build: build::Build,
 }
 
 thread_local!(static STATE: RefCell<State> = RefCell::default());
@@ -64,6 +67,7 @@ fn with<T>(f: impl FnOnce(&mut State) -> T) -> T {
 
 pub fn wire(app: &App) {
     print::wire(app);
+    build::wire(app);
     let ui = app.ui();
     let view = ui.global::<TestView>();
     with(|s| {
@@ -99,6 +103,18 @@ pub fn wire(app: &App) {
             app.edit_test(|test, _| test.set_number(uid as u64, n));
         }
         app.edit_test(|test, _| test.end_typing());
+    });
+    on!(on_set_points, |app, uid, text| {
+        let text = text.trim().to_owned();
+        let points = text.parse::<u32>().ok().filter(|n| *n <= 100);
+        // As it was calculated: that is not the user's number.
+        let same = with(|s| s.items.iter().any(|i| i.uid == uid && !i.given && i.points == text.as_str()));
+        if !same && (points.is_some() || text.is_empty()) {
+            app.edit_test(|test, _| {
+                test.set_points(uid as u64, points);
+                test.end_typing();
+            });
+        }
     });
     on!(on_add_chapter, |app| insert(app, true));
     on!(on_add_page_break, |app| insert(app, false));
@@ -172,6 +188,7 @@ pub fn on_event(app: &App, event: &Event) {
             saved::show_templates(app);
         }
         Event::TestChanged => fill(app),
+        Event::AnswerChanged(_) if app.test().sheet().options.answers => preview::refresh(app),
         Event::TabActivated(TEST) => preview::refresh(app),
         Event::TabActivated(_) => {
             end_edit(app);
@@ -201,6 +218,13 @@ pub fn on_key(app: &App, text: &SharedString, ctrl: bool, shift: bool, alt: bool
     let view = ui.global::<TestView>();
     if print::is_open() {
         return !ctrl && !alt && print::on_key(app, text);
+    }
+    if build::is_open(app) {
+        if is(Key::Escape) {
+            build::show(app, false);
+            return true;
+        }
+        return false;
     }
     if view.get_question_count() == 0 {
         return false;
@@ -413,6 +437,10 @@ fn show_items(app: &App) {
     let (model, drag) = with(|s| (s.items.clone(), s.drag));
     let test = app.test();
     let items = &test.sheet().items;
+    let points: HashMap<u64, String> = match test.sheet().options.points {
+        true => test.sheet().points_of().into_iter().collect(),
+        false => HashMap::new(),
+    };
     let mut numbers = items.iter().filter_map(Item::number).collect::<Vec<_>>().into_iter();
     let count = numbers.len();
     let mut y = 0.0;
@@ -426,6 +454,8 @@ fn show_items(app: &App) {
                 _ => vec![describe(app, &item)],
             };
             rows[0].number = number.unwrap_or_default() as i32;
+            rows[0].points = points.get(&item_uid(&item)).map(|p| p.as_str().into()).unwrap_or_default();
+            rows[0].given = test.sheet().points.contains_key(&item_uid(&item));
             rows
         })
         .enumerate()

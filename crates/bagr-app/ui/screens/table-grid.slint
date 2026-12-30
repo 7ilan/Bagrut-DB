@@ -244,8 +244,8 @@ export component Grid inherits Rectangle {
             }
         }
         // Columns disappear under the corner and before the scroll bar.
-        Rectangle { x: 0px; width: root.left-edge; background: Theme.surface; }
-        Rectangle { x: parent.width - self.width; width: root.labels; background: Theme.surface; }
+        Rectangle { x: 0px; width: root.left-edge; background: Theme.main; }
+        Rectangle { x: parent.width - self.width; width: root.labels; background: Theme.main; }
         Rectangle { x: root.left-edge; y: parent.height - 1px; width: parent.width - self.x; height: 1px; background: Theme.line2; }
     }
 
@@ -314,11 +314,11 @@ export component Grid inherits Rectangle {
                             sweep: root.sweep;
                         }
                         // The labels, and the place of the scroll bar, lie over cells that are scrolled sideways.
-                        Rectangle { x: area.shown-x; width: root.left-edge; background: Theme.surface; }
+                        Rectangle { x: area.shown-x; width: root.left-edge; background: Theme.main; }
                         Rectangle {
                             x: area.shown-x + area.width - self.width;
                             width: root.labels;
-                            background: Theme.surface;
+                            background: Theme.main;
                             Rectangle {
                                 x: 0px;
                                 width: root.m.sitting;

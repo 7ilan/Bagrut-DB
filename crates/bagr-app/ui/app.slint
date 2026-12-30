@@ -11,6 +11,7 @@ import { Card } from "components/basics.slint";
 import { TableScreen, TableView } from "screens/table.slint";
 import { ExamScreen, ExamView } from "screens/exam.slint";
 import { TestScreen, TestView } from "screens/my-test.slint";
+import { BuildView } from "screens/my-test-build.slint";
 import { PrintView } from "screens/my-test-print.slint";
 import { SettingsScreen, SettingsView } from "screens/settings.slint";
 import { SplashScreen, Splash } from "screens/splash.slint";
@@ -19,7 +20,7 @@ import { ChangelogScreen, ChangelogView } from "screens/changelog.slint";
 
 // What Rust can reach.
 export {
-    Theme, Tabs, AppState, Overlay, Frame, Editing, TableView, ExamView, TestView, PrintView, SettingsView, ChangelogView, OwnView, Splash
+    Theme, Tabs, AppState, Overlay, Frame, Editing, TableView, ExamView, TestView, PrintView, BuildView, SettingsView, ChangelogView, OwnView, Splash
 }
 
 // A screen fades in and rises 6 px. Hidden screens are not drawn.
@@ -63,6 +64,7 @@ export component MainWindow inherits Window {
         main := Card {
             visible: !Splash.covers;
             level: 0;
+            background: Theme.main;
             x: 12px;
             y: 44px;
             width: parent.width - 24px;
@@ -79,7 +81,7 @@ export component MainWindow inherits Window {
             visible: !Splash.covers;
             Stage { active: Tabs.active-kind == TabKind.table; table := TableScreen { } }
             Stage { active: Tabs.active-kind == TabKind.test; TestScreen { } }
-            if Tabs.active-kind == TabKind.exam: Stage { active: true; ExamScreen { } }
+            if Tabs.active-kind == TabKind.exam || Tabs.active-kind == TabKind.favourites: Stage { active: true; ExamScreen { } }
             if Tabs.active-kind == TabKind.settings: Stage { active: true; SettingsScreen { } }
             if Tabs.active-kind == TabKind.changelog: Stage { active: true; ChangelogScreen { } }
             if OwnView.open: OwnScreen { }

@@ -27,6 +27,9 @@ export struct ExamSolution {
     more: bool,
 }
 
+// `on`: it is the one on show, or the question is in it.
+export struct ExamFolder { name: string, count: string, on: bool }
+
 export struct ExamBox {
     number: string,
     topic: string,
@@ -57,6 +60,18 @@ export struct ExamBox {
     solution-label: string,
     solution: ExamSolution,
 
+    // Others like it can be looked for.
+    similar: bool,
+    // In one of the user's folders; `keeping` = they are being chosen.
+    kept: bool,
+    keeping: bool,
+    folders: [ExamFolder],
+    // The user's own answer: there is one, and it is open.
+    answered: bool,
+    answering: bool,
+    answer-text: string,
+    answer-pages: [ExamPage],
+
     editing: bool,
     edited: bool,
     doubtful: bool,
@@ -75,6 +90,15 @@ export global ExamView {
     in property <bool> own;
     callback change-own();
     callback delete-own();
+    // Not one exam but questions of many: those like another one, or those that the user kept.
+    in property <bool> list;
+    in property <bool> kept;
+    in property <[ExamFolder]> folders;
+    in property <string> folder-name;
+    callback folder-chosen(folder: int);
+    callback folder-add(name: string);
+    callback folder-rename(name: string);
+    callback folder-delete();
     in property <string> found;
     in property <[ExamBox]> boxes;
     in property <ExamNotice> notice;
@@ -117,6 +141,19 @@ export global ExamView {
     // Download, again, or stop. row = -2 is the exam itself.
     callback file-action(row: int);
     callback to-test();
+
+    callback similar(row: int);
+    callback open-source(row: int);
+    callback keep(row: int);
+    callback folder-toggle(row: int, folder: int, on: bool);
+    // Into the folder with this name, a new one if need be.
+    callback folder-with(row: int, name: string);
+    callback keep-done(row: int);
+    callback answer(row: int);
+    callback answer-typed(row: int, text: string);
+    callback answer-typed-all();
+    callback answer-file(row: int);
+    callback answer-without-file(row: int);
 
     callback edit(row: int, on: bool);
     callback confirm(row: int);

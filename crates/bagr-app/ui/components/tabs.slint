@@ -46,7 +46,7 @@ component Tab inherits Pressable {
             border-top-right-radius: Theme.r-tab;
             border-width: root.active ? 1px : 0px;
             border-color: Theme.line;
-            background: root.active ? Theme.surface : root.filled || root.hover ? Theme.well : transparent;
+            background: root.active ? Theme.main : root.filled || root.hover ? Theme.side : transparent;
             animate background { duration: Theme.d-hover; }
         }
         if root.active: Rectangle { x: 14px; y: 0px; width: parent.width - 28px; height: 3px; border-bottom-left-radius: 3px; border-bottom-right-radius: 3px; background: Theme.accent; }
@@ -277,7 +277,7 @@ export component TitleBar inherits Rectangle {
     }
 
     mine := Tab {
-        x: root.buttons-end + 68px + 8px;
+        x: root.buttons-end + 100px + 8px;
         width: self.natural;
         text: "המבחן שלי";
         element-id: "tab-test";
@@ -287,6 +287,17 @@ export component TitleBar inherits Rectangle {
         clicked => { Tabs.activate(1); }
     }
 
+    IconBtn {
+        x: root.buttons-end + 68px;
+        y: 10px;
+        width: 28px;
+        height: 28px;
+        icon-size: 20px;
+        icon: @image-url("../../../../design/icons/star.svg");
+        label: "שאלות ששמרתי";
+        element-id: "open-favourites";
+        clicked => { Tabs.open-favourites(); }
+    }
     IconBtn {
         x: root.buttons-end + 36px;
         y: 10px;
