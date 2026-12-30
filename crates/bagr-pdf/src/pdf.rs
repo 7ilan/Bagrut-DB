@@ -211,6 +211,11 @@ impl PdfStore {
         }
     }
 
+    /// The file at this path has changed.
+    pub fn forget(&self, path: &Path) {
+        self.files.lock().unwrap().retain(|(p, _)| p != path);
+    }
+
     pub fn open(&self, path: &Path) -> Result<PdfFile, Error> {
         {
             let mut files = self.files.lock().unwrap();

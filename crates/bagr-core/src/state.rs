@@ -2,6 +2,7 @@
 //!
 //! Files are replaced atomically. One that cannot be understood is renamed to `*.corrupt-N`, never overwritten.
 
+use std::collections::HashSet;
 use std::fs;
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
@@ -209,6 +210,14 @@ impl Store {
         out.sheets.sort_by(|a, b| b.modified.cmp(&a.modified).then_with(|| b.id.cmp(&a.id)));
         Ok(out)
     }
+    /// Ids of the questions in all saved tests.
+    pub fn used_questions(&self) -> Result<HashSet<String>, StateError> {
+        let sheets = self.list_sheets()?.sheets;
+        let docs = sheets.iter().map(|s| self.load_sheet(&s.id));
+        docs.map(|d| d.map(|d| d.value.sheet.question_ids().collect::<Vec<_>>()))
+            .collect::<Result<Vec<_>, _>>()
+            .map(|ids| ids.into_iter().flatten().collect())
+    }
     fn copy_path(&self, id: &str) -> PathBuf {
         self.dir.join("sheet-copies").join(format!("{id}.json"))
     }
@@ -242,11 +251,11 @@ impl Store {
     }
 
     /// Tests from before they were called `מבחן 1`, `מבחן 2`… that nobody named or titled: they get such names, the
-    /// oldest first, and keep their dates.
-    pub fn name_old_sheets(&self) -> Result<(), StateError> {
-        let list = self.list_sheets()?.sheets;
-        let mut names: Vec<String> = list.iter().map(|s| s.name.clone()).collect();
-        for old in list.iter().rev().filter(|s| s.name == DEFAULT_TITLE && s.questions > 0) {
+    /// oldest first, and keep their dates. Returns all saved tests, with what [`Self::list_sheets`] had to repair.
+    pub fn name_old_sheets(&self) -> Result<SheetList, StateError> {
+        let list = self.list_sheets()?;
+        let mut names: Vec<String> = list.sheets.iter().map(|s| s.name.clone()).collect();
+        for old in list.sheets.iter().rev().filter(|s| s.name == DEFAULT_TITLE && s.questions > 0) {
             let mut doc = self.load_sheet(&old.id)?.value;
             if !doc.name.trim().is_empty() {
                 continue;
@@ -257,7 +266,8 @@ impl Store {
             let file = fs::File::options().write(true).open(self.sheet_path(&old.id, false)?);
             let _ = file.and_then(|f| f.set_modified(old.modified));
         }
-        Ok(())
+        // What was damaged is whole by now, so only the first look knows of it.
+        Ok(SheetList { sheets: self.list_sheets()?.sheets, ..list })
     }
     /// Moves the sheet to `deleted-sheets`, from where [`Self::restore_sheet`] brings it back.
     pub fn delete_sheet(&self, id: &str) -> Result<(), StateError> {

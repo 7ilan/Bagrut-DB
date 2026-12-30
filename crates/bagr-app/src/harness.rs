@@ -329,7 +329,7 @@ fn run(app: &App, command: &str, rest: &str) -> Result<u64, String> {
         }
         // As after the dialog for choosing a file.
         "add-own" => {
-            crate::screens::own::open_file(app, rest.into());
+            crate::screens::own::open_files(app, rest.split('|').map(Into::into).collect());
             2500
         }
         "click" | "middle-click" | "double-click" => {

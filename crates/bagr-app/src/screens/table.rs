@@ -513,12 +513,16 @@ fn refresh(app: &App) {
         let count = |e: ExamIx| results.exams.iter().find(|h| h.exam == e).map(|h| h.matched);
         let of = |i: usize| ExamIx(i as u32);
         let own = c.exams().iter().enumerate().filter(|(_, e)| e.own.is_some());
+        let rests: Vec<String> = app.own_exams().iter().filter(|o| o.kept).map(|o| o.id.clone()).collect();
         let own = own.filter_map(|(i, e)| {
             let matched = count(of(i)).filter(|&n| !on || n > 0);
             let n = if on { matched? as usize } else { c.question_count(of(i)) };
             Some(OwnExam {
                 id: e.id.as_str().into(),
-                name: exam_label(e).into(),
+                name: match rests.contains(&e.id) {
+                    true => format!("שאלות מתוך {}", exam_label(e)).into(),
+                    false => exam_label(e).into(),
+                },
                 text: questions(n).into(),
                 r#match: about_questions(&filter),
             })

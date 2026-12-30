@@ -40,6 +40,11 @@ impl Sheet {
         })
     }
 
+    /// Ids of all questions in it, small ones too.
+    pub fn question_ids(&self) -> impl Iterator<Item = String> {
+        self.items.iter().flat_map(|i| i.questions()).map(|q| q.1.to_owned())
+    }
+
     pub fn question_count(&self) -> usize {
         self.numbered().count()
     }

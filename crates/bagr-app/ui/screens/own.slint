@@ -26,6 +26,8 @@ export struct OwnRow {
     selected: bool,
 }
 
+export struct OwnCorner { x: float, y: float }
+
 export enum OwnCursor { draw, move, across, down, corner-a, corner-b }
 
 export global OwnView {
@@ -50,9 +52,22 @@ export global OwnView {
     in property <bool> last;
     in property <bool> can-undo;
     in property <string> message;
+    // A page is being turned or made flat.
+    in property <bool> working;
+    // The page on which four corners are placed, -1 = none; they go round from the top left.
+    in property <int> corner-page: -1;
+    in property <OwnCorner> corner-a;
+    in property <OwnCorner> corner-b;
+    in property <OwnCorner> corner-c;
+    in property <OwnCorner> corner-d;
     // Where Rust wants to go; -1 = nowhere.
     in-out property <float> wanted: -1;
 
+    callback turn(page: int);
+    callback corners(page: int);
+    callback no-corners();
+    callback flatten();
+    callback cut-out();
     callback set-name(text: string);
     callback set-units(index: int);
     callback leave-field();
@@ -162,7 +177,66 @@ component Pages inherits Rectangle {
                 }
                 moved => { OwnView.drag(i, self.mouse-x / self.width, self.mouse-y / self.height); }
             }
+            if OwnView.corner-page == i: Rectangle {
+                Path {
+                    width: 100%;
+                    height: 100%;
+                    viewbox-width: self.width / 1px;
+                    viewbox-height: self.height / 1px;
+                    stroke: Theme.paperaccent;
+                    stroke-width: 2.5px;
+                    fill: Theme.paperaccent.with-alpha(0.10);
+                    MoveTo { x: OwnView.corner-a.x * parent.width / 1px; y: OwnView.corner-a.y * parent.height / 1px; }
+                    LineTo { x: OwnView.corner-b.x * parent.width / 1px; y: OwnView.corner-b.y * parent.height / 1px; }
+                    LineTo { x: OwnView.corner-c.x * parent.width / 1px; y: OwnView.corner-c.y * parent.height / 1px; }
+                    LineTo { x: OwnView.corner-d.x * parent.width / 1px; y: OwnView.corner-d.y * parent.height / 1px; }
+                    Close { }
+                }
+                for c in [OwnView.corner-a, OwnView.corner-b, OwnView.corner-c, OwnView.corner-d]: Rectangle {
+                    x: c.x * parent.width - 9px;
+                    y: c.y * parent.height - 9px;
+                    width: 18px;
+                    height: 18px;
+                    border-radius: 9px;
+                    border-width: 3px;
+                    border-color: Theme.paperaccent;
+                    background: white.with-alpha(0.7);
+                }
+            }
+            // Beside the text, in the corner where the page is white.
+            if OwnView.corner-page == -1: Rectangle {
+                x: 6px;
+                y: 6px;
+                width: tools.preferred-width;
+                height: Theme.u(36px);
+                border-radius: Theme.r-icon;
+                border-width: 1px;
+                border-color: Theme.line;
+                background: Theme.surface;
+                tools := HorizontalLayout {
+                    padding: Theme.u(4px);
+                    spacing: Theme.u(2px);
+                    IconBtn { icon: @image-url("../../../../design/icons/corners.svg"); label: "חיתוך לפי ארבע פינות"; element-id: "own-corners-" + i; enabled: !OwnView.working && !OwnView.saving; clicked => { OwnView.corners(i); } }
+                    IconBtn { icon: @image-url("../../../../design/icons/turn.svg"); label: "סיבוב העמוד"; element-id: "own-turn-" + i; enabled: !OwnView.working && !OwnView.saving; clicked => { OwnView.turn(i); } }
+                }
+            }
         }
+    }
+}
+
+// What to do with the four corners.
+component CornerBar inherits Card {
+    level: 3;
+    width: row.preferred-width;
+    height: Theme.u(56px);
+    row := HorizontalLayout {
+        padding: Theme.u(10px);
+        padding-right: Theme.u(16px);
+        spacing: Theme.u(8px);
+        Btn { text: "ביטול"; element-id: "own-corners-cancel"; enabled: !OwnView.working; clicked => { OwnView.no-corners(); } }
+        Btn { text: "רק השאלה הזאת"; element-id: "own-cut-out"; enabled: !OwnView.working; clicked => { OwnView.cut-out(); } }
+        Btn { text: "ליישר את העמוד"; kind: ButtonKind.primary; element-id: "own-flatten"; enabled: !OwnView.working; clicked => { OwnView.flatten(); } }
+        Txt { text: "גוררים כל פינה למקום שלה"; vertical-alignment: center; accessible-id: "own-corners-hint"; }
     }
 }
 
@@ -189,6 +263,19 @@ export component OwnScreen inherits Rectangle {
         Rectangle { y: parent.height - 1px; height: 1px; background: Theme.line; }
     }
     if !OwnView.reading: Pages { x: root.side; y: header.height; width: root.width - root.side; height: root.height - self.y; }
+    if OwnView.corner-page >= 0 && !OwnView.reading: CornerBar {
+        x: root.side + (root.width - root.side - self.width) / 2;
+        y: root.height - self.height - Theme.u(20px);
+    }
+    if OwnView.working && !OwnView.reading: Rectangle {
+        x: root.side + (root.width - root.side - self.width) / 2;
+        y: header.height + (root.height - header.height - self.height) / 2;
+        width: 72px;
+        height: 72px;
+        border-radius: 36px;
+        background: Theme.surface;
+        Spinner { }
+    }
     if OwnView.reading: Rectangle { x: root.side; y: header.height; width: root.width - root.side; height: root.height - self.y; background: Theme.desk; Spinner { } }
 
     Rectangle {
@@ -292,7 +379,7 @@ export component OwnScreen inherits Rectangle {
                 height: Theme.u(36px);
                 spacing: Theme.u(8px);
                 Btn { horizontal-stretch: 1; text: "ביטול"; element-id: "own-cancel"; enabled: !OwnView.saving; clicked => { OwnView.cancel(); } }
-                Btn { horizontal-stretch: 1; text: OwnView.saving ? "שומרים…" : "שמירה"; kind: ButtonKind.primary; element-id: "own-save"; enabled: OwnView.rows.length > 0 && !OwnView.saving && !OwnView.reading; clicked => { OwnView.save(); } }
+                Btn { horizontal-stretch: 1; text: OwnView.saving ? "שומרים…" : "שמירה"; kind: ButtonKind.primary; element-id: "own-save"; enabled: OwnView.rows.length > 0 && !OwnView.saving && !OwnView.reading && !OwnView.working; clicked => { OwnView.save(); } }
             }
         }
         Rectangle { x: parent.width - 1px; width: 1px; background: Theme.line; }

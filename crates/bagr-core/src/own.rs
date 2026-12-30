@@ -3,6 +3,7 @@
 //! Nobody can fetch these again. So a file that cannot be used is left where it is, and deleting an exam only puts it
 //! aside until the next start of the program ([`OwnExams::sweep`]), so that it can be undone.
 
+use std::collections::HashSet;
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -49,18 +50,36 @@ pub struct OwnExam {
     pub questions: Vec<OwnQuestion>,
     /// Number for the next id of a question.
     pub next: u32,
+    /// The user deleted the exam, and these questions stayed because tests use them.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub kept: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct OwnQuestion {
     pub id: String,
     pub segments: Vec<Segment>,
+    /// The number that it had in the whole exam, when others are gone. 0 = its place in the list.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub number: u32,
     /// Guessed from the words. `None` = there are none to go by.
     #[serde(default)]
     pub tags: Option<TagEntry>,
 }
 
+fn is_zero(n: &u32) -> bool {
+    *n == 0
+}
+
 impl OwnExam {
+    /// What is left of an exam that is deleted: the questions that `used` names. `None` = nothing.
+    pub fn only(&self, used: &HashSet<String>) -> Option<OwnExam> {
+        let numbered = self.questions.iter().enumerate();
+        let numbered = numbered.map(|(i, q)| OwnQuestion { number: q.printed(i), ..q.clone() });
+        let questions: Vec<_> = numbered.filter(|q| used.contains(&q.id)).collect();
+        (!questions.is_empty()).then(|| OwnExam { questions, kept: true, ..self.clone() })
+    }
+
     /// An id that no other exam has. `millis` since 1970.
     pub fn new_id(millis: u128) -> String {
         format!("{PREFIX}{millis}")
@@ -98,7 +117,7 @@ impl OwnExam {
         let column = self.column();
         let entry = |(i, q): (usize, &OwnQuestion)| QuestionEntry {
             id: q.id.clone(),
-            number: i as u32 + 1,
+            number: q.printed(i),
             chapter: None,
             chapter_title: None,
             points: None,
@@ -123,7 +142,7 @@ impl OwnExam {
     /// Nothing in the file can surprise the rest of the program.
     fn is_sound(&self) -> bool {
         let area = |r: &[f32; 4]| r.iter().all(|v| v.is_finite()) && r[0] < r[2] && r[1] < r[3];
-        let ids: std::collections::HashSet<_> = self.questions.iter().map(|q| &q.id).collect();
+        let ids: HashSet<_> = self.questions.iter().map(|q| &q.id).collect();
         self.schema == 1
             && is_exam_id(&self.id)
             && (self.units == 0 || (3..=5).contains(&self.units))
@@ -134,6 +153,12 @@ impl OwnExam {
                     && !q.segments.is_empty()
                     && q.segments.iter().all(|s| s.page < self.pages && area(&s.rect) && s.masks.iter().all(area))
             })
+    }
+}
+
+impl OwnQuestion {
+    fn printed(&self, place: usize) -> u32 {
+        if self.number > 0 { self.number } else { place as u32 + 1 }
     }
 }
 
@@ -202,9 +227,16 @@ impl OwnExams {
         written.inspect_err(|_| drop(fs::remove_file(&tmp)))
     }
 
-    /// Can be undone with [`Self::restore`] until the program starts again.
-    pub fn remove(&self, id: &str) -> io::Result<()> {
-        fs::rename(self.file(id, "json"), self.file(id, "removed"))
+    /// Deletes all but the questions that `used` names. Can be undone with [`Self::restore`] until the program starts
+    /// again. The number of questions that stayed.
+    pub fn remove(&self, exam: &OwnExam, used: &HashSet<String>) -> io::Result<usize> {
+        let (json, aside) = (self.file(&exam.id, "json"), self.file(&exam.id, "removed"));
+        let Some(rest) = exam.only(used) else {
+            return crate::state::replace(&json, &aside).map(|()| 0);
+        };
+        fs::copy(&json, &aside)?;
+        self.save(&rest, None)?;
+        Ok(rest.questions.len())
     }
     pub fn restore(&self, id: &str) -> io::Result<()> {
         fs::rename(self.file(id, "removed"), self.file(id, "json"))
@@ -220,8 +252,8 @@ impl OwnExams {
             };
             if !self.file(id, "json").exists() {
                 let _ = fs::remove_file(self.pdf(id));
-                let _ = fs::remove_file(f.path());
             }
+            let _ = fs::remove_file(f.path());
         }
     }
 }
@@ -268,6 +300,7 @@ mod tests {
         let question = |n: u32, x: f32| OwnQuestion {
             id: format!("own-17-q{n}"),
             segments: vec![Segment { page: 0, rect: [x, 100.0, 500.0, 200.0], ..Default::default() }],
+            number: 0,
             tags: None,
         };
         OwnExam {
@@ -283,6 +316,7 @@ mod tests {
             pages: 1,
             questions: vec![question(4, 300.0), question(1, 50.0)],
             next: 5,
+            kept: false,
         }
     }
 
@@ -294,12 +328,26 @@ mod tests {
         o.save(&own, Some(b"pdf")).unwrap();
         assert_eq!(o.load(&tax), [own.clone()]);
         assert_eq!(fs::read(o.pdf("own-17")).unwrap(), b"pdf");
-        o.remove("own-17").unwrap();
+        let none = HashSet::new();
+        assert_eq!(o.remove(&own, &none).unwrap(), 0);
         assert_eq!(o.load(&tax), []);
         o.restore("own-17").unwrap();
         o.sweep();
-        assert_eq!(o.load(&tax).len(), 1);
-        o.remove("own-17").unwrap();
+        assert_eq!(o.load(&tax), [own.clone()]);
+
+        // A test uses its second question: that one stays, with its number, and all comes back when it is undone.
+        let used = HashSet::from(["own-17-q1".to_owned()]);
+        assert_eq!(o.remove(&own, &used).unwrap(), 1);
+        let left = &o.load(&tax)[0];
+        assert_eq!((left.kept, left.questions.len(), left.question_file().questions[0].number), (true, 1, 2));
+        o.restore("own-17").unwrap();
+        assert_eq!(o.load(&tax), [own.clone()]);
+        o.remove(&own, &used).unwrap();
+        o.sweep();
+        assert!(o.restore("own-17").is_err() && o.pdf("own-17").exists());
+        assert_eq!(o.load(&tax)[0].questions.len(), 1);
+
+        o.remove(&o.load(&tax)[0], &none).unwrap();
         o.sweep();
         assert!(o.restore("own-17").is_err() && !o.pdf("own-17").exists());
 

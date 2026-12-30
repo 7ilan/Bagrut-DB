@@ -58,10 +58,11 @@ pub fn ask_where(owner: isize, dir: Option<&Path>, name: &str) -> Result<Option<
     Ok(Some(PathBuf::from(String::from_utf16_lossy(&file[..end]))))
 }
 
-/// Windows' dialog for choosing a PDF. Blocks like [`ask_where`].
-pub fn ask_which(owner: isize) -> Result<Option<PathBuf>, String> {
-    let (filter, title) = (wide("קובצי PDF\0*.pdf\0"), wide("בחירת מבחן להוספה"));
-    let mut file = vec![0u16; 4096];
+/// Windows' dialog for choosing a PDF or photos; none = cancelled. Blocks like [`ask_where`].
+pub fn ask_which(owner: isize) -> Result<Vec<PathBuf>, String> {
+    let filter = wide("PDF או תמונות\0*.pdf;*.jpg;*.jpeg;*.png\0");
+    let title = wide("בחירת מבחן להוספה: קובץ PDF, או תמונה של כל עמוד");
+    let mut file = vec![0u16; 32 * 1024];
     // SAFETY: as in `ask_where`.
     unsafe {
         let mut o: OPENFILENAMEW = std::mem::zeroed();
@@ -71,16 +72,55 @@ pub fn ask_which(owner: isize) -> Result<Option<PathBuf>, String> {
         o.lpstrFile = file.as_mut_ptr();
         o.nMaxFile = file.len() as u32;
         o.lpstrTitle = title.as_ptr();
-        o.Flags = OFN_EXPLORER | OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_HIDEREADONLY | OFN_NOCHANGEDIR;
+        o.Flags = OFN_EXPLORER
+            | OFN_ALLOWMULTISELECT
+            | OFN_FILEMUSTEXIST
+            | OFN_PATHMUSTEXIST
+            | OFN_HIDEREADONLY
+            | OFN_NOCHANGEDIR;
         if GetOpenFileNameW(&mut o) == 0 {
             return match CommDlgExtendedError() {
-                0 => Ok(None),
+                0 => Ok(Vec::new()),
+                FNERR_BUFFERTOOSMALL => Err("נבחרו יותר מדי קבצים.".into()),
                 code => Err(format!("החלון לבחירת קובץ לא נפתח ({code:#x}).")),
             };
         }
     }
-    let end = file.iter().position(|&c| c == 0).unwrap_or(file.len());
-    Ok(Some(PathBuf::from(String::from_utf16_lossy(&file[..end]))))
+    Ok(chosen(&file))
+}
+
+/// One path, or a folder and the names in it, each with a zero behind it. In the order of their names, "2" before "10": that
+/// is how photos of pages follow each other, while Windows puts the one that was clicked last first.
+fn chosen(buffer: &[u16]) -> Vec<PathBuf> {
+    let parts: Vec<String> = buffer.split(|&c| c == 0).take_while(|p| !p.is_empty()).map(String::from_utf16_lossy).collect();
+    match parts.as_slice() {
+        [] => Vec::new(),
+        [one] => vec![one.into()],
+        [folder, names @ ..] => {
+            let mut names = names.to_vec();
+            names.sort_by_cached_key(|n| natural(n));
+            names.iter().map(|n| Path::new(folder).join(n)).collect()
+        }
+    }
+}
+
+/// Runs of digits count as numbers.
+fn natural(name: &str) -> Vec<(u64, String)> {
+    let mut out = vec![(0u64, String::new())];
+    let mut in_number = false;
+    for c in name.to_lowercase().chars() {
+        if let Some(d) = c.to_digit(10) {
+            if !in_number {
+                out.push((0, String::new()));
+            }
+            let n = &mut out.last_mut().expect("never empty").0;
+            *n = n.saturating_mul(10).saturating_add(d as u64);
+        } else {
+            out.last_mut().expect("never empty").1.push(c);
+        }
+        in_number = c.is_ascii_digit();
+    }
+    out
 }
 
 /// Writes beside the target and then takes its place, so that a failure never leaves half a file or destroys the old
@@ -195,6 +235,15 @@ mod tests {
         assert_eq!(free_name(Some(&dir), "מבחן"), "מבחן (2).pdf");
         assert_eq!((free_name(None, "מבחן"), free_name(Some(&dir), "א")), ("מבחן.pdf".into(), "א.pdf".into()));
         let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn several_files_come_in_the_order_of_their_names() {
+        let of = |s: &str| chosen(&s.encode_utf16().collect::<Vec<_>>());
+        assert_eq!(of("C:\\a b\\x.pdf\0\0\0"), [PathBuf::from("C:\\a b\\x.pdf")]);
+        let photos = of("C:\\p\0עמוד 10.jpg\0עמוד 2.jpg\0IMG_1.png\0\0");
+        assert_eq!(photos, ["C:\\p\\IMG_1.png", "C:\\p\\עמוד 2.jpg", "C:\\p\\עמוד 10.jpg"].map(PathBuf::from));
+        assert!(of("\0").is_empty());
     }
 
     #[test]

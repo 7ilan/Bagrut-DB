@@ -93,7 +93,9 @@ pub struct Boxes {
     /// Question and piece.
     selected: Option<(usize, usize)>,
     hold: Option<Hold>,
-    before: Vec<Vec<Question>>,
+    /// Which of the files that the pages were made into, see `own.rs`. Undoing goes back to the one before.
+    pages: usize,
+    before: Vec<(Vec<Question>, usize)>,
     /// As it was when the mouse went down.
     start: Vec<Question>,
 }
@@ -104,6 +106,55 @@ impl Boxes {
         let question = |(id, s): (_, Vec<Segment>)| Question { id, pieces: s.into_iter().map(piece).collect() };
         let questions = questions.into_iter().map(question).filter(|q| !q.pieces.is_empty()).collect();
         Boxes { questions, ..Default::default() }
+    }
+
+    pub fn pages(&self) -> usize {
+        self.pages
+    }
+
+    /// The pages became another file, in which every box on `page` stands elsewhere, or nowhere.
+    pub fn move_all(&mut self, page: u32, pages: usize, to: impl Fn(Rect) -> Option<Rect>) {
+        self.remember(self.questions.clone());
+        self.pages = pages;
+        (self.selected, self.hold) = (None, None);
+        for q in &mut self.questions {
+            q.pieces.retain_mut(|p| {
+                if p.page != page {
+                    return true;
+                }
+                p.masks = p.masks.iter().filter_map(|&m| to(m)).collect();
+                let rect = to(p.rect).filter(|r| r[2] - r[0] >= LEAST && r[3] - r[1] >= LEAST);
+                p.rect = rect.unwrap_or(p.rect);
+                rect.is_some()
+            });
+        }
+        self.questions.retain(|q| !q.pieces.is_empty());
+    }
+
+    /// A box that is a whole page of its own, `size` large, cut out of `from`: it takes the place of the selected box if
+    /// that is there, else it is a new question.
+    pub fn cut_out(&mut self, from: u32, area: Rect, page: u32, size: (f32, f32), pages: usize) {
+        self.remember(self.questions.clone());
+        self.pages = pages;
+        self.hold = None;
+        let piece = Piece { page, rect: [0.0, 0.0, size.0, size.1], masks: Vec::new() };
+        let over = |r: Rect| r[0] < area[2] && r[2] > area[0] && r[1] < area[3] && r[3] > area[1];
+        match self.selected.filter(|_| self.selected_place().is_some_and(|(p, r)| p == from && over(r))) {
+            Some((q, k)) => self.questions[q].pieces[k] = piece,
+            None => {
+                let after = |q: &Question| q.place() > (from, area[1]) && q.place().0 < page;
+                let at = self.questions.iter().position(after).unwrap_or(self.questions.len());
+                self.questions.insert(at, Question { id: None, pieces: vec![piece] });
+                self.selected = Some((at, 0));
+            }
+        }
+    }
+
+    /// What was found on pages that are there now, when there was nothing yet.
+    pub fn fill(&mut self, found: Vec<Vec<Segment>>) {
+        if self.questions.is_empty() {
+            self.questions = Boxes::new(found.into_iter().map(|s| (None, s)).collect()).questions;
+        }
     }
 
     pub fn questions(&self) -> &[Question] {
@@ -240,7 +291,7 @@ impl Boxes {
     }
 
     fn remember(&mut self, before: Vec<Question>) {
-        self.before.push(before);
+        self.before.push((before, self.pages));
         if self.before.len() > STEPS {
             self.before.remove(0);
         }
@@ -251,7 +302,7 @@ impl Boxes {
     }
     pub fn undo(&mut self) {
         if let Some(q) = self.before.pop() {
-            (self.questions, self.selected, self.hold) = (q, None, None);
+            ((self.questions, self.pages), self.selected, self.hold) = (q, None, None);
         }
     }
 
@@ -375,6 +426,31 @@ mod tests {
         assert_eq!((places(&b), b.selected()), (vec![vec![(0, 200.0)]], None));
         b.remove();
         assert_eq!(b.questions().len(), 1);
+    }
+
+    #[test]
+    fn other_pages() {
+        let mut b = Boxes::default();
+        draw(&mut b, 0, [100.0, 200.0], [500.0, 300.0]);
+        draw(&mut b, 0, [100.0, 700.0], [500.0, 790.0]);
+        draw(&mut b, 1, [100.0, 50.0], [500.0, 90.0]);
+        // Turned to the right.
+        b.move_all(0, 1, |r| Some([800.0 - r[3], r[0], 800.0 - r[1], r[2]]));
+        assert_eq!((places(&b), b.pages()), (vec![vec![(0, 100.0)], vec![(0, 100.0)], vec![(1, 50.0)]], 1));
+        assert_eq!(b.questions()[0].pieces[0].rect, [500.0, 100.0, 600.0, 500.0]);
+        b.move_all(0, 2, |_| None);
+        assert_eq!((places(&b), b.pages()), (vec![vec![(1, 50.0)]], 2));
+        b.undo();
+        b.undo();
+        assert_eq!((places(&b), b.pages()), (vec![vec![(0, 200.0)], vec![(0, 700.0)], vec![(1, 50.0)]], 0));
+        // Between the two of its page, and then in the place of one.
+        b.cut_out(0, [100.0, 400.0, 500.0, 600.0], 2, (400.0, 200.0), 1);
+        assert_eq!((places(&b)[1].clone(), b.selected()), (vec![(2, 0.0)], Some((1, 0))));
+        b.select(0);
+        b.cut_out(0, [90.0, 190.0, 500.0, 300.0], 3, (400.0, 200.0), 2);
+        assert_eq!((b.questions().len(), places(&b)[0].clone()), (4, vec![(3, 0.0)]));
+        b.undo();
+        assert_eq!((b.pages(), places(&b)[0].clone()), (1, vec![(0, 200.0)]));
     }
 
     #[test]

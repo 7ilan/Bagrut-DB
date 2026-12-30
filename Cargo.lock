@@ -475,6 +475,7 @@ version = "1.4.3"
 dependencies = [
  "bagr-core",
  "hayro",
+ "image",
  "krilla",
  "png",
  "rustybuzz",

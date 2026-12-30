@@ -8,6 +8,8 @@ publish.workspace = true
 bagr-core = { path = "../bagr-core" }
 # The exams embed all their fonts; CJK cmaps would only add size.
 hayro = { version = "0.10", default-features = false, features = ["embed-fonts"] }
+# Photos as pages of the user's own exams.
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
 krilla = { version = "0.8.2", default-features = false, features = ["pdf"] }
 rustybuzz = "0.20"
 unicode-bidi = "0.3"

@@ -6,7 +6,7 @@
 
 use std::any::Any;
 use std::cell::{Cell, Ref, RefCell};
-use std::collections::{HashMap, VecDeque};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::Arc;
@@ -210,10 +210,7 @@ fn start(store: Option<&Store>, root: Option<&Path>, last_test: Option<&str>) ->
             TagOverlay::default()
         }
     };
-    let saved = store.and_then(|s| {
-        let _ = s.name_old_sheets();
-        s.list_sheets().ok()
-    });
+    let saved = store.and_then(|s| s.name_old_sheets().or_else(|_| s.list_sheets()).ok());
     let saved = saved.unwrap_or_default();
     let told = notes.len();
     match saved.restored.len() {
@@ -446,6 +443,18 @@ impl App {
     /// `%LOCALAPPDATA%\Bagrut DB`
     pub fn root(&self) -> Option<PathBuf> {
         self.0.folders.download_root().map(Into::into)
+    }
+    /// The file of an exam of the user's own was written anew.
+    pub fn forget_pdf(&self, id: &str) {
+        if let Some(root) = self.root() {
+            self.0.files.forget(&OwnExams::at(&root).pdf(id));
+        }
+    }
+    /// Ids of the questions in the user's tests, the open one too.
+    pub fn used_questions(&self) -> Result<HashSet<String>, StateError> {
+        let mut used = self.0.store.as_ref().map_or(Ok(HashSet::new()), |s| s.used_questions())?;
+        used.extend(self.test().doc().sheet.question_ids());
+        Ok(used)
     }
     /// The test being built.
     pub fn test(&self) -> Ref<'_, SheetEditor> {

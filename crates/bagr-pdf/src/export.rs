@@ -53,16 +53,20 @@ pub fn export(sheet: &Sheet, resolver: &dyn Resolver, store: &PdfStore) -> Resul
     })
 }
 
-fn write(sheet: &Sheet, layout: &Layout, version: PdfVersion) -> Result<Vec<u8>, Error> {
-    let fail = |e: &dyn std::fmt::Debug| Error::Export(format!("{e:?}"));
-    let mut doc = Document::new_with(SerializeSettings {
+pub(crate) fn settings(version: PdfVersion) -> Result<SerializeSettings, Error> {
+    Ok(SerializeSettings {
         configuration: ConfigurationBuilder::new()
             .with_version(version)
             .finish()
-            .map_err(|e| fail(&e))?,
+            .map_err(|e| Error::Export(format!("{e:?}")))?,
         enable_tagging: false,
         ..Default::default()
-    });
+    })
+}
+
+fn write(sheet: &Sheet, layout: &Layout, version: PdfVersion) -> Result<Vec<u8>, Error> {
+    let fail = |e: &dyn std::fmt::Debug| Error::Export(format!("{e:?}"));
+    let mut doc = Document::new_with(settings(version)?);
     doc.set_metadata(
         Metadata::new()
             .title(sheet.title.replace("__", ""))

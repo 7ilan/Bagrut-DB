@@ -17,6 +17,7 @@
 mod cache;
 mod export;
 mod layout;
+pub mod pages;
 mod pdf;
 #[cfg(windows)]
 pub mod print;

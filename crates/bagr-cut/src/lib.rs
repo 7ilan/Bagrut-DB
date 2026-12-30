@@ -16,6 +16,7 @@ mod booklet;
 mod finder;
 mod ink;
 mod page;
+mod plain;
 mod small;
 mod tags;
 mod text;
@@ -98,14 +99,23 @@ pub fn cut(pdf: &[u8], exam_id: &str, taxonomy: &Taxonomy) -> Result<Cut, CutErr
 
 /// Like [`cut`], with every question in one piece, also one that consists of small questions.
 pub fn cut_whole(pdf: &[u8], exam_id: &str, taxonomy: &Taxonomy) -> Result<Cut, CutError> {
-    let first = cut_with(pdf, exam_id, taxonomy, false, true);
-    match first {
+    let first = match cut_with(pdf, exam_id, taxonomy, false, true) {
         Err(CutError::NoText | CutError::NoQuestions | CutError::Layout(_)) => {
             // A school's own exam often starts with question 1 right under its title.
-            cut_with(pdf, exam_id, taxonomy, false, false).or(first)
+            cut_with(pdf, exam_id, taxonomy, false, false)
         }
-        _ => first,
+        done => done,
+    };
+    // The Ministry's papers say which one they are.
+    if first.as_ref().is_ok_and(|c| c.code.is_some()) {
+        return first;
     }
+    let found = first.as_ref().map_or(0, |c| c.questions.questions.len());
+    let plain = with_pages(pdf, |pages| {
+        let q = plain::find(exam_id, &pages).filter(|q| q.questions.len() > found).ok_or(CutError::NoQuestions)?;
+        Ok(finished(&pages, q, taxonomy))
+    });
+    plain.or(first)
 }
 
 /// Guesses topics from the words in the segments of `questions`, of a paper with this code if it has one. Questions without
@@ -125,28 +135,31 @@ pub fn guess(pdf: &[u8], questions: &QuestionFile, code: &str, taxonomy: &Taxono
 
 fn cut_with(pdf: &[u8], exam_id: &str, taxonomy: &Taxonomy, divide: bool, title_page: bool) -> Result<Cut, CutError> {
     with_pages(pdf, |mut pages| {
-        let with_text = pages.iter().filter(|p| p.has_text()).count();
-        let text_layer = match with_text {
-            0 => TextLayer::None,
-            n if n == pages.len() => TextLayer::Full,
-            _ => TextLayer::Partial,
-        };
-        let paper = title_page::read(&pages);
         let mut questions = finder::Finder::new(exam_id, &mut pages, title_page).run()?;
         if divide {
             small::divide(&pages, &mut questions);
         }
-        let texts = question_texts(&pages, &questions);
-        Ok(Cut {
-            tags: tags::guess(&questions, &texts, taxonomy),
-            questions,
-            pages: pages.len() as u32,
-            text_layer,
-            code: paper.code,
-            year: paper.year,
-            month: paper.month,
-        })
+        Ok(finished(&pages, questions, taxonomy))
     })
+}
+
+fn finished(pages: &[Page], questions: QuestionFile, taxonomy: &Taxonomy) -> Cut {
+    let text_layer = match pages.iter().filter(|p| p.has_text()).count() {
+        0 => TextLayer::None,
+        n if n == pages.len() => TextLayer::Full,
+        _ => TextLayer::Partial,
+    };
+    let paper = title_page::read(pages);
+    let texts = question_texts(pages, &questions);
+    Cut {
+        tags: tags::guess(&questions, &texts, taxonomy),
+        questions,
+        pages: pages.len() as u32,
+        text_layer,
+        code: paper.code,
+        year: paper.year,
+        month: paper.month,
+    }
 }
 
 /// Finds the answers in the Ministry's file of final answers. Questions in doubt are left out.
