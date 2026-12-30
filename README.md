@@ -28,7 +28,8 @@ questions. It is made for teachers and students, and the program is in Hebrew.
   <img src="docs/images/show-dark.png" width="49%" alt="Easy on the eyes after midnight: light, dark, and text up to 150%">
 </p>
 
-**Also inside:** official answers for 323 exams · an answer page for your test · new exams and versions arrive by themselves ·
+**Also inside:** a test built for you from the paper, topics and difficulty you choose · folders for questions you like ·
+similar questions · your own answers and points · official answers for 323 exams · an answer page for your test · new exams and versions arrive by themselves ·
 works offline with exams you have opened
 
 <sub>The questions in these pictures were written for this page. They are not from a real exam.</sub>
@@ -36,7 +37,7 @@ works offline with exams you have opened
 <details>
 <summary><b>Questions and answers</b></summary>
 
-**Where are my tests saved?** On your PC only, in `%APPDATA%\Bagrut DB`. Copy that folder to back them up. Exams you added yourself are in `%LOCALAPPDATA%\Bagrut DB\own`.
+**Where are my tests saved?** On your PC only, in `%APPDATA%\Bagrut DB`. Exams you added yourself are in `%LOCALAPPDATA%\Bagrut DB\own`. To back everything up or move to another PC, use "גיבוי" in the settings.
 
 **How do I update?** You don't have to. When there is a new version it is installed after you close the program, and new
 exams appear in the table when the Ministry publishes them. You can switch this off in the settings. (From 1.1.0, install once by hand.)

@@ -123,7 +123,7 @@ begin
   Result := '{#Name} is open.';
 end;
 
-// Versions before 1.4.3 hang when Windows asks them to close, because it asks every window of theirs. They do close like from
+// Versions before 1.5.0 hang when Windows asks them to close, because it asks every window of theirs. They do close like from
 // their own button, with everything saved. The name of the class tells their window from a folder with the same name.
 procedure CloseProgram;
 var
