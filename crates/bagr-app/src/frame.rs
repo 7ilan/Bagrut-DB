@@ -103,6 +103,7 @@ pub fn install(ui: &MainWindow, saved: Option<Place>, custom: bool) {
     // SAFETY: `h` is our own live window on this thread. The procedure is static and removes itself at the end.
     unsafe {
         SetWindowSubclass(h, Some(procedure), 1, 0);
+        EnumThreadWindows(GetWindowThreadProcessId(h, std::ptr::null_mut()), Some(keep_messenger), 0);
         SetWindowPos(h, std::ptr::null_mut(), 0, 0, 0, 0, KEEP | SWP_FRAMECHANGED);
         // The icon from the exe, which has a drawing of its own for every size.
         let module = GetModuleHandleW(std::ptr::null());
@@ -233,6 +234,30 @@ fn hit(x: i32, y: i32, width: i32, maximized: bool) -> Option<u32> {
     (empty || (y < ABOVE_TABS && x >= BUTTONS_END)).then_some(HTCAPTION)
 }
 
+/// winit has an invisible window that wakes its event loop. An installer sends `WM_CLOSE` to every window of the program,
+/// and without this one the program would never notice that its own window is closed, and go on unseen.
+unsafe extern "system" fn keep_messenger(h: HWND, _: LPARAM) -> windows_sys::core::BOOL {
+    let mut class = [0u16; 64];
+    // SAFETY: the buffer has the length that is given.
+    let n = unsafe { GetClassNameW(h, class.as_mut_ptr(), class.len() as i32) } as usize;
+    if String::from_utf16_lossy(&class[..n]) == "Winit Thread Event Target" {
+        unsafe { SetWindowSubclass(h, Some(messenger), 2, 0) };
+    }
+    1
+}
+
+unsafe extern "system" fn messenger(h: HWND, msg: u32, w: WPARAM, l: LPARAM, id: usize, _: usize) -> LRESULT {
+    match msg {
+        WM_CLOSE => return 0,
+        WM_NCDESTROY => {
+            unsafe { RemoveWindowSubclass(h, Some(messenger), id) };
+        }
+        _ => {}
+    }
+    // SAFETY: called by Windows with the parameters that belong to each message, passed on unchanged.
+    unsafe { DefSubclassProc(h, msg, w, l) }
+}
+
 unsafe extern "system" fn procedure(h: HWND, msg: u32, w: WPARAM, l: LPARAM, id: usize, _: usize) -> LRESULT {
     // SAFETY: called by Windows with the parameters that belong to each message; `next` passes them on unchanged.
     let next = || unsafe { DefSubclassProc(h, msg, w, l) };
@@ -242,6 +267,12 @@ unsafe extern "system" fn procedure(h: HWND, msg: u32, w: WPARAM, l: LPARAM, id:
         }
         WM_SETTINGCHANGE | WM_THEMECHANGED => on_ui(theme::apply),
         WM_EXITSIZEMOVE => on_ui(remember),
+        // An installer that wants to replace this program asks like this, and so does Windows when it shuts down. The
+        // event loop of the toolkit does not listen to it.
+        WM_ENDSESSION if w != 0 => {
+            crate::updates::leave_alone();
+            unsafe { PostMessageW(h, WM_CLOSE, 0, 0) };
+        }
         // Taken here because a list that is still gliding would keep the wheel for itself, and because a pinch on a
         // touchpad comes as this message without any key.
         WM_MOUSEWHEEL if w & MK_CONTROL != 0 && TABLE.load(Relaxed) => {

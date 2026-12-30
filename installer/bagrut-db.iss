@@ -73,6 +73,10 @@ Filename: "{app}\{#Exe}"; Description: "{cm:LaunchProgram,{#Name}}"; Flags: nowa
 Filename: "{app}\{#Exe}"; Flags: nowait; Check: WantsReopen
 
 [Code]
+function FindWindowW(ClassName, Title: String): HWND; external 'FindWindowW@user32.dll stdcall';
+function IsWindowVisible(Window: HWND): Integer; external 'IsWindowVisible@user32.dll stdcall';
+function GetWindowThreadProcessId(Window: HWND; var Process: DWORD): DWORD; external 'GetWindowThreadProcessId@user32.dll stdcall';
+
 // The program updates itself with /AUTOUPDATE=1 when it closes, see crates/bagr-app/src/updates.rs.
 function IsAutoUpdate: Boolean;
 begin
@@ -119,11 +123,46 @@ begin
   Result := '{#Name} is open.';
 end;
 
+// Versions before 1.4.3 hang when Windows asks them to close, because it asks every window of theirs. They do close like from
+// their own button, with everything saved. The name of the class tells their window from a folder with the same name.
+procedure CloseProgram;
+var
+  Tries, Code: Integer;
+  Window, Asked: HWND;
+  Process: DWORD;
+begin
+  Asked := 0;
+  for Tries := 1 to 60 do
+  begin
+    if not IsInUse(ExpandConstant('{app}\{#Exe}')) then Exit;
+    Window := FindWindowW('Window Class', 'Bagrut DB');
+    // Once is enough for each.
+    if (Window <> 0) and (Window <> Asked) then PostMessage(Window, $0010, 0, 0);
+    // An older installer has already made it hang: its window is gone, everything was saved, and it would stay until the
+    // computer is started again.
+    if (Tries = 20) and (Window <> 0) and (IsWindowVisible(Window) = 0) then
+    begin
+      GetWindowThreadProcessId(Window, Process);
+      if Process <> 0 then
+        Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /PID ' + IntToStr(Process), '', SW_HIDE, ewWaitUntilTerminated, Code);
+    end;
+    Asked := Window;
+    Sleep(250);
+  end;
+end;
+
+// Before Setup asks Windows to close what is still open.
+procedure CurStepChanged(Step: TSetupStep);
+begin
+  if (Step = ssInstall) and not IsAutoUpdate then CloseProgram;
+end;
+
 // Downloads can be fetched again, so removing them is offered. The user's tests, in %APPDATA%\Bagrut DB, are never touched.
 procedure CurUninstallStepChanged(Step: TUninstallStep);
 var
   Root: String;
 begin
+  if Step = usUninstall then CloseProgram;
   if Step <> usPostUninstall then Exit;
   Root := ExpandConstant('{localappdata}\{#Name}');
   // Installers that were waiting.

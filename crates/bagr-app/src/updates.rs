@@ -432,6 +432,13 @@ fn install_folder(app_id: &str) -> Option<PathBuf> {
     (read == 0 && end > 0).then(|| String::from_utf16_lossy(&text[..end]).into())
 }
 
+/// Set when Windows or an installer closes the program: that is no time to start an installer.
+static LEAVE: AtomicBool = AtomicBool::new(false);
+
+pub fn leave_alone() {
+    LEAVE.store(true, Ordering::Relaxed);
+}
+
 /// After everything is saved and the window is gone: starts the installer of a newer version, if one is waiting. It waits
 /// for this program to end, shows nothing, and does not start the program again.
 pub fn finish(app: &App) {
@@ -440,6 +447,7 @@ pub fn finish(app: &App) {
         s.cancel.store(true, Ordering::Relaxed);
         (s.installed, s.running.take(), s.install)
     });
+    let installed = installed && !LEAVE.load(Ordering::Relaxed);
     let Some(root) = app.root().filter(|_| installed && (now || app.settings().automatic_updates)) else { return };
     let dir = update_dir(&root);
     let Some(mine) = running else { return };
