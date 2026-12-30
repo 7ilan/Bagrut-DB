@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35802-2010-1", "questions": [
-  {"id": "35802-2010-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum"], "summary": "פרבולה נתונה: חיתוך, תחומי שליליות וירידה וערך מקסימלי", "confidence": "high", "note": ""},
+  {"id": "35802-2010-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "inequality"], "summary": "פרבולה נתונה: חיתוך, תחומי שליליות וירידה וערך מקסימלי", "confidence": "high", "note": ""},
   {"id": "35802-2010-1-q2", "topics": ["algebra"], "contents": ["exponential-equation", "powers-roots"], "summary": "חישוב חזקה עם מעריך שלילי ופתרון משוואה מעריכית", "confidence": "high", "note": ""},
-  {"id": "35802-2010-1-q3", "topics": ["analytic-geometry", "plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "משולש בשיעורים עם גובה ליתר: אורך, זווית ויחס", "confidence": "high", "note": ""},
+  {"id": "35802-2010-1-q3", "topics": ["analytic-geometry", "plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "similarity"], "summary": "משולש בשיעורים עם גובה ליתר: אורך, זווית ויחס", "confidence": "high", "note": ""},
   {"id": "35802-2010-1-q4", "topics": ["solid-trigonometry"], "contents": ["prism", "cosine-law", "isosceles-triangle", "angle-in-space"], "summary": "מנסרה משולשת ישרה: מקצוע בסיס וזווית אלכסון פאה עם הבסיס", "confidence": "high", "note": ""},
   {"id": "35802-2010-1-q5", "topics": ["statistics", "probability"], "contents": ["mean", "linear-equation"], "summary": "שלוש דרגות שכר: מספר פועלים לפי הממוצע והסתברות", "confidence": "high", "note": ""},
   {"id": "35802-2010-1-q6", "topics": ["probability"], "contents": ["simple-probability", "tree-diagram", "independent-events"], "summary": "קובייה עם אותיות שם: הסתברויות בהטלה אחת ובשלוש", "confidence": "high", "note": ""}

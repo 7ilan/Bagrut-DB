@@ -3,6 +3,6 @@
   {"id": "35381-2026-1-q2", "topics": ["sequences", "graph-reading"], "contents": ["arithmetic-sequence", "sequence-sum", "reading-graph"], "summary": "כיסאות באולם לפי גרף: הפרש, איבר ומספר שורות", "confidence": "high", "note": ""},
   {"id": "35381-2026-1-q3", "topics": ["growth-decay"], "contents": ["percentages", "graph-matching"], "summary": "מחירי שתי דירות בעלייה ובירידה והתאמת סרטוט", "confidence": "high", "note": ""},
   {"id": "35381-2026-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "isosceles-triangle", "area-perimeter"], "summary": "משולש שווה שוקיים עם גובה לשוק: זוויות ושטח", "confidence": "high", "note": ""},
-  {"id": "35381-2026-1-q5", "topics": ["statistics"], "contents": ["chart", "percentages", "mean"], "summary": "עצים במטע לפי דיאגרמת עוגה: כמויות ומשקל ממוצע", "confidence": "high", "note": ""},
+  {"id": "35381-2026-1-q5", "topics": ["statistics", "graph-reading"], "contents": ["chart", "percentages", "mean", "frequency-table"], "summary": "עצים במטע לפי דיאגרמת עוגה: כמויות ומשקל ממוצע", "confidence": "high", "note": ""},
   {"id": "35381-2026-1-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "גיל עובדים נורמלי: אחוזים ומספר הנבדקים", "confidence": "high", "note": ""}
 ] }

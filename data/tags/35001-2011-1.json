@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35001-2011-1", "questions": [
   {"id": "35001-2011-1-q1", "topics": ["algebra"], "contents": ["system-of-equations", "linear-equation"], "summary": "פתרון מערכת של שתי משוואות ליניאריות עם שברים", "confidence": "high", "note": ""},
   {"id": "35001-2011-1-q2", "topics": ["word-problems"], "contents": ["percentages", "linear-equation"], "summary": "משכורות לפני ואחרי העלאות באחוזים שונים", "confidence": "high", "note": ""},
-  {"id": "35001-2011-1-q3", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "השוואת תעריפי שני חניונים לפי גרף מדרגות", "confidence": "high", "note": ""},
-  {"id": "35001-2011-1-q4", "topics": ["analytic-geometry"], "contents": ["area-perimeter", "median-midsegment"], "summary": "שטחי משולשים ואמצע צלע לפי שיעורי הקדקודים", "confidence": "high", "note": ""},
+  {"id": "35001-2011-1-q3", "topics": ["graph-reading"], "contents": ["reading-graph", "buying-selling"], "summary": "השוואת תעריפי שני חניונים לפי גרף מדרגות", "confidence": "high", "note": ""},
+  {"id": "35001-2011-1-q4", "topics": ["analytic-geometry"], "contents": ["area-perimeter", "median-midsegment", "right-triangle"], "summary": "שטחי משולשים ואמצע צלע לפי שיעורי הקדקודים", "confidence": "high", "note": ""},
   {"id": "35001-2011-1-q5", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry", "area-perimeter"], "summary": "אלכסון, זווית קהה ושטח של מעוין", "confidence": "high", "note": ""},
-  {"id": "35001-2011-1-q6", "topics": ["probability"], "contents": ["independent-events"], "summary": "הסתברות ניצחון לפי מכפלת תוצאות של שני שעוני צעצוע", "confidence": "high", "note": ""}
+  {"id": "35001-2011-1-q6", "topics": ["probability"], "contents": ["independent-events", "simple-probability", "tree-diagram"], "summary": "הסתברות ניצחון לפי מכפלת תוצאות של שני שעוני צעצוע", "confidence": "high", "note": ""}
 ] }

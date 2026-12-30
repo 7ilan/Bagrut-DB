@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35805-2013-6", "questions": [
   {"id": "35805-2013-6-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "כל איבר שלישי מסדרה חשבונית: הפרש וספירת איברים", "confidence": "high", "note": ""},
-  {"id": "35805-2013-6-q2", "topics": ["solid-trigonometry"], "contents": ["prism", "volume", "right-triangle-trigonometry", "angle-in-space"], "summary": "מנסרה שבסיסה משולש שווה שוקיים: גובה לפי נפח וזוויות", "confidence": "high", "note": ""},
-  {"id": "35805-2013-6-q3", "topics": ["trigonometric-functions"], "contents": ["tangent-line", "area-integral", "trigonometric-equation"], "summary": "פונקציה טריגונומטרית וישר משיק: נקודות השקה ושטח", "confidence": "high", "note": ""},
+  {"id": "35805-2013-6-q2", "topics": ["solid-trigonometry"], "contents": ["prism", "volume", "right-triangle-trigonometry", "angle-in-space", "isosceles-triangle"], "summary": "מנסרה שבסיסה משולש שווה שוקיים: גובה לפי נפח וזוויות", "confidence": "high", "note": ""},
+  {"id": "35805-2013-6-q3", "topics": ["trigonometric-functions"], "contents": ["tangent-line", "area-integral", "trigonometric-equation", "proof"], "summary": "פונקציה טריגונומטרית וישר משיק: נקודות השקה ושטח", "confidence": "high", "note": ""},
   {"id": "35805-2013-6-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "parameter", "extremum", "derivative-graph"], "summary": "ריבוע כפול חזקת e: פרמטר, חקירה וגרף הנגזרת", "confidence": "high", "note": ""},
-  {"id": "35805-2013-6-q5", "topics": ["logarithmic-functions", "growth-decay"], "contents": ["extremum", "tangent-line", "percentages"], "summary": "שטח מלבן לפי קיצון פונקציה לוגריתמית, ודעיכה רדיואקטיבית", "confidence": "high", "note": ""}
+  {"id": "35805-2013-6-q5", "topics": ["logarithmic-functions", "growth-decay"], "contents": ["extremum", "tangent-line", "percentages", "area-perimeter"], "summary": "שטח מלבן לפי קיצון פונקציה לוגריתמית, ודעיכה רדיואקטיבית", "confidence": "high", "note": ""}
 ] }

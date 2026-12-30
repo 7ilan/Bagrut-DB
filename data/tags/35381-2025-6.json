@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35381-2025-6", "questions": [
   {"id": "35381-2025-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "system-of-equations"], "summary": "פרבולה וישר משיק: קדקוד, עלייה ונקודות", "confidence": "high", "note": ""},
   {"id": "35381-2025-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "כדורים בשורות משולש: איבר, סכום ומספר שורות", "confidence": "high", "note": ""},
-  {"id": "35381-2025-6-q3", "topics": ["growth-decay", "graph-reading"], "contents": ["percentages", "reading-graph"], "summary": "מכוניות חשמליות ובנזין: גדילה ודעיכה לפי גרפים", "confidence": "high", "note": ""},
+  {"id": "35381-2025-6-q3", "topics": ["growth-decay", "graph-reading"], "contents": ["percentages", "reading-graph", "rate-of-change"], "summary": "מכוניות חשמליות ובנזין: גדילה ודעיכה לפי גרפים", "confidence": "high", "note": ""},
   {"id": "35381-2025-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "trapezoid", "area-perimeter"], "summary": "טרפז ישר זווית עם גובה: צלעות, זווית ושטח", "confidence": "high", "note": ""},
   {"id": "35381-2025-6-q5", "topics": ["statistics"], "contents": ["frequency-table", "mean", "median-mode", "percentages"], "summary": "מכירת כרטיסים לפעילויות, מחיר ממוצע, שכיח והשפעת שינוי", "confidence": "high", "note": ""},
   {"id": "35381-2025-6-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "תנובת חלב נורמלית: סטיית תקן, אחוזים ומספר פרות", "confidence": "high", "note": ""}

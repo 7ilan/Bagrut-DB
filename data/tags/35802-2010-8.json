@@ -4,5 +4,5 @@
   {"id": "35802-2010-8-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית לפי קשרים בין איברים: הפרש וסכום", "confidence": "high", "note": ""},
   {"id": "35802-2010-8-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry"], "summary": "טרפז שווה שוקיים עם אלכסון מאונך לשוק: בסיסים וגובה", "confidence": "high", "note": ""},
   {"id": "35802-2010-8-q5", "topics": ["solid-trigonometry"], "contents": ["box", "right-triangle-trigonometry", "angle-in-space"], "summary": "תיבה: אלכסון הבסיס וזווית אלכסון התיבה עם הבסיס", "confidence": "high", "note": ""},
-  {"id": "35802-2010-8-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "אורך חיי נורה מתפלג נורמלית: אחוזים והסתברות בתחום", "confidence": "high", "note": ""}
+  {"id": "35802-2010-8-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "אורך חיי נורה מתפלג נורמלית: אחוזים והסתברות בתחום", "confidence": "high", "note": ""}
 ] }

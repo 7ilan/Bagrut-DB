@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35381-2016-1", "questions": [
   {"id": "35381-2016-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "area-perimeter"], "summary": "חיתוך עם הצירים, קדקוד פרבולה ושטח משולש", "confidence": "high", "note": ""},
   {"id": "35381-2016-1-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "כדורים בשורות משולש: איבר, סכום ומספר שורות", "confidence": "high", "note": ""},
-  {"id": "35381-2016-1-q3", "topics": ["growth-decay", "graph-reading"], "contents": ["reading-graph", "percentages", "half-life"], "summary": "דעיכת חומר רדיואקטיבי לפי גרף: אחוז ירידה וכמות התחלתית", "confidence": "low", "note": "half-life אינו נשאל ממש; השאלה על אחוז דעיכה מתוך גרף"},
+  {"id": "35381-2016-1-q3", "topics": ["growth-decay", "graph-reading"], "contents": ["reading-graph", "percentages"], "summary": "דעיכת חומר רדיואקטיבי לפי גרף: אחוז ירידה וכמות התחלתית", "confidence": "high", "note": ""},
   {"id": "35381-2016-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "ריבוע עם קטע מקדקוד: אלכסון, זווית ושטח משולש", "confidence": "high", "note": ""},
   {"id": "35381-2016-1-q5", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "median-mode", "simple-probability"], "summary": "דיאגרמת עוגה של שעות התנדבות: ממוצע, שכיח, חציון והסתברות", "confidence": "high", "note": ""},
   {"id": "35381-2016-1-q6", "topics": ["statistics"], "contents": ["normal-distribution", "percentages"], "summary": "גובה צמחים בהתפלגות נורמלית: אחוזי צמחים בתחומים שונים", "confidence": "high", "note": ""}

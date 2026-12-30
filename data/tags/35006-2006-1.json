@@ -2,6 +2,6 @@
   {"id": "35006-2006-1-q1", "topics": ["word-problems"], "contents": ["motion", "right-triangle", "system-of-equations", "quadratic-equation"], "summary": "שני רוכבים במסלולים בצורת משולש ישר־זווית, מציאת מהירות", "confidence": "high", "note": ""},
   {"id": "35006-2006-1-q2", "topics": ["induction"], "contents": ["proof", "inequality"], "summary": "הוכחת אי־שוויון בין חזקה של 3 לביטוי ריבועי", "confidence": "high", "note": ""},
   {"id": "35006-2006-1-q3", "topics": ["trigonometric-functions"], "contents": ["extremum", "inflection", "trigonometric-equation"], "summary": "פונקציית קוסינוס בחזקה שלישית: קיצון מוחלט, פיתול וקעירות", "confidence": "high", "note": ""},
-  {"id": "35006-2006-1-q4", "topics": ["plane-geometry"], "contents": ["optimization", "parallelogram", "tangent-to-circle", "right-triangle"], "summary": "מלבן וגזרת רבע עיגול, אלכסון קצר ביותר", "confidence": "low", "note": "נושא ראשי יכול להיות בעיית קיצון"},
+  {"id": "35006-2006-1-q4", "topics": ["quadratic-functions", "plane-geometry"], "contents": ["optimization", "parallelogram", "tangent-to-circle", "right-triangle"], "summary": "מלבן וגזרת רבע עיגול, אלכסון קצר ביותר", "confidence": "high", "note": ""},
   {"id": "35006-2006-1-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "circle-geometry", "area-perimeter"], "summary": "מיתר חותך קוטר במעגל, שטח משולש ומציאת הרדיוס", "confidence": "high", "note": ""}
 ] }

@@ -1,5 +1,5 @@
 { "schema": 1, "exam_id": "35005-2012-6", "questions": [
-  {"id": "35005-2012-6-q1", "topics": ["linear-functions"], "contents": ["parameter", "linear-function-graph"], "summary": "שני ישרים עם פרמטר, הקבלה וחיתוך", "confidence": "low", "note": "אפשר גם אלגברה"},
+  {"id": "35005-2012-6-q1", "topics": ["linear-functions", "algebra"], "contents": ["parameter", "linear-function-graph"], "summary": "שני ישרים עם פרמטר, הקבלה וחיתוך", "confidence": "high", "note": ""},
   {"id": "35005-2012-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "infinite-series", "arithmetic-sequence", "sequence-sum"], "summary": "טור הנדסי וטור ריבועים, וסדרה חשבונית נגזרת", "confidence": "high", "note": ""},
   {"id": "35005-2012-6-q3", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "circle-geometry", "similarity", "angle-bisector", "proof"], "summary": "מעגל משיק לצלע משולש, חוצה זווית ומכפלת קטעים", "confidence": "high", "note": ""},
   {"id": "35005-2012-6-q4", "topics": ["plane-geometry"], "contents": ["congruence", "parallelogram", "area-perimeter", "proof"], "summary": "שני ריבועים, חפיפת משולשים ושטח החפיפה", "confidence": "high", "note": ""},

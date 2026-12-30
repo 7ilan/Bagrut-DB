@@ -2,9 +2,9 @@
   {"id": "35581-2024-1-q1", "topics": ["word-problems"], "contents": ["motion", "ratio"], "summary": "הולך ורץ מול רוכב אופניים: מהירויות ושעות יציאה", "confidence": "high", "note": ""},
   {"id": "35581-2024-1-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "parameter", "proof"], "summary": "סדרה חשבונית עם פרמטר וסכום ריבועים מתחלף", "confidence": "high", "note": ""},
   {"id": "35581-2024-1-q3", "topics": ["probability"], "contents": ["conditional-probability", "two-way-table", "binomial"], "summary": "סקר בין מבוגרים וצעירים על הקמת פארק ביישוב", "confidence": "high", "note": ""},
-  {"id": "35581-2024-1-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "cyclic-quadrilateral", "similarity", "proof"], "summary": "שני מעגלים נחתכים: זוויות, מרובע חסום ואורכים", "confidence": "high", "note": ""},
+  {"id": "35581-2024-1-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "cyclic-quadrilateral", "similarity", "proof", "angle-bisector"], "summary": "שני מעגלים נחתכים: זוויות, מרובע חסום ואורכים", "confidence": "high", "note": ""},
   {"id": "35581-2024-1-q5", "topics": ["plane-trigonometry"], "contents": ["circle-geometry", "tangent-to-circle", "right-triangle-trigonometry", "inscribed-circumscribed", "sine-law", "area-perimeter"], "summary": "משיק ומיתר במעגל: זוויות, אורך ויחס שטחים", "confidence": "high", "note": ""},
   {"id": "35581-2024-1-q6", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote", "extremum", "inflection", "tangent-line", "definite-integral"], "summary": "חקירת מנה עם שורש, קשר לנגזרת ואינטגרל של מכפלה", "confidence": "high", "note": ""},
   {"id": "35581-2024-1-q7", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "parameter", "extremum", "number-of-solutions", "definite-integral"], "summary": "חקירת מנה של סינוסים עם פרמטר והערכת אינטגרל", "confidence": "high", "note": ""},
-  {"id": "35581-2024-1-q8", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter"], "summary": "שתי גינות מלבניות: יחס שטחים מינימלי ומקסימלי", "confidence": "high", "note": ""}
+  {"id": "35581-2024-1-q8", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter", "parameter"], "summary": "שתי גינות מלבניות: יחס שטחים מינימלי ומקסימלי", "confidence": "high", "note": ""}
 ] }

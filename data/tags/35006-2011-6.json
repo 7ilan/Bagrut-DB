@@ -3,5 +3,5 @@
   {"id": "35006-2011-6-q2", "topics": ["induction"], "contents": ["proof", "inequality", "powers-roots"], "summary": "הוכחת אי־שוויון בין חזקות ושימוש בו למכפלה", "confidence": "high", "note": ""},
   {"id": "35006-2011-6-q3", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote", "parameter", "graph-transformation"], "summary": "חקירת פונקציה עם שורש במכנה ופרמטר, והזזה", "confidence": "high", "note": ""},
   {"id": "35006-2011-6-q4", "topics": ["trigonometric-functions"], "contents": ["extremum", "composite-function", "area-integral", "derivative-graph"], "summary": "קוסינוס של ביטוי ריבועי: קיצון ושטח תחת הנגזרת", "confidence": "high", "note": ""},
-  {"id": "35006-2011-6-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "tangent-to-circle", "circle-geometry"], "summary": "שני מעגלים משיקים, רדיוס ואורך קטע", "confidence": "high", "note": ""}
+  {"id": "35006-2011-6-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "tangent-to-circle", "circle-geometry", "similarity"], "summary": "שני מעגלים משיקים, רדיוס ואורך קטע", "confidence": "high", "note": ""}
 ] }

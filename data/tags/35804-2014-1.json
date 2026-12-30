@@ -1,5 +1,5 @@
 { "schema": 1, "exam_id": "35804-2014-1", "questions": [
-  {"id": "35804-2014-1-q1", "topics": ["plane-geometry"], "contents": ["percentages", "area-perimeter"], "summary": "שני עיגולים שרדיוסם גדול באחוזים: השוואת שטחים", "confidence": "low", "note": "אפשר לסווג גם כבעיה מילולית באחוזים"},
+  {"id": "35804-2014-1-q1", "topics": ["plane-geometry", "word-problems"], "contents": ["percentages", "area-perimeter"], "summary": "שני עיגולים שרדיוסם גדול באחוזים: השוואת שטחים", "confidence": "high", "note": ""},
   {"id": "35804-2014-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "מלבן לפי ישרים: קדקודים, מפגש אלכסונים ושטח משולש", "confidence": "high", "note": ""},
   {"id": "35804-2014-1-q3", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "binomial"], "summary": "סקר תמיכה במועמדים: הסתברות מותנית וחמש בחירות", "confidence": "high", "note": ""},
   {"id": "35804-2014-1-q4", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "circle-geometry", "similarity", "median-midsegment", "proof"], "summary": "קוטר ושני משיקים: הוכחת זוויות, דמיון ותיכון", "confidence": "high", "note": ""},

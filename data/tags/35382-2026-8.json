@@ -1,6 +1,6 @@
 { "schema": 1, "exam_id": "35382-2026-8", "questions": [
   {"id": "35382-2026-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "מחירי צבעים ומחברות בשתי חנויות והשוואה", "confidence": "high", "note": ""},
-  {"id": "35382-2026-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "area-perimeter"], "summary": "מרובע במערכת צירים, משולש שווה שוקיים והיקף", "confidence": "high", "note": ""},
+  {"id": "35382-2026-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "area-perimeter", "right-triangle", "median-midsegment"], "summary": "מרובע במערכת צירים, משולש שווה שוקיים והיקף", "confidence": "high", "note": ""},
   {"id": "35382-2026-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל נתון, משיק ושטח משולש", "confidence": "high", "note": ""},
   {"id": "35382-2026-8-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "asymptote", "graph-matching"], "summary": "חקירת פונקציה רציונלית, אסימפטוטה והתאמת גרף", "confidence": "high", "note": ""},
   {"id": "35382-2026-8-q5", "topics": ["polynomial-functions"], "contents": ["tangent-line", "area-integral"], "summary": "משיק לפולינום ממעלה שלישית ושטח עד ציר y", "confidence": "high", "note": ""},

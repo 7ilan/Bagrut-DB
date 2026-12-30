@@ -4,5 +4,5 @@
   {"id": "35001-2011-8-q3", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "system-of-equations"], "summary": "קדקודים, מרחק ושטח משולש בין שני ישרים וציר", "confidence": "high", "note": ""},
   {"id": "35001-2011-8-q4", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "right-triangle-trigonometry", "area-perimeter"], "summary": "גובה לשוק, אורך השוק ושטח במשולש שווה-שוקיים", "confidence": "high", "note": ""},
   {"id": "35001-2011-8-q5", "topics": ["statistics"], "contents": ["frequency-table", "mean", "percentages"], "summary": "טבלת ציונים עם נתון חסר, שכיחות יחסית וממוצע", "confidence": "high", "note": ""},
-  {"id": "35001-2011-8-q6", "topics": ["probability"], "contents": ["independent-events"], "summary": "הסתברות להפרשים אפשריים בהטלת שתי קוביות", "confidence": "high", "note": ""}
+  {"id": "35001-2011-8-q6", "topics": ["probability"], "contents": ["independent-events", "simple-probability"], "summary": "הסתברות להפרשים אפשריים בהטלת שתי קוביות", "confidence": "high", "note": ""}
 ] }

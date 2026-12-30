@@ -5,6 +5,6 @@
   {"id": "35581-2019-8-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "parallelogram", "similarity", "proof", "isosceles-triangle"], "summary": "מיתרים מקבילים וקוטר במעגל: מעוין, דמיון וקוטר", "confidence": "high", "note": ""},
   {"id": "35581-2019-8-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "inscribed-circumscribed", "parallelogram", "isosceles-triangle"], "summary": "מלבן ונקודה על אלכסון: יחס רדיוסים ואורך קטע", "confidence": "high", "note": ""},
   {"id": "35581-2019-8-q6", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "parameter", "extremum", "even-odd", "derivative-graph", "area-integral"], "summary": "פונקציה טריגונומטרית עם פרמטר: קיצון, סקיצות ושטח", "confidence": "high", "note": ""},
-  {"id": "35581-2019-8-q7", "topics": ["root-functions"], "contents": ["optimization", "area-perimeter", "right-triangle"], "summary": "מעגל עם קוטר ואנך: שטח משולש מקסימלי", "confidence": "low", "note": "שאלה גאומטרית ללא פונקציה נתונה; אפשר גם טריגונומטרייה או פולינום"},
+  {"id": "35581-2019-8-q7", "topics": ["root-functions", "plane-geometry"], "contents": ["optimization", "area-perimeter", "right-triangle"], "summary": "מעגל עם קוטר ואנך: שטח משולש מקסימלי", "confidence": "high", "note": ""},
   {"id": "35581-2019-8-q8", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "parameter", "even-odd", "graph-matching", "area-integral"], "summary": "חקירת פונקציה רציונלית זוגית, התאמת גרף ושטח", "confidence": "high", "note": ""}
 ] }

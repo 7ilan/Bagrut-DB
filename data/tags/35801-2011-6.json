@@ -1,6 +1,6 @@
 { "schema": 1, "exam_id": "35801-2011-6", "questions": [
   {"id": "35801-2011-6-q1", "topics": ["word-problems"], "contents": ["percentages", "linear-equation", "buying-selling"], "summary": "מחיר ארון והובלה לפני ואחרי התייקרות", "confidence": "high", "note": ""},
-  {"id": "35801-2011-6-q2", "topics": ["algebra"], "contents": ["linear-equation", "surface-area", "box"], "summary": "שטח לוחות של שולחן לפי נוסחה ובידוד הרוחב", "confidence": "high", "note": ""},
+  {"id": "35801-2011-6-q2", "topics": ["algebra"], "contents": ["linear-equation", "surface-area", "box", "area-perimeter"], "summary": "שטח לוחות של שולחן לפי נוסחה ובידוד הרוחב", "confidence": "high", "note": ""},
   {"id": "35801-2011-6-q3", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "קריאת גרפים של כמות המיץ במכונה בשני ימים", "confidence": "high", "note": ""},
   {"id": "35801-2011-6-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משולש בין שני ישרים וציר x: קדקודים ושטח", "confidence": "high", "note": ""},
   {"id": "35801-2011-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "חישוב קטע וזווית במשולש עם גובה נתון", "confidence": "high", "note": ""},

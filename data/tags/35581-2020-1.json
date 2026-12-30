@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35581-2020-1", "questions": [
   {"id": "35581-2020-1-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations"], "summary": "מכונית עם תקלה ומשאית בין ערים: מהירויות ומרחק", "confidence": "high", "note": ""},
   {"id": "35581-2020-1-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "proof"], "summary": "סדרה חשבונית עם איברים מוחלפים: הפרש, איברים וסכום", "confidence": "high", "note": ""},
-  {"id": "35581-2020-1-q3", "topics": ["probability"], "contents": ["binomial", "tree-diagram", "simple-probability"], "summary": "הוצאת כדורים צבעוניים מקופסה, עם ובלי החזרה", "confidence": "low", "note": "אין ניסוי בינומי ממש; התגית binomial שולית"},
+  {"id": "35581-2020-1-q3", "topics": ["probability"], "contents": ["tree-diagram", "simple-probability"], "summary": "הוצאת כדורים צבעוניים מקופסה, עם ובלי החזרה", "confidence": "high", "note": ""},
   {"id": "35581-2020-1-q4", "topics": ["plane-geometry"], "contents": ["cyclic-quadrilateral", "angle-bisector", "circle-geometry", "tangent-to-circle", "similarity", "proof"], "summary": "חוצי זוויות במשולש ומרובע בר חסימה: הוכחות ויחס", "confidence": "high", "note": ""},
   {"id": "35581-2020-1-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "trapezoid", "area-perimeter", "inscribed-circumscribed", "similarity"], "summary": "משולש עם טרפז שווה שוקיים: זווית, אורך ורדיוסים", "confidence": "high", "note": ""},
   {"id": "35581-2020-1-q6", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "absolute-value", "number-of-solutions", "asymptote"], "summary": "חקירת פונקציה רציונלית בקוסינוס וערך מוחלט", "confidence": "high", "note": ""},

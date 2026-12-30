@@ -6,5 +6,5 @@
   {"id": "35481-2024-8-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "area-perimeter", "inscribed-circumscribed"], "summary": "משולש לפי רדיוס חוסם, זוויות, אורכים ושטחים", "confidence": "high", "note": ""},
   {"id": "35481-2024-8-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "extremum", "antiderivative"], "summary": "חקירת מנה עם פרמטר וקיצון של פונקציה קדומה", "confidence": "high", "note": ""},
   {"id": "35481-2024-8-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "graph-matching", "area-integral", "graph-transformation"], "summary": "חקירת ריבוע כפול שורש, גרף הנגזרת ושטח עם פרמטר", "confidence": "high", "note": ""},
-  {"id": "35481-2024-8-q8", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter", "extremum"], "summary": "משולש עם קודקוד על גרף מנה ושטח מקסימלי", "confidence": "high", "note": ""}
+  {"id": "35481-2024-8-q8", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter", "extremum", "right-triangle"], "summary": "משולש עם קודקוד על גרף מנה ושטח מקסימלי", "confidence": "high", "note": ""}
 ] }

@@ -1,6 +1,6 @@
 { "schema": 1, "exam_id": "35182-2026-6", "questions": [
   {"id": "35182-2026-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "שכירת אוטובוס לטיול עם ביטולים ושינוי התשלום לאדם", "confidence": "high", "note": ""},
-  {"id": "35182-2026-6-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "גרף מרחק מהבית של רוכב אופניים לאורך היום", "confidence": "high", "note": ""},
+  {"id": "35182-2026-6-q2", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "motion", "linear-function-graph"], "summary": "גרף מרחק מהבית של רוכב אופניים לאורך היום", "confidence": "high", "note": ""},
   {"id": "35182-2026-6-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "אורכי שלבי סולם כסדרה חשבונית ומספר השלבים", "confidence": "high", "note": ""},
   {"id": "35182-2026-6-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "מרובע עם קדקודים על הצירים, משוואות, קדקוד והיקף", "confidence": "high", "note": ""},
   {"id": "35182-2026-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "גובה ליתר במשולש ישר זווית, צלעות, זווית והיקף", "confidence": "high", "note": ""},

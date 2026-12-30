@@ -3,6 +3,6 @@
   {"id": "35381-2025-1-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "קריאת ספר בסדרה חשבונית של עמודים ביום", "confidence": "high", "note": ""},
   {"id": "35381-2025-1-q3", "topics": ["growth-decay", "graph-reading"], "contents": ["percentages", "reading-graph"], "summary": "מחיר מכונית אספנות עולה ומשפחתית יורדת לפי גרפים", "confidence": "high", "note": ""},
   {"id": "35381-2025-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "trapezoid", "area-perimeter"], "summary": "טרפז שווה שוקיים עם אלכסון מאונך לשוק", "confidence": "high", "note": ""},
-  {"id": "35381-2025-1-q5", "topics": ["probability"], "contents": ["simple-probability", "independent-events"], "summary": "לוח מטרה עם אזורי ניקוד: שתי קליעות", "confidence": "high", "note": ""},
+  {"id": "35381-2025-1-q5", "topics": ["probability"], "contents": ["simple-probability", "independent-events", "tree-diagram"], "summary": "לוח מטרה עם אזורי ניקוד: שתי קליעות", "confidence": "high", "note": ""},
   {"id": "35381-2025-1-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציונים נורמליים: סטיית תקן, אחוזים ומספר נבחנים", "confidence": "high", "note": ""}
 ] }

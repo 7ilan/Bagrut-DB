@@ -6,5 +6,5 @@
   {"id": "35481-2020-1-q5", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "sine-law", "area-perimeter"], "summary": "משולש עם נקודה על צלע, זווית, שטח ואורך", "confidence": "high", "note": ""},
   {"id": "35481-2020-1-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "area-integral", "parameter"], "summary": "חקירת פונקציה עם מנה, הזזה אנכית וחישוב שטח", "confidence": "high", "note": ""},
   {"id": "35481-2020-1-q7", "topics": ["root-functions"], "contents": ["derivative-graph", "extremum", "function-investigation", "area-integral", "graph-matching"], "summary": "גרפי נגזרות, חקירת פונקציית שורש ושטח", "confidence": "high", "note": ""},
-  {"id": "35481-2020-1-q8", "topics": ["polynomial-functions"], "contents": ["optimization", "area-perimeter", "parabola-graph", "extremum"], "summary": "טרפז חסום תחת פרבולה ושטח מקסימלי", "confidence": "low", "note": "אפשר לשייך גם לפונקציה ריבועית"}
+  {"id": "35481-2020-1-q8", "topics": ["polynomial-functions"], "contents": ["optimization", "area-perimeter", "parabola-graph", "extremum"], "summary": "טרפז חסום תחת פרבולה ושטח מקסימלי", "confidence": "high", "note": ""}
 ] }

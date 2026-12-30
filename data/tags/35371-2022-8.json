@@ -1,6 +1,6 @@
 { "schema": 1, "exam_id": "35371-2022-8", "questions": [
   {"id": "35371-2022-8-q1", "topics": ["growth-decay", "graph-reading"], "contents": ["reading-graph", "percentages", "rate-of-change"], "summary": "דעיכה מעריכית של שתי תרופות בדם, קריאת גרף ואחוז פירוק", "confidence": "high", "note": ""},
-  {"id": "35371-2022-8-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "סיבוב גלגל מספרים פעם ופעמיים וחישוב הסתברויות", "confidence": "high", "note": ""},
+  {"id": "35371-2022-8-q2", "topics": ["probability"], "contents": ["tree-diagram", "simple-probability", "independent-events"], "summary": "סיבוב גלגל מספרים פעם ופעמיים וחישוב הסתברויות", "confidence": "high", "note": ""},
   {"id": "35371-2022-8-q3", "topics": ["plane-geometry", "word-problems"], "contents": ["area-perimeter", "parallelogram"], "summary": "בריכה ממלבן וחצי עיגול, אורך מסלול והיקף הבריכה", "confidence": "high", "note": ""},
   {"id": "35371-2022-8-q4", "topics": ["plane-geometry"], "contents": ["similarity", "isosceles-triangle", "right-triangle", "ratio"], "summary": "מעמד משולש עם מדפים מקבילים, הוכחת דמיון וחישוב אורכים", "confidence": "high", "note": ""},
   {"id": "35371-2022-8-q5", "topics": ["algebra", "word-problems"], "contents": ["linear-equation", "system-of-equations", "buying-selling", "percentages"], "summary": "קניית בריסטולים ומדבקות, עליית מחיר ומציאת הכמויות", "confidence": "high", "note": ""},

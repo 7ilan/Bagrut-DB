@@ -183,7 +183,7 @@ fn tagged<'a>(catalog: &'a Catalog, overlay: &'a TagOverlay, q: QuestionIx) -> T
         topics: t.topics,
         contents: t.contents,
         summary: t.summary,
-        needs_review: doubtful || !question.review.is_empty(),
+        needs_review: doubtful,
     }
 }
 

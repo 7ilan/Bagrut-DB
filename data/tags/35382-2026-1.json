@@ -1,6 +1,6 @@
 { "schema": 1, "exam_id": "35382-2026-1", "questions": [
   {"id": "35382-2026-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "מחירי חבילת תקשורת, הנחה ומספר הלקוחות", "confidence": "high", "note": ""},
-  {"id": "35382-2026-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "מרובע במערכת צירים: ניצבות, קודקודים והיקף משולש", "confidence": "high", "note": ""},
+  {"id": "35382-2026-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "right-triangle", "median-midsegment"], "summary": "מרובע במערכת צירים: ניצבות, קודקודים והיקף משולש", "confidence": "high", "note": ""},
   {"id": "35382-2026-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל לפי קוטר, משיק ושטח משולש", "confidence": "high", "note": ""},
   {"id": "35382-2026-1-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-matching"], "summary": "חקירת פונקציית שורש, התאמת גרף וסימן שיפוע", "confidence": "high", "note": ""},
   {"id": "35382-2026-1-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "tangent-line", "area-integral"], "summary": "משיק לפרבולה והשטח עד ציר y", "confidence": "high", "note": ""},

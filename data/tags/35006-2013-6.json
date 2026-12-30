@@ -3,5 +3,5 @@
   {"id": "35006-2013-6-q2", "topics": ["induction"], "contents": ["proof", "sequence-sum"], "summary": "סכום מתחלף של חזקות שלישיות, הוכחה ושימוש", "confidence": "high", "note": ""},
   {"id": "35006-2013-6-q3", "topics": ["trigonometric-functions"], "contents": ["optimization", "trigonometric-equation", "number-of-solutions"], "summary": "שתי פונקציות סינוס: חיתוכים ואורך קטע מקסימלי", "confidence": "high", "note": ""},
   {"id": "35006-2013-6-q4", "topics": ["polynomial-functions"], "contents": ["parabola-graph", "tangent-line", "area-integral", "parameter", "median-midsegment"], "summary": "שתי פרבולות עם משיק משותף, תיכון ושטחים", "confidence": "high", "note": ""},
-  {"id": "35006-2013-6-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "inscribed-circumscribed", "angle-bisector"], "summary": "מרכז מעגל חסום במשולש, יחס חוצי זוויות", "confidence": "high", "note": ""}
+  {"id": "35006-2013-6-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "inscribed-circumscribed", "angle-bisector", "trigonometric-equation"], "summary": "מרכז מעגל חסום במשולש, יחס חוצי זוויות", "confidence": "high", "note": ""}
 ] }

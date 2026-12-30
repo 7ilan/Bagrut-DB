@@ -6,5 +6,5 @@
   {"id": "35481-2026-8-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "area-perimeter", "inscribed-circumscribed"], "summary": "משולש קהה-זווית וריבוע על צלעו, אורכים ורדיוסים", "confidence": "high", "note": ""},
   {"id": "35481-2026-8-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "extremum", "even-odd", "graph-transformation"], "summary": "חקירת פונקציה זוגית עם פרמטר והזזה אופקית", "confidence": "high", "note": ""},
   {"id": "35481-2026-8-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "graph-matching", "area-integral"], "summary": "חקירת איבר קווי פחות שורש, גרף הנגזרת ושטח", "confidence": "high", "note": ""},
-  {"id": "35481-2026-8-q8", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter"], "summary": "מתחם ממלבנים וריבוע: מציאת שטח כולל מינימלי", "confidence": "low", "note": "הפונקציה לגזירה כוללת איבר ריבועי ומנה; ייתכן גם כפולינום או בעיה מילולית"}
+  {"id": "35481-2026-8-q8", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter"], "summary": "מתחם ממלבנים וריבוע: מציאת שטח כולל מינימלי", "confidence": "high", "note": ""}
 ] }

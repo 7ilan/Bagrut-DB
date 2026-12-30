@@ -6,5 +6,5 @@
   {"id": "35471-2026-1-q5", "topics": ["analytic-geometry", "plane-trigonometry"], "contents": ["line", "kite", "right-triangle-trigonometry", "area-perimeter", "median-midsegment"], "summary": "דלתון במערכת צירים: קודקודים, זווית ושטח משולש", "confidence": "high", "note": ""},
   {"id": "35471-2026-1-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "derivative-graph", "graph-matching", "area-integral"], "summary": "חקירת מנה עם פרמטר, גרף הנגזרת ושטחים", "confidence": "high", "note": ""},
   {"id": "35471-2026-1-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "parameter"], "summary": "חקירת ריבוע כפול שורש והזזה אופקית עם פרמטר", "confidence": "high", "note": ""},
-  {"id": "35471-2026-1-q8", "topics": ["rational-functions"], "contents": ["optimization", "asymptote", "area-perimeter"], "summary": "מלבן עם קודקוד על גרף פונקציית מנה: היקף מינימלי", "confidence": "high", "note": ""}
+  {"id": "35471-2026-1-q8", "topics": ["rational-functions"], "contents": ["optimization", "asymptote", "area-perimeter", "extremum"], "summary": "מלבן עם קודקוד על גרף פונקציית מנה: היקף מינימלי", "confidence": "high", "note": ""}
 ] }

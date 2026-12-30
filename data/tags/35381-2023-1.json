@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35381-2023-1", "questions": [
   {"id": "35381-2023-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter"], "summary": "פרבולה: חיתוכים, שטח משולש, שליליות ונקודה עליה", "confidence": "high", "note": ""},
   {"id": "35381-2023-1-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "לימוד מילים חדשות בסדרה חשבונית מול קצב קבוע", "confidence": "high", "note": ""},
-  {"id": "35381-2023-1-q3", "topics": ["growth-decay", "graph-reading"], "contents": ["percentages", "reading-graph"], "summary": "מיחזור בקבוקים בשני מפעלים: גידול באחוזים וגרף", "confidence": "high", "note": ""},
+  {"id": "35381-2023-1-q3", "topics": ["growth-decay", "graph-reading"], "contents": ["percentages", "reading-graph", "rate-of-change"], "summary": "מיחזור בקבוקים בשני מפעלים: גידול באחוזים וגרף", "confidence": "high", "note": ""},
   {"id": "35381-2023-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "similarity"], "summary": "ריבוע עם קטע לאמצע צלע: זווית ואורכי קטעים", "confidence": "high", "note": ""},
-  {"id": "35381-2023-1-q5", "topics": ["probability"], "contents": ["simple-probability", "independent-events"], "summary": "סביבון עם ארבע פאות: סכום ומכפלה בשני סיבובים", "confidence": "high", "note": ""},
+  {"id": "35381-2023-1-q5", "topics": ["probability"], "contents": ["simple-probability", "independent-events", "tree-diagram"], "summary": "סביבון עם ארבע פאות: סכום ומכפלה בשני סיבובים", "confidence": "high", "note": ""},
   {"id": "35381-2023-1-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "משכורות בהתפלגות נורמלית: סטיית תקן, אחוזים ומענק", "confidence": "high", "note": ""}
 ] }

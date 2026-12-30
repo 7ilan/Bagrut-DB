@@ -6,5 +6,5 @@
   {"id": "35471-2023-8-q5", "topics": ["analytic-geometry", "plane-trigonometry"], "contents": ["circle", "inscribed-circumscribed", "circle-geometry", "sine-law", "area-perimeter"], "summary": "משולש חסום במעגל שמרכזו על ציר y: משוואה, זוויות ושטח", "confidence": "high", "note": ""},
   {"id": "35471-2023-8-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "antiderivative"], "summary": "חקירת מנה של ריבועים וקיצון של פונקציה קדומה", "confidence": "high", "note": ""},
   {"id": "35471-2023-8-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "graph-matching", "area-integral"], "summary": "חקירת פונקציית שורש, התאמת גרף הנגזרת וחישוב שטח", "confidence": "high", "note": ""},
-  {"id": "35471-2023-8-q8", "topics": ["rational-functions"], "contents": ["optimization", "right-triangle"], "summary": "משולש ישר זווית בשטח נתון: מינימום סכום ריבועי מרחקים", "confidence": "low", "note": "הפונקציה לגזירה היא x בריבוע ועוד מנה; ייתכן גם לפי גאומטרייה"}
+  {"id": "35471-2023-8-q8", "topics": ["rational-functions"], "contents": ["optimization", "right-triangle", "extremum"], "summary": "משולש ישר זווית בשטח נתון: מינימום סכום ריבועי מרחקים", "confidence": "high", "note": ""}
 ] }

@@ -1,5 +1,5 @@
 { "schema": 1, "exam_id": "35005-2012-1", "questions": [
-  {"id": "35005-2012-1-q1", "topics": ["linear-functions"], "contents": ["parameter", "linear-function-graph", "system-of-equations"], "summary": "מצב הדדי של שני ישרים עם פרמטר ונקודת חיתוך", "confidence": "low", "note": "אפשר גם אלגברה"},
+  {"id": "35005-2012-1-q1", "topics": ["linear-functions", "algebra"], "contents": ["parameter", "linear-function-graph", "system-of-equations"], "summary": "מצב הדדי של שני ישרים עם פרמטר ונקודת חיתוך", "confidence": "high", "note": ""},
   {"id": "35005-2012-1-q2", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "הוצאות עסק כסדרה חשבונית ורווח כולל", "confidence": "high", "note": ""},
   {"id": "35005-2012-1-q3", "topics": ["plane-geometry"], "contents": ["similarity", "tangent-to-circle", "cyclic-quadrilateral", "proof"], "summary": "שני משיקים ואנכים מנקודה על קשת, דמיון ומכפלה", "confidence": "high", "note": ""},
   {"id": "35005-2012-1-q4", "topics": ["plane-geometry"], "contents": ["kite", "tangent-to-circle", "inscribed-circumscribed", "proof"], "summary": "דלתון חוסם מעגל, הוכחת שוויון והקבלה", "confidence": "high", "note": ""},

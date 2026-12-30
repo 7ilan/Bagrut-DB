@@ -6,5 +6,5 @@
   {"id": "35481-2022-8-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "area-perimeter", "angle-bisector"], "summary": "משולש קהה-זווית והמשך צלע, אורכים וחוצה זווית", "confidence": "high", "note": ""},
   {"id": "35481-2022-8-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "derivative-graph", "area-integral", "graph-matching"], "summary": "חקירת מנה ליניארית עם פרמטר וגרף הנגזרת", "confidence": "high", "note": ""},
   {"id": "35481-2022-8-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "area-integral"], "summary": "חקירת פונקציית שורש, שיקוף הגרף ושטח בין הגרפים", "confidence": "high", "note": ""},
-  {"id": "35481-2022-8-q8", "topics": ["polynomial-functions"], "contents": ["optimization", "area-perimeter", "parabola-graph", "extremum"], "summary": "משולש עם קודקוד על פרבולה ושטח מקסימלי", "confidence": "low", "note": "אפשר לשייך גם לפונקציה ריבועית"}
+  {"id": "35481-2022-8-q8", "topics": ["polynomial-functions"], "contents": ["optimization", "area-perimeter", "parabola-graph", "extremum"], "summary": "משולש עם קודקוד על פרבולה ושטח מקסימלי", "confidence": "high", "note": ""}
 ] }

@@ -2,6 +2,6 @@
   {"id": "35006-2010-1-q1", "topics": ["word-problems"], "contents": ["work-rate", "parameter", "quadratic-equation", "percentages"], "summary": "שני צינורות ממלאים בריכה, זמן מילוי לפי פרמטר", "confidence": "high", "note": ""},
   {"id": "35006-2010-1-q2", "topics": ["induction"], "contents": ["proof"], "summary": "הוכחת שוויון בין מכפלות טבעיים ושימוש בו", "confidence": "high", "note": ""},
   {"id": "35006-2010-1-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "parameter", "inflection"], "summary": "חקירת פונקציה רציונלית עם פרמטר וסימני הנגזרות", "confidence": "high", "note": ""},
-  {"id": "35006-2010-1-q4", "topics": ["trigonometric-functions"], "contents": ["even-odd", "asymptote", "extremum", "area-integral", "trigonometric-identity"], "summary": "מנה של ביטויי קוסינוס: זוגיות, אסימפטוטות ושטח", "confidence": "high", "note": ""},
-  {"id": "35006-2010-1-q5", "topics": ["root-functions"], "contents": ["optimization", "cylinder"], "summary": "דוד גלילי פתוח, שטח בסיס למחיר חומר מקסימלי", "confidence": "low", "note": "בעיית קיצון בגוף; אין נושא לבעיות קיצון"}
+  {"id": "35006-2010-1-q4", "topics": ["trigonometric-functions"], "contents": ["even-odd", "asymptote", "extremum", "area-integral", "trigonometric-identity", "function-investigation"], "summary": "מנה של ביטויי קוסינוס: זוגיות, אסימפטוטות ושטח", "confidence": "high", "note": ""},
+  {"id": "35006-2010-1-q5", "topics": ["root-functions"], "contents": ["optimization", "cylinder"], "summary": "דוד גלילי פתוח, שטח בסיס למחיר חומר מקסימלי", "confidence": "high", "note": ""}
 ] }

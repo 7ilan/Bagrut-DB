@@ -6,5 +6,5 @@
   {"id": "35481-2019-1-q5", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "sine-law", "area-perimeter", "inscribed-circumscribed"], "summary": "משולש עם נקודה על צלע, אורך, שטח ומרכז חוסם", "confidence": "high", "note": ""},
   {"id": "35481-2019-1-q6", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "parameter"], "summary": "חקירת שורש של פרבולה מוזז ותנאי לחיוביות", "confidence": "high", "note": ""},
   {"id": "35481-2019-1-q7", "topics": ["rational-functions"], "contents": ["derivative-graph", "antiderivative", "parameter", "extremum"], "summary": "שחזור פונקציה מגרף הנגזרת ונקודת מינימום", "confidence": "high", "note": ""},
-  {"id": "35481-2019-1-q8", "topics": ["polynomial-functions"], "contents": ["optimization", "area-perimeter", "parameter", "extremum"], "summary": "מלבן חסום בין פרבולה לציר x ושטח מקסימלי", "confidence": "low", "note": "אפשר לשייך גם לפונקציה ריבועית"}
+  {"id": "35481-2019-1-q8", "topics": ["polynomial-functions"], "contents": ["optimization", "area-perimeter", "parameter", "extremum"], "summary": "מלבן חסום בין פרבולה לציר x ושטח מקסימלי", "confidence": "high", "note": ""}
 ] }

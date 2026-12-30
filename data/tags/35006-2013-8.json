@@ -2,6 +2,6 @@
   {"id": "35006-2013-8-q1", "topics": ["word-problems"], "contents": ["work-rate", "quadratic-equation", "inequality"], "summary": "שני חופרים, מספר התעלות בפחות ממאה שעות", "confidence": "high", "note": ""},
   {"id": "35006-2013-8-q2", "topics": ["induction"], "contents": ["proof", "powers-roots", "parameter"], "summary": "התחלקות a בחזקת n פחות 1 ושימוש בה", "confidence": "high", "note": ""},
   {"id": "35006-2013-8-q3", "topics": ["trigonometric-functions"], "contents": ["derivative-graph", "number-of-solutions", "definite-integral", "area-integral"], "summary": "ריבוע פחות קוסינוס: חקירת הנגזרות ושטח", "confidence": "high", "note": ""},
-  {"id": "35006-2013-8-q4", "topics": ["root-functions"], "contents": ["optimization", "motion"], "summary": "הליכה בשדה ובכביש, אורך מסלול בזמן מינימלי", "confidence": "low", "note": "בעיית קיצון עם פונקציית שורש; אין נושא לבעיות קיצון"},
+  {"id": "35006-2013-8-q4", "topics": ["root-functions"], "contents": ["optimization", "motion", "right-triangle"], "summary": "הליכה בשדה ובכביש, אורך מסלול בזמן מינימלי", "confidence": "high", "note": ""},
   {"id": "35006-2013-8-q5", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "tangent-to-circle", "circle-geometry", "sine-law", "ratio"], "summary": "טרפז ומעגל על שוק כקוטר, זוויות ויחס קטעים", "confidence": "high", "note": ""}
 ] }

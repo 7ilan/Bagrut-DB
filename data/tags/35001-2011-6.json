@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35001-2011-6", "questions": [
   {"id": "35001-2011-6-q1", "topics": ["word-problems"], "contents": ["percentages", "linear-equation", "buying-selling"], "summary": "מחיר ארון והובלה לפני ואחרי התייקרות", "confidence": "high", "note": ""},
-  {"id": "35001-2011-6-q2", "topics": ["algebra"], "contents": ["linear-equation", "area-perimeter"], "summary": "ביטוי רוחב שולחן מנוסחת שטח לוחות העץ", "confidence": "high", "note": ""},
+  {"id": "35001-2011-6-q2", "topics": ["algebra"], "contents": ["linear-equation", "area-perimeter", "surface-area", "box"], "summary": "ביטוי רוחב שולחן מנוסחת שטח לוחות העץ", "confidence": "high", "note": ""},
   {"id": "35001-2011-6-q3", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "ניתוח גרף כמות המים במכל לאורך זמן", "confidence": "high", "note": ""},
   {"id": "35001-2011-6-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משוואת צלע, חיתוך עם ישר אנכי ושטח משולש", "confidence": "high", "note": ""},
   {"id": "35001-2011-6-q5", "topics": ["analytic-geometry", "plane-trigonometry"], "contents": ["right-triangle", "right-triangle-trigonometry"], "summary": "ניצבים, זוויות וגובה ליתר במשולש במערכת צירים", "confidence": "high", "note": ""},
-  {"id": "35001-2011-6-q6", "topics": ["statistics", "graph-reading"], "contents": ["chart", "percentages", "reading-graph"], "summary": "נתוני יבוא של מדינה בדיאגרמת עמודות ועוגה", "confidence": "low", "note": "בתמונה רק פתיח; הגרפים והסעיפים חסרים, תויג לפי ה-PDF"}
+  {"id": "35001-2011-6-q6", "topics": ["statistics", "graph-reading"], "contents": ["chart", "percentages", "reading-graph"], "summary": "נתוני יבוא של מדינה בדיאגרמת עמודות ועוגה", "confidence": "high", "note": ""}
 ] }

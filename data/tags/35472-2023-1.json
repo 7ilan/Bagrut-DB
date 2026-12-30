@@ -2,6 +2,6 @@
   {"id": "35472-2023-1-q1", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "box"], "summary": "תיבה: הבעת וקטורים, אורכים וזוויות המרובע", "confidence": "high", "note": ""},
   {"id": "35472-2023-1-q2", "topics": ["statistics"], "contents": ["regression", "mean"], "summary": "קורס גמילה מעישון: ממוצעים, דיאגרמת פיזור ורגרסיה", "confidence": "high", "note": ""},
   {"id": "35472-2023-1-q3", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "asymptote", "graph-transformation", "parameter"], "summary": "חקירת מנה מעריכית והזזה אנכית לפי קיצון", "confidence": "high", "note": ""},
-  {"id": "35472-2023-1-q4", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "parameter", "absolute-value"], "summary": "חקירת פונקציה ריבועית בלוגריתם וערכה המוחלט", "confidence": "high", "note": ""},
+  {"id": "35472-2023-1-q4", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "parameter", "absolute-value", "antiderivative"], "summary": "חקירת פונקציה ריבועית בלוגריתם וערכה המוחלט", "confidence": "high", "note": ""},
   {"id": "35472-2023-1-q5", "topics": ["exponential-functions"], "contents": ["derivative-graph", "function-investigation", "area-integral", "graph-transformation"], "summary": "זיהוי גרף נגזרת, חקירת פונקציה מעריכית ושטח", "confidence": "high", "note": ""}
 ] }

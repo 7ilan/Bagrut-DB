@@ -7,5 +7,5 @@
   {"id": "35804-2013-8-q6", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "tangent-to-circle", "area-perimeter", "trapezoid"], "summary": "רבע מעגל עם שני משיקים: שטח מרובע וזווית", "confidence": "high", "note": ""},
   {"id": "35804-2013-8-q7", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "derivative-graph", "graph-matching"], "summary": "חקירת 9/(x+1)²-1 והתאמת גרף הנגזרת", "confidence": "high", "note": ""},
   {"id": "35804-2013-8-q8", "topics": ["root-functions"], "contents": ["asymptote", "area-integral", "definite-integral"], "summary": "שתי פונקציות שורש במכנה: אסימפטוטות ושטח ביניהן", "confidence": "high", "note": ""},
-  {"id": "35804-2013-8-q9", "topics": ["rational-functions"], "contents": ["optimization", "similarity", "area-perimeter"], "summary": "מלבן וישר חותך: דמיון ומינימום סכום שטחי משולשים", "confidence": "low", "note": "שאלה גאומטרית שמסתיימת בקיצון; אפשר לסווג כגאומטרייה"}
+  {"id": "35804-2013-8-q9", "topics": ["rational-functions", "plane-geometry"], "contents": ["optimization", "similarity", "area-perimeter"], "summary": "מלבן וישר חותך: דמיון ומינימום סכום שטחי משולשים", "confidence": "high", "note": ""}
 ] }

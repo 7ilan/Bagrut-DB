@@ -6,5 +6,5 @@
   {"id": "35471-2024-8-q5", "topics": ["analytic-geometry", "plane-trigonometry"], "contents": ["circle", "inscribed-circumscribed", "circle-geometry", "line", "sine-law"], "summary": "משולש חסום במעגל דרך הראשית: משוואות, זווית ורדיוס", "confidence": "high", "note": ""},
   {"id": "35471-2024-8-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "extremum", "antiderivative"], "summary": "חקירת מנה עם פרמטר וקיצון של פונקציה קדומה", "confidence": "high", "note": ""},
   {"id": "35471-2024-8-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "graph-matching", "area-integral", "graph-transformation"], "summary": "חקירת ריבוע כפול שורש, גרף הנגזרת ושטח עם פרמטר", "confidence": "high", "note": ""},
-  {"id": "35471-2024-8-q8", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter", "right-triangle"], "summary": "משולש הנבנה על גרף היפרבולה: שטח מקסימלי", "confidence": "high", "note": ""}
+  {"id": "35471-2024-8-q8", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter", "right-triangle", "extremum"], "summary": "משולש הנבנה על גרף היפרבולה: שטח מקסימלי", "confidence": "high", "note": ""}
 ] }

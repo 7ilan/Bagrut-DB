@@ -3,6 +3,6 @@
   {"id": "35381-2024-8-q2", "topics": ["sequences", "financial-mathematics"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "תשלומים לכרטיס טיסה ולנופש בסדרות חשבוניות", "confidence": "high", "note": ""},
   {"id": "35381-2024-8-q3", "topics": ["growth-decay", "financial-mathematics"], "contents": ["percentages", "compound-interest"], "summary": "גידול משכורת של שני עובדים באחוז קבוע כל שנה", "confidence": "high", "note": ""},
   {"id": "35381-2024-8-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "similarity", "area-perimeter"], "summary": "ריבוע עם קטע לאמצע צלע: זווית, אורכים והיקף", "confidence": "high", "note": ""},
-  {"id": "35381-2024-8-q5", "topics": ["probability"], "contents": ["simple-probability", "independent-events", "chart"], "summary": "בחירות לפי דיאגרמת עוגה: הסתברות לשני מצביעים", "confidence": "high", "note": ""},
+  {"id": "35381-2024-8-q5", "topics": ["probability"], "contents": ["simple-probability", "independent-events", "chart", "tree-diagram", "percentages"], "summary": "בחירות לפי דיאגרמת עוגה: הסתברות לשני מצביעים", "confidence": "high", "note": ""},
   {"id": "35381-2024-8-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "מבחן קבלה נורמלי: אחוזים, ציון וקבלה", "confidence": "high", "note": ""}
 ] }

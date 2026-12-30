@@ -1,5 +1,5 @@
 { "schema": 1, "exam_id": "35005-2010-6", "questions": [
-  {"id": "35005-2010-6-q1", "topics": ["linear-functions"], "contents": ["parameter", "linear-function-graph", "inequality"], "summary": "שני ישרים עם פרמטר, חיתוך, הקבלה ומיקום", "confidence": "low", "note": "ישרים כגרפים של פונקציה, אפשר גם אלגברה"},
+  {"id": "35005-2010-6-q1", "topics": ["linear-functions", "algebra"], "contents": ["parameter", "linear-function-graph", "inequality"], "summary": "שני ישרים עם פרמטר, חיתוך, הקבלה ומיקום", "confidence": "high", "note": ""},
   {"id": "35005-2010-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית שהופכים בה סימן במקומות הזוגיים", "confidence": "high", "note": ""},
   {"id": "35005-2010-6-q3", "topics": ["plane-geometry"], "contents": ["circle-geometry", "similarity", "angle-bisector", "proof"], "summary": "מיתרים נחתכים ומיתרים שווים, דמיון ויחסי קטעים", "confidence": "high", "note": ""},
   {"id": "35005-2010-6-q4", "topics": ["plane-geometry"], "contents": ["parallelogram", "similarity", "area-perimeter", "proof"], "summary": "מקבילית ואמצעי צלעות, יחסים על האלכסון ושטח", "confidence": "high", "note": ""},

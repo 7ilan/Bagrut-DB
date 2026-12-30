@@ -6,5 +6,5 @@
   {"id": "35481-2023-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "cosine-law", "area-perimeter", "inscribed-circumscribed"], "summary": "משולש ישר-זווית והמשך היתר, אורכים, שטח ורדיוס", "confidence": "high", "note": ""},
   {"id": "35481-2023-8-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "antiderivative"], "summary": "חקירת מנה של ריבועים וקיצון של פונקציה קדומה", "confidence": "high", "note": ""},
   {"id": "35481-2023-8-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "graph-matching", "area-integral"], "summary": "חקירת פונקציית שורש, התאמת גרף הנגזרת וחישוב שטח", "confidence": "high", "note": ""},
-  {"id": "35481-2023-8-q8", "topics": ["rational-functions"], "contents": ["optimization", "right-triangle", "extremum"], "summary": "משולש ישר-זווית ששטחו נתון וסכום ריבועי מרחקים מינימלי", "confidence": "low", "note": "סוג הפונקציה הנגזרת נתון לפרשנות"}
+  {"id": "35481-2023-8-q8", "topics": ["rational-functions"], "contents": ["optimization", "right-triangle", "extremum"], "summary": "משולש ישר-זווית ששטחו נתון וסכום ריבועי מרחקים מינימלי", "confidence": "high", "note": ""}
 ] }

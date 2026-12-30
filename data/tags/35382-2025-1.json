@@ -1,6 +1,6 @@
 { "schema": 1, "exam_id": "35382-2025-1", "questions": [
   {"id": "35382-2025-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "מחירי חולצה ומעיל במבצע ואחוז הנחה", "confidence": "high", "note": ""},
-  {"id": "35382-2025-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משולש ישר זווית במערכת צירים ושטח מרובע", "confidence": "high", "note": ""},
+  {"id": "35382-2025-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "right-triangle", "median-midsegment"], "summary": "משולש ישר זווית במערכת צירים ושטח מרובע", "confidence": "high", "note": ""},
   {"id": "35382-2025-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל, קוטר, משיק והיקף משולש", "confidence": "high", "note": ""},
   {"id": "35382-2025-1-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum"], "summary": "חקירת פונקציה רציונלית לפי גרף ובדיקת טענות", "confidence": "high", "note": ""},
   {"id": "35382-2025-1-q5", "topics": ["polynomial-functions"], "contents": ["extremum", "tangent-line", "area-integral"], "summary": "קיצון של פולינום, משיק בנקודת מינימום ושטח", "confidence": "high", "note": ""},

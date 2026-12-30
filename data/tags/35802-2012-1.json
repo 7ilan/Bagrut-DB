@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35802-2012-1", "questions": [
-  {"id": "35802-2012-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "area-perimeter"], "summary": "פרבולה נתונה: חיתוך, נקודת מקסימום ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35802-2012-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "area-perimeter", "quadratic-equation"], "summary": "פרבולה נתונה: חיתוך, נקודת מקסימום ושטח משולש", "confidence": "high", "note": ""},
   {"id": "35802-2012-1-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "מחיקת איברים במקומות זוגיים בסדרה חשבונית וסכומים", "confidence": "high", "note": ""},
   {"id": "35802-2012-1-q3", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "גידול אוכלוסיית עופות דורסים באחוז קבוע בכל שנתיים", "confidence": "high", "note": ""},
   {"id": "35802-2012-1-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שבסיסה מלבן: אלכסון, גובה ומקצוע צדדי", "confidence": "high", "note": ""},
   {"id": "35802-2012-1-q5", "topics": ["probability"], "contents": ["independent-events", "tree-diagram"], "summary": "שני בודקי איכות בלתי תלויים: הסתברות לאישור ולאי הסכמה", "confidence": "high", "note": ""},
-  {"id": "35802-2012-1-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation", "conditional-probability"], "summary": "משקל ביצים מתפלג נורמלית: סטיית תקן והסתברויות", "confidence": "high", "note": ""}
+  {"id": "35802-2012-1-q6", "topics": ["statistics", "probability"], "contents": ["normal-distribution", "standard-deviation", "conditional-probability"], "summary": "משקל ביצים מתפלג נורמלית: סטיית תקן והסתברויות", "confidence": "high", "note": ""}
 ] }

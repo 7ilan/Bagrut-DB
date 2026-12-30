@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35006-2009-6", "questions": [
   {"id": "35006-2009-6-q1", "topics": ["word-problems"], "contents": ["motion", "parameter", "quadratic-equation", "inequality"], "summary": "שני רוכבי אופניים, מהירות כפרמטר ותנאי על הפתרונות", "confidence": "high", "note": ""},
   {"id": "35006-2009-6-q2", "topics": ["induction"], "contents": ["proof", "sequence-sum", "parameter"], "summary": "סכום ריבועים מתחלף: מציאת מקדמים, הוכחה ומציאת איבר", "confidence": "high", "note": ""},
-  {"id": "35006-2009-6-q3", "topics": ["trigonometric-functions"], "contents": ["extremum", "inflection", "area-integral", "trigonometric-identity"], "summary": "פונקציה עם סינוס: קיצון, פיתול ושטח עם הישר y=x", "confidence": "high", "note": ""},
-  {"id": "35006-2009-6-q4", "topics": ["polynomial-functions"], "contents": ["derivative-graph", "graph-matching", "extremum", "inflection", "definite-integral"], "summary": "זיהוי גרפי הנגזרות, קיצון, פיתול והשוואת שטחים", "confidence": "high", "note": ""},
+  {"id": "35006-2009-6-q3", "topics": ["trigonometric-functions"], "contents": ["extremum", "inflection", "area-integral", "trigonometric-identity", "function-investigation"], "summary": "פונקציה עם סינוס: קיצון, פיתול ושטח עם הישר y=x", "confidence": "high", "note": ""},
+  {"id": "35006-2009-6-q4", "topics": ["polynomial-functions"], "contents": ["derivative-graph", "graph-matching", "extremum", "inflection", "definite-integral", "area-integral"], "summary": "זיהוי גרפי הנגזרות, קיצון, פיתול והשוואת שטחים", "confidence": "high", "note": ""},
   {"id": "35006-2009-6-q5", "topics": ["solid-trigonometry"], "contents": ["pyramid", "optimization", "volume", "angle-in-space"], "summary": "פירמידה מקיפול ריבוע, נפח מקסימלי וזווית פאה", "confidence": "high", "note": ""}
 ] }

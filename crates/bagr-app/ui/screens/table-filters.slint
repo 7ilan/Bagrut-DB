@@ -169,7 +169,7 @@ export component Filters inherits Rectangle {
                     element-id: "with-solution";
                     toggled(on) => { TableView.toggle-solution(on); }
                 }
-                CheckRow {
+                if TableView.doubtful || TableView.doubtful-count != "0": CheckRow {
                     text: "רק עם תיוג לא ודאי";
                     count: TableView.doubtful-count;
                     filter: true;

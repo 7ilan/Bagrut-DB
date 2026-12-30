@@ -6,5 +6,5 @@
   {"id": "35471-2024-1-q5", "topics": ["analytic-geometry", "plane-geometry"], "contents": ["circle", "tangent-to-conic", "line", "similarity", "kite", "inscribed-circumscribed"], "summary": "מעגל משיק לציר x ולישר: דלתון, דמיון ומשוואת המעגל", "confidence": "high", "note": ""},
   {"id": "35471-2024-1-q6", "topics": ["rational-functions"], "contents": ["derivative-graph", "function-investigation", "asymptote", "extremum", "graph-matching", "area-integral"], "summary": "מגרף הנגזרת: זיהוי ביטוי הפונקציה, סקיצה ושטח", "confidence": "high", "note": ""},
   {"id": "35471-2024-1-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "parameter", "tangent-line"], "summary": "חקירת ריבוע כפול שורש והזזה אנכית עם משיק אופקי", "confidence": "high", "note": ""},
-  {"id": "35471-2024-1-q8", "topics": ["rational-functions"], "contents": ["optimization", "asymptote"], "summary": "מלבן בין נקודה על היפרבולה לאסימפטוטות: היקף מינימלי", "confidence": "high", "note": ""}
+  {"id": "35471-2024-1-q8", "topics": ["rational-functions"], "contents": ["optimization", "asymptote", "area-perimeter", "extremum"], "summary": "מלבן בין נקודה על היפרבולה לאסימפטוטות: היקף מינימלי", "confidence": "high", "note": ""}
 ] }

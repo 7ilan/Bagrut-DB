@@ -1,5 +1,5 @@
 { "schema": 1, "exam_id": "35003-2010-1", "questions": [
-  {"id": "35003-2010-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages"], "summary": "עלות חולצות כותנה ופשתן שקנתה חנות", "confidence": "high", "note": ""},
+  {"id": "35003-2010-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "עלות חולצות כותנה ופשתן שקנתה חנות", "confidence": "high", "note": ""},
   {"id": "35003-2010-1-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "מעגל דרך הראשית, מיתר מאונך לקוטר ושטח משולש", "confidence": "high", "note": ""},
   {"id": "35003-2010-1-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "graph-matching"], "summary": "חקירת פונקציה רציונלית והתאמת הגרף המתאים", "confidence": "high", "note": ""},
   {"id": "35003-2010-1-q4", "topics": ["quadratic-functions"], "contents": ["parameter", "parabola-graph", "area-integral"], "summary": "פרבולה עם פרמטר ושטח מתחתיה ומתחת לישר אופקי", "confidence": "high", "note": ""},

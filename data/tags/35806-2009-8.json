@@ -7,5 +7,5 @@
   {"id": "35806-2009-8-q6", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "sine-law", "area-perimeter", "ratio"], "summary": "טרפז שווה שוקיים: יחס שטחי משולשים בעזרת זוויות", "confidence": "high", "note": ""},
   {"id": "35806-2009-8-q7", "topics": ["trigonometric-functions"], "contents": ["area-integral", "tangent-line", "trigonometric-identity"], "summary": "שטח בין גרף מנה טריגונומטרית עם שורש, משיק וציר x", "confidence": "high", "note": ""},
   {"id": "35806-2009-8-q8", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "tangent-line", "parameter", "inflection"], "summary": "חקירת מנת פונקציות קוויות עם שני פרמטרים", "confidence": "high", "note": ""},
-  {"id": "35806-2009-8-q9", "topics": ["root-functions"], "contents": ["optimization", "tangent-line", "even-odd"], "summary": "משיקים לפונקציית שורש זוגית ושטח משולש מינימלי", "confidence": "high", "note": ""}
+  {"id": "35806-2009-8-q9", "topics": ["root-functions"], "contents": ["optimization", "tangent-line", "even-odd", "area-perimeter"], "summary": "משיקים לפונקציית שורש זוגית ושטח משולש מינימלי", "confidence": "high", "note": ""}
 ] }

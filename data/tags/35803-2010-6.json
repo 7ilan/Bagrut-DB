@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35803-2010-6", "questions": [
   {"id": "35803-2010-6-q1", "topics": ["analytic-geometry"], "contents": ["circle", "line"], "summary": "קוטר AB ומשוואת מעגל, הוכחה שישר משיק לו", "confidence": "high", "note": ""},
   {"id": "35803-2010-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "area-perimeter"], "summary": "אנך לישר, נקודת חיתוך ושטח משולש שווה שוקיים", "confidence": "high", "note": ""},
-  {"id": "35803-2010-6-q3", "topics": ["word-problems"], "contents": ["motion"], "summary": "רוכב אופניים הלוך בכביש סלול וחזור בכביש עוקף", "confidence": "high", "note": ""},
+  {"id": "35803-2010-6-q3", "topics": ["word-problems"], "contents": ["motion", "percentages"], "summary": "רוכב אופניים הלוך בכביש סלול וחזור בכביש עוקף", "confidence": "high", "note": ""},
   {"id": "35803-2010-6-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum"], "summary": "תחום, אסימפטוטה, קיצון וחיתוך של פונקציה רציונלית", "confidence": "high", "note": ""},
   {"id": "35803-2010-6-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "tangent-line", "area-integral"], "summary": "שני משיקים לפרבולה והשטח בינם לבינה", "confidence": "high", "note": ""},
-  {"id": "35803-2010-6-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "parabola-graph", "linear-function-graph"], "summary": "זיהוי גרפים ואורך מינימלי של קטע אנכי ביניהם", "confidence": "high", "note": ""}
+  {"id": "35803-2010-6-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "parabola-graph", "linear-function-graph", "graph-matching"], "summary": "זיהוי גרפים ואורך מינימלי של קטע אנכי ביניהם", "confidence": "high", "note": ""}
 ] }

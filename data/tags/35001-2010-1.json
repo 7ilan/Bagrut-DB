@@ -3,6 +3,6 @@
   {"id": "35001-2010-1-q2", "topics": ["word-problems"], "contents": ["percentages", "linear-equation"], "summary": "מציאת סכום כסף שחולק בין שלושה אחים באחוזים", "confidence": "high", "note": ""},
   {"id": "35001-2010-1-q3", "topics": ["analytic-geometry"], "contents": ["area-perimeter", "median-midsegment"], "summary": "שטחי משולשים הנוצרים על ידי תיכונים במערכת צירים", "confidence": "high", "note": ""},
   {"id": "35001-2010-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "angle-bisector"], "summary": "אורך חוצה זווית במשולש ישר-זווית", "confidence": "high", "note": ""},
-  {"id": "35001-2010-1-q5", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "reading-graph"], "summary": "ממוצע והסתברויות לפי דיאגרמת מקלות של ציונים", "confidence": "high", "note": ""},
-  {"id": "35001-2010-1-q6", "topics": ["probability"], "contents": ["independent-events"], "summary": "הסתברויות בסיבוב שתי רולטות עם גזרות שונות", "confidence": "high", "note": ""}
+  {"id": "35001-2010-1-q5", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "reading-graph", "simple-probability"], "summary": "ממוצע והסתברויות לפי דיאגרמת מקלות של ציונים", "confidence": "high", "note": ""},
+  {"id": "35001-2010-1-q6", "topics": ["probability"], "contents": ["independent-events", "simple-probability", "tree-diagram"], "summary": "הסתברויות בסיבוב שתי רולטות עם גזרות שונות", "confidence": "high", "note": ""}
 ] }

@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35803-2011-8", "questions": [
   {"id": "35803-2011-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "ארוחות במסעדה עם הנחה ותוספת באחוזים לפי מספר סועדים", "confidence": "high", "note": ""},
   {"id": "35803-2011-8-q2", "topics": ["word-problems"], "contents": ["motion", "percentages"], "summary": "שתי רכבות זו לקראת זו ומהירות בדרך חזרה", "confidence": "high", "note": ""},
-  {"id": "35803-2011-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "רדיוס מעגל, נקודת השקה של ישר ושטח משולש", "confidence": "high", "note": ""},
+  {"id": "35803-2011-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter", "tangent-to-conic"], "summary": "רדיוס מעגל, נקודת השקה של ישר ושטח משולש", "confidence": "high", "note": ""},
   {"id": "35803-2011-8-q4", "topics": ["rational-functions"], "contents": ["tangent-line", "area-integral"], "summary": "משיק בשיפוע נתון ושטח בינו לגרף פרבולה", "confidence": "high", "note": ""},
   {"id": "35803-2011-8-q5", "topics": ["polynomial-functions"], "contents": ["extremum", "area-integral"], "summary": "קיצון של x⁴-2x² ושטח מעל ישר המינימום", "confidence": "high", "note": ""},
   {"id": "35803-2011-8-q6", "topics": ["quadratic-functions"], "contents": ["optimization"], "summary": "ריבוע ומלבן צמודים: מינימום סכום ריבועי שני אלכסונים", "confidence": "high", "note": ""}

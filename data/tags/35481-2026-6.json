@@ -6,5 +6,5 @@
   {"id": "35481-2026-6-q5", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "sine-law", "area-perimeter", "trapezoid", "angle-bisector"], "summary": "טרפז עם אלכסון, זוויות, בסיס וחוצה זווית", "confidence": "high", "note": ""},
   {"id": "35481-2026-6-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "extremum", "graph-transformation"], "summary": "חקירת פונקציה רציונלית עם פרמטר ושיקוף", "confidence": "high", "note": ""},
   {"id": "35481-2026-6-q7", "topics": ["root-functions"], "contents": ["function-investigation", "parameter", "extremum", "derivative-graph", "graph-matching", "area-integral"], "summary": "חקירת פונקציית שורש עם פרמטר, גרף הנגזרת ושטח", "confidence": "high", "note": ""},
-  {"id": "35481-2026-6-q8", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter", "extremum"], "summary": "שני מתחמים מלבניים בגינה ויחס שטחים מקסימלי", "confidence": "high", "note": ""}
+  {"id": "35481-2026-6-q8", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter", "extremum", "ratio"], "summary": "שני מתחמים מלבניים בגינה ויחס שטחים מקסימלי", "confidence": "high", "note": ""}
 ] }

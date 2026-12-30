@@ -1,6 +1,6 @@
 { "schema": 1, "exam_id": "35382-2025-6", "questions": [
   {"id": "35382-2025-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "מחירי ספרי לימוד, הנחה ומספר הספרים שהוזמנו", "confidence": "high", "note": ""},
-  {"id": "35382-2025-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "area-perimeter"], "summary": "משולש ישר זווית במערכת צירים והיקף מרובע", "confidence": "high", "note": ""},
+  {"id": "35382-2025-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "area-perimeter", "right-triangle", "median-midsegment"], "summary": "משולש ישר זווית במערכת צירים והיקף מרובע", "confidence": "high", "note": ""},
   {"id": "35382-2025-6-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל, משיק, ישר דרך המרכז ושטח משולש", "confidence": "high", "note": ""},
   {"id": "35382-2025-6-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "tangent-line"], "summary": "חקירת פונקציה רציונלית, התאמת גרף והשוואת שיפועים", "confidence": "high", "note": ""},
   {"id": "35382-2025-6-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "extremum", "area-integral"], "summary": "שורשים וקודקוד של פרבולה, בחירת ישר ושטח", "confidence": "high", "note": ""},

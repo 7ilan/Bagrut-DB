@@ -1,5 +1,5 @@
 { "schema": 1, "exam_id": "35005-2006-8", "questions": [
-  {"id": "35005-2006-8-q1", "topics": ["algebra"], "contents": ["inequality"], "summary": "השוואת שתי פונקציות רציונליות באמצעות אי־שוויונות", "confidence": "low", "note": "אפשר גם תחת פונקציה רציונלית"},
+  {"id": "35005-2006-8-q1", "topics": ["algebra", "rational-functions"], "contents": ["inequality"], "summary": "השוואת שתי פונקציות רציונליות באמצעות אי־שוויונות", "confidence": "high", "note": ""},
   {"id": "35005-2006-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "proof"], "summary": "סדרה חשבונית שסכום האי־זוגיים בה אפס", "confidence": "high", "note": ""},
   {"id": "35005-2006-8-q3", "topics": ["plane-geometry"], "contents": ["similarity", "median-midsegment", "inscribed-circumscribed", "proof"], "summary": "קטע אמצעים ומרכזי מעגלים חוסמים, דמיון ויחס", "confidence": "high", "note": ""},
   {"id": "35005-2006-8-q4", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "circle-geometry", "congruence", "similarity", "proof"], "summary": "משיק ומיתרים במעגל, הוכחת חפיפה ושוויון מכפלות", "confidence": "high", "note": ""},

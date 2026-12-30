@@ -6,5 +6,5 @@
   {"id": "35481-2020-6-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "area-perimeter", "inscribed-circumscribed"], "summary": "משולש עם נקודה על צלע, שטח נתון ורדיוס חוסם", "confidence": "high", "note": ""},
   {"id": "35481-2020-6-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "asymptote", "derivative-graph", "area-integral", "graph-matching"], "summary": "חקירת מנה עם פרמטר, התאמת גרף נגזרת ושטח", "confidence": "high", "note": ""},
   {"id": "35481-2020-6-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "number-of-solutions", "even-odd", "graph-transformation"], "summary": "חקירת שורש של פולינום ממעלה רביעית ושיקוף גרף", "confidence": "high", "note": ""},
-  {"id": "35481-2020-6-q8", "topics": ["rational-functions"], "contents": ["optimization", "right-triangle", "area-perimeter", "extremum"], "summary": "משולש ישר-זווית ושטח נתון, אורך ריבועי מינימלי", "confidence": "low", "note": "סוג הפונקציה הנגזרת נתון לפרשנות"}
+  {"id": "35481-2020-6-q8", "topics": ["rational-functions"], "contents": ["optimization", "right-triangle", "area-perimeter", "extremum"], "summary": "משולש ישר-זווית ושטח נתון, אורך ריבועי מינימלי", "confidence": "high", "note": ""}
 ] }

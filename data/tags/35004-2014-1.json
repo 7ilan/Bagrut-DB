@@ -1,5 +1,5 @@
 { "schema": 1, "exam_id": "35004-2014-1", "questions": [
-  {"id": "35004-2014-1-q1", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry", "area-perimeter"], "summary": "פירמידה ישרה מרובעת: שטח מעטפת וזווית מקצוע לבסיס", "confidence": "high", "note": ""},
+  {"id": "35004-2014-1-q1", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry", "area-perimeter", "surface-area"], "summary": "פירמידה ישרה מרובעת: שטח מעטפת וזווית מקצוע לבסיס", "confidence": "high", "note": ""},
   {"id": "35004-2014-1-q2", "topics": ["trigonometric-functions"], "contents": ["extremum", "parameter", "tangent-line", "area-integral"], "summary": "קיצון מוחלט של קוסינוס עם פרמטר, משיק ושטח", "confidence": "high", "note": ""},
   {"id": "35004-2014-1-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "derivative-graph"], "summary": "חקירת מנה ריבועית בקווית וסקיצת גרף הנגזרת", "confidence": "high", "note": ""},
   {"id": "35004-2014-1-q4", "topics": ["growth-decay", "rational-functions"], "contents": ["compound-interest", "percentages", "exponential-equation", "area-integral", "tangent-line"], "summary": "חיסכון עם משיכה וזמן התאוששות, ושטח תחת פונקציה רציונלית", "confidence": "high", "note": ""},

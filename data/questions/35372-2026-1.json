@@ -70,7 +70,7 @@
       80.5,
       155.0,
       536.5,
-      541.3
+      561
      ],
      "masks": [
       [
@@ -82,9 +82,7 @@
      ]
     }
    ],
-   "review": [
-    "content reaches right of the column"
-   ],
+   "review": [],
    "same_as": null
   },
   {

@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35801-2012-6", "questions": [
   {"id": "35801-2012-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "system-of-equations"], "summary": "חיתוך פרבולה וישר ומתן דוגמאות לנקודות", "confidence": "high", "note": ""},
   {"id": "35801-2012-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "quadratic-equation"], "summary": "חיסכון שבועי שגדל בקבוע: שבוע שמיני ומספר שבועות", "confidence": "high", "note": ""},
-  {"id": "35801-2012-6-q3", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משולש בין שני ישרים וציר y: קדקודים ושטח", "confidence": "high", "note": ""},
+  {"id": "35801-2012-6-q3", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "system-of-equations"], "summary": "משולש בין שני ישרים וציר y: קדקודים ושטח", "confidence": "high", "note": ""},
   {"id": "35801-2012-6-q4", "topics": ["graph-reading", "financial-mathematics"], "contents": ["reading-graph", "linear-function-graph"], "summary": "השוואת הצעות מחיר של קבלני גינון לפי גרפים", "confidence": "high", "note": ""},
   {"id": "35801-2012-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "היקף מעוין וקטע על צלעו לפי גובה וזווית", "confidence": "high", "note": ""},
   {"id": "35801-2012-6-q6", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "median-mode"], "summary": "ממוצע, שכיח והסתברות לפי דיאגרמת מקלות", "confidence": "high", "note": ""}

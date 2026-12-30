@@ -4,7 +4,7 @@
   {"id": "35481-2024-1-q3", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability", "binomial"], "summary": "שני ניסיונות קליעה תלויים: הסתברות מותנית ומציאת p", "confidence": "high", "note": ""},
   {"id": "35481-2024-1-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "similarity", "isosceles-triangle", "proof"], "summary": "משולש על קוטר, המשכי צלעות ומשיק, דמיון ואורך", "confidence": "high", "note": ""},
   {"id": "35481-2024-1-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "cosine-law", "area-perimeter", "inscribed-circumscribed"], "summary": "משולש שווה-צלעות חסום במעגל והמשך צלע, אורכים ושטח", "confidence": "high", "note": ""},
-  {"id": "35481-2024-1-q6", "topics": ["rational-functions"], "contents": ["derivative-graph", "function-investigation", "asymptote", "area-integral", "graph-matching"], "summary": "זיהוי פונקציה רציונלית לפי גרף הנגזרת, חקירה ושטח", "confidence": "high", "note": ""},
+  {"id": "35481-2024-1-q6", "topics": ["rational-functions"], "contents": ["derivative-graph", "function-investigation", "asymptote", "area-integral", "graph-matching", "extremum"], "summary": "זיהוי פונקציה רציונלית לפי גרף הנגזרת, חקירה ושטח", "confidence": "high", "note": ""},
   {"id": "35481-2024-1-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "parameter", "tangent-line"], "summary": "חקירת ריבוע כפול שורש והזזה אנכית עם משיק אופקי", "confidence": "high", "note": ""},
   {"id": "35481-2024-1-q8", "topics": ["rational-functions"], "contents": ["optimization", "asymptote", "area-perimeter", "extremum"], "summary": "מלבן בין גרף לאסימפטוטות בעל היקף מינימלי", "confidence": "high", "note": ""}
 ] }

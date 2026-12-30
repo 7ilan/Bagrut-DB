@@ -2,7 +2,7 @@
   {"id": "35001-2012-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations"], "summary": "מספר המבוגרים והילדים לפי מחירי כניסה למוזאון", "confidence": "high", "note": ""},
   {"id": "35001-2012-1-q2", "topics": ["algebra"], "contents": ["linear-equation"], "summary": "נוסחת המרה בין צלזיוס לפרנהייט ובידוד משתנה", "confidence": "high", "note": ""},
   {"id": "35001-2012-1-q3", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "motion"], "summary": "גרף מרחק וזמן של משאית העוברת בשני בסיסים", "confidence": "high", "note": ""},
-  {"id": "35001-2012-1-q4", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment", "area-perimeter"], "summary": "תיכון ושטח במשולש ישר-זווית במערכת צירים", "confidence": "high", "note": ""},
+  {"id": "35001-2012-1-q4", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment", "area-perimeter", "right-triangle"], "summary": "תיכון ושטח במשולש ישר-זווית במערכת צירים", "confidence": "high", "note": ""},
   {"id": "35001-2012-1-q5", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry", "area-perimeter"], "summary": "זווית חדה והיקף מעוין לפי אורכי האלכסונים", "confidence": "high", "note": ""},
   {"id": "35001-2012-1-q6", "topics": ["word-problems", "statistics"], "contents": ["ratio", "mean"], "summary": "מספר בנים ובנות לפי יחס וממוצע גובה משוקלל", "confidence": "high", "note": ""}
 ] }

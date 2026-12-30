@@ -3,6 +3,6 @@
   {"id": "35801-2010-1-q2", "topics": ["word-problems"], "contents": ["percentages", "linear-equation"], "summary": "מציאת סכום כסף שחולק בין שלושה אחים באחוזים", "confidence": "high", "note": ""},
   {"id": "35801-2010-1-q3", "topics": ["analytic-geometry"], "contents": ["area-perimeter", "median-midsegment"], "summary": "שטח משולש על ציר x ושטחים שיוצרים אמצעי צלעות", "confidence": "high", "note": ""},
   {"id": "35801-2010-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "angle-bisector", "right-triangle"], "summary": "חישוב זווית ואורך חוצה זווית במשולש ישר־זווית", "confidence": "high", "note": ""},
-  {"id": "35801-2010-1-q5", "topics": ["statistics"], "contents": ["chart", "mean", "simple-probability"], "summary": "דיאגרמת ציונים: מספר תלמידים, ממוצע והסתברויות", "confidence": "high", "note": ""},
+  {"id": "35801-2010-1-q5", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "simple-probability", "reading-graph"], "summary": "דיאגרמת ציונים: מספר תלמידים, ממוצע והסתברויות", "confidence": "high", "note": ""},
   {"id": "35801-2010-1-q6", "topics": ["probability"], "contents": ["simple-probability", "independent-events", "tree-diagram"], "summary": "סיבוב שתי רולטות עם גזרות שונות וחישוב הסתברויות", "confidence": "high", "note": ""}
 ] }

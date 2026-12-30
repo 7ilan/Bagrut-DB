@@ -1,5 +1,5 @@
 { "schema": 1, "exam_id": "35003-2010-8", "questions": [
-  {"id": "35003-2010-8-q1", "topics": ["word-problems"], "contents": ["motion"], "summary": "שני הולכי רגל יוצאים זה לקראת זה", "confidence": "high", "note": ""},
+  {"id": "35003-2010-8-q1", "topics": ["word-problems"], "contents": ["motion", "linear-equation"], "summary": "שני הולכי רגל יוצאים זה לקראת זה", "confidence": "high", "note": ""},
   {"id": "35003-2010-8-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "מעגל דרך הראשית, מיתרים מקבילים ושטח משולש", "confidence": "high", "note": ""},
   {"id": "35003-2010-8-q3", "topics": ["polynomial-functions"], "contents": ["function-investigation", "extremum", "tangent-line"], "summary": "חקירת פונקציה ממעלה שלישית ומשיקים בנקודות הקיצון", "confidence": "high", "note": ""},
   {"id": "35003-2010-8-q4", "topics": ["quadratic-functions"], "contents": ["tangent-line", "area-integral", "parabola-graph", "linear-function-graph"], "summary": "יחס שטחים בין פרבולה, משיק וישר ליד ציר y", "confidence": "high", "note": ""},

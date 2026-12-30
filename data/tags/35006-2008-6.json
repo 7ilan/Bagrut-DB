@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35006-2008-6", "questions": [
   {"id": "35006-2008-6-q1", "topics": ["word-problems"], "contents": ["work-rate", "ratio", "system-of-equations"], "summary": "שתי מכונות אופות עוגיות, כמות ויחס קצבים", "confidence": "high", "note": ""},
   {"id": "35006-2008-6-q2", "topics": ["induction"], "contents": ["proof", "inequality"], "summary": "הוכחת אי־שוויון על מנת עצרות והסקה מספרית", "confidence": "high", "note": ""},
-  {"id": "35006-2008-6-q3", "topics": ["polynomial-functions"], "contents": ["derivative-graph", "extremum", "inflection"], "summary": "מגרף הנגזרת: שרטוט הנגזרת השנייה והפונקציה", "confidence": "low", "note": "פונקציה נתונה בגרף בלבד, אין משפחה"},
+  {"id": "35006-2008-6-q3", "topics": ["polynomial-functions", "graph-reading"], "contents": ["derivative-graph", "extremum", "inflection"], "summary": "מגרף הנגזרת: שרטוט הנגזרת השנייה והפונקציה", "confidence": "high", "note": ""},
   {"id": "35006-2008-6-q4", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote", "tangent-line", "solid-of-revolution"], "summary": "חקירת שורש חלקי ביטוי ריבועי ונפח גוף סיבוב", "confidence": "high", "note": ""},
   {"id": "35006-2008-6-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "similarity", "area-perimeter", "proof"], "summary": "משולש וקטע פנימי, הוכחת נוסחה לאורכו לפי זוויות", "confidence": "high", "note": ""}
 ] }

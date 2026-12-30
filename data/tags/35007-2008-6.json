@@ -2,6 +2,6 @@
   {"id": "35007-2008-6-q1", "topics": ["analytic-geometry"], "contents": ["locus", "ellipse", "circle"], "summary": "ישר דרך הראשית חותך שני רבעי מעגל, ונקודת המפגש נעה על אליפסה", "confidence": "high", "note": ""},
   {"id": "35007-2008-6-q2", "topics": ["analytic-geometry"], "contents": ["ellipse", "foci", "proof"], "summary": "משוואת אליפסה לפי מוקד וזווית, והוכחה שהמוקדים לא נראים בזווית ישרה", "confidence": "high", "note": ""},
   {"id": "35007-2008-6-q3", "topics": ["vectors"], "contents": ["algebraic-vectors", "plane-equation", "angle-in-space", "box", "pyramid", "volume", "parameter"], "summary": "תיבה על הצירים עם גובה כפרמטר: מישור, יחס נפחי פירמידות וזווית", "confidence": "high", "note": ""},
-  {"id": "35007-2008-6-q4", "topics": ["complex-numbers", "exponential-functions"], "contents": ["inequality", "conjugate", "polar-form"], "summary": "אי־שוויון מעריכי בתוך ערך מוחלט של מרוכב, וטווח סכום מספר וצמודו", "confidence": "low", "note": "הסעיפים אינם קשורים, וסעיף א משלב מרוכבים ואי־שוויון מעריכי; אפשר להפוך את סדר הנושאים"},
+  {"id": "35007-2008-6-q4", "topics": ["complex-numbers", "exponential-functions"], "contents": ["inequality", "conjugate", "polar-form"], "summary": "אי־שוויון מעריכי בתוך ערך מוחלט של מרוכב, וטווח סכום מספר וצמודו", "confidence": "high", "note": ""},
   {"id": "35007-2008-6-q5", "topics": ["exponential-functions"], "contents": ["function-investigation", "asymptote"], "summary": "חקירת מנה של ביטויים מעריכיים: תחום, אסימפטוטות, חיתוכים, עלייה וירידה וסקיצה", "confidence": "high", "note": ""}
 ] }

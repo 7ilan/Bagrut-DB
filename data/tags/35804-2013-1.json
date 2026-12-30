@@ -6,6 +6,6 @@
   {"id": "35804-2013-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "area-perimeter"], "summary": "ריבוע ונקודה על צלע: צלע, שטח וזווית", "confidence": "high", "note": ""},
   {"id": "35804-2013-1-q6", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "sine-law", "inscribed-circumscribed"], "summary": "משולש מחולק: זוויות ויחס רדיוסי מעגלים חוסמים", "confidence": "high", "note": ""},
   {"id": "35804-2013-1-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "tangent-line"], "summary": "חקירת √(x²-4)/x² ומשיק בשתי נקודות", "confidence": "high", "note": ""},
-  {"id": "35804-2013-1-q8", "topics": ["polynomial-functions"], "contents": ["tangent-line", "area-integral", "parameter", "parabola-graph"], "summary": "שתי פרבולות משיקות, משיק משותף ושוויון שטחים", "confidence": "low", "note": "פרבולות כגרפים; אפשר לסווג כפונקציה ריבועית"},
+  {"id": "35804-2013-1-q8", "topics": ["quadratic-functions"], "contents": ["tangent-line", "area-integral", "parameter", "parabola-graph"], "summary": "שתי פרבולות משיקות, משיק משותף ושוויון שטחים", "confidence": "high", "note": ""},
   {"id": "35804-2013-1-q9", "topics": ["rational-functions"], "contents": ["optimization", "parameter", "area-perimeter"], "summary": "מלבן ששטחו k והיקפו מינימלי ומעגל חוסם", "confidence": "high", "note": ""}
 ] }

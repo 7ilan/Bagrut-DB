@@ -4,5 +4,5 @@
   {"id": "35803-2011-6-q3", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "קניית חפיסות שוקולד במחירים שונים: מציאת המחיר הרגיל", "confidence": "high", "note": ""},
   {"id": "35803-2011-6-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "number-of-solutions"], "summary": "חקירת 2√x-x, התאמת גרף ומספר חיתוכים עם y=k", "confidence": "high", "note": ""},
   {"id": "35803-2011-6-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "area-integral", "extremum"], "summary": "קדקוד פרבולה, משוואת מיתר והשטח ביניהם", "confidence": "high", "note": ""},
-  {"id": "35803-2011-6-q6", "topics": ["polynomial-functions"], "contents": ["optimization", "area-perimeter"], "summary": "משולש שקדקודו על פרבולה: שטח מקסימלי", "confidence": "high", "note": ""}
+  {"id": "35803-2011-6-q6", "topics": ["polynomial-functions"], "contents": ["optimization", "area-perimeter", "parabola-graph"], "summary": "משולש שקדקודו על פרבולה: שטח מקסימלי", "confidence": "high", "note": ""}
 ] }

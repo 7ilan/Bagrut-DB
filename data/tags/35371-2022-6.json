@@ -1,6 +1,6 @@
 { "schema": 1, "exam_id": "35371-2022-6", "questions": [
   {"id": "35371-2022-6-q1", "topics": ["growth-decay", "graph-reading"], "contents": ["population-growth", "reading-graph"], "summary": "גידול מעריכי של תושבי עיר לפי גרף, קדימה ואחורה בזמן", "confidence": "high", "note": ""},
-  {"id": "35371-2022-6-q2", "topics": ["probability"], "contents": ["tree-diagram", "independent-events"], "summary": "הגרלת פרסים במסעדה והסתברויות לזכיית שני משתתפים", "confidence": "high", "note": ""},
+  {"id": "35371-2022-6-q2", "topics": ["probability"], "contents": ["tree-diagram", "independent-events", "simple-probability"], "summary": "הגרלת פרסים במסעדה והסתברויות לזכיית שני משתתפים", "confidence": "high", "note": ""},
   {"id": "35371-2022-6-q3", "topics": ["plane-geometry"], "contents": ["similarity", "right-triangle", "area-perimeter", "ratio"], "summary": "משטחי שולחן משולשים דומים, צלעות, היקף ועלות פס תאורה", "confidence": "high", "note": ""},
   {"id": "35371-2022-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "motion"], "summary": "מגדלור, ספינה וסירה, גובה, זווית והשוואת זמני הגעה", "confidence": "high", "note": ""},
   {"id": "35371-2022-6-q5", "topics": ["graph-reading", "word-problems"], "contents": ["chart", "percentages", "reading-graph"], "summary": "התאמת דיאגרמות עיגול של הוצאות לשלוש משפחות וחישוב סכומים", "confidence": "high", "note": ""},

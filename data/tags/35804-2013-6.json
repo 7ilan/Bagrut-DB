@@ -1,5 +1,5 @@
 { "schema": 1, "exam_id": "35804-2013-6", "questions": [
-  {"id": "35804-2013-6-q1", "topics": ["plane-geometry"], "contents": ["area-perimeter", "quadratic-equation"], "summary": "חלון מריבוע וחצי עיגול: חישוב היקף המסגרת", "confidence": "low", "note": "חישוב שטח והיקף פשוט; אפשר לסווג כבעיה מילולית"},
+  {"id": "35804-2013-6-q1", "topics": ["plane-geometry"], "contents": ["area-perimeter", "quadratic-equation"], "summary": "חלון מריבוע וחצי עיגול: חישוב היקף המסגרת", "confidence": "high", "note": ""},
   {"id": "35804-2013-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "circle"], "summary": "נקודה במרחק שווה, קדקוד מקבילית ומעגל חוסם", "confidence": "high", "note": ""},
   {"id": "35804-2013-6-q3", "topics": ["probability"], "contents": ["conditional-probability", "two-way-table"], "summary": "ורדים וחבצלות בשני צבעים: הסתברות מותנית ומספר פרחים", "confidence": "high", "note": ""},
   {"id": "35804-2013-6-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "cyclic-quadrilateral", "tangent-to-circle", "similarity", "proof"], "summary": "שני מעגלים נחתכים: הוכחת מקבילות, דמיון ויחס שטחים", "confidence": "high", "note": ""},
@@ -7,5 +7,5 @@
   {"id": "35804-2013-6-q6", "topics": ["plane-trigonometry"], "contents": ["sine-law", "parallelogram"], "summary": "מעוין עם קטע החותך אלכסון: זווית ואורכים", "confidence": "high", "note": ""},
   {"id": "35804-2013-6-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "graph-matching"], "summary": "חקירת x√(4x)-6x והתאמת גרף הנגזרת", "confidence": "high", "note": ""},
   {"id": "35804-2013-6-q8", "topics": ["rational-functions"], "contents": ["asymptote", "area-integral", "definite-integral", "parameter"], "summary": "יחס שטחים תחת פרבולה ותחת פונקציה רציונלית עם פרמטר", "confidence": "high", "note": ""},
-  {"id": "35804-2013-6-q9", "topics": ["polynomial-functions"], "contents": ["derivative-graph", "antiderivative", "definite-integral", "extremum"], "summary": "מגרף הנגזרת ושטחים: ערכי הפונקציה, קיצון וסקיצה", "confidence": "low", "note": "משפחת הפונקציה אינה נתונה, רק גרף הנגזרת"}
+  {"id": "35804-2013-6-q9", "topics": ["polynomial-functions", "graph-reading"], "contents": ["derivative-graph", "antiderivative", "definite-integral", "extremum"], "summary": "מגרף הנגזרת ושטחים: ערכי הפונקציה, קיצון וסקיצה", "confidence": "high", "note": ""}
 ] }

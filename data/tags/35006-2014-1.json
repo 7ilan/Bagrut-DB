@@ -2,6 +2,6 @@
   {"id": "35006-2014-1-q1", "topics": ["word-problems"], "contents": ["motion", "quadratic-equation"], "summary": "רפסודה וסירה בנהר עם זרם, זמני הגעה", "confidence": "high", "note": ""},
   {"id": "35006-2014-1-q2", "topics": ["induction"], "contents": ["proof", "geometric-sequence", "sequence-sum"], "summary": "הוכחת סכום חזקות של 3 ומציאת סכום מורחב", "confidence": "high", "note": ""},
   {"id": "35006-2014-1-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "area-integral", "parameter"], "summary": "חקירת מנת פונקציות ריבועיות עם פרמטר ושטח נגזרת", "confidence": "high", "note": ""},
-  {"id": "35006-2014-1-q4", "topics": ["plane-trigonometry"], "contents": ["optimization", "isosceles-triangle", "right-triangle-trigonometry"], "summary": "משולש שווה־שוקיים, זווית ראש לאנך מקסימלי", "confidence": "low", "note": "משלב בעיית קיצון טריגונומטרית"},
+  {"id": "35006-2014-1-q4", "topics": ["trigonometric-functions", "plane-trigonometry"], "contents": ["optimization", "isosceles-triangle", "right-triangle-trigonometry"], "summary": "משולש שווה־שוקיים, זווית ראש לאנך מקסימלי", "confidence": "high", "note": ""},
   {"id": "35006-2014-1-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "circle-geometry", "tangent-to-circle", "ratio"], "summary": "שני מעגלים משיקים מבפנים, זוויות ויחס רדיוסים", "confidence": "high", "note": ""}
 ] }

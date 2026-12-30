@@ -163,25 +163,9 @@
       379.5
      ],
      "masks": []
-    },
-    {
-     "page": 14,
-     "column": [
-      86.75,
-      431.73
-     ],
-     "rect": [
-      57.0,
-      79.75,
-      427.5,
-      596.75
-     ],
-     "masks": []
     }
    ],
-   "review": [
-    "content reaches left of the column"
-   ],
+   "review": [],
    "same_as": null
   }
  ]

@@ -6,5 +6,5 @@
   {"id": "35581-2019-1-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "circle-geometry", "inscribed-circumscribed", "parallelogram", "area-perimeter", "proof"], "summary": "מעוין בתוך משולש חסום במעגל: אלכסון, צלע וזווית", "confidence": "high", "note": ""},
   {"id": "35581-2019-1-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "antiderivative", "inflection", "tangent-line", "absolute-value", "definite-integral"], "summary": "מציאת פונקציה מהנגזרת השנייה, חקירה וערך מוחלט", "confidence": "high", "note": ""},
   {"id": "35581-2019-1-q7", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "even-odd", "definite-integral"], "summary": "חקירת פונקציה טריגונומטרית, הזזה ואינטגרלים", "confidence": "high", "note": ""},
-  {"id": "35581-2019-1-q8", "topics": ["root-functions"], "contents": ["optimization", "cosine-law", "area-perimeter"], "summary": "קטע המקטין שטח משולש לרבע: אורך מינימלי", "confidence": "low", "note": "הפונקציה הנגזרת היא אורך DE; אפשר לסווג גם כטריגונומטרייה במישור"}
+  {"id": "35581-2019-1-q8", "topics": ["root-functions", "plane-trigonometry"], "contents": ["optimization", "cosine-law", "area-perimeter"], "summary": "קטע המקטין שטח משולש לרבע: אורך מינימלי", "confidence": "high", "note": ""}
 ] }

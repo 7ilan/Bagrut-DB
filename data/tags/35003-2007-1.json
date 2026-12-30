@@ -3,6 +3,6 @@
   {"id": "35003-2007-1-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "שני קטרים במעגל, משוואת המעגל ושטח משולש", "confidence": "high", "note": ""},
   {"id": "35003-2007-1-q3", "topics": ["quadratic-functions"], "contents": ["reciprocal-function", "reading-graph", "extremum"], "summary": "תכונות הפונקציה לפי גרף הפונקציה ההופכית לה", "confidence": "high", "note": ""},
   {"id": "35003-2007-1-q4", "topics": ["polynomial-functions"], "contents": ["area-integral", "definite-integral"], "summary": "שטח בין שתי פונקציות ממעלה שלישית וציר x", "confidence": "high", "note": ""},
-  {"id": "35003-2007-1-q5", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter"], "summary": "גידור חלקה מלבנית ליד חומה בעלות מינימלית", "confidence": "low", "note": "הפונקציה לגזירה היא x ועוד קבוע חלקי x; אפשר גם כבעיה מילולית"},
+  {"id": "35003-2007-1-q5", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter"], "summary": "גידור חלקה מלבנית ליד חומה בעלות מינימלית", "confidence": "high", "note": ""},
   {"id": "35003-2007-1-q6", "topics": ["rational-functions"], "contents": ["extremum", "function-investigation"], "summary": "קיצון ותחומי עלייה וירידה של פונקציה רציונלית", "confidence": "high", "note": ""}
 ] }

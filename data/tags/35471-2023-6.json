@@ -6,5 +6,5 @@
   {"id": "35471-2023-6-q5", "topics": ["analytic-geometry", "plane-geometry"], "contents": ["circle", "line", "similarity", "circle-geometry", "tangent-to-conic", "area-perimeter"], "summary": "משולש חסום במעגל המשיק לציר y: דמיון, משוואות ושטח", "confidence": "high", "note": ""},
   {"id": "35471-2023-6-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "area-integral"], "summary": "חקירת x ועוד מנה בריבוע, התאמת גרף ושטח", "confidence": "high", "note": ""},
   {"id": "35471-2023-6-q7", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "parameter", "derivative-graph", "graph-matching"], "summary": "חקירת פונקציה עם שורש ופרמטר והתאמת גרף הנגזרת", "confidence": "high", "note": ""},
-  {"id": "35471-2023-6-q8", "topics": ["rational-functions"], "contents": ["optimization", "trapezoid"], "summary": "טרפז ישר זווית בשטח נתון: מינימום סכום ריבועי השוקיים", "confidence": "low", "note": "הפונקציה לגזירה היא x בריבוע ועוד מנה; ייתכן גם לפי גאומטרייה"}
+  {"id": "35471-2023-6-q8", "topics": ["rational-functions"], "contents": ["optimization", "trapezoid"], "summary": "טרפז ישר זווית בשטח נתון: מינימום סכום ריבועי השוקיים", "confidence": "high", "note": ""}
 ] }

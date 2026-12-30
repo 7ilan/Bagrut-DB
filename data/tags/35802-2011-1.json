@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35802-2011-1", "questions": [
-  {"id": "35802-2011-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph"], "summary": "פרבולה נתונה: חיתוך עם הצירים, תחומי ירידה ושליליות", "confidence": "high", "note": ""},
-  {"id": "35802-2011-1-q2", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "חומר רדיואקטיבי דועך: אחוז הדעיכה ומספר השנים שחלפו", "confidence": "high", "note": ""},
+  {"id": "35802-2011-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "inequality"], "summary": "פרבולה נתונה: חיתוך עם הצירים, תחומי ירידה ושליליות", "confidence": "high", "note": ""},
+  {"id": "35802-2011-1-q2", "topics": ["growth-decay"], "contents": ["percentages", "exponential-equation"], "summary": "חומר רדיואקטיבי דועך: אחוז הדעיכה ומספר השנים שחלפו", "confidence": "high", "note": ""},
   {"id": "35802-2011-1-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית לפי איבר והפרש: איבר עשרים וסכום", "confidence": "high", "note": ""},
   {"id": "35802-2011-1-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry", "area-perimeter"], "summary": "טרפז שווה שוקיים לפי בסיסים ושוק: זווית ושטח", "confidence": "high", "note": ""},
-  {"id": "35802-2011-1-q5", "topics": ["statistics"], "contents": ["mean"], "summary": "ממוצע גילים במסיבה וגיל מצטרפים לפי הממוצע החדש", "confidence": "high", "note": ""},
+  {"id": "35802-2011-1-q5", "topics": ["statistics"], "contents": ["mean", "linear-equation"], "summary": "ממוצע גילים במסיבה וגיל מצטרפים לפי הממוצע החדש", "confidence": "high", "note": ""},
   {"id": "35802-2011-1-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציוני בחינה מתפלגים נורמלית: הסתברות מתחת לציון ובתחום", "confidence": "high", "note": ""}
 ] }

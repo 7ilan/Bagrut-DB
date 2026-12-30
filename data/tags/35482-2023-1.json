@@ -3,5 +3,5 @@
   {"id": "35482-2023-1-q2", "topics": ["solid-trigonometry"], "contents": ["box", "pyramid", "angle-in-space", "volume", "surface-area"], "summary": "תיבה עם פרמטר: זוויות, נפחי פירמידות ובדיקת טענות", "confidence": "high", "note": ""},
   {"id": "35482-2023-1-q3", "topics": ["trigonometric-functions"], "contents": ["derivative-graph", "graph-matching", "extremum", "number-of-solutions", "area-integral"], "summary": "זיהוי גרף ונגזרת, קיצון של קוסינוסים ומספר חיתוכים", "confidence": "high", "note": ""},
   {"id": "35482-2023-1-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "asymptote", "extremum", "graph-transformation", "parameter"], "summary": "חקירת מנה מעריכית, השלמת סקיצה והזזה אנכית", "confidence": "high", "note": ""},
-  {"id": "35482-2023-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "parameter", "extremum", "antiderivative"], "summary": "חקירת פולינום ב־ln x עם פרמטר וקיצון קדומה", "confidence": "high", "note": ""}
+  {"id": "35482-2023-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "parameter", "extremum", "antiderivative", "absolute-value"], "summary": "חקירת פולינום ב־ln x עם פרמטר וקיצון קדומה", "confidence": "high", "note": ""}
 ] }
