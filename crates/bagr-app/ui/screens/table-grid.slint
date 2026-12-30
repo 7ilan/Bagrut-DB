@@ -145,9 +145,14 @@ export component Grid inherits Rectangle {
     // The right end is where the table begins, and it stays there when the width changes.
     property <length> from-right <=> TableView.from-right;
     property <length> hidden-width: max(0px, content-width - self.width);
-    function follow() { area.offset-x = max(0px, hidden-width - from-right); area.place-x(); }
-    changed hidden-width => { from-right = min(from-right, hidden-width); follow(); }
-    changed from-right => { follow(); }
+    // How far everything is moved sideways. The headings, the labels, the rules and the cells are all placed by this
+    // binding and never by a copy of it: `changed` misses what changes before the first frame, and then a copy is wrong.
+    property <length> aside: max(0px, hidden-width - max(0px, from-right));
+    // The scroll area only has to be told, for its bar and for the wheel. What it has not caught up with is made good.
+    property <length> behind: area.shown-x - aside;
+    function follow() { area.offset-x = aside; area.place-x(); }
+    changed aside => { follow(); }
+    changed behind => { if (behind != 0px) { follow(); } }
     init => { follow(); report(); }
     changed width => { report(); }
     property <length> area-x: grid.absolute-position.x;
@@ -167,7 +172,7 @@ export component Grid inherits Rectangle {
 
     // An answer is read from its beginning.
     property <bool> filtered: TableView.filtered;
-    changed filtered => { from-right = 0px; follow(); }
+    changed filtered => { from-right = 0px; }
 
     // One animation for all fresh markers. It ends in 1, so cells that scroll into view later are complete.
     property <bool> sweep-runs: true;
@@ -188,10 +193,9 @@ export component Grid inherits Rectangle {
     changed moves => {
         area.reveal(TableView.current-place * m.row, m.row + (hidden-width > 0px ? 12px : 0px));
         let left = right-of(TableView.current-column + 1) - 6px;
-        if (left - left-edge < area.offset-x) { area.offset-x = max(0px, left - left-edge); }
         let right = right-of(TableView.current-column) + labels + 6px;
-        if (right > area.offset-x + area.width) { area.offset-x = min(hidden-width, right - area.width); }
-        from-right = hidden-width - area.offset-x;
+        if (left - left-edge < aside) { from-right = hidden-width - max(0px, left - left-edge); }
+        else if (right > aside + area.width) { from-right = max(0px, hidden-width - (right - area.width)); }
         grid.focus();
     }
 
@@ -201,7 +205,7 @@ export component Grid inherits Rectangle {
         height: root.header;
         clip: true;
         Rectangle {
-            x: -area.offset-x;
+            x: -root.aside;
             width: root.content-width;
             for band in root.banded ? TableView.bands : []: Rectangle {
                 x: root.right-of(band.from + band.count) + 6px;
@@ -284,7 +288,7 @@ export component Grid inherits Rectangle {
                     // From the cells, too, because they are inside.
                     over := TouchArea {
                         Rectangle {
-                            x: area.offset-x + root.left-edge;
+                            x: area.shown-x + root.left-edge;
                             width: area.width - root.m.year - root.left-edge;
                             background: Theme.hover;
                             opacity: over.has-hover ? 1 : 0;
@@ -293,7 +297,7 @@ export component Grid inherits Rectangle {
                         for cell in row.cells: Cell {
                             // In the middle of its column. One paper alone does not get a button as wide as the window.
                             property <length> place: root.right-of(cell.column) - root.right-of(cell.column + 1) - 2 * root.m.gap-x;
-                            x: root.right-of(cell.column + 1) + root.m.gap-x + round((self.place - self.width) / 2px) * 1px;
+                            x: root.behind + root.right-of(cell.column + 1) + root.m.gap-x + round((self.place - self.width) / 2px) * 1px;
                             y: root.m.gap-y;
                             width: min(self.place, round(24 * root.m.text / 1px) * 1px);
                             height: root.m.row - 2 * root.m.gap-y;
@@ -303,9 +307,9 @@ export component Grid inherits Rectangle {
                             sweep: root.sweep;
                         }
                         // The labels, and the place of the scroll bar, lie over cells that are scrolled sideways.
-                        Rectangle { x: area.offset-x; width: root.left-edge; background: Theme.surface; }
+                        Rectangle { x: area.shown-x; width: root.left-edge; background: Theme.surface; }
                         Rectangle {
-                            x: area.offset-x + area.width - self.width;
+                            x: area.shown-x + area.width - self.width;
                             width: root.labels;
                             background: Theme.surface;
                             Rectangle {
@@ -331,7 +335,7 @@ export component Grid inherits Rectangle {
                 if slot.near && row.place > 0: Rectangle {
                     property <bool> new-year: row.year != "";
                     property <length> top: root.area-y + row.place * root.m.row - area.offset;
-                    x: area.offset-x + root.left-edge;
+                    x: area.shown-x + root.left-edge;
                     y: round((self.top - self.height / 2) / 1phx) * 1phx - self.top;
                     width: area.width - root.left-edge - (self.new-year ? 0px : root.m.year);
                     height: self.new-year ? root.year-rule : root.sitting-rule;

@@ -52,6 +52,8 @@ export component ScrollArea inherits Rectangle {
     in property <length> content-width: self.width;
     in-out property <length> offset;
     in-out property <length> offset-x;
+    // Where the content really is, which is `offset-x` as soon as it has caught up.
+    out property <length> shown-x: -flick.content-x;
     out property <length> bottom: max(0px, content-height - self.height);
     // The wheel or the bar moved it, not the program.
     callback scrolled();
