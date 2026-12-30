@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35002-2010-1", "questions": [
-  {"id": "35002-2010-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "inequality"], "summary": "פרבולה הפוכה: חיתוך, שליליות, מקסימום ותחום ירידה", "confidence": "high", "note": ""},
-  {"id": "35002-2010-1-q2", "topics": ["algebra"], "contents": ["exponential-equation", "powers-roots"], "summary": "חישוב חזקה שלילית ופתרון משוואה מעריכית", "confidence": "high", "note": ""},
-  {"id": "35002-2010-1-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "linear-function-graph", "inequality"], "summary": "סרטוט תחום אילוצים ומציאת נקודה עם ערך מטרה נתון", "confidence": "high", "note": ""},
-  {"id": "35002-2010-1-q4", "topics": ["analytic-geometry", "plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "similarity"], "summary": "משולש לפי שיעורי קדקודים: אורך צלע, זווית ויחסים בגובה", "confidence": "high", "note": ""},
-  {"id": "35002-2010-1-q5", "topics": ["statistics", "probability"], "contents": ["mean", "linear-equation"], "summary": "שלוש דרגות שכר: מספר פועלים לפי הממוצע והסתברות", "confidence": "high", "note": ""},
-  {"id": "35002-2010-1-q6", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הטלת קובייה עם אותיות שם שלוש פעמים", "confidence": "high", "note": ""}
+  {"id": "35002-2010-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "inequality"], "summary": "פרבולה הפוכה: חיתוך, שליליות, מקסימום ותחום ירידה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35002-2010-1-q2", "topics": ["algebra"], "contents": ["exponential-equation", "powers-roots"], "summary": "חישוב חזקה שלילית ופתרון משוואה מעריכית", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35002-2010-1-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "linear-function-graph", "inequality"], "summary": "סרטוט תחום אילוצים ומציאת נקודה עם ערך מטרה נתון", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35002-2010-1-q4", "topics": ["analytic-geometry", "plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "similarity"], "summary": "משולש לפי שיעורי קדקודים: אורך צלע, זווית ויחסים בגובה", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35002-2010-1-q5", "topics": ["statistics", "probability"], "contents": ["mean", "linear-equation"], "summary": "שלוש דרגות שכר: מספר פועלים לפי הממוצע והסתברות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35002-2010-1-q6", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הטלת קובייה עם אותיות שם שלוש פעמים", "confidence": "high", "note": "", "difficulty": 3}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35802-2014-6", "questions": [
-  {"id": "35802-2014-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph"], "summary": "פרבולה נתונה: חיתוך עם הציר, נקודה חיובית ותחום שליליות", "confidence": "high", "note": ""},
-  {"id": "35802-2014-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "reading-graph"], "summary": "כיסאות בשורות אולם לפי גרף: הפרש קבוע ואיבר רחוק", "confidence": "high", "note": ""},
-  {"id": "35802-2014-6-q3", "topics": ["financial-mathematics"], "contents": ["compound-interest", "loan-saving", "percentages"], "summary": "השוואת רווח בשתי תוכניות חיסכון לשלוש שנים", "confidence": "high", "note": ""},
-  {"id": "35802-2014-6-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "volume", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שבסיסה מלבן: זווית פאה, צלעות ונפח", "confidence": "high", "note": ""},
-  {"id": "35802-2014-6-q5", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "משחק מזל המשוחק פעמיים: הסתברות לסכומי זכייה", "confidence": "high", "note": ""},
-  {"id": "35802-2014-6-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "ציוני אמנות מתפלגים נורמלית: סטיית תקן, אחוז ומספר", "confidence": "high", "note": ""}
+  {"id": "35802-2014-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph"], "summary": "פרבולה נתונה: חיתוך עם הציר, נקודה חיובית ותחום שליליות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35802-2014-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "reading-graph"], "summary": "כיסאות בשורות אולם לפי גרף: הפרש קבוע ואיבר רחוק", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2014-6-q3", "topics": ["financial-mathematics"], "contents": ["compound-interest", "loan-saving", "percentages"], "summary": "השוואת רווח בשתי תוכניות חיסכון לשלוש שנים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35802-2014-6-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "volume", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שבסיסה מלבן: זווית פאה, צלעות ונפח", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35802-2014-6-q5", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "משחק מזל המשוחק פעמיים: הסתברות לסכומי זכייה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35802-2014-6-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "ציוני אמנות מתפלגים נורמלית: סטיית תקן, אחוז ומספר", "confidence": "high", "note": "", "difficulty": 2}
 ] }

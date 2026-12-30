@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35802-2015-8", "questions": [
-  {"id": "35802-2015-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "inequality"], "summary": "שתי פרבולות: התאמה לגרפים, נקודות חיתוך ותחום עליונות", "confidence": "high", "note": ""},
-  {"id": "35802-2015-8-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "sequence-sum", "area-perimeter"], "summary": "היקפי משולשים בסדרה הנדסית: איבר אחרון וסכום", "confidence": "high", "note": ""},
-  {"id": "35802-2015-8-q3", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry"], "summary": "טרפז לפי שוק ושתי זוויות: גובה, שוק ובסיס", "confidence": "high", "note": ""},
-  {"id": "35802-2015-8-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שבסיסה מלבן: אלכסון, מקצוע צדדי וזווית", "confidence": "high", "note": ""},
-  {"id": "35802-2015-8-q5", "topics": ["probability"], "contents": ["simple-probability", "percentages"], "summary": "סוגי דם ותאימות תרומה: הסתברות שתורם יתאים למקבל", "confidence": "high", "note": ""},
-  {"id": "35802-2015-8-q6", "topics": ["statistics"], "contents": ["mean"], "summary": "ממוצע ציונים של תלמיד לאחר מבחנים נוספים ותיקון טעות", "confidence": "high", "note": ""}
+  {"id": "35802-2015-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "inequality"], "summary": "שתי פרבולות: התאמה לגרפים, נקודות חיתוך ותחום עליונות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2015-8-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "sequence-sum", "area-perimeter"], "summary": "היקפי משולשים בסדרה הנדסית: איבר אחרון וסכום", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2015-8-q3", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry"], "summary": "טרפז לפי שוק ושתי זוויות: גובה, שוק ובסיס", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2015-8-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שבסיסה מלבן: אלכסון, מקצוע צדדי וזווית", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35802-2015-8-q5", "topics": ["probability"], "contents": ["simple-probability", "percentages"], "summary": "סוגי דם ותאימות תרומה: הסתברות שתורם יתאים למקבל", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35802-2015-8-q6", "topics": ["statistics"], "contents": ["mean"], "summary": "ממוצע ציונים של תלמיד לאחר מבחנים נוספים ותיקון טעות", "confidence": "high", "note": "", "difficulty": 1}
 ] }

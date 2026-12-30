@@ -1,5 +1,7 @@
 // What the exam tab shows and what can be done in it. src/screens/exam.rs fills it.
 
+import { LevelStep } from "../components/levels.slint";
+
 export struct ExamTag { id: string, text: string, match: bool }
 
 // Where a PDF is.
@@ -32,6 +34,10 @@ export struct ExamBox {
     // Set on the first question of a chapter.
     chapter: string,
     chapter-about: string,
+    // How hard it is; 0 = not known.
+    level: int,
+    level-text: string,
+    level-match: bool,
     tags: [ExamTag],
     hidden-tags: int,
     match: bool,
@@ -118,6 +124,9 @@ export global ExamView {
     callback add-tag(row: int, topic: bool, id: string);
     callback remove-tag(row: int, topic: bool, id: string);
     callback main-topic(row: int, id: string);
+    // The scale, to choose from when it is edited.
+    in property <[LevelStep]> levels;
+    callback set-level(row: int, level: int);
     callback set-summary(row: int, text: string);
     pure callback suggest(row: int, topic: bool, text: string, now: [ExamTag]) -> [ExamTag];
     callback leave-field();

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35802-2012-8", "questions": [
-  {"id": "35802-2012-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum"], "summary": "פרבולה בצורת מכפלה: חיתוך עם הצירים, קדקוד וסרטוט", "confidence": "high", "note": ""},
-  {"id": "35802-2012-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "תשלומים בסדרה חשבונית: הפרש, תשלום ראשון ומחיר כולל", "confidence": "high", "note": ""},
-  {"id": "35802-2012-8-q3", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "גידול אוכלוסייה באחוז קבוע: חישוב קדימה ואחורה בזמן", "confidence": "high", "note": ""},
-  {"id": "35802-2012-8-q4", "topics": ["solid-trigonometry"], "contents": ["box", "right-triangle-trigonometry", "angle-in-space"], "summary": "תיבה: אלכסון הבסיס, אלכסון התיבה והזווית עם הבסיס", "confidence": "high", "note": ""},
-  {"id": "35802-2012-8-q5", "topics": ["probability"], "contents": ["tree-diagram", "simple-probability"], "summary": "בחירת נציג לפי הטלת מטבע: הסתברות שתלמיד מסוים ייבחר", "confidence": "high", "note": ""},
-  {"id": "35802-2012-8-q6", "topics": ["statistics"], "contents": ["normal-distribution", "mean", "standard-deviation"], "summary": "תנובת חלב מתפלגת נורמלית: ממוצע, סטיית תקן ואחוז", "confidence": "high", "note": ""}
+  {"id": "35802-2012-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum"], "summary": "פרבולה בצורת מכפלה: חיתוך עם הצירים, קדקוד וסרטוט", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35802-2012-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "תשלומים בסדרה חשבונית: הפרש, תשלום ראשון ומחיר כולל", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2012-8-q3", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "גידול אוכלוסייה באחוז קבוע: חישוב קדימה ואחורה בזמן", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35802-2012-8-q4", "topics": ["solid-trigonometry"], "contents": ["box", "right-triangle-trigonometry", "angle-in-space"], "summary": "תיבה: אלכסון הבסיס, אלכסון התיבה והזווית עם הבסיס", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2012-8-q5", "topics": ["probability"], "contents": ["tree-diagram", "simple-probability"], "summary": "בחירת נציג לפי הטלת מטבע: הסתברות שתלמיד מסוים ייבחר", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2012-8-q6", "topics": ["statistics"], "contents": ["normal-distribution", "mean", "standard-deviation"], "summary": "תנובת חלב מתפלגת נורמלית: ממוצע, סטיית תקן ואחוז", "confidence": "high", "note": "", "difficulty": 1}
 ] }

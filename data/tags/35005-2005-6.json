@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35005-2005-6", "questions": [
-  {"id": "35005-2005-6-q1", "topics": ["algebra"], "contents": ["linear-equation", "parameter", "inequality"], "summary": "משוואה עם פרמטר, קיום פתרון וסימן הפתרון", "confidence": "high", "note": ""},
-  {"id": "35005-2005-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "sequence-sum"], "summary": "סדרה המוגדרת בעזרת סכום הנדסי, נוסחת איבר וסכום", "confidence": "high", "note": ""},
-  {"id": "35005-2005-6-q3", "topics": ["plane-geometry"], "contents": ["circle-geometry", "cyclic-quadrilateral", "median-midsegment", "right-triangle", "proof"], "summary": "משולש ישר־זווית ומעגל דרך אמצע היתר, הוכחת שוויון והקבלה", "confidence": "high", "note": ""},
-  {"id": "35005-2005-6-q4", "topics": ["plane-geometry"], "contents": ["trapezoid", "median-midsegment", "right-triangle", "proof"], "summary": "טרפז ישר־זווית, אלכסון חוצה גובה, הוכחת שוויון קטעים", "confidence": "high", "note": ""},
-  {"id": "35005-2005-6-q5", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability", "binomial"], "summary": "מכונת אמת ונחקרים משקרים, הסתברות מותנית ובינומית", "confidence": "high", "note": ""},
-  {"id": "35005-2005-6-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "independent-events"], "summary": "קשר בין לימודים במכון להצלחה בפסיכומטרי", "confidence": "high", "note": ""}
+  {"id": "35005-2005-6-q1", "topics": ["algebra"], "contents": ["linear-equation", "parameter", "inequality"], "summary": "משוואה עם פרמטר, קיום פתרון וסימן הפתרון", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2005-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "sequence-sum"], "summary": "סדרה המוגדרת בעזרת סכום הנדסי, נוסחת איבר וסכום", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2005-6-q3", "topics": ["plane-geometry"], "contents": ["circle-geometry", "cyclic-quadrilateral", "median-midsegment", "right-triangle", "proof"], "summary": "משולש ישר־זווית ומעגל דרך אמצע היתר, הוכחת שוויון והקבלה", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35005-2005-6-q4", "topics": ["plane-geometry"], "contents": ["trapezoid", "median-midsegment", "right-triangle", "proof"], "summary": "טרפז ישר־זווית, אלכסון חוצה גובה, הוכחת שוויון קטעים", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35005-2005-6-q5", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability", "binomial"], "summary": "מכונת אמת ונחקרים משקרים, הסתברות מותנית ובינומית", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2005-6-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "independent-events"], "summary": "קשר בין לימודים במכון להצלחה בפסיכומטרי", "confidence": "high", "note": "", "difficulty": 1}
 ] }

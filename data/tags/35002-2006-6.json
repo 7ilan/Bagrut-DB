@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35002-2006-6", "questions": [
-  {"id": "35002-2006-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "function-investigation", "extremum"], "summary": "פרבולה: חיתוך עם הצירים, קדקוד ותחום עלייה", "confidence": "high", "note": ""},
-  {"id": "35002-2006-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "sequence-sum"], "summary": "מרחק הליכה שקטן בכל שעה ביחס קבוע: מרחק ראשון וכולל", "confidence": "high", "note": ""},
-  {"id": "35002-2006-6-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "linear-function-graph", "inequality"], "summary": "סרטוט התחום האפשרי של מערכת אילוצים לינאריים", "confidence": "high", "note": ""},
-  {"id": "35002-2006-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry"], "summary": "מגלשה וסולם בגן שעשועים: גובה המגלשה ואורך הסולם", "confidence": "high", "note": ""},
-  {"id": "35002-2006-6-q5", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה שבסיסה מלבן: אלכסון הבסיס, גובה ומקצוע צדדי", "confidence": "high", "note": ""},
-  {"id": "35002-2006-6-q6", "topics": ["statistics"], "contents": ["mean", "standard-deviation"], "summary": "הוספת חודש להוצאות משפחה בלי שינוי בממוצע וסטיית תקן", "confidence": "high", "note": ""}
+  {"id": "35002-2006-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "function-investigation", "extremum"], "summary": "פרבולה: חיתוך עם הצירים, קדקוד ותחום עלייה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35002-2006-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "sequence-sum"], "summary": "מרחק הליכה שקטן בכל שעה ביחס קבוע: מרחק ראשון וכולל", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35002-2006-6-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "linear-function-graph", "inequality"], "summary": "סרטוט התחום האפשרי של מערכת אילוצים לינאריים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35002-2006-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry"], "summary": "מגלשה וסולם בגן שעשועים: גובה המגלשה ואורך הסולם", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35002-2006-6-q5", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה שבסיסה מלבן: אלכסון הבסיס, גובה ומקצוע צדדי", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35002-2006-6-q6", "topics": ["statistics"], "contents": ["mean", "standard-deviation"], "summary": "הוספת חודש להוצאות משפחה בלי שינוי בממוצע וסטיית תקן", "confidence": "high", "note": "", "difficulty": 2}
 ] }

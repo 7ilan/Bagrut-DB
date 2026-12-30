@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35372-2025-6", "questions": [
-  {"id": "35372-2025-6-q1", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality", "system-of-equations"], "summary": "מארזי שוקולד וחטיפים: אילוצים, קודקודי התחום ורווח מקסימלי", "confidence": "high", "note": ""},
-  {"id": "35372-2025-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "isosceles-triangle", "area-perimeter", "median-midsegment"], "summary": "משולש ישר־זווית במערכת צירים: קודקודים, שוויון צלעות והיקף מרובע", "confidence": "high", "note": ""},
-  {"id": "35372-2025-6-q3", "topics": ["statistics"], "contents": ["normal-distribution", "mean"], "summary": "ציוני מבחן במתמטיקה בהתפלגות נורמלית: ממוצע, אחוזים ומספר תלמידים", "confidence": "high", "note": ""},
-  {"id": "35372-2025-6-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "quadratic-equation"], "summary": "מסלול כדור לסל בצורת פרבולה: גובה זריקה, מקסימום ומרחק", "confidence": "high", "note": ""},
-  {"id": "35372-2025-6-q5", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "מבנה קוביות: תרשים מספרים, מבטים צדדיים והורדת קוביות", "confidence": "high", "note": ""},
-  {"id": "35372-2025-6-q6", "topics": ["solid-trigonometry"], "contents": ["box", "cylinder", "volume", "surface-area", "percentages"], "summary": "מקרר בצורת תיבה וסירים גליליים: נפחים, גבהים והתאמה למדף", "confidence": "high", "note": ""}
+  {"id": "35372-2025-6-q1", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality", "system-of-equations"], "summary": "מארזי שוקולד וחטיפים: אילוצים, קודקודי התחום ורווח מקסימלי", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35372-2025-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "isosceles-triangle", "area-perimeter", "median-midsegment"], "summary": "משולש ישר־זווית במערכת צירים: קודקודים, שוויון צלעות והיקף מרובע", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35372-2025-6-q3", "topics": ["statistics"], "contents": ["normal-distribution", "mean"], "summary": "ציוני מבחן במתמטיקה בהתפלגות נורמלית: ממוצע, אחוזים ומספר תלמידים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35372-2025-6-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "quadratic-equation"], "summary": "מסלול כדור לסל בצורת פרבולה: גובה זריקה, מקסימום ומרחק", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35372-2025-6-q5", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "מבנה קוביות: תרשים מספרים, מבטים צדדיים והורדת קוביות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35372-2025-6-q6", "topics": ["solid-trigonometry"], "contents": ["box", "cylinder", "volume", "surface-area", "percentages"], "summary": "מקרר בצורת תיבה וסירים גליליים: נפחים, גבהים והתאמה למדף", "confidence": "high", "note": "", "difficulty": 3}
 ] }

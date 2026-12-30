@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35381-2025-8", "questions": [
-  {"id": "35381-2025-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "system-of-equations"], "summary": "פרבולה וישר: זיהוי, קדקוד, עלייה ונקודות חיתוך", "confidence": "high", "note": ""},
-  {"id": "35381-2025-8-q2", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "מוטות ברזל בשני קירות בסדרה חשבונית ומחירם", "confidence": "high", "note": ""},
-  {"id": "35381-2025-8-q3", "topics": ["growth-decay", "graph-reading"], "contents": ["percentages", "reading-graph"], "summary": "בדיקת דרכונים: גידול באחוזים מול מספר קבוע", "confidence": "high", "note": ""},
-  {"id": "35381-2025-8-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "trapezoid", "area-perimeter"], "summary": "טרפז עם שני גבהים: גובה, זווית ושטח", "confidence": "high", "note": ""},
-  {"id": "35381-2025-8-q5", "topics": ["statistics", "graph-reading"], "contents": ["mean", "median-mode", "chart", "percentages"], "summary": "מחירי חבילות נופש: ממוצע, חציון ודיאגרמת עוגה", "confidence": "high", "note": ""},
-  {"id": "35381-2025-8-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "אורך גבעולי צמחים: סטיית תקן, אחוזים ומספר לייצוא", "confidence": "high", "note": ""}
+  {"id": "35381-2025-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "system-of-equations"], "summary": "פרבולה וישר: זיהוי, קדקוד, עלייה ונקודות חיתוך", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35381-2025-8-q2", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "מוטות ברזל בשני קירות בסדרה חשבונית ומחירם", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35381-2025-8-q3", "topics": ["growth-decay", "graph-reading"], "contents": ["percentages", "reading-graph"], "summary": "בדיקת דרכונים: גידול באחוזים מול מספר קבוע", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35381-2025-8-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "trapezoid", "area-perimeter"], "summary": "טרפז עם שני גבהים: גובה, זווית ושטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35381-2025-8-q5", "topics": ["statistics", "graph-reading"], "contents": ["mean", "median-mode", "chart", "percentages"], "summary": "מחירי חבילות נופש: ממוצע, חציון ודיאגרמת עוגה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2025-8-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "אורך גבעולי צמחים: סטיית תקן, אחוזים ומספר לייצוא", "confidence": "high", "note": "", "difficulty": 1}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35371-2022-1", "questions": [
-  {"id": "35371-2022-1-q1", "topics": ["growth-decay", "graph-reading"], "contents": ["reading-graph", "percentages", "rate-of-change"], "summary": "כמות מים בשתי בריכות בגידול ובדעיכה מעריכיים לפי גרף", "confidence": "high", "note": ""},
-  {"id": "35371-2022-1-q2", "topics": ["probability"], "contents": ["tree-diagram", "simple-probability"], "summary": "הוצאת שטרות מארנק ללא החזרה והסתברות שיספיקו לתשלום", "confidence": "high", "note": ""},
-  {"id": "35371-2022-1-q3", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "motion"], "summary": "מסוק וספינה, גובה ומרחק לפי זוויות עומק וזמן טיסה", "confidence": "high", "note": ""},
-  {"id": "35371-2022-1-q4", "topics": ["plane-geometry"], "contents": ["similarity", "right-triangle", "ratio"], "summary": "הגשה בטניס, משולשים דומים וחישוב גובה הרשת", "confidence": "high", "note": ""},
-  {"id": "35371-2022-1-q5", "topics": ["linear-functions", "financial-mathematics"], "contents": ["linear-function-graph", "linear-equation", "buying-selling"], "summary": "שלושה מסלולי תשלום סלולרי והתאמת ישרים ומשוואות", "confidence": "high", "note": ""},
-  {"id": "35371-2022-1-q6", "topics": ["statistics", "graph-reading"], "contents": ["chart", "frequency-table", "mean", "median-mode", "standard-deviation"], "summary": "דיאגרמת עיגול של ספרים, ממוצע, שכיח ושינוי בסטיית תקן", "confidence": "high", "note": ""}
+  {"id": "35371-2022-1-q1", "topics": ["growth-decay", "graph-reading"], "contents": ["reading-graph", "percentages", "rate-of-change"], "summary": "כמות מים בשתי בריכות בגידול ובדעיכה מעריכיים לפי גרף", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35371-2022-1-q2", "topics": ["probability"], "contents": ["tree-diagram", "simple-probability"], "summary": "הוצאת שטרות מארנק ללא החזרה והסתברות שיספיקו לתשלום", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35371-2022-1-q3", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "motion"], "summary": "מסוק וספינה, גובה ומרחק לפי זוויות עומק וזמן טיסה", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35371-2022-1-q4", "topics": ["plane-geometry"], "contents": ["similarity", "right-triangle", "ratio"], "summary": "הגשה בטניס, משולשים דומים וחישוב גובה הרשת", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35371-2022-1-q5", "topics": ["linear-functions", "financial-mathematics"], "contents": ["linear-function-graph", "linear-equation", "buying-selling"], "summary": "שלושה מסלולי תשלום סלולרי והתאמת ישרים ומשוואות", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35371-2022-1-q6", "topics": ["statistics", "graph-reading"], "contents": ["chart", "frequency-table", "mean", "median-mode", "standard-deviation"], "summary": "דיאגרמת עיגול של ספרים, ממוצע, שכיח ושינוי בסטיית תקן", "confidence": "high", "note": "", "difficulty": 2}
 ] }

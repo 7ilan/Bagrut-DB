@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35001-2010-1", "questions": [
-  {"id": "35001-2010-1-q1", "topics": ["graph-reading"], "contents": ["reading-graph", "linear-function-graph"], "summary": "קריאת גרף אורך שיער במשך שנה עם תספורות", "confidence": "high", "note": ""},
-  {"id": "35001-2010-1-q2", "topics": ["word-problems"], "contents": ["percentages", "linear-equation"], "summary": "מציאת סכום כסף שחולק בין שלושה אחים באחוזים", "confidence": "high", "note": ""},
-  {"id": "35001-2010-1-q3", "topics": ["analytic-geometry"], "contents": ["area-perimeter", "median-midsegment"], "summary": "שטחי משולשים הנוצרים על ידי תיכונים במערכת צירים", "confidence": "high", "note": ""},
-  {"id": "35001-2010-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "angle-bisector"], "summary": "אורך חוצה זווית במשולש ישר-זווית", "confidence": "high", "note": ""},
-  {"id": "35001-2010-1-q5", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "reading-graph", "simple-probability"], "summary": "ממוצע והסתברויות לפי דיאגרמת מקלות של ציונים", "confidence": "high", "note": ""},
-  {"id": "35001-2010-1-q6", "topics": ["probability"], "contents": ["independent-events", "simple-probability", "tree-diagram"], "summary": "הסתברויות בסיבוב שתי רולטות עם גזרות שונות", "confidence": "high", "note": ""}
+  {"id": "35001-2010-1-q1", "topics": ["graph-reading"], "contents": ["reading-graph", "linear-function-graph"], "summary": "קריאת גרף אורך שיער במשך שנה עם תספורות", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35001-2010-1-q2", "topics": ["word-problems"], "contents": ["percentages", "linear-equation"], "summary": "מציאת סכום כסף שחולק בין שלושה אחים באחוזים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2010-1-q3", "topics": ["analytic-geometry"], "contents": ["area-perimeter", "median-midsegment"], "summary": "שטחי משולשים הנוצרים על ידי תיכונים במערכת צירים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2010-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "angle-bisector"], "summary": "אורך חוצה זווית במשולש ישר-זווית", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35001-2010-1-q5", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "reading-graph", "simple-probability"], "summary": "ממוצע והסתברויות לפי דיאגרמת מקלות של ציונים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35001-2010-1-q6", "topics": ["probability"], "contents": ["independent-events", "simple-probability", "tree-diagram"], "summary": "הסתברויות בסיבוב שתי רולטות עם גזרות שונות", "confidence": "high", "note": "", "difficulty": 3}
 ] }

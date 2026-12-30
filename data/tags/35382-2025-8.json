@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35382-2025-8", "questions": [
-  {"id": "35382-2025-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "כמות קמח ומחירי פיצות משני סוגים", "confidence": "high", "note": ""},
-  {"id": "35382-2025-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "right-triangle", "median-midsegment"], "summary": "משולש ישר זווית במערכת צירים, אמצע צלע ושטח", "confidence": "high", "note": ""},
-  {"id": "35382-2025-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל החותך את ציר x, משיק והיקף מרובע", "confidence": "high", "note": ""},
-  {"id": "35382-2025-8-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "number-of-solutions"], "summary": "חקירת פונקציה רציונלית, התאמת גרף וישר אופקי", "confidence": "high", "note": ""},
-  {"id": "35382-2025-8-q5", "topics": ["polynomial-functions"], "contents": ["tangent-line", "area-integral"], "summary": "משיק לפולינום ממעלה שלישית והשטח ביניהם", "confidence": "high", "note": ""},
-  {"id": "35382-2025-8-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "parabola-graph", "area-perimeter"], "summary": "מלבן שקודקודו על פרבולה, היקף מקסימלי", "confidence": "high", "note": ""}
+  {"id": "35382-2025-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "כמות קמח ומחירי פיצות משני סוגים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35382-2025-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "right-triangle", "median-midsegment"], "summary": "משולש ישר זווית במערכת צירים, אמצע צלע ושטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2025-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל החותך את ציר x, משיק והיקף מרובע", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35382-2025-8-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "number-of-solutions"], "summary": "חקירת פונקציה רציונלית, התאמת גרף וישר אופקי", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35382-2025-8-q5", "topics": ["polynomial-functions"], "contents": ["tangent-line", "area-integral"], "summary": "משיק לפולינום ממעלה שלישית והשטח ביניהם", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35382-2025-8-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "parabola-graph", "area-perimeter"], "summary": "מלבן שקודקודו על פרבולה, היקף מקסימלי", "confidence": "high", "note": "", "difficulty": 3}
 ] }

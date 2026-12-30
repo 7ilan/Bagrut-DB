@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35382-2020-8", "questions": [
-  {"id": "35382-2020-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "ירקן קונה ומוכר עגבניות ופלפלים: כמויות ואחוז רווח", "confidence": "high", "note": ""},
-  {"id": "35382-2020-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle"], "summary": "ישרים מאונכים במערכת צירים: קודקודים והוכחת מקבילות לציר", "confidence": "high", "note": ""},
-  {"id": "35382-2020-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "area-perimeter"], "summary": "מעגל: חיתוך עם ציר y, משיק ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35382-2020-8-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "tangent-line"], "summary": "פונקציה רציונלית: תחום, ירידה, משיק וחיתוך עם ישר", "confidence": "high", "note": ""},
-  {"id": "35382-2020-8-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral", "linear-function-graph"], "summary": "פרבולה וישר: נקודות חיתוך ושטח כלוא עם הצירים", "confidence": "high", "note": ""},
-  {"id": "35382-2020-8-q6", "topics": ["polynomial-functions"], "contents": ["optimization"], "summary": "נקודה על גרף ממעלה שלישית: סכום מרחקים מהצירים מקסימלי", "confidence": "high", "note": ""}
+  {"id": "35382-2020-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "ירקן קונה ומוכר עגבניות ופלפלים: כמויות ואחוז רווח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2020-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle"], "summary": "ישרים מאונכים במערכת צירים: קודקודים והוכחת מקבילות לציר", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2020-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "area-perimeter"], "summary": "מעגל: חיתוך עם ציר y, משיק ושטח משולש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35382-2020-8-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "tangent-line"], "summary": "פונקציה רציונלית: תחום, ירידה, משיק וחיתוך עם ישר", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35382-2020-8-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral", "linear-function-graph"], "summary": "פרבולה וישר: נקודות חיתוך ושטח כלוא עם הצירים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35382-2020-8-q6", "topics": ["polynomial-functions"], "contents": ["optimization"], "summary": "נקודה על גרף ממעלה שלישית: סכום מרחקים מהצירים מקסימלי", "confidence": "high", "note": "", "difficulty": 4}
 ] }

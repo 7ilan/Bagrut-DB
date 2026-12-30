@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35372-2024-6", "questions": [
-  {"id": "35372-2024-6-q1", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "area-perimeter"], "summary": "משולש שווה־שוקיים במערכת צירים: משוואות ישרים, קודקודים והיקף", "confidence": "high", "note": ""},
-  {"id": "35372-2024-6-q2", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality", "reading-graph"], "summary": "מארזי מתנה מסבונים וקרמים: אילוצים, זיהוי תחום ורווח מקסימלי", "confidence": "high", "note": ""},
-  {"id": "35372-2024-6-q3", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "משקלי ביצים בהתפלגות נורמלית: סטיית תקן, אחוזים ומספר ביצים", "confidence": "high", "note": ""},
-  {"id": "35372-2024-6-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "quadratic-equation", "extremum"], "summary": "כמות מוצרים במפעל לפי פונקציה ריבועית: ערכים, מינימום וזמנים", "confidence": "high", "note": ""},
-  {"id": "35372-2024-6-q5", "topics": ["solid-trigonometry"], "contents": ["pyramid", "cone", "volume", "right-triangle"], "summary": "ממתקי שוקולד בצורת פירמידה וחרוט: נפחים, שטח פאה ומארזים", "confidence": "high", "note": ""},
-  {"id": "35372-2024-6-q6", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "מבנה קוביות: זיהוי מבט, תרשים מספרים והשלמה לקובייה", "confidence": "high", "note": ""}
+  {"id": "35372-2024-6-q1", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "area-perimeter"], "summary": "משולש שווה־שוקיים במערכת צירים: משוואות ישרים, קודקודים והיקף", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35372-2024-6-q2", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality", "reading-graph"], "summary": "מארזי מתנה מסבונים וקרמים: אילוצים, זיהוי תחום ורווח מקסימלי", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35372-2024-6-q3", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "משקלי ביצים בהתפלגות נורמלית: סטיית תקן, אחוזים ומספר ביצים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35372-2024-6-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "quadratic-equation", "extremum"], "summary": "כמות מוצרים במפעל לפי פונקציה ריבועית: ערכים, מינימום וזמנים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35372-2024-6-q5", "topics": ["solid-trigonometry"], "contents": ["pyramid", "cone", "volume", "right-triangle"], "summary": "ממתקי שוקולד בצורת פירמידה וחרוט: נפחים, שטח פאה ומארזים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35372-2024-6-q6", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "מבנה קוביות: זיהוי מבט, תרשים מספרים והשלמה לקובייה", "confidence": "high", "note": "", "difficulty": 2}
 ] }

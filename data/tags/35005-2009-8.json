@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35005-2009-8", "questions": [
-  {"id": "35005-2009-8-q1", "topics": ["quadratic-functions"], "contents": ["parameter", "parabola-graph", "inequality"], "summary": "ערכי פרמטר לנקודות משותפות של פרבולה וציר x", "confidence": "high", "note": ""},
-  {"id": "35005-2009-8-q2", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "כיסאות בשורות בשני אגפי אולם, מספר השורות", "confidence": "high", "note": ""},
-  {"id": "35005-2009-8-q3", "topics": ["plane-geometry"], "contents": ["median-midsegment", "isosceles-triangle", "right-triangle", "proof"], "summary": "נקודה במרחק שווה מקדקודים, קטע אמצעים ושוויון שוקיים", "confidence": "high", "note": ""},
-  {"id": "35005-2009-8-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "congruence", "isosceles-triangle", "proof"], "summary": "מיתרים שהמשכיהם נפגשים ואנכים מהמרכז, הוכחות", "confidence": "high", "note": ""},
-  {"id": "35005-2009-8-q5", "topics": ["probability"], "contents": ["conditional-probability", "tree-diagram"], "summary": "תלמיד היודע חצי מהשאלות ומנחש את השאר", "confidence": "high", "note": ""},
-  {"id": "35005-2009-8-q6", "topics": ["probability"], "contents": ["conditional-probability"], "summary": "תיאור אדם, סבירות שהוא שופט או מורה", "confidence": "high", "note": ""}
+  {"id": "35005-2009-8-q1", "topics": ["quadratic-functions"], "contents": ["parameter", "parabola-graph", "inequality"], "summary": "ערכי פרמטר לנקודות משותפות של פרבולה וציר x", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35005-2009-8-q2", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "כיסאות בשורות בשני אגפי אולם, מספר השורות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2009-8-q3", "topics": ["plane-geometry"], "contents": ["median-midsegment", "isosceles-triangle", "right-triangle", "proof"], "summary": "נקודה במרחק שווה מקדקודים, קטע אמצעים ושוויון שוקיים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35005-2009-8-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "congruence", "isosceles-triangle", "proof"], "summary": "מיתרים שהמשכיהם נפגשים ואנכים מהמרכז, הוכחות", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35005-2009-8-q5", "topics": ["probability"], "contents": ["conditional-probability", "tree-diagram"], "summary": "תלמיד היודע חצי מהשאלות ומנחש את השאר", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2009-8-q6", "topics": ["probability"], "contents": ["conditional-probability"], "summary": "תיאור אדם, סבירות שהוא שופט או מורה", "confidence": "high", "note": "", "difficulty": 3}
 ] }

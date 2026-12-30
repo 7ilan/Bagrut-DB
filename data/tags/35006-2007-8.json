@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35006-2007-8", "questions": [
-  {"id": "35006-2007-8-q1", "topics": ["word-problems"], "contents": ["work-rate", "parameter", "inequality"], "summary": "מילוי ברכה בשני צינורות בהבעה באמצעות פרמטר", "confidence": "high", "note": ""},
-  {"id": "35006-2007-8-q2", "topics": ["induction"], "contents": ["proof", "sequence-sum", "arithmetic-sequence"], "summary": "הוכחת נוסחת סכום וספירת איברים חיוביים בסדרה", "confidence": "high", "note": ""},
-  {"id": "35006-2007-8-q3", "topics": ["rational-functions"], "contents": ["derivative-graph", "inflection", "area-integral", "antiderivative"], "summary": "שרטוט גרף מגרף הנגזרת ושטח תחת הנגזרת השנייה", "confidence": "high", "note": ""},
-  {"id": "35006-2007-8-q4", "topics": ["root-functions"], "contents": ["tangent-line", "extremum"], "summary": "מציאת המשיק בעל השיפוע המינימלי וזוויתו", "confidence": "high", "note": ""},
-  {"id": "35006-2007-8-q5", "topics": ["solid-trigonometry"], "contents": ["prism", "angle-in-space", "right-triangle-trigonometry", "cosine-law"], "summary": "מנסרה משולשת ישרה: גובה וזווית מישור עם הבסיס", "confidence": "high", "note": ""}
+  {"id": "35006-2007-8-q1", "topics": ["word-problems"], "contents": ["work-rate", "parameter", "inequality"], "summary": "מילוי ברכה בשני צינורות בהבעה באמצעות פרמטר", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35006-2007-8-q2", "topics": ["induction"], "contents": ["proof", "sequence-sum", "arithmetic-sequence"], "summary": "הוכחת נוסחת סכום וספירת איברים חיוביים בסדרה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2007-8-q3", "topics": ["rational-functions"], "contents": ["derivative-graph", "inflection", "area-integral", "antiderivative"], "summary": "שרטוט גרף מגרף הנגזרת ושטח תחת הנגזרת השנייה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2007-8-q4", "topics": ["root-functions"], "contents": ["tangent-line", "extremum"], "summary": "מציאת המשיק בעל השיפוע המינימלי וזוויתו", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35006-2007-8-q5", "topics": ["solid-trigonometry"], "contents": ["prism", "angle-in-space", "right-triangle-trigonometry", "cosine-law"], "summary": "מנסרה משולשת ישרה: גובה וזווית מישור עם הבסיס", "confidence": "high", "note": "", "difficulty": 1}
 ] }

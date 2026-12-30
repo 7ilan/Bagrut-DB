@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35005-2013-8", "questions": [
-  {"id": "35005-2013-8-q1", "topics": ["algebra"], "contents": ["system-of-equations", "parameter", "inequality"], "summary": "מערכת משוואות עם פרמטר וסימן הפתרונות", "confidence": "high", "note": ""},
-  {"id": "35005-2013-8-q2", "topics": ["sequences"], "contents": ["recursive-sequence", "arithmetic-sequence", "parameter", "proof"], "summary": "סדרה לפי כלל נסיגה וסדרה חשבונית נגזרת", "confidence": "high", "note": ""},
-  {"id": "35005-2013-8-q3", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "similarity", "right-triangle"], "summary": "ריבוע ומעגל משיק לצלעו, דמיון וחישוב צלע", "confidence": "high", "note": ""},
-  {"id": "35005-2013-8-q4", "topics": ["plane-geometry"], "contents": ["congruence", "similarity", "proof"], "summary": "משולש וישר מקביל לצלע, חפיפה, דמיון ואורך", "confidence": "high", "note": ""},
-  {"id": "35005-2013-8-q5", "topics": ["probability"], "contents": ["binomial", "independent-events"], "summary": "קלעים חובבים ומיומן הפוגעים במטרה", "confidence": "high", "note": ""},
-  {"id": "35005-2013-8-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "independent-events"], "summary": "ביצים סדוקות משלושה סוגים וקשר סטטיסטי", "confidence": "high", "note": ""}
+  {"id": "35005-2013-8-q1", "topics": ["algebra"], "contents": ["system-of-equations", "parameter", "inequality"], "summary": "מערכת משוואות עם פרמטר וסימן הפתרונות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35005-2013-8-q2", "topics": ["sequences"], "contents": ["recursive-sequence", "arithmetic-sequence", "parameter", "proof"], "summary": "סדרה לפי כלל נסיגה וסדרה חשבונית נגזרת", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35005-2013-8-q3", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "similarity", "right-triangle"], "summary": "ריבוע ומעגל משיק לצלעו, דמיון וחישוב צלע", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35005-2013-8-q4", "topics": ["plane-geometry"], "contents": ["congruence", "similarity", "proof"], "summary": "משולש וישר מקביל לצלע, חפיפה, דמיון ואורך", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35005-2013-8-q5", "topics": ["probability"], "contents": ["binomial", "independent-events"], "summary": "קלעים חובבים ומיומן הפוגעים במטרה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2013-8-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "independent-events"], "summary": "ביצים סדוקות משלושה סוגים וקשר סטטיסטי", "confidence": "high", "note": "", "difficulty": 1}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35382-2023-1", "questions": [
-  {"id": "35382-2023-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "מחירי חולצות עם הדפס ובלי, שינוי מחירים והזמנה", "confidence": "high", "note": ""},
-  {"id": "35382-2023-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "area-perimeter", "right-triangle"], "summary": "משולש ישר זווית במערכת צירים: ישרים, אמצע ושטח", "confidence": "high", "note": ""},
-  {"id": "35382-2023-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל עם שני קטרים, משיק ושטח טרפז", "confidence": "high", "note": ""},
-  {"id": "35382-2023-1-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "number-of-solutions"], "summary": "תחום, קיצון ומספר חיתוכים של פונקציית שורש", "confidence": "high", "note": ""},
-  {"id": "35382-2023-1-q5", "topics": ["polynomial-functions"], "contents": ["area-integral", "graph-matching"], "summary": "זיהוי שני פולינומים, נקודת חיתוך ושטח ביניהם", "confidence": "high", "note": ""},
-  {"id": "35382-2023-1-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "parabola-graph", "linear-function-graph", "area-perimeter"], "summary": "משולש בין פרבולה לישר, שטח מקסימלי", "confidence": "high", "note": ""}
+  {"id": "35382-2023-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "מחירי חולצות עם הדפס ובלי, שינוי מחירים והזמנה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35382-2023-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "area-perimeter", "right-triangle"], "summary": "משולש ישר זווית במערכת צירים: ישרים, אמצע ושטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2023-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל עם שני קטרים, משיק ושטח טרפז", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35382-2023-1-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "number-of-solutions"], "summary": "תחום, קיצון ומספר חיתוכים של פונקציית שורש", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2023-1-q5", "topics": ["polynomial-functions"], "contents": ["area-integral", "graph-matching"], "summary": "זיהוי שני פולינומים, נקודת חיתוך ושטח ביניהם", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2023-1-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "parabola-graph", "linear-function-graph", "area-perimeter"], "summary": "משולש בין פרבולה לישר, שטח מקסימלי", "confidence": "high", "note": "", "difficulty": 3}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35006-2004-6", "questions": [
-  {"id": "35006-2004-6-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations", "quadratic-equation"], "summary": "שתי מכוניות זו לקראת זו, מציאת מרחק ומהירויות", "confidence": "high", "note": ""},
-  {"id": "35006-2004-6-q2", "topics": ["sequences"], "contents": ["recursive-sequence", "arithmetic-sequence", "sequence-sum", "proof", "parameter"], "summary": "סדרה לפי כלל נסיגה: תת־סדרות חשבוניות וסכום שאינו תלוי בפרמטר", "confidence": "high", "note": ""},
-  {"id": "35006-2004-6-q3", "topics": ["induction"], "contents": ["proof", "inequality"], "summary": "הוכחת אי־שוויון על סכום הופכי ריבועים באינדוקציה", "confidence": "high", "note": ""},
-  {"id": "35006-2004-6-q4", "topics": ["trigonometric-functions"], "contents": ["extremum", "tangent-line", "trigonometric-equation", "parameter"], "summary": "פונקציה עם חזקה של סינוס, משיק אופקי ונקודות קיצון", "confidence": "high", "note": ""},
-  {"id": "35006-2004-6-q5", "topics": ["polynomial-functions"], "contents": ["area-integral", "optimization", "parameter", "parabola-graph"], "summary": "שטח תחת פרבולה עד נקודת חיתוך, ומציאת פרמטר לשטח מקסימלי", "confidence": "high", "note": ""},
-  {"id": "35006-2004-6-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "inflection"], "summary": "חקירת x בריבוע ועוד 8 חלקי x: קיצון, פיתול וקעירות", "confidence": "high", "note": ""}
+  {"id": "35006-2004-6-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations", "quadratic-equation"], "summary": "שתי מכוניות זו לקראת זו, מציאת מרחק ומהירויות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2004-6-q2", "topics": ["sequences"], "contents": ["recursive-sequence", "arithmetic-sequence", "sequence-sum", "proof", "parameter"], "summary": "סדרה לפי כלל נסיגה: תת־סדרות חשבוניות וסכום שאינו תלוי בפרמטר", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35006-2004-6-q3", "topics": ["induction"], "contents": ["proof", "inequality"], "summary": "הוכחת אי־שוויון על סכום הופכי ריבועים באינדוקציה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2004-6-q4", "topics": ["trigonometric-functions"], "contents": ["extremum", "tangent-line", "trigonometric-equation", "parameter"], "summary": "פונקציה עם חזקה של סינוס, משיק אופקי ונקודות קיצון", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2004-6-q5", "topics": ["polynomial-functions"], "contents": ["area-integral", "optimization", "parameter", "parabola-graph"], "summary": "שטח תחת פרבולה עד נקודת חיתוך, ומציאת פרמטר לשטח מקסימלי", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35006-2004-6-q6", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "inflection"], "summary": "חקירת x בריבוע ועוד 8 חלקי x: קיצון, פיתול וקעירות", "confidence": "high", "note": "", "difficulty": 2}
 ] }

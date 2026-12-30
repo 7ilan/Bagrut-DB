@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35805-2013-8", "questions": [
-  {"id": "35805-2013-8-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "משחק גולות בסדרה חשבונית: מספר הגולות והתורים", "confidence": "high", "note": ""},
-  {"id": "35805-2013-8-q2", "topics": ["solid-trigonometry"], "contents": ["prism", "volume", "right-triangle-trigonometry", "angle-in-space"], "summary": "מנסרה שבסיסה ישר זווית ושווה שוקיים: נפח וזוויות", "confidence": "high", "note": ""},
-  {"id": "35805-2013-8-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "parameter", "extremum", "number-of-solutions"], "summary": "חקירת פונקציית סינוס עם פרמטרים ומספר פתרונות", "confidence": "high", "note": ""},
-  {"id": "35805-2013-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "asymptote", "exponential-equation"], "summary": "ריבוע ביטוי מעריכי: חקירה, חיתוך עם ישר והתאמת גרף", "confidence": "high", "note": ""},
-  {"id": "35805-2013-8-q5", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "area-integral"], "summary": "חקירת פונקציה רציונלית פשוטה ושטח עם הצירים", "confidence": "high", "note": ""}
+  {"id": "35805-2013-8-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "משחק גולות בסדרה חשבונית: מספר הגולות והתורים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35805-2013-8-q2", "topics": ["solid-trigonometry"], "contents": ["prism", "volume", "right-triangle-trigonometry", "angle-in-space"], "summary": "מנסרה שבסיסה ישר זווית ושווה שוקיים: נפח וזוויות", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35805-2013-8-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "parameter", "extremum", "number-of-solutions"], "summary": "חקירת פונקציית סינוס עם פרמטרים ומספר פתרונות", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35805-2013-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "asymptote", "exponential-equation"], "summary": "ריבוע ביטוי מעריכי: חקירה, חיתוך עם ישר והתאמת גרף", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35805-2013-8-q5", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "area-integral"], "summary": "חקירת פונקציה רציונלית פשוטה ושטח עם הצירים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35003-2013-8", "questions": [
-  {"id": "35003-2013-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "quadratic-equation"], "summary": "סוחר המחלק אריזות תה ומוכר ברווח", "confidence": "high", "note": ""},
-  {"id": "35003-2013-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "circle", "parallelogram"], "summary": "קדקודי מקבילית ובדיקה אם מעגל חוסם משולש", "confidence": "high", "note": ""},
-  {"id": "35003-2013-8-q3", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "area-integral"], "summary": "ישר מאונך והשטח בינו לבין הפרבולה", "confidence": "high", "note": ""},
-  {"id": "35003-2013-8-q4", "topics": ["root-functions"], "contents": ["parameter", "function-investigation", "extremum"], "summary": "חקירה וסקיצה של פונקציית שורש עם פרמטר", "confidence": "high", "note": ""},
-  {"id": "35003-2013-8-q5", "topics": ["rational-functions"], "contents": ["optimization"], "summary": "נקודה על גרף שסכום מרחקיה מהצירים מינימלי", "confidence": "high", "note": ""},
-  {"id": "35003-2013-8-q6", "topics": ["polynomial-functions"], "contents": ["antiderivative", "extremum"], "summary": "מציאת קיצון וערך פונקציה לפי הנגזרת", "confidence": "high", "note": ""}
+  {"id": "35003-2013-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "quadratic-equation"], "summary": "סוחר המחלק אריזות תה ומוכר ברווח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35003-2013-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "circle", "parallelogram"], "summary": "קדקודי מקבילית ובדיקה אם מעגל חוסם משולש", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35003-2013-8-q3", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "area-integral"], "summary": "ישר מאונך והשטח בינו לבין הפרבולה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35003-2013-8-q4", "topics": ["root-functions"], "contents": ["parameter", "function-investigation", "extremum"], "summary": "חקירה וסקיצה של פונקציית שורש עם פרמטר", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35003-2013-8-q5", "topics": ["rational-functions"], "contents": ["optimization"], "summary": "נקודה על גרף שסכום מרחקיה מהצירים מינימלי", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35003-2013-8-q6", "topics": ["polynomial-functions"], "contents": ["antiderivative", "extremum"], "summary": "מציאת קיצון וערך פונקציה לפי הנגזרת", "confidence": "high", "note": "", "difficulty": 3}
 ] }

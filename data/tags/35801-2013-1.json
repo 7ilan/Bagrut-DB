@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35801-2013-1", "questions": [
-  {"id": "35801-2013-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations", "percentages"], "summary": "מחירי שולחן וכיסא ותשלום אחרי ייקור באחוזים", "confidence": "high", "note": ""},
-  {"id": "35801-2013-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "זיהוי נסיעות ברכבת ובמטוס לפי זמן ועלות", "confidence": "high", "note": ""},
-  {"id": "35801-2013-1-q3", "topics": ["algebra"], "contents": ["linear-equation", "area-perimeter"], "summary": "שימוש בנוסחת שטח לפי אלכסונים מאונכים ובידוד אלכסון", "confidence": "high", "note": ""},
-  {"id": "35801-2013-1-q4", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "מלבן במערכת צירים: קדקודים, משוואת צלע ושטח", "confidence": "high", "note": ""},
-  {"id": "35801-2013-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "median-midsegment", "area-perimeter", "right-triangle"], "summary": "משולש ישר־זווית עם תיכון: ניצב, זווית, שטח והיקף", "confidence": "high", "note": ""},
-  {"id": "35801-2013-1-q6", "topics": ["statistics"], "contents": ["frequency-table", "mean", "median-mode"], "summary": "ממוצע, שכיח וחציון של ציונים לפני ואחרי ערעור", "confidence": "high", "note": ""}
+  {"id": "35801-2013-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations", "percentages"], "summary": "מחירי שולחן וכיסא ותשלום אחרי ייקור באחוזים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35801-2013-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "זיהוי נסיעות ברכבת ובמטוס לפי זמן ועלות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35801-2013-1-q3", "topics": ["algebra"], "contents": ["linear-equation", "area-perimeter"], "summary": "שימוש בנוסחת שטח לפי אלכסונים מאונכים ובידוד אלכסון", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35801-2013-1-q4", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "מלבן במערכת צירים: קדקודים, משוואת צלע ושטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35801-2013-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "median-midsegment", "area-perimeter", "right-triangle"], "summary": "משולש ישר־זווית עם תיכון: ניצב, זווית, שטח והיקף", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35801-2013-1-q6", "topics": ["statistics"], "contents": ["frequency-table", "mean", "median-mode"], "summary": "ממוצע, שכיח וחציון של ציונים לפני ואחרי ערעור", "confidence": "high", "note": "", "difficulty": 3}
 ] }

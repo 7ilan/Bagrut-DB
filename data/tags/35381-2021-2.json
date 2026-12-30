@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35381-2021-2", "questions": [
-  {"id": "35381-2021-2-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter"], "summary": "פרבולה דרך הראשית: קדקוד, נקודות ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35381-2021-2-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "buying-selling"], "summary": "מחירי כרטיסים לפי שורות באולם: סדרה חשבונית", "confidence": "high", "note": ""},
-  {"id": "35381-2021-2-q3", "topics": ["growth-decay", "financial-mathematics"], "contents": ["percentages", "loan-saving", "compound-interest"], "summary": "תוכנית חיסכון בריבית קבועה: אחוז הגידול וסכום", "confidence": "high", "note": ""},
-  {"id": "35381-2021-2-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה ישרה שבסיסה מלבן: גובה, גובה פאה וזווית", "confidence": "high", "note": ""},
-  {"id": "35381-2021-2-q5", "topics": ["probability"], "contents": ["independent-events", "simple-probability"], "summary": "קובייה עם אותיות של שם: הטלה אחת ושלוש הטלות", "confidence": "high", "note": ""},
-  {"id": "35381-2021-2-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציוני בחינה ארצית בהתפלגות נורמלית: סטיית תקן ואחוזים", "confidence": "high", "note": ""}
+  {"id": "35381-2021-2-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter"], "summary": "פרבולה דרך הראשית: קדקוד, נקודות ושטח משולש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35381-2021-2-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "buying-selling"], "summary": "מחירי כרטיסים לפי שורות באולם: סדרה חשבונית", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2021-2-q3", "topics": ["growth-decay", "financial-mathematics"], "contents": ["percentages", "loan-saving", "compound-interest"], "summary": "תוכנית חיסכון בריבית קבועה: אחוז הגידול וסכום", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35381-2021-2-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה ישרה שבסיסה מלבן: גובה, גובה פאה וזווית", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35381-2021-2-q5", "topics": ["probability"], "contents": ["independent-events", "simple-probability"], "summary": "קובייה עם אותיות של שם: הטלה אחת ושלוש הטלות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2021-2-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציוני בחינה ארצית בהתפלגות נורמלית: סטיית תקן ואחוזים", "confidence": "high", "note": "", "difficulty": 1}
 ] }

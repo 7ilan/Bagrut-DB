@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35381-2018-6", "questions": [
-  {"id": "35381-2018-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "system-of-equations"], "summary": "פרבולה וישר משיק: קדקוד, עלייה ונקודות משותפות", "confidence": "high", "note": ""},
-  {"id": "35381-2018-6-q2", "topics": ["sequences", "financial-mathematics"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "תשלומים חודשיים בסדרה חשבונית לרכישת טלוויזיה", "confidence": "high", "note": ""},
-  {"id": "35381-2018-6-q3", "topics": ["growth-decay", "financial-mathematics"], "contents": ["loan-saving", "compound-interest", "percentages"], "summary": "הלוואה בריבית, פירעון והשקעת היתרה בחיסכון", "confidence": "high", "note": ""},
-  {"id": "35381-2018-6-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה ישרה עם בסיס מלבן: מקצוע צדדי וזווית", "confidence": "high", "note": ""},
-  {"id": "35381-2018-6-q5", "topics": ["statistics"], "contents": ["mean"], "summary": "ציון נדרש במבחן שישי להעלאת הממוצע", "confidence": "high", "note": ""},
-  {"id": "35381-2018-6-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "גבהי תלמידים: סטיית תקן, אחוז ומספר תלמידים", "confidence": "high", "note": ""}
+  {"id": "35381-2018-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "system-of-equations"], "summary": "פרבולה וישר משיק: קדקוד, עלייה ונקודות משותפות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35381-2018-6-q2", "topics": ["sequences", "financial-mathematics"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "תשלומים חודשיים בסדרה חשבונית לרכישת טלוויזיה", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35381-2018-6-q3", "topics": ["growth-decay", "financial-mathematics"], "contents": ["loan-saving", "compound-interest", "percentages"], "summary": "הלוואה בריבית, פירעון והשקעת היתרה בחיסכון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2018-6-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה ישרה עם בסיס מלבן: מקצוע צדדי וזווית", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35381-2018-6-q5", "topics": ["statistics"], "contents": ["mean"], "summary": "ציון נדרש במבחן שישי להעלאת הממוצע", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35381-2018-6-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "גבהי תלמידים: סטיית תקן, אחוז ומספר תלמידים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

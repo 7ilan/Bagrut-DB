@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35803-2012-1", "questions": [
-  {"id": "35803-2012-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "סוחר שולחנות: מחיר קנייה ומספר שולחנות", "confidence": "high", "note": ""},
-  {"id": "35803-2012-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "מעוין: מפגש אלכסונים, משוואת אלכסון, קדקודים ושטח", "confidence": "high", "note": ""},
-  {"id": "35803-2012-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line", "median-midsegment", "area-perimeter"], "summary": "מעגל עם שני קטרים, משוואת תיכון ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35803-2012-1-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "graph-matching"], "summary": "חקירת 16/x+x-2 והתאמת גרף", "confidence": "high", "note": ""},
-  {"id": "35803-2012-1-q5", "topics": ["polynomial-functions"], "contents": ["tangent-line", "area-integral"], "summary": "משיק לגרף x³+4 והוכחת שוויון שני שטחים", "confidence": "high", "note": ""},
-  {"id": "35803-2012-1-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "parabola-graph"], "summary": "נקודה על פרבולה שסכום שיעוריה מינימלי", "confidence": "high", "note": ""}
+  {"id": "35803-2012-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "סוחר שולחנות: מחיר קנייה ומספר שולחנות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35803-2012-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "מעוין: מפגש אלכסונים, משוואת אלכסון, קדקודים ושטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35803-2012-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line", "median-midsegment", "area-perimeter"], "summary": "מעגל עם שני קטרים, משוואת תיכון ושטח משולש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35803-2012-1-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "graph-matching"], "summary": "חקירת 16/x+x-2 והתאמת גרף", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35803-2012-1-q5", "topics": ["polynomial-functions"], "contents": ["tangent-line", "area-integral"], "summary": "משיק לגרף x³+4 והוכחת שוויון שני שטחים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35803-2012-1-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "parabola-graph"], "summary": "נקודה על פרבולה שסכום שיעוריה מינימלי", "confidence": "high", "note": "", "difficulty": 2}
 ] }

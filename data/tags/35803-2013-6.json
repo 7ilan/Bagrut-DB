@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35803-2013-6", "questions": [
-  {"id": "35803-2013-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages"], "summary": "סוחר טבעות שחלקן אבדו: כמה טבעות נקנו לפי הרווח", "confidence": "high", "note": ""},
-  {"id": "35803-2013-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "trapezoid", "area-perimeter"], "summary": "ישרים מקבילים ואנך: קדקוד ושטח טרפז", "confidence": "high", "note": ""},
-  {"id": "35803-2013-6-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line", "median-midsegment"], "summary": "מעגל דרך הראשית: משוואת ישר, קוטר ותיכון", "confidence": "high", "note": ""},
-  {"id": "35803-2013-6-q4", "topics": ["polynomial-functions"], "contents": ["extremum", "tangent-line", "area-integral"], "summary": "שטח בין x³-3x למשיקים בנקודות הקיצון", "confidence": "high", "note": ""},
-  {"id": "35803-2013-6-q5", "topics": ["rational-functions"], "contents": ["extremum", "tangent-line"], "summary": "קיצון ומפגש שני משיקים לפונקציה רציונלית", "confidence": "high", "note": ""},
-  {"id": "35803-2013-6-q6", "topics": ["rational-functions"], "contents": ["optimization"], "summary": "מספרים חיוביים עם x²y=4: סכום מינימלי", "confidence": "high", "note": ""}
+  {"id": "35803-2013-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages"], "summary": "סוחר טבעות שחלקן אבדו: כמה טבעות נקנו לפי הרווח", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35803-2013-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "trapezoid", "area-perimeter"], "summary": "ישרים מקבילים ואנך: קדקוד ושטח טרפז", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35803-2013-6-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line", "median-midsegment"], "summary": "מעגל דרך הראשית: משוואת ישר, קוטר ותיכון", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35803-2013-6-q4", "topics": ["polynomial-functions"], "contents": ["extremum", "tangent-line", "area-integral"], "summary": "שטח בין x³-3x למשיקים בנקודות הקיצון", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35803-2013-6-q5", "topics": ["rational-functions"], "contents": ["extremum", "tangent-line"], "summary": "קיצון ומפגש שני משיקים לפונקציה רציונלית", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35803-2013-6-q6", "topics": ["rational-functions"], "contents": ["optimization"], "summary": "מספרים חיוביים עם x²y=4: סכום מינימלי", "confidence": "high", "note": "", "difficulty": 2}
 ] }

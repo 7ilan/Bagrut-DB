@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35001-2010-6", "questions": [
-  {"id": "35001-2010-6-q1", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "קריאת גרף טמפרטורות במשך יממה", "confidence": "high", "note": ""},
-  {"id": "35001-2010-6-q2", "topics": ["algebra", "word-problems"], "contents": ["linear-equation"], "summary": "המרת טמפרטורה מפרנהייט לצלזיוס לבדיקת חום", "confidence": "high", "note": ""},
-  {"id": "35001-2010-6-q3", "topics": ["analytic-geometry"], "contents": ["parallelogram", "area-perimeter"], "summary": "קדקודים ושטח של מלבן לפי מפגש האלכסונים", "confidence": "high", "note": ""},
-  {"id": "35001-2010-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "שטחים וזווית במשולש ישר-זווית המחולק בקטע", "confidence": "high", "note": ""},
-  {"id": "35001-2010-6-q5", "topics": ["statistics", "probability"], "contents": ["frequency-table", "mean"], "summary": "טבלת שכיחויות, ממוצע והסתברות מרשימת ציונים", "confidence": "high", "note": ""},
-  {"id": "35001-2010-6-q6", "topics": ["probability"], "contents": ["independent-events"], "summary": "סכומים אפשריים והסתברויותיהם בהטלת שתי קוביות", "confidence": "high", "note": ""}
+  {"id": "35001-2010-6-q1", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "קריאת גרף טמפרטורות במשך יממה", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35001-2010-6-q2", "topics": ["algebra", "word-problems"], "contents": ["linear-equation"], "summary": "המרת טמפרטורה מפרנהייט לצלזיוס לבדיקת חום", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35001-2010-6-q3", "topics": ["analytic-geometry"], "contents": ["parallelogram", "area-perimeter"], "summary": "קדקודים ושטח של מלבן לפי מפגש האלכסונים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2010-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "שטחים וזווית במשולש ישר-זווית המחולק בקטע", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35001-2010-6-q5", "topics": ["statistics", "probability"], "contents": ["frequency-table", "mean"], "summary": "טבלת שכיחויות, ממוצע והסתברות מרשימת ציונים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2010-6-q6", "topics": ["probability"], "contents": ["independent-events"], "summary": "סכומים אפשריים והסתברויותיהם בהטלת שתי קוביות", "confidence": "high", "note": "", "difficulty": 2}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35381-2017-6", "questions": [
-  {"id": "35381-2017-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "inequality"], "summary": "פרבולה וישר: נקודות חיתוך ותחום שבו הישר מעל", "confidence": "high", "note": ""},
-  {"id": "35381-2017-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "כיסאות בשורות תאטרון: איבר, סכום והכנסה מכרטיסים", "confidence": "high", "note": ""},
-  {"id": "35381-2017-6-q3", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "גידול אוכלוסיית עיר באחוז קבוע לפי שנים", "confidence": "high", "note": ""},
-  {"id": "35381-2017-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "isosceles-triangle"], "summary": "מלבן ומשולש שווה שוקיים: זוויות, אלכסון וגובה", "confidence": "high", "note": ""},
-  {"id": "35381-2017-6-q5", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "אפיית עוגה בשני ניסיונות: הסתברות להצלחה", "confidence": "high", "note": ""},
-  {"id": "35381-2017-6-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציוני קבלה נורמליים: אחוז מצטיינים וזכאות להנחה", "confidence": "high", "note": ""}
+  {"id": "35381-2017-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "inequality"], "summary": "פרבולה וישר: נקודות חיתוך ותחום שבו הישר מעל", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2017-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "כיסאות בשורות תאטרון: איבר, סכום והכנסה מכרטיסים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35381-2017-6-q3", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "גידול אוכלוסיית עיר באחוז קבוע לפי שנים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35381-2017-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "isosceles-triangle"], "summary": "מלבן ומשולש שווה שוקיים: זוויות, אלכסון וגובה", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35381-2017-6-q5", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "אפיית עוגה בשני ניסיונות: הסתברות להצלחה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35381-2017-6-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציוני קבלה נורמליים: אחוז מצטיינים וזכאות להנחה", "confidence": "high", "note": "", "difficulty": 1}
 ] }

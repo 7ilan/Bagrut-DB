@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35801-2009-8", "questions": [
-  {"id": "35801-2009-8-q1", "topics": ["algebra"], "contents": ["quadratic-equation"], "summary": "פתרון משוואה עם שברים אלגבריים", "confidence": "high", "note": ""},
-  {"id": "35801-2009-8-q2", "topics": ["word-problems"], "contents": ["percentages", "buying-selling", "linear-equation"], "summary": "מחיר ספר לפני הוזלה באחוזים", "confidence": "high", "note": ""},
-  {"id": "35801-2009-8-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence"], "summary": "הכנסת חמישה איברים בין שני מספרים בסדרה חשבונית", "confidence": "high", "note": ""},
-  {"id": "35801-2009-8-q4", "topics": ["analytic-geometry"], "contents": ["area-perimeter", "right-triangle", "median-midsegment"], "summary": "שטחי משולשים במערכת צירים ואמצע צלע", "confidence": "high", "note": ""},
-  {"id": "35801-2009-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "isosceles-triangle", "area-perimeter"], "summary": "צלעות ושטח של משולש שווה־שוקיים לפי גובה וזוויות", "confidence": "high", "note": ""},
-  {"id": "35801-2009-8-q6", "topics": ["probability"], "contents": ["independent-events"], "summary": "הסתברויות בהטלת קובייה פעם אחת ופעמיים", "confidence": "high", "note": ""}
+  {"id": "35801-2009-8-q1", "topics": ["algebra"], "contents": ["quadratic-equation"], "summary": "פתרון משוואה עם שברים אלגבריים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35801-2009-8-q2", "topics": ["word-problems"], "contents": ["percentages", "buying-selling", "linear-equation"], "summary": "מחיר ספר לפני הוזלה באחוזים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35801-2009-8-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence"], "summary": "הכנסת חמישה איברים בין שני מספרים בסדרה חשבונית", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35801-2009-8-q4", "topics": ["analytic-geometry"], "contents": ["area-perimeter", "right-triangle", "median-midsegment"], "summary": "שטחי משולשים במערכת צירים ואמצע צלע", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35801-2009-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "isosceles-triangle", "area-perimeter"], "summary": "צלעות ושטח של משולש שווה־שוקיים לפי גובה וזוויות", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35801-2009-8-q6", "topics": ["probability"], "contents": ["independent-events"], "summary": "הסתברויות בהטלת קובייה פעם אחת ופעמיים", "confidence": "high", "note": "", "difficulty": 3}
 ] }

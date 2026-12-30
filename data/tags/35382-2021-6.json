@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35382-2021-6", "questions": [
-  {"id": "35382-2021-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "תיקים וארנקים: כמויות, מחיר קנייה ואחוז רווח", "confidence": "high", "note": ""},
-  {"id": "35382-2021-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "median-midsegment"], "summary": "מרובע עם אלכסונים מאונכים: קודקודים ושוויון שטחי משולשים", "confidence": "high", "note": ""},
-  {"id": "35382-2021-6-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic"], "summary": "מעגל: משיק בנקודה ומשוואת מעגל שקוטרו נתון", "confidence": "high", "note": ""},
-  {"id": "35382-2021-6-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "tangent-line"], "summary": "חקירת פונקציית שורש, התאמת גרף ומציאת נקודה לפי שיפוע", "confidence": "high", "note": ""},
-  {"id": "35382-2021-6-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral", "extremum"], "summary": "זיהוי שתי פרבולות והשטח הכלוא ביניהן וציר y", "confidence": "high", "note": ""},
-  {"id": "35382-2021-6-q6", "topics": ["polynomial-functions"], "contents": ["optimization", "extremum", "area-perimeter"], "summary": "מלבן שקודקודו על פולינום ממעלה שלישית, היקף מקסימלי", "confidence": "high", "note": ""}
+  {"id": "35382-2021-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "תיקים וארנקים: כמויות, מחיר קנייה ואחוז רווח", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35382-2021-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "median-midsegment"], "summary": "מרובע עם אלכסונים מאונכים: קודקודים ושוויון שטחי משולשים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35382-2021-6-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic"], "summary": "מעגל: משיק בנקודה ומשוואת מעגל שקוטרו נתון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2021-6-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "tangent-line"], "summary": "חקירת פונקציית שורש, התאמת גרף ומציאת נקודה לפי שיפוע", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2021-6-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral", "extremum"], "summary": "זיהוי שתי פרבולות והשטח הכלוא ביניהן וציר y", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35382-2021-6-q6", "topics": ["polynomial-functions"], "contents": ["optimization", "extremum", "area-perimeter"], "summary": "מלבן שקודקודו על פולינום ממעלה שלישית, היקף מקסימלי", "confidence": "high", "note": "", "difficulty": 5}
 ] }

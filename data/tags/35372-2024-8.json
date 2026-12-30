@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35372-2024-8", "questions": [
-  {"id": "35372-2024-8-q1", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "area-perimeter"], "summary": "מרובע עם אלכסונים מאונכים: משוואות ישרים, קודקודים והיקף", "confidence": "high", "note": ""},
-  {"id": "35372-2024-8-q2", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "מפעל אבקות כביסה עם אילוצי שעות מכונה ורווח מקסימלי", "confidence": "high", "note": ""},
-  {"id": "35372-2024-8-q3", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "מספר עמודים בספרי נוער בהתפלגות נורמלית: סטיית תקן ואחוזים", "confidence": "high", "note": ""},
-  {"id": "35372-2024-8-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "quadratic-equation", "extremum"], "summary": "מסלול טיפוס בצורת פרבולה: גובה תמיכה, אורך, מקסימום וירידה", "confidence": "high", "note": ""},
-  {"id": "35372-2024-8-q5", "topics": ["solid-trigonometry"], "contents": ["box", "cone", "volume", "surface-area"], "summary": "עוגה בצורת תיבה חתוכה לקוביות וקישוטי חרוט: נפחים ושטח", "confidence": "high", "note": ""},
-  {"id": "35372-2024-8-q6", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "שני מבני קוביות: תרשים מספרים, מבטים והשוואת מספר קוביות", "confidence": "high", "note": ""}
+  {"id": "35372-2024-8-q1", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "area-perimeter"], "summary": "מרובע עם אלכסונים מאונכים: משוואות ישרים, קודקודים והיקף", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35372-2024-8-q2", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "מפעל אבקות כביסה עם אילוצי שעות מכונה ורווח מקסימלי", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35372-2024-8-q3", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "מספר עמודים בספרי נוער בהתפלגות נורמלית: סטיית תקן ואחוזים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35372-2024-8-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "quadratic-equation", "extremum"], "summary": "מסלול טיפוס בצורת פרבולה: גובה תמיכה, אורך, מקסימום וירידה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35372-2024-8-q5", "topics": ["solid-trigonometry"], "contents": ["box", "cone", "volume", "surface-area"], "summary": "עוגה בצורת תיבה חתוכה לקוביות וקישוטי חרוט: נפחים ושטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35372-2024-8-q6", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "שני מבני קוביות: תרשים מספרים, מבטים והשוואת מספר קוביות", "confidence": "high", "note": "", "difficulty": 1}
 ] }

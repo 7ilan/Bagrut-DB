@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35371-2026-8", "questions": [
-  {"id": "35371-2026-8-q1", "topics": ["statistics", "graph-reading"], "contents": ["chart", "mean", "percentages", "frequency-table"], "summary": "קליעות לסל באימון ובמשחק, ממוצע ומציאת ערך חסר", "confidence": "high", "note": ""},
-  {"id": "35371-2026-8-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הוצאת כלי כתיבה עם החזרה לפני ואחרי נתינה", "confidence": "high", "note": ""},
-  {"id": "35371-2026-8-q3", "topics": ["plane-geometry"], "contents": ["similarity", "right-triangle", "ratio"], "summary": "מדרגות נעות ועמודי תמיכה, משולשים דומים ואורכים", "confidence": "high", "note": ""},
-  {"id": "35371-2026-8-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "שני סולמות על עמוד תקשורת, אורכים, זוויות ומרחק", "confidence": "high", "note": ""},
-  {"id": "35371-2026-8-q5", "topics": ["growth-decay", "financial-mathematics"], "contents": ["compound-interest", "percentages"], "summary": "חיסכון שגדל באחוזים מול מכונית שמחירה יורד", "confidence": "high", "note": ""},
-  {"id": "35371-2026-8-q6", "topics": ["linear-functions", "financial-mathematics"], "contents": ["linear-function-graph", "linear-equation", "buying-selling"], "summary": "קופות ועד לתיקון מעלית, גרפים, ביטויים ושוויון", "confidence": "high", "note": ""}
+  {"id": "35371-2026-8-q1", "topics": ["statistics", "graph-reading"], "contents": ["chart", "mean", "percentages", "frequency-table"], "summary": "קליעות לסל באימון ובמשחק, ממוצע ומציאת ערך חסר", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35371-2026-8-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הוצאת כלי כתיבה עם החזרה לפני ואחרי נתינה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35371-2026-8-q3", "topics": ["plane-geometry"], "contents": ["similarity", "right-triangle", "ratio"], "summary": "מדרגות נעות ועמודי תמיכה, משולשים דומים ואורכים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35371-2026-8-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "שני סולמות על עמוד תקשורת, אורכים, זוויות ומרחק", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35371-2026-8-q5", "topics": ["growth-decay", "financial-mathematics"], "contents": ["compound-interest", "percentages"], "summary": "חיסכון שגדל באחוזים מול מכונית שמחירה יורד", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35371-2026-8-q6", "topics": ["linear-functions", "financial-mathematics"], "contents": ["linear-function-graph", "linear-equation", "buying-selling"], "summary": "קופות ועד לתיקון מעלית, גרפים, ביטויים ושוויון", "confidence": "high", "note": "", "difficulty": 1}
 ] }

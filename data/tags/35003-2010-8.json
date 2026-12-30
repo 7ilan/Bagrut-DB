@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35003-2010-8", "questions": [
-  {"id": "35003-2010-8-q1", "topics": ["word-problems"], "contents": ["motion", "linear-equation"], "summary": "שני הולכי רגל יוצאים זה לקראת זה", "confidence": "high", "note": ""},
-  {"id": "35003-2010-8-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "מעגל דרך הראשית, מיתרים מקבילים ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35003-2010-8-q3", "topics": ["polynomial-functions"], "contents": ["function-investigation", "extremum", "tangent-line"], "summary": "חקירת פונקציה ממעלה שלישית ומשיקים בנקודות הקיצון", "confidence": "high", "note": ""},
-  {"id": "35003-2010-8-q4", "topics": ["quadratic-functions"], "contents": ["tangent-line", "area-integral", "parabola-graph", "linear-function-graph"], "summary": "יחס שטחים בין פרבולה, משיק וישר ליד ציר y", "confidence": "high", "note": ""},
-  {"id": "35003-2010-8-q5", "topics": ["polynomial-functions"], "contents": ["optimization"], "summary": "שני מספרים בסכום קבוע, מכפלה בריבוע מרבית", "confidence": "high", "note": ""},
-  {"id": "35003-2010-8-q6", "topics": ["rational-functions"], "contents": ["parameter", "tangent-line"], "summary": "פרמטר כך שלשתי פונקציות אותו שיפוע ובדיקת משיק משותף", "confidence": "high", "note": ""}
+  {"id": "35003-2010-8-q1", "topics": ["word-problems"], "contents": ["motion", "linear-equation"], "summary": "שני הולכי רגל יוצאים זה לקראת זה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35003-2010-8-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "מעגל דרך הראשית, מיתרים מקבילים ושטח משולש", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35003-2010-8-q3", "topics": ["polynomial-functions"], "contents": ["function-investigation", "extremum", "tangent-line"], "summary": "חקירת פונקציה ממעלה שלישית ומשיקים בנקודות הקיצון", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35003-2010-8-q4", "topics": ["quadratic-functions"], "contents": ["tangent-line", "area-integral", "parabola-graph", "linear-function-graph"], "summary": "יחס שטחים בין פרבולה, משיק וישר ליד ציר y", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35003-2010-8-q5", "topics": ["polynomial-functions"], "contents": ["optimization"], "summary": "שני מספרים בסכום קבוע, מכפלה בריבוע מרבית", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35003-2010-8-q6", "topics": ["rational-functions"], "contents": ["parameter", "tangent-line"], "summary": "פרמטר כך שלשתי פונקציות אותו שיפוע ובדיקת משיק משותף", "confidence": "high", "note": "", "difficulty": 4}
 ] }

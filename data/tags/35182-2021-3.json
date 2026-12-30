@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2021-3", "questions": [
-  {"id": "35182-2021-3-q1", "topics": ["word-problems"], "contents": ["system-of-equations", "buying-selling"], "summary": "מבוגרים וילדים במוזאון לפי דמי כניסה כוללים", "confidence": "high", "note": ""},
-  {"id": "35182-2021-3-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "השוואת תשלום בשני חניונים לפי גרף מדרגות", "confidence": "high", "note": ""},
-  {"id": "35182-2021-3-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "אורכי שלבים של סולם כסדרה חשבונית", "confidence": "high", "note": ""},
-  {"id": "35182-2021-3-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "שני ישרים וציר x יוצרים משולש: קדקודים ואורך צלע", "confidence": "high", "note": ""},
-  {"id": "35182-2021-3-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry"], "summary": "משולש עם גובה וזווית נתונים: אורך קטע וזווית", "confidence": "high", "note": ""},
-  {"id": "35182-2021-3-q6", "topics": ["probability"], "contents": ["simple-probability", "independent-events"], "summary": "הטלת מטבעות עם אותיות והסתברויות לצירוף", "confidence": "high", "note": ""}
+  {"id": "35182-2021-3-q1", "topics": ["word-problems"], "contents": ["system-of-equations", "buying-selling"], "summary": "מבוגרים וילדים במוזאון לפי דמי כניסה כוללים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2021-3-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "השוואת תשלום בשני חניונים לפי גרף מדרגות", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35182-2021-3-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "אורכי שלבים של סולם כסדרה חשבונית", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35182-2021-3-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "שני ישרים וציר x יוצרים משולש: קדקודים ואורך צלע", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2021-3-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry"], "summary": "משולש עם גובה וזווית נתונים: אורך קטע וזווית", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2021-3-q6", "topics": ["probability"], "contents": ["simple-probability", "independent-events"], "summary": "הטלת מטבעות עם אותיות והסתברויות לצירוף", "confidence": "high", "note": "", "difficulty": 3}
 ] }

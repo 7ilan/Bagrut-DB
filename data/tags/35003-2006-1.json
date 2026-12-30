@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35003-2006-1", "questions": [
-  {"id": "35003-2006-1-q1", "topics": ["word-problems"], "contents": ["percentages", "quadratic-equation", "area-perimeter"], "summary": "שינוי צלעות מלבן ומציאת הצלע לפי השטח החדש", "confidence": "high", "note": ""},
-  {"id": "35003-2006-1-q2", "topics": ["analytic-geometry"], "contents": ["circle", "parameter"], "summary": "מעגל עם פרמטר דרך הראשית ומעגל שקוטרו בין המרכזים", "confidence": "high", "note": ""},
-  {"id": "35003-2006-1-q3", "topics": ["root-functions"], "contents": ["function-investigation", "extremum"], "summary": "תחום, קיצון וסקיצה של פונקציית שורש פחות x", "confidence": "high", "note": ""},
-  {"id": "35003-2006-1-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral"], "summary": "שטח ברביע הראשון בין שתי פרבולות וציר x", "confidence": "high", "note": ""},
-  {"id": "35003-2006-1-q5", "topics": ["quadratic-functions"], "contents": ["optimization", "parabola-graph", "area-perimeter"], "summary": "משולש שקדקודיו על פרבולה ובראשית, שטח מרבי", "confidence": "high", "note": ""}
+  {"id": "35003-2006-1-q1", "topics": ["word-problems"], "contents": ["percentages", "quadratic-equation", "area-perimeter"], "summary": "שינוי צלעות מלבן ומציאת הצלע לפי השטח החדש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35003-2006-1-q2", "topics": ["analytic-geometry"], "contents": ["circle", "parameter"], "summary": "מעגל עם פרמטר דרך הראשית ומעגל שקוטרו בין המרכזים", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35003-2006-1-q3", "topics": ["root-functions"], "contents": ["function-investigation", "extremum"], "summary": "תחום, קיצון וסקיצה של פונקציית שורש פחות x", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35003-2006-1-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral"], "summary": "שטח ברביע הראשון בין שתי פרבולות וציר x", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35003-2006-1-q5", "topics": ["quadratic-functions"], "contents": ["optimization", "parabola-graph", "area-perimeter"], "summary": "משולש שקדקודיו על פרבולה ובראשית, שטח מרבי", "confidence": "high", "note": "", "difficulty": 3}
 ] }

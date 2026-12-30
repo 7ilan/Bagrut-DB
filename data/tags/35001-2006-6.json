@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35001-2006-6", "questions": [
-  {"id": "35001-2006-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "מחיר אגסים לפני התייקרות לפי שתי קניות", "confidence": "high", "note": ""},
-  {"id": "35001-2006-6-q2", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "motion"], "summary": "גרפים של מרחק וזמן לשתי קבוצות צועדים", "confidence": "high", "note": ""},
-  {"id": "35001-2006-6-q3", "topics": ["analytic-geometry"], "contents": ["line"], "summary": "חיתוך ישרים, אמצע קטע ומשוואת ישר", "confidence": "high", "note": ""},
-  {"id": "35001-2006-6-q4", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry", "area-perimeter"], "summary": "צלעות, שטח וזווית בין אלכסונים במלבן", "confidence": "high", "note": ""},
-  {"id": "35001-2006-6-q5", "topics": ["statistics"], "contents": ["frequency-table", "mean", "chart"], "summary": "טבלת שכיחויות, ממוצע ודיאגרמה מרשימת ציונים", "confidence": "high", "note": ""},
-  {"id": "35001-2006-6-q6", "topics": ["probability"], "contents": ["independent-events", "tree-diagram"], "summary": "השוואת סיכויי ניצחון במשחק עם שני סיבובי סביבון", "confidence": "high", "note": ""}
+  {"id": "35001-2006-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "מחיר אגסים לפני התייקרות לפי שתי קניות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2006-6-q2", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "motion"], "summary": "גרפים של מרחק וזמן לשתי קבוצות צועדים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35001-2006-6-q3", "topics": ["analytic-geometry"], "contents": ["line"], "summary": "חיתוך ישרים, אמצע קטע ומשוואת ישר", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2006-6-q4", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry", "area-perimeter"], "summary": "צלעות, שטח וזווית בין אלכסונים במלבן", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35001-2006-6-q5", "topics": ["statistics"], "contents": ["frequency-table", "mean", "chart"], "summary": "טבלת שכיחויות, ממוצע ודיאגרמה מרשימת ציונים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2006-6-q6", "topics": ["probability"], "contents": ["independent-events", "tree-diagram"], "summary": "השוואת סיכויי ניצחון במשחק עם שני סיבובי סביבון", "confidence": "high", "note": "", "difficulty": 3}
 ] }

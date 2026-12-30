@@ -1,9 +1,9 @@
 { "schema": 1, "exam_id": "35005-2007-1", "questions": [
-  {"id": "35005-2007-1-q1", "topics": ["quadratic-functions"], "contents": ["parameter", "parabola-graph", "quadratic-equation"], "summary": "ערכי פרמטר לנקודות משותפות לפרבולה וישר", "confidence": "high", "note": ""},
-  {"id": "35005-2007-1-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "system-of-equations"], "summary": "שלושה איברים בסדרה הנדסית ושינוי היוצר סדרה חדשה", "confidence": "high", "note": ""},
-  {"id": "35005-2007-1-q3", "topics": ["plane-geometry"], "contents": ["circle-geometry", "median-midsegment", "right-triangle", "proof"], "summary": "משולש חסום בחצי מעגל ואנכים מהמרכז, חישוב קטע", "confidence": "high", "note": ""},
-  {"id": "35005-2007-1-q4", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability", "binomial"], "summary": "קובייה ושני כדים, הסתברות מותנית וחזרה על ניסוי", "confidence": "high", "note": ""},
-  {"id": "35005-2007-1-q5", "topics": ["probability"], "contents": ["binomial"], "summary": "מטבע לא הוגן, השוואת הסתברויות בינומיות", "confidence": "high", "note": ""},
-  {"id": "35005-2007-1-q6", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability"], "summary": "בדיקת תקינות אופנוע משומש והסתברות מותנית", "confidence": "high", "note": ""},
-  {"id": "35005-2007-1-q7", "topics": ["probability"], "contents": ["two-way-table", "percentages"], "summary": "בחירת בוגרים לטקס, טבלה וטענות אפליה", "confidence": "high", "note": ""}
+  {"id": "35005-2007-1-q1", "topics": ["quadratic-functions"], "contents": ["parameter", "parabola-graph", "quadratic-equation"], "summary": "ערכי פרמטר לנקודות משותפות לפרבולה וישר", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35005-2007-1-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "system-of-equations"], "summary": "שלושה איברים בסדרה הנדסית ושינוי היוצר סדרה חדשה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2007-1-q3", "topics": ["plane-geometry"], "contents": ["circle-geometry", "median-midsegment", "right-triangle", "proof"], "summary": "משולש חסום בחצי מעגל ואנכים מהמרכז, חישוב קטע", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35005-2007-1-q4", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability", "binomial"], "summary": "קובייה ושני כדים, הסתברות מותנית וחזרה על ניסוי", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2007-1-q5", "topics": ["probability"], "contents": ["binomial"], "summary": "מטבע לא הוגן, השוואת הסתברויות בינומיות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35005-2007-1-q6", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability"], "summary": "בדיקת תקינות אופנוע משומש והסתברות מותנית", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2007-1-q7", "topics": ["probability"], "contents": ["two-way-table", "percentages"], "summary": "בחירת בוגרים לטקס, טבלה וטענות אפליה", "confidence": "high", "note": "", "difficulty": 1}
 ] }

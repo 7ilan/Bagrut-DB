@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35482-2024-6", "questions": [
-  {"id": "35482-2024-6-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "מספר הנוסעים בקרונות רכבת כסדרה חשבונית", "confidence": "high", "note": ""},
-  {"id": "35482-2024-6-q2", "topics": ["solid-trigonometry"], "contents": ["box", "pyramid", "angle-in-space", "volume", "surface-area"], "summary": "תיבה: גובה לפי זווית, שטח פנים ופירמידה פנימית", "confidence": "high", "note": ""},
-  {"id": "35482-2024-6-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "parameter", "tangent-line", "antiderivative"], "summary": "חקירת פונקציה עם סינוס בריבוע וטענות על הקדומה", "confidence": "high", "note": ""},
-  {"id": "35482-2024-6-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "asymptote", "graph-transformation", "number-of-solutions"], "summary": "חקירת מנה מעריכית ופונקציה משוקפת ומוזזת", "confidence": "high", "note": ""},
-  {"id": "35482-2024-6-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "parameter", "graph-matching", "area-integral"], "summary": "חקירת x כפול לוגריתם, התאמת גרפים ושטח", "confidence": "high", "note": ""}
+  {"id": "35482-2024-6-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "מספר הנוסעים בקרונות רכבת כסדרה חשבונית", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35482-2024-6-q2", "topics": ["solid-trigonometry"], "contents": ["box", "pyramid", "angle-in-space", "volume", "surface-area"], "summary": "תיבה: גובה לפי זווית, שטח פנים ופירמידה פנימית", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35482-2024-6-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "parameter", "tangent-line", "antiderivative"], "summary": "חקירת פונקציה עם סינוס בריבוע וטענות על הקדומה", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35482-2024-6-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "asymptote", "graph-transformation", "number-of-solutions"], "summary": "חקירת מנה מעריכית ופונקציה משוקפת ומוזזת", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35482-2024-6-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "parameter", "graph-matching", "area-integral"], "summary": "חקירת x כפול לוגריתם, התאמת גרפים ושטח", "confidence": "high", "note": "", "difficulty": 4}
 ] }

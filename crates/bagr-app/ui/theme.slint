@@ -62,6 +62,13 @@ export global Theme {
     out property <color> tink: dark ? #1B2F28 : #FFFFFC; // toast text
     out property <color> tact: dark ? #0A6A4F : #7ADDB4; // toast action
 
+    // The scale of difficulty, 1 (easy, green) to 5 (hard, red), and the text on it.
+    out property <color> onlevel: dark ? #14201A : #FFFFFF;
+    public pure function level(n: int) -> color {
+        return n <= 1 ? (dark ? #6FD58A : #1E7F3C) : n == 2 ? (dark ? #B5D65A : #587410) : n == 3 ? (dark ? #F5CF4E : #8A6500)
+            : n == 4 ? (dark ? #F7A055 : #B35110) : (dark ? #F98079 : #B8232F);
+    }
+
     // Exam and test pages are white paper in both themes.
     out property <color> paper: #ffffff;
     out property <color> paperink: #16201c;

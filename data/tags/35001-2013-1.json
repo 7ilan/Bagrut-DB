@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35001-2013-1", "questions": [
-  {"id": "35001-2013-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations", "percentages"], "summary": "מחירי שולחן וכיסא לפני ואחרי התייקרות", "confidence": "high", "note": ""},
-  {"id": "35001-2013-1-q2", "topics": ["algebra"], "contents": ["linear-equation", "area-perimeter"], "summary": "נוסחאות שטח למרובע עם אלכסונים מאונכים ולריבוע", "confidence": "high", "note": ""},
-  {"id": "35001-2013-1-q3", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "פענוח תרשים של זמן ועלות נסיעות ברכבת ובמטוס", "confidence": "high", "note": ""},
-  {"id": "35001-2013-1-q4", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "ישרים, קדקודים ושטח של מלבן במערכת צירים", "confidence": "high", "note": ""},
-  {"id": "35001-2013-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "median-midsegment", "area-perimeter"], "summary": "ניצב, שטח, זווית והיקף במשולש עם תיכון", "confidence": "high", "note": ""},
-  {"id": "35001-2013-1-q6", "topics": ["statistics"], "contents": ["percentages"], "summary": "השלמת טבלת היעדרות תלמידים באחוזים לפי כיתה", "confidence": "high", "note": ""}
+  {"id": "35001-2013-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations", "percentages"], "summary": "מחירי שולחן וכיסא לפני ואחרי התייקרות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2013-1-q2", "topics": ["algebra"], "contents": ["linear-equation", "area-perimeter"], "summary": "נוסחאות שטח למרובע עם אלכסונים מאונכים ולריבוע", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35001-2013-1-q3", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "פענוח תרשים של זמן ועלות נסיעות ברכבת ובמטוס", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35001-2013-1-q4", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "ישרים, קדקודים ושטח של מלבן במערכת צירים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2013-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "median-midsegment", "area-perimeter"], "summary": "ניצב, שטח, זווית והיקף במשולש עם תיכון", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35001-2013-1-q6", "topics": ["statistics"], "contents": ["percentages"], "summary": "השלמת טבלת היעדרות תלמידים באחוזים לפי כיתה", "confidence": "high", "note": "", "difficulty": 3}
 ] }

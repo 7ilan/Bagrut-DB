@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35004-2008-8", "questions": [
-  {"id": "35004-2008-8-q1", "topics": ["trigonometric-functions"], "contents": ["parameter", "extremum", "tangent-line"], "summary": "פרמטר לפי הנגזרת, קיצון מוחלט ומצב הדדי של משיקים", "confidence": "high", "note": ""},
-  {"id": "35004-2008-8-q2", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "angle-bisector", "sine-law", "area-perimeter"], "summary": "מלבן וחוצה זווית: אורך קטע וזווית לפי יחס שטחים", "confidence": "high", "note": ""},
-  {"id": "35004-2008-8-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "number-of-solutions"], "summary": "חקירת מנה ריבועית וסקיצה, ובדיקה אם יש חיתוך עם ציר x", "confidence": "high", "note": ""},
-  {"id": "35004-2008-8-q4", "topics": ["exponential-functions"], "contents": ["graph-matching", "tangent-line", "area-integral"], "summary": "התאמת גרפים מעריכיים ושטח בין עקומה, משיק וישר", "confidence": "high", "note": ""},
-  {"id": "35004-2008-8-q5", "topics": ["logarithmic-functions"], "contents": ["optimization", "logarithmic-equation"], "summary": "חיתוך שני גרפים של ln ואורך מרבי של קטע אנכי", "confidence": "high", "note": ""}
+  {"id": "35004-2008-8-q1", "topics": ["trigonometric-functions"], "contents": ["parameter", "extremum", "tangent-line"], "summary": "פרמטר לפי הנגזרת, קיצון מוחלט ומצב הדדי של משיקים", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35004-2008-8-q2", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "angle-bisector", "sine-law", "area-perimeter"], "summary": "מלבן וחוצה זווית: אורך קטע וזווית לפי יחס שטחים", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35004-2008-8-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "number-of-solutions"], "summary": "חקירת מנה ריבועית וסקיצה, ובדיקה אם יש חיתוך עם ציר x", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35004-2008-8-q4", "topics": ["exponential-functions"], "contents": ["graph-matching", "tangent-line", "area-integral"], "summary": "התאמת גרפים מעריכיים ושטח בין עקומה, משיק וישר", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2008-8-q5", "topics": ["logarithmic-functions"], "contents": ["optimization", "logarithmic-equation"], "summary": "חיתוך שני גרפים של ln ואורך מרבי של קטע אנכי", "confidence": "high", "note": "", "difficulty": 3}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2019-1", "questions": [
-  {"id": "35182-2019-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations", "percentages"], "summary": "מחירי שולחן וכיסא לפי שתי קניות והתייקרות באחוזים", "confidence": "high", "note": ""},
-  {"id": "35182-2019-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "השוואת תשלום בשני חניונים לפי גרף מדרגות", "confidence": "high", "note": ""},
-  {"id": "35182-2019-1-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "משכורת הגדלה בסכום קבוע, משכורת חודשית וסך ההשתכרות", "confidence": "high", "note": ""},
-  {"id": "35182-2019-1-q4", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram"], "summary": "מרובע מראשית הצירים, קדקודים לפי משוואות ישרים וישר מקביל", "confidence": "high", "note": ""},
-  {"id": "35182-2019-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "angle-bisector", "right-triangle"], "summary": "חוצה זווית במשולש ישר זווית, חישוב זווית ואורך", "confidence": "high", "note": ""},
-  {"id": "35182-2019-1-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הסתברויות בהטלת קובייה עם מספרים החוזרים על פאות", "confidence": "high", "note": ""}
+  {"id": "35182-2019-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations", "percentages"], "summary": "מחירי שולחן וכיסא לפי שתי קניות והתייקרות באחוזים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2019-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "השוואת תשלום בשני חניונים לפי גרף מדרגות", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35182-2019-1-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "משכורת הגדלה בסכום קבוע, משכורת חודשית וסך ההשתכרות", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2019-1-q4", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram"], "summary": "מרובע מראשית הצירים, קדקודים לפי משוואות ישרים וישר מקביל", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2019-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "angle-bisector", "right-triangle"], "summary": "חוצה זווית במשולש ישר זווית, חישוב זווית ואורך", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35182-2019-1-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הסתברויות בהטלת קובייה עם מספרים החוזרים על פאות", "confidence": "high", "note": "", "difficulty": 2}
 ] }

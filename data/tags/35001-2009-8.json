@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35001-2009-8", "questions": [
-  {"id": "35001-2009-8-q1", "topics": ["algebra"], "contents": ["linear-equation", "quadratic-equation"], "summary": "פתרון משוואה עם שני שברים אלגבריים", "confidence": "high", "note": ""},
-  {"id": "35001-2009-8-q2", "topics": ["word-problems"], "contents": ["percentages", "buying-selling", "linear-equation"], "summary": "מחיר ספר לפני הוזלה באחוזים", "confidence": "high", "note": ""},
-  {"id": "35001-2009-8-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence"], "summary": "הכנסת חמישה איברים בין שני מספרים בסדרה חשבונית", "confidence": "high", "note": ""},
-  {"id": "35001-2009-8-q4", "topics": ["analytic-geometry"], "contents": ["area-perimeter", "parallelogram"], "summary": "צלע, שטח ואלכסון של ריבוע לפי שני קדקודים", "confidence": "high", "note": ""},
-  {"id": "35001-2009-8-q5", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "right-triangle-trigonometry", "area-perimeter"], "summary": "גובה וזווית ראש במשולש שווה-שוקיים לפי שטח", "confidence": "high", "note": ""},
-  {"id": "35001-2009-8-q6", "topics": ["probability"], "contents": ["independent-events"], "summary": "הסתברויות בהטלת קובייה פעם אחת ופעמיים", "confidence": "high", "note": ""}
+  {"id": "35001-2009-8-q1", "topics": ["algebra"], "contents": ["linear-equation", "quadratic-equation"], "summary": "פתרון משוואה עם שני שברים אלגבריים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35001-2009-8-q2", "topics": ["word-problems"], "contents": ["percentages", "buying-selling", "linear-equation"], "summary": "מחיר ספר לפני הוזלה באחוזים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2009-8-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence"], "summary": "הכנסת חמישה איברים בין שני מספרים בסדרה חשבונית", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35001-2009-8-q4", "topics": ["analytic-geometry"], "contents": ["area-perimeter", "parallelogram"], "summary": "צלע, שטח ואלכסון של ריבוע לפי שני קדקודים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35001-2009-8-q5", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "right-triangle-trigonometry", "area-perimeter"], "summary": "גובה וזווית ראש במשולש שווה-שוקיים לפי שטח", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35001-2009-8-q6", "topics": ["probability"], "contents": ["independent-events"], "summary": "הסתברויות בהטלת קובייה פעם אחת ופעמיים", "confidence": "high", "note": "", "difficulty": 3}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2017-8", "questions": [
-  {"id": "35182-2017-8-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling"], "summary": "התייקרות מחיר ספה באחוזים ואחוז ההוזלה הנדרש", "confidence": "high", "note": ""},
-  {"id": "35182-2017-8-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "קריאת גרף מרחק וזמן של שתי שחייניות בבריכה", "confidence": "high", "note": ""},
-  {"id": "35182-2017-8-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "אימון ריצה עם תוספת קבועה ביום, מרחק יומי וכולל", "confidence": "high", "note": ""},
-  {"id": "35182-2017-8-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "isosceles-triangle"], "summary": "משולש בין שני ישרים וציר y, אורכי צלעות, שטח והוכחה", "confidence": "high", "note": ""},
-  {"id": "35182-2017-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "גובה ליתר במשולש ישר זווית, חישוב זווית, צלעות ושטח", "confidence": "high", "note": ""},
-  {"id": "35182-2017-8-q6", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "median-mode", "reading-graph", "simple-probability"], "summary": "דיאגרמת ציונים, ממוצע, חציון, שכיח והסתברות לבחירת תלמיד", "confidence": "high", "note": ""}
+  {"id": "35182-2017-8-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling"], "summary": "התייקרות מחיר ספה באחוזים ואחוז ההוזלה הנדרש", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2017-8-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "קריאת גרף מרחק וזמן של שתי שחייניות בבריכה", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35182-2017-8-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "אימון ריצה עם תוספת קבועה ביום, מרחק יומי וכולל", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2017-8-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "isosceles-triangle"], "summary": "משולש בין שני ישרים וציר y, אורכי צלעות, שטח והוכחה", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2017-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "גובה ליתר במשולש ישר זווית, חישוב זווית, צלעות ושטח", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35182-2017-8-q6", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "median-mode", "reading-graph", "simple-probability"], "summary": "דיאגרמת ציונים, ממוצע, חציון, שכיח והסתברות לבחירת תלמיד", "confidence": "high", "note": "", "difficulty": 2}
 ] }

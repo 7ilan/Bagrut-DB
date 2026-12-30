@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35805-2013-1", "questions": [
-  {"id": "35805-2013-1-q1", "topics": ["sequences"], "contents": ["recursive-sequence", "geometric-sequence", "sequence-sum", "proof"], "summary": "הוכחה שסדרה נגזרת היא הנדסית וסכומי שתי הסדרות", "confidence": "high", "note": ""},
-  {"id": "35805-2013-1-q2", "topics": ["solid-trigonometry"], "contents": ["prism", "right-triangle-trigonometry", "angle-in-space"], "summary": "מנסרה משולשת שווה צלעות: צלע בסיס וזווית עם הבסיס", "confidence": "high", "note": ""},
-  {"id": "35805-2013-1-q3", "topics": ["trigonometric-functions"], "contents": ["asymptote", "area-integral"], "summary": "פונקציה עם קוסינוס בריבוע: תחום, אסימפטוטות ושטח", "confidence": "high", "note": ""},
-  {"id": "35805-2013-1-q4", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "tangent-line"], "summary": "לוגריתם של ביטוי ריבועי: תחום, חיתוך, עלייה ומשיק", "confidence": "high", "note": ""},
-  {"id": "35805-2013-1-q5", "topics": ["exponential-functions", "growth-decay"], "contents": ["population-growth", "extremum", "parameter"], "summary": "גידול אוכלוסייה, ובנפרד קיצון של פונקציה מעריכית עם פרמטר", "confidence": "high", "note": ""}
+  {"id": "35805-2013-1-q1", "topics": ["sequences"], "contents": ["recursive-sequence", "geometric-sequence", "sequence-sum", "proof"], "summary": "הוכחה שסדרה נגזרת היא הנדסית וסכומי שתי הסדרות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35805-2013-1-q2", "topics": ["solid-trigonometry"], "contents": ["prism", "right-triangle-trigonometry", "angle-in-space"], "summary": "מנסרה משולשת שווה צלעות: צלע בסיס וזווית עם הבסיס", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35805-2013-1-q3", "topics": ["trigonometric-functions"], "contents": ["asymptote", "area-integral"], "summary": "פונקציה עם קוסינוס בריבוע: תחום, אסימפטוטות ושטח", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35805-2013-1-q4", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "tangent-line"], "summary": "לוגריתם של ביטוי ריבועי: תחום, חיתוך, עלייה ומשיק", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35805-2013-1-q5", "topics": ["exponential-functions", "growth-decay"], "contents": ["population-growth", "extremum", "parameter"], "summary": "גידול אוכלוסייה, ובנפרד קיצון של פונקציה מעריכית עם פרמטר", "confidence": "high", "note": "", "difficulty": 2}
 ] }

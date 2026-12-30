@@ -1,6 +1,6 @@
 { "schema": 1, "exam_id": "35805-2011-1", "questions": [
-  {"id": "35805-2011-1-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "geometric-sequence", "system-of-equations"], "summary": "סדרה חשבונית וסדרה הנדסית עם איברים קשורים: איבר שני", "confidence": "high", "note": ""},
-  {"id": "35805-2011-1-q2", "topics": ["exponential-functions"], "contents": ["function-investigation", "inequality", "asymptote"], "summary": "שתי פונקציות מעריכיות עם מנה: ירידה, סקיצות והשוואה", "confidence": "high", "note": ""},
-  {"id": "35805-2011-1-q3", "topics": ["logarithmic-functions"], "contents": ["extremum", "derivative-graph"], "summary": "פונקציה עם חזקות לוגריתם: תחום, קיצון וגרף הנגזרת", "confidence": "high", "note": ""},
-  {"id": "35805-2011-1-q4", "topics": ["solid-trigonometry"], "contents": ["box", "right-triangle-trigonometry", "angle-in-space", "area-perimeter"], "summary": "תיבה שבסיסה ריבוע: אורך לפי שטח משולש וזוויות", "confidence": "high", "note": ""}
+  {"id": "35805-2011-1-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "geometric-sequence", "system-of-equations"], "summary": "סדרה חשבונית וסדרה הנדסית עם איברים קשורים: איבר שני", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35805-2011-1-q2", "topics": ["exponential-functions"], "contents": ["function-investigation", "inequality", "asymptote"], "summary": "שתי פונקציות מעריכיות עם מנה: ירידה, סקיצות והשוואה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35805-2011-1-q3", "topics": ["logarithmic-functions"], "contents": ["extremum", "derivative-graph"], "summary": "פונקציה עם חזקות לוגריתם: תחום, קיצון וגרף הנגזרת", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35805-2011-1-q4", "topics": ["solid-trigonometry"], "contents": ["box", "right-triangle-trigonometry", "angle-in-space", "area-perimeter"], "summary": "תיבה שבסיסה ריבוע: אורך לפי שטח משולש וזוויות", "confidence": "high", "note": "", "difficulty": 4}
 ] }

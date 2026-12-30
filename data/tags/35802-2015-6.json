@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35802-2015-6", "questions": [
-  {"id": "35802-2015-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph"], "summary": "פרבולה מתחת לציר: חיתוכים, שליליות, קדקוד ותחום עלייה", "confidence": "high", "note": ""},
-  {"id": "35802-2015-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence"], "summary": "ספירת מספרים דו ספרתיים המתחלקים ואינם מתחלקים בחמש", "confidence": "high", "note": ""},
-  {"id": "35802-2015-6-q3", "topics": ["growth-decay"], "contents": ["population-growth", "percentages", "reading-graph"], "summary": "אוכלוסיית עיר לפי גרף מעריכי: אחוז גידול וגדלים", "confidence": "high", "note": ""},
-  {"id": "35802-2015-6-q4", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry"], "summary": "מעוין עם גובה: אורך אלכסון, זוויות וצלע", "confidence": "high", "note": ""},
-  {"id": "35802-2015-6-q5", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שבסיסה ריבוע: צלע, היקף וזווית מקצוע עם הבסיס", "confidence": "high", "note": ""},
-  {"id": "35802-2015-6-q6", "topics": ["statistics"], "contents": ["mean", "median-mode", "standard-deviation", "frequency-table", "simple-probability"], "summary": "טבלת ציונים: שכיחות חסרה, חציון, הסתברות וסטיית תקן", "confidence": "high", "note": ""}
+  {"id": "35802-2015-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph"], "summary": "פרבולה מתחת לציר: חיתוכים, שליליות, קדקוד ותחום עלייה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35802-2015-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence"], "summary": "ספירת מספרים דו ספרתיים המתחלקים ואינם מתחלקים בחמש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2015-6-q3", "topics": ["growth-decay"], "contents": ["population-growth", "percentages", "reading-graph"], "summary": "אוכלוסיית עיר לפי גרף מעריכי: אחוז גידול וגדלים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35802-2015-6-q4", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry"], "summary": "מעוין עם גובה: אורך אלכסון, זוויות וצלע", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2015-6-q5", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שבסיסה ריבוע: צלע, היקף וזווית מקצוע עם הבסיס", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2015-6-q6", "topics": ["statistics"], "contents": ["mean", "median-mode", "standard-deviation", "frequency-table", "simple-probability"], "summary": "טבלת ציונים: שכיחות חסרה, חציון, הסתברות וסטיית תקן", "confidence": "high", "note": "", "difficulty": 3}
 ] }

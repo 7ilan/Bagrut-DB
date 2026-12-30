@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35002-2011-6", "questions": [
-  {"id": "35002-2011-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "inequality"], "summary": "פרבולה הפוכה: חיתוך, ירידה, שליליות ומקסימום", "confidence": "high", "note": ""},
-  {"id": "35002-2011-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "area-perimeter", "proof"], "summary": "כיכרות בקוטר גדל: בדיקה אם היקפים ושטחים סדרה הנדסית", "confidence": "high", "note": ""},
-  {"id": "35002-2011-6-q3", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "area-perimeter", "right-triangle"], "summary": "משולש ישר זווית עם נקודה על ניצב: שטחים וזווית", "confidence": "high", "note": ""},
-  {"id": "35002-2011-6-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה שבסיסה מלבן: גבהי פאות, גובה וזווית", "confidence": "high", "note": ""},
-  {"id": "35002-2011-6-q5", "topics": ["probability"], "contents": ["binomial", "tree-diagram"], "summary": "הסתברות להחלמת שלושה חולים מתרופה עם שיעור הצלחה נתון", "confidence": "high", "note": ""},
-  {"id": "35002-2011-6-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation", "percentages"], "summary": "אורך מלפפונים בהתפלגות נורמלית: סטיית תקן ושיעורי קבוצות", "confidence": "high", "note": ""}
+  {"id": "35002-2011-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "inequality"], "summary": "פרבולה הפוכה: חיתוך, ירידה, שליליות ומקסימום", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35002-2011-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "area-perimeter", "proof"], "summary": "כיכרות בקוטר גדל: בדיקה אם היקפים ושטחים סדרה הנדסית", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35002-2011-6-q3", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "area-perimeter", "right-triangle"], "summary": "משולש ישר זווית עם נקודה על ניצב: שטחים וזווית", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35002-2011-6-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה שבסיסה מלבן: גבהי פאות, גובה וזווית", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35002-2011-6-q5", "topics": ["probability"], "contents": ["binomial", "tree-diagram"], "summary": "הסתברות להחלמת שלושה חולים מתרופה עם שיעור הצלחה נתון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35002-2011-6-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation", "percentages"], "summary": "אורך מלפפונים בהתפלגות נורמלית: סטיית תקן ושיעורי קבוצות", "confidence": "high", "note": "", "difficulty": 2}
 ] }

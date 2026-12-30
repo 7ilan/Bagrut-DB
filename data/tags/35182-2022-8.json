@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2022-8", "questions": [
-  {"id": "35182-2022-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations"], "summary": "מספר כרטיסי מבוגרים וילדים לפי התשלום הכולל לסרט", "confidence": "high", "note": ""},
-  {"id": "35182-2022-8-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "קריאת גרף מהירות של מכונית לפי הזמן בשניות", "confidence": "high", "note": ""},
-  {"id": "35182-2022-8-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "קטיף תפוזים בתוספת יומית קבועה, ימים וסך הכמות", "confidence": "high", "note": ""},
-  {"id": "35182-2022-8-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "median-midsegment"], "summary": "משולש עם צלע על ציר y, אמצע צלע, משוואות ושטח", "confidence": "high", "note": ""},
-  {"id": "35182-2022-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry"], "summary": "גובה במשולש, חישוב קטעים וזווית לפי זוויות נתונות", "confidence": "high", "note": ""},
-  {"id": "35182-2022-8-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הסתברויות בבחירה אקראית של אבן דומינו", "confidence": "high", "note": ""}
+  {"id": "35182-2022-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations"], "summary": "מספר כרטיסי מבוגרים וילדים לפי התשלום הכולל לסרט", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2022-8-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "קריאת גרף מהירות של מכונית לפי הזמן בשניות", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35182-2022-8-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "קטיף תפוזים בתוספת יומית קבועה, ימים וסך הכמות", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2022-8-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "median-midsegment"], "summary": "משולש עם צלע על ציר y, אמצע צלע, משוואות ושטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2022-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry"], "summary": "גובה במשולש, חישוב קטעים וזווית לפי זוויות נתונות", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2022-8-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הסתברויות בבחירה אקראית של אבן דומינו", "confidence": "high", "note": "", "difficulty": 2}
 ] }

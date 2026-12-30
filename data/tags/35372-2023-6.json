@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35372-2023-6", "questions": [
-  {"id": "35372-2023-6-q1", "topics": ["statistics"], "contents": ["normal-distribution", "mean"], "summary": "ציוני מבחן קבלה בהתפלגות נורמלית: ממוצע, אחוזים וציון סף", "confidence": "high", "note": ""},
-  {"id": "35372-2023-6-q2", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "מאפייה עם אילוצי בצק ושומשום: טבלה, תחום אפשרי ורווח מקסימלי", "confidence": "high", "note": ""},
-  {"id": "35372-2023-6-q3", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "area-perimeter"], "summary": "משולש במערכת צירים: קודקודים, הוכחת ניצבות ושטחי משולש ומרובע", "confidence": "high", "note": ""},
-  {"id": "35372-2023-6-q4", "topics": ["solid-trigonometry"], "contents": ["box", "pyramid", "volume", "percentages"], "summary": "מלחיות תיבה ופירמידה: נפחים, גובה ומספר המלחיות במסעדה", "confidence": "high", "note": ""},
-  {"id": "35372-2023-6-q5", "topics": ["solid-trigonometry"], "contents": ["spatial-views", "volume"], "summary": "שני מבני קוביות: התאמת מבטים, תרשים מספרים והפרש נפחים", "confidence": "high", "note": ""}
+  {"id": "35372-2023-6-q1", "topics": ["statistics"], "contents": ["normal-distribution", "mean"], "summary": "ציוני מבחן קבלה בהתפלגות נורמלית: ממוצע, אחוזים וציון סף", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35372-2023-6-q2", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "מאפייה עם אילוצי בצק ושומשום: טבלה, תחום אפשרי ורווח מקסימלי", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35372-2023-6-q3", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "area-perimeter"], "summary": "משולש במערכת צירים: קודקודים, הוכחת ניצבות ושטחי משולש ומרובע", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35372-2023-6-q4", "topics": ["solid-trigonometry"], "contents": ["box", "pyramid", "volume", "percentages"], "summary": "מלחיות תיבה ופירמידה: נפחים, גובה ומספר המלחיות במסעדה", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35372-2023-6-q5", "topics": ["solid-trigonometry"], "contents": ["spatial-views", "volume"], "summary": "שני מבני קוביות: התאמת מבטים, תרשים מספרים והפרש נפחים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

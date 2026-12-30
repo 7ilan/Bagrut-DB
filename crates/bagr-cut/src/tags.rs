@@ -167,6 +167,7 @@ pub fn guess(questions: &QuestionFile, texts: &[String], taxonomy: &Taxonomy) ->
             contents,
             confidence: Confidence::Low,
             note: NOTE.into(),
+            difficulty: 0,
         }
     });
     TagFile { schema: 1, exam_id: questions.exam_id.clone(), questions: entries.collect() }

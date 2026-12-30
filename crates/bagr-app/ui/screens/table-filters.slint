@@ -1,5 +1,6 @@
 // The panel at the right of the table: what are we looking for?
 import { Theme, Txt, TextBtn, ScrollArea, HebrewField, Chip, CheckRow, Segmented, Dropdown } from "../components/all.slint";
+import { LevelSteps } from "../components/levels.slint";
 import { RangeSlider } from "../components/range-slider.slint";
 import { TableView, Level } from "table-view.slint";
 
@@ -80,6 +81,23 @@ export component Filters inherits Rectangle {
                         height: 3px;
                         border-radius: 1.5px;
                         background: Level.outline(level);
+                    }
+                }
+            }
+            Section {
+                title: "רמת קושי";
+                VerticalLayout {
+                    spacing: Theme.u(4px);
+                    LevelSteps {
+                        steps: TableView.levels;
+                        any-on: TableView.any-level;
+                        element-id: "level";
+                        clicked(level) => { TableView.toggle-level(level); }
+                    }
+                    Rectangle {
+                        height: Theme.u(16px);
+                        Txt { x: parent.width - self.width; width: self.preferred-width; text: "קל"; font-size: Theme.text-tiny; color: Theme.ink3; }
+                        Txt { x: 0px; width: self.preferred-width; text: "קשה"; font-size: Theme.text-tiny; color: Theme.ink3; }
                     }
                 }
             }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35803-2015-1", "questions": [
-  {"id": "35803-2015-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages"], "summary": "בקבוקי מיץ מנגו ותפוזים: מציאת מחיר בקבוק", "confidence": "high", "note": ""},
-  {"id": "35803-2015-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "מעוין: מפגש אלכסונים, קדקוד ושטחים", "confidence": "high", "note": ""},
-  {"id": "35803-2015-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line"], "summary": "מעגל עם קוטר ומיתר מקביל לציר y", "confidence": "high", "note": ""},
-  {"id": "35803-2015-1-q4", "topics": ["rational-functions"], "contents": ["extremum", "asymptote", "tangent-line"], "summary": "אסימפטוטה, קיצון ומשיק לפונקציה -x-4/x", "confidence": "high", "note": ""},
-  {"id": "35803-2015-1-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "tangent-line", "area-integral"], "summary": "פרבולה ומשיק: נקודת השקה ושטחים מוגבלים", "confidence": "high", "note": ""},
-  {"id": "35803-2015-1-q6", "topics": ["quadratic-functions", "root-functions"], "contents": ["optimization"], "summary": "נקודה על גרף √x הקרובה ביותר לנקודה נתונה", "confidence": "high", "note": ""}
+  {"id": "35803-2015-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages"], "summary": "בקבוקי מיץ מנגו ותפוזים: מציאת מחיר בקבוק", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35803-2015-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "מעוין: מפגש אלכסונים, קדקוד ושטחים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35803-2015-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line"], "summary": "מעגל עם קוטר ומיתר מקביל לציר y", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35803-2015-1-q4", "topics": ["rational-functions"], "contents": ["extremum", "asymptote", "tangent-line"], "summary": "אסימפטוטה, קיצון ומשיק לפונקציה -x-4/x", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35803-2015-1-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "tangent-line", "area-integral"], "summary": "פרבולה ומשיק: נקודת השקה ושטחים מוגבלים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35803-2015-1-q6", "topics": ["quadratic-functions", "root-functions"], "contents": ["optimization"], "summary": "נקודה על גרף √x הקרובה ביותר לנקודה נתונה", "confidence": "high", "note": "", "difficulty": 2}
 ] }

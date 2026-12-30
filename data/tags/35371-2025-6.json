@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35371-2025-6", "questions": [
-  {"id": "35371-2025-6-q1", "topics": ["growth-decay", "graph-reading"], "contents": ["percentages", "reading-graph", "rate-of-change"], "summary": "מכוניות חשמליות ובנזין בגידול ודעיכה מעריכיים לפי גרף", "confidence": "high", "note": ""},
-  {"id": "35371-2025-6-q2", "topics": ["probability"], "contents": ["tree-diagram", "independent-events"], "summary": "כרטיסי גירוד ופרסים, הסתברויות לשני משתתפים", "confidence": "high", "note": ""},
-  {"id": "35371-2025-6-q3", "topics": ["plane-geometry"], "contents": ["similarity", "isosceles-triangle", "right-triangle", "area-perimeter", "ratio"], "summary": "פתחי שני אוהלים משולשים דומים, אורכים, היקף ושטח", "confidence": "high", "note": ""},
-  {"id": "35371-2025-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "מכשיר אימון עם משענת, חישוב אורכים וזווית הטיה", "confidence": "high", "note": ""},
-  {"id": "35371-2025-6-q5", "topics": ["statistics"], "contents": ["frequency-table", "mean", "median-mode", "percentages"], "summary": "מכירת כרטיסים לפעילויות, מחיר ממוצע, שכיח והשפעת שינוי", "confidence": "high", "note": ""},
-  {"id": "35371-2025-6-q6", "topics": ["linear-functions", "financial-mathematics"], "contents": ["linear-function-graph", "linear-equation", "buying-selling"], "summary": "שתי אפשרויות תשלום לכרטיסי קולנוע, גרפים ושוויון", "confidence": "high", "note": ""}
+  {"id": "35371-2025-6-q1", "topics": ["growth-decay", "graph-reading"], "contents": ["percentages", "reading-graph", "rate-of-change"], "summary": "מכוניות חשמליות ובנזין בגידול ודעיכה מעריכיים לפי גרף", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35371-2025-6-q2", "topics": ["probability"], "contents": ["tree-diagram", "independent-events"], "summary": "כרטיסי גירוד ופרסים, הסתברויות לשני משתתפים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35371-2025-6-q3", "topics": ["plane-geometry"], "contents": ["similarity", "isosceles-triangle", "right-triangle", "area-perimeter", "ratio"], "summary": "פתחי שני אוהלים משולשים דומים, אורכים, היקף ושטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35371-2025-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "מכשיר אימון עם משענת, חישוב אורכים וזווית הטיה", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35371-2025-6-q5", "topics": ["statistics"], "contents": ["frequency-table", "mean", "median-mode", "percentages"], "summary": "מכירת כרטיסים לפעילויות, מחיר ממוצע, שכיח והשפעת שינוי", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35371-2025-6-q6", "topics": ["linear-functions", "financial-mathematics"], "contents": ["linear-function-graph", "linear-equation", "buying-selling"], "summary": "שתי אפשרויות תשלום לכרטיסי קולנוע, גרפים ושוויון", "confidence": "high", "note": "", "difficulty": 2}
 ] }

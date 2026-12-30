@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35381-2019-6", "questions": [
-  {"id": "35381-2019-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter", "extremum"], "summary": "פרבולה: חיתוכים, קדקוד, שטח משולש ותחום עלייה", "confidence": "high", "note": ""},
-  {"id": "35381-2019-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "מוטות גדר בסדרה חשבונית: מספרם, אורך כולל ומחיר", "confidence": "high", "note": ""},
-  {"id": "35381-2019-6-q3", "topics": ["growth-decay", "graph-reading"], "contents": ["percentages", "reading-graph"], "summary": "השוואת משכורת גדלה למשכורת קבועה לפי גרפים", "confidence": "high", "note": ""},
-  {"id": "35381-2019-6-q4", "topics": ["solid-trigonometry"], "contents": ["box", "right-triangle-trigonometry", "angle-in-space", "volume"], "summary": "תיבה: אלכסון בסיס, זווית אלכסון לבסיס ונפח", "confidence": "high", "note": ""},
-  {"id": "35381-2019-6-q5", "topics": ["probability"], "contents": ["tree-diagram", "independent-events"], "summary": "קליעה למטרה בשתי יריות", "confidence": "high", "note": ""},
-  {"id": "35381-2019-6-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "אורך חיי סוללות: ממוצע, סטיית תקן ואחוזים", "confidence": "high", "note": ""}
+  {"id": "35381-2019-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter", "extremum"], "summary": "פרבולה: חיתוכים, קדקוד, שטח משולש ותחום עלייה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2019-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "מוטות גדר בסדרה חשבונית: מספרם, אורך כולל ומחיר", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35381-2019-6-q3", "topics": ["growth-decay", "graph-reading"], "contents": ["percentages", "reading-graph"], "summary": "השוואת משכורת גדלה למשכורת קבועה לפי גרפים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35381-2019-6-q4", "topics": ["solid-trigonometry"], "contents": ["box", "right-triangle-trigonometry", "angle-in-space", "volume"], "summary": "תיבה: אלכסון בסיס, זווית אלכסון לבסיס ונפח", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35381-2019-6-q5", "topics": ["probability"], "contents": ["tree-diagram", "independent-events"], "summary": "קליעה למטרה בשתי יריות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2019-6-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "אורך חיי סוללות: ממוצע, סטיית תקן ואחוזים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

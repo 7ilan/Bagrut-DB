@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35001-2011-8", "questions": [
-  {"id": "35001-2011-8-q1", "topics": ["word-problems"], "contents": ["percentages", "linear-equation"], "summary": "שכירת רכב עם סכום קבוע שהוזל ותשלום לקילומטר", "confidence": "high", "note": ""},
-  {"id": "35001-2011-8-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "linear-function-graph"], "summary": "קריאת גרף אורך שיער במשך שנה עם תספורות", "confidence": "high", "note": ""},
-  {"id": "35001-2011-8-q3", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "system-of-equations"], "summary": "קדקודים, מרחק ושטח משולש בין שני ישרים וציר", "confidence": "high", "note": ""},
-  {"id": "35001-2011-8-q4", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "right-triangle-trigonometry", "area-perimeter"], "summary": "גובה לשוק, אורך השוק ושטח במשולש שווה-שוקיים", "confidence": "high", "note": ""},
-  {"id": "35001-2011-8-q5", "topics": ["statistics"], "contents": ["frequency-table", "mean", "percentages"], "summary": "טבלת ציונים עם נתון חסר, שכיחות יחסית וממוצע", "confidence": "high", "note": ""},
-  {"id": "35001-2011-8-q6", "topics": ["probability"], "contents": ["independent-events", "simple-probability"], "summary": "הסתברות להפרשים אפשריים בהטלת שתי קוביות", "confidence": "high", "note": ""}
+  {"id": "35001-2011-8-q1", "topics": ["word-problems"], "contents": ["percentages", "linear-equation"], "summary": "שכירת רכב עם סכום קבוע שהוזל ותשלום לקילומטר", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2011-8-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "linear-function-graph"], "summary": "קריאת גרף אורך שיער במשך שנה עם תספורות", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35001-2011-8-q3", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "system-of-equations"], "summary": "קדקודים, מרחק ושטח משולש בין שני ישרים וציר", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35001-2011-8-q4", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "right-triangle-trigonometry", "area-perimeter"], "summary": "גובה לשוק, אורך השוק ושטח במשולש שווה-שוקיים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35001-2011-8-q5", "topics": ["statistics"], "contents": ["frequency-table", "mean", "percentages"], "summary": "טבלת ציונים עם נתון חסר, שכיחות יחסית וממוצע", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2011-8-q6", "topics": ["probability"], "contents": ["independent-events", "simple-probability"], "summary": "הסתברות להפרשים אפשריים בהטלת שתי קוביות", "confidence": "high", "note": "", "difficulty": 2}
 ] }

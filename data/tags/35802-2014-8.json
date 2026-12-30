@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35802-2014-8", "questions": [
-  {"id": "35802-2014-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph"], "summary": "פרבולה וישר: נקודות חיתוך עם הצירים ומיקום נקודה", "confidence": "high", "note": ""},
-  {"id": "35802-2014-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "ייצור חודשי שגדל בקבוע: כמות בחודש, סך הכול ורווח", "confidence": "high", "note": ""},
-  {"id": "35802-2014-8-q3", "topics": ["financial-mathematics", "growth-decay"], "contents": ["loan-saving", "percentages"], "summary": "חוב הלוואה הקטן באחוז קבוע: יתרה לאחר שנים והחזר", "confidence": "high", "note": ""},
-  {"id": "35802-2014-8-q4", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "right-triangle-trigonometry"], "summary": "משולש שווה שוקיים: אורך הבסיס והגובה לשוק", "confidence": "high", "note": ""},
-  {"id": "35802-2014-8-q5", "topics": ["statistics"], "contents": ["mean", "standard-deviation"], "summary": "חישוב ממוצע וסטיית תקן והשפעת הוספת ציון", "confidence": "high", "note": ""},
-  {"id": "35802-2014-8-q6", "topics": ["probability"], "contents": ["independent-events", "tree-diagram"], "summary": "שני מתקני התרעה לשרפה: הסתברויות להפעלת אחד לפחות", "confidence": "high", "note": ""}
+  {"id": "35802-2014-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph"], "summary": "פרבולה וישר: נקודות חיתוך עם הצירים ומיקום נקודה", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35802-2014-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "ייצור חודשי שגדל בקבוע: כמות בחודש, סך הכול ורווח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2014-8-q3", "topics": ["financial-mathematics", "growth-decay"], "contents": ["loan-saving", "percentages"], "summary": "חוב הלוואה הקטן באחוז קבוע: יתרה לאחר שנים והחזר", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2014-8-q4", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "right-triangle-trigonometry"], "summary": "משולש שווה שוקיים: אורך הבסיס והגובה לשוק", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2014-8-q5", "topics": ["statistics"], "contents": ["mean", "standard-deviation"], "summary": "חישוב ממוצע וסטיית תקן והשפעת הוספת ציון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2014-8-q6", "topics": ["probability"], "contents": ["independent-events", "tree-diagram"], "summary": "שני מתקני התרעה לשרפה: הסתברויות להפעלת אחד לפחות", "confidence": "high", "note": "", "difficulty": 3}
 ] }

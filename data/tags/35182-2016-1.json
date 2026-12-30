@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2016-1", "questions": [
-  {"id": "35182-2016-1-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling"], "summary": "מציאת מחיר ספר לפני הנחה באחוזים וגובה ההנחה", "confidence": "high", "note": ""},
-  {"id": "35182-2016-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "rate-of-change"], "summary": "קריאת גרף ריכוז תרופה בדם לאורך היום לאחר זריקות", "confidence": "high", "note": ""},
-  {"id": "35182-2016-1-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית עם הפרש ואיבר שביעי, מציאת איבר ראשון וסכום", "confidence": "high", "note": ""},
-  {"id": "35182-2016-1-q4", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "מלבן במערכת צירים, מציאת קדקודים, משוואת צלע ואורך אלכסון", "confidence": "high", "note": ""},
-  {"id": "35182-2016-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "משולש ישר זווית עם נקודה על ניצב, חישוב צלע, זווית ושטחים", "confidence": "high", "note": ""},
-  {"id": "35182-2016-1-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הסתברויות בבחירה אקראית של אבן דומינו לפי מספריה", "confidence": "high", "note": ""}
+  {"id": "35182-2016-1-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling"], "summary": "מציאת מחיר ספר לפני הנחה באחוזים וגובה ההנחה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2016-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "rate-of-change"], "summary": "קריאת גרף ריכוז תרופה בדם לאורך היום לאחר זריקות", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35182-2016-1-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית עם הפרש ואיבר שביעי, מציאת איבר ראשון וסכום", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2016-1-q4", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "מלבן במערכת צירים, מציאת קדקודים, משוואת צלע ואורך אלכסון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2016-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "משולש ישר זווית עם נקודה על ניצב, חישוב צלע, זווית ושטחים", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35182-2016-1-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הסתברויות בבחירה אקראית של אבן דומינו לפי מספריה", "confidence": "high", "note": "", "difficulty": 3}
 ] }

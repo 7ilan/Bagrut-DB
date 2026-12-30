@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35005-2012-6", "questions": [
-  {"id": "35005-2012-6-q1", "topics": ["linear-functions", "algebra"], "contents": ["parameter", "linear-function-graph"], "summary": "שני ישרים עם פרמטר, הקבלה וחיתוך", "confidence": "high", "note": ""},
-  {"id": "35005-2012-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "infinite-series", "arithmetic-sequence", "sequence-sum"], "summary": "טור הנדסי וטור ריבועים, וסדרה חשבונית נגזרת", "confidence": "high", "note": ""},
-  {"id": "35005-2012-6-q3", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "circle-geometry", "similarity", "angle-bisector", "proof"], "summary": "מעגל משיק לצלע משולש, חוצה זווית ומכפלת קטעים", "confidence": "high", "note": ""},
-  {"id": "35005-2012-6-q4", "topics": ["plane-geometry"], "contents": ["congruence", "parallelogram", "area-perimeter", "proof"], "summary": "שני ריבועים, חפיפת משולשים ושטח החפיפה", "confidence": "high", "note": ""},
-  {"id": "35005-2012-6-q5", "topics": ["probability"], "contents": ["binomial", "conditional-probability"], "summary": "הגרלת כרטיסי גירוד וזכייה בספר", "confidence": "high", "note": ""},
-  {"id": "35005-2012-6-q6", "topics": ["probability"], "contents": ["conditional-probability", "tree-diagram"], "summary": "זיהוי שמן לפי טעם והשפעת הרכב המחסן", "confidence": "high", "note": ""}
+  {"id": "35005-2012-6-q1", "topics": ["linear-functions", "algebra"], "contents": ["parameter", "linear-function-graph"], "summary": "שני ישרים עם פרמטר, הקבלה וחיתוך", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2012-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "infinite-series", "arithmetic-sequence", "sequence-sum"], "summary": "טור הנדסי וטור ריבועים, וסדרה חשבונית נגזרת", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35005-2012-6-q3", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "circle-geometry", "similarity", "angle-bisector", "proof"], "summary": "מעגל משיק לצלע משולש, חוצה זווית ומכפלת קטעים", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35005-2012-6-q4", "topics": ["plane-geometry"], "contents": ["congruence", "parallelogram", "area-perimeter", "proof"], "summary": "שני ריבועים, חפיפת משולשים ושטח החפיפה", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35005-2012-6-q5", "topics": ["probability"], "contents": ["binomial", "conditional-probability"], "summary": "הגרלת כרטיסי גירוד וזכייה בספר", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2012-6-q6", "topics": ["probability"], "contents": ["conditional-probability", "tree-diagram"], "summary": "זיהוי שמן לפי טעם והשפעת הרכב המחסן", "confidence": "high", "note": "", "difficulty": 3}
 ] }

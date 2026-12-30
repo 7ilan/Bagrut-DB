@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35002-2008-1", "questions": [
-  {"id": "35002-2008-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "inequality", "quadratic-equation"], "summary": "חיתוך פרבולה וישר והתחום שבו הפרבולה מתחת לישר", "confidence": "high", "note": ""},
-  {"id": "35002-2008-1-q2", "topics": ["sequences"], "contents": ["recursive-sequence"], "summary": "סדרה לפי כלל נסיגה: איברים ראשונים ואיבר קודם", "confidence": "high", "note": ""},
-  {"id": "35002-2008-1-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "הרכבת חבילות שי: אילוצים ומחיר מינימלי ומקסימלי", "confidence": "high", "note": ""},
-  {"id": "35002-2008-1-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry", "area-perimeter"], "summary": "חישוב שטח טרפז ישר זווית לפי בסיס, גובה וזווית", "confidence": "high", "note": ""},
-  {"id": "35002-2008-1-q5", "topics": ["solid-trigonometry"], "contents": ["prism", "cosine-law", "volume", "right-triangle-trigonometry"], "summary": "מנסרה משולשת שבסיסה שווה שוקיים: מקצוע, זווית ראש ונפח", "confidence": "high", "note": ""},
-  {"id": "35002-2008-1-q6", "topics": ["statistics"], "contents": ["mean", "standard-deviation"], "summary": "השלמת סטייה חסרה מהממוצע וחישוב סטיית תקן של משקלים", "confidence": "high", "note": ""}
+  {"id": "35002-2008-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "inequality", "quadratic-equation"], "summary": "חיתוך פרבולה וישר והתחום שבו הפרבולה מתחת לישר", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35002-2008-1-q2", "topics": ["sequences"], "contents": ["recursive-sequence"], "summary": "סדרה לפי כלל נסיגה: איברים ראשונים ואיבר קודם", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35002-2008-1-q3", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "הרכבת חבילות שי: אילוצים ומחיר מינימלי ומקסימלי", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35002-2008-1-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry", "area-perimeter"], "summary": "חישוב שטח טרפז ישר זווית לפי בסיס, גובה וזווית", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35002-2008-1-q5", "topics": ["solid-trigonometry"], "contents": ["prism", "cosine-law", "volume", "right-triangle-trigonometry"], "summary": "מנסרה משולשת שבסיסה שווה שוקיים: מקצוע, זווית ראש ונפח", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35002-2008-1-q6", "topics": ["statistics"], "contents": ["mean", "standard-deviation"], "summary": "השלמת סטייה חסרה מהממוצע וחישוב סטיית תקן של משקלים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

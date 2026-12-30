@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35007-2005-8", "questions": [
-  {"id": "35007-2005-8-q1", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic"], "summary": "שני משיקים למעגל מנקודה חיצונית, נקודות ההשקה ומשיק מקביל", "confidence": "high", "note": ""},
-  {"id": "35007-2005-8-q2", "topics": ["vectors"], "contents": ["algebraic-vectors", "dot-product", "line-in-space", "angle-in-space", "parameter"], "summary": "שלוש נקודות וזווית נתונה: מציאת פרמטר, נורמל למישור וישר מאונך", "confidence": "high", "note": ""},
-  {"id": "35007-2005-8-q3", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "prism"], "summary": "מקבילון: מעבר בין זוגות וקטורים והבעת מכפלה סקלרית לפי אורכים", "confidence": "high", "note": ""},
-  {"id": "35007-2005-8-q4", "topics": ["complex-numbers"], "contents": ["polar-form", "de-moivre", "gauss-plane", "regular-polygon", "proof"], "summary": "ריבוע החסום במעגל סביב הראשית: שאר הקדקודים ומכפלת כולם", "confidence": "high", "note": ""},
-  {"id": "35007-2005-8-q5", "topics": ["rational-functions"], "contents": ["tangent-line", "area-integral"], "summary": "שטח בין גרף רציונלי, משיק בנקודה וישר אופקי", "confidence": "high", "note": "הפונקציה רציונלית, אך האינטגרל שלה נותן ln"}
+  {"id": "35007-2005-8-q1", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic"], "summary": "שני משיקים למעגל מנקודה חיצונית, נקודות ההשקה ומשיק מקביל", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35007-2005-8-q2", "topics": ["vectors"], "contents": ["algebraic-vectors", "dot-product", "line-in-space", "angle-in-space", "parameter"], "summary": "שלוש נקודות וזווית נתונה: מציאת פרמטר, נורמל למישור וישר מאונך", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35007-2005-8-q3", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "prism"], "summary": "מקבילון: מעבר בין זוגות וקטורים והבעת מכפלה סקלרית לפי אורכים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35007-2005-8-q4", "topics": ["complex-numbers"], "contents": ["polar-form", "de-moivre", "gauss-plane", "regular-polygon", "proof"], "summary": "ריבוע החסום במעגל סביב הראשית: שאר הקדקודים ומכפלת כולם", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35007-2005-8-q5", "topics": ["rational-functions"], "contents": ["tangent-line", "area-integral"], "summary": "שטח בין גרף רציונלי, משיק בנקודה וישר אופקי", "confidence": "high", "note": "הפונקציה רציונלית, אך האינטגרל שלה נותן ln", "difficulty": 1}
 ] }

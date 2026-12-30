@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35005-2011-8", "questions": [
-  {"id": "35005-2011-8-q1", "topics": ["algebra"], "contents": ["linear-equation", "system-of-equations", "parameter"], "summary": "משוואת ישר ומערכת משוואות עם פרמטר", "confidence": "high", "note": ""},
-  {"id": "35005-2011-8-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "arithmetic-sequence", "system-of-equations"], "summary": "שלושה איברים הנדסיים שמנותיהם יוצרות סדרה חשבונית", "confidence": "high", "note": ""},
-  {"id": "35005-2011-8-q3", "topics": ["plane-geometry"], "contents": ["similarity", "cyclic-quadrilateral", "right-triangle", "proof"], "summary": "גבהים במשולש חד, דמיון ומרובע בר חסימה", "confidence": "high", "note": ""},
-  {"id": "35005-2011-8-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "similarity", "proof"], "summary": "אמצעי קשתות ומיתרים, אנך, דמיון וחישוב קטע", "confidence": "high", "note": ""},
-  {"id": "35005-2011-8-q5", "topics": ["probability"], "contents": ["conditional-probability", "binomial"], "summary": "שליפת קלפים עם החזרה וסכום המספרים", "confidence": "high", "note": ""},
-  {"id": "35005-2011-8-q6", "topics": ["probability"], "contents": ["conditional-probability", "two-way-table", "ratio"], "summary": "אבחון שפעת על ידי רופאים ודיאגנוסטיות", "confidence": "high", "note": ""}
+  {"id": "35005-2011-8-q1", "topics": ["algebra"], "contents": ["linear-equation", "system-of-equations", "parameter"], "summary": "משוואת ישר ומערכת משוואות עם פרמטר", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2011-8-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "arithmetic-sequence", "system-of-equations"], "summary": "שלושה איברים הנדסיים שמנותיהם יוצרות סדרה חשבונית", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2011-8-q3", "topics": ["plane-geometry"], "contents": ["similarity", "cyclic-quadrilateral", "right-triangle", "proof"], "summary": "גבהים במשולש חד, דמיון ומרובע בר חסימה", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35005-2011-8-q4", "topics": ["plane-geometry"], "contents": ["circle-geometry", "similarity", "proof"], "summary": "אמצעי קשתות ומיתרים, אנך, דמיון וחישוב קטע", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35005-2011-8-q5", "topics": ["probability"], "contents": ["conditional-probability", "binomial"], "summary": "שליפת קלפים עם החזרה וסכום המספרים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2011-8-q6", "topics": ["probability"], "contents": ["conditional-probability", "two-way-table", "ratio"], "summary": "אבחון שפעת על ידי רופאים ודיאגנוסטיות", "confidence": "high", "note": "", "difficulty": 1}
 ] }

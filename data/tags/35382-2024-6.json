@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35382-2024-6", "questions": [
-  {"id": "35382-2024-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "מחיר חבילות נופש, הנחה על טיסה והשוואת תשלומים", "confidence": "high", "note": ""},
-  {"id": "35382-2024-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "area-perimeter"], "summary": "משולש שווה שוקיים במערכת צירים והיקף משולש", "confidence": "high", "note": ""},
-  {"id": "35382-2024-6-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "מעגל שמרכזו על ציר y, ישרים ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35382-2024-6-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "number-of-solutions"], "summary": "חקירת פונקציית שורש, התאמת גרף וחיתוך עם ישרים", "confidence": "high", "note": ""},
-  {"id": "35382-2024-6-q5", "topics": ["polynomial-functions"], "contents": ["tangent-line", "area-integral"], "summary": "משיק לפולינום ממעלה שלישית ושטח עד ציר y", "confidence": "high", "note": ""},
-  {"id": "35382-2024-6-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "extremum", "area-perimeter"], "summary": "חלוקת מלבן לארבעה חלקים, שטח מקווקו מינימלי", "confidence": "high", "note": ""}
+  {"id": "35382-2024-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "מחיר חבילות נופש, הנחה על טיסה והשוואת תשלומים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35382-2024-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "area-perimeter"], "summary": "משולש שווה שוקיים במערכת צירים והיקף משולש", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2024-6-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "מעגל שמרכזו על ציר y, ישרים ושטח משולש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35382-2024-6-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "number-of-solutions"], "summary": "חקירת פונקציית שורש, התאמת גרף וחיתוך עם ישרים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2024-6-q5", "topics": ["polynomial-functions"], "contents": ["tangent-line", "area-integral"], "summary": "משיק לפולינום ממעלה שלישית ושטח עד ציר y", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35382-2024-6-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "extremum", "area-perimeter"], "summary": "חלוקת מלבן לארבעה חלקים, שטח מקווקו מינימלי", "confidence": "high", "note": "", "difficulty": 3}
 ] }

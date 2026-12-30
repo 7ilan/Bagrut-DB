@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35001-2004-6", "questions": [
-  {"id": "35001-2004-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations"], "summary": "מחיר מחברת ועיפרון לפי שתי קניות", "confidence": "high", "note": ""},
-  {"id": "35001-2004-6-q2", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "motion"], "summary": "גרפים של מרחק וזמן לשתי קבוצות צועדים", "confidence": "high", "note": ""},
-  {"id": "35001-2004-6-q3", "topics": ["analytic-geometry"], "contents": ["line"], "summary": "משוואת צלע וחיתוך עם ישר מקביל לציר במשולש", "confidence": "high", "note": ""},
-  {"id": "35001-2004-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "קטעים וזוויות במשולש עם גובה נתון", "confidence": "high", "note": ""},
-  {"id": "35001-2004-6-q5", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "right-triangle-trigonometry", "area-perimeter"], "summary": "זווית בסיס, גובה ושטח במשולש שווה-שוקיים", "confidence": "high", "note": ""},
-  {"id": "35001-2004-6-q6", "topics": ["statistics"], "contents": ["frequency-table", "chart", "mean"], "summary": "דיאגרמת מקלות וממוצע מספר הילדים למשפחה", "confidence": "high", "note": ""}
+  {"id": "35001-2004-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations"], "summary": "מחיר מחברת ועיפרון לפי שתי קניות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2004-6-q2", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "motion"], "summary": "גרפים של מרחק וזמן לשתי קבוצות צועדים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35001-2004-6-q3", "topics": ["analytic-geometry"], "contents": ["line"], "summary": "משוואת צלע וחיתוך עם ישר מקביל לציר במשולש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35001-2004-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "קטעים וזוויות במשולש עם גובה נתון", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35001-2004-6-q5", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "right-triangle-trigonometry", "area-perimeter"], "summary": "זווית בסיס, גובה ושטח במשולש שווה-שוקיים", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35001-2004-6-q6", "topics": ["statistics"], "contents": ["frequency-table", "chart", "mean"], "summary": "דיאגרמת מקלות וממוצע מספר הילדים למשפחה", "confidence": "high", "note": "", "difficulty": 2}
 ] }

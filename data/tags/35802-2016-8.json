@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35802-2016-8", "questions": [
-  {"id": "35802-2016-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph"], "summary": "פרבולה: חיתוך עם ציר y, קדקוד, עלייה וחיתוך ישר", "confidence": "high", "note": ""},
-  {"id": "35802-2016-8-q2", "topics": ["growth-decay", "financial-mathematics"], "contents": ["percentages", "compound-interest", "loan-saving"], "summary": "השוואת שתי תוכניות חיסכון לפי אחוז גידול שנתי", "confidence": "high", "note": ""},
-  {"id": "35802-2016-8-q3", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "similarity"], "summary": "ריבוע וקטע פנימי: זווית ואורכי קטעים", "confidence": "high", "note": ""},
-  {"id": "35802-2016-8-q4", "topics": ["solid-trigonometry"], "contents": ["box", "right-triangle-trigonometry", "area-perimeter"], "summary": "תיבה עם זווית אלכסון פאה: גובה, אלכסון בסיס ושטח", "confidence": "high", "note": ""},
-  {"id": "35802-2016-8-q5", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הוצאת שני כדורים מכד ללא החזרה", "confidence": "high", "note": ""},
-  {"id": "35802-2016-8-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציונים בהתפלגות נורמלית: הסתברות, אחוז ומספר תלמידים", "confidence": "high", "note": ""}
+  {"id": "35802-2016-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph"], "summary": "פרבולה: חיתוך עם ציר y, קדקוד, עלייה וחיתוך ישר", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35802-2016-8-q2", "topics": ["growth-decay", "financial-mathematics"], "contents": ["percentages", "compound-interest", "loan-saving"], "summary": "השוואת שתי תוכניות חיסכון לפי אחוז גידול שנתי", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2016-8-q3", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "similarity"], "summary": "ריבוע וקטע פנימי: זווית ואורכי קטעים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2016-8-q4", "topics": ["solid-trigonometry"], "contents": ["box", "right-triangle-trigonometry", "area-perimeter"], "summary": "תיבה עם זווית אלכסון פאה: גובה, אלכסון בסיס ושטח", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35802-2016-8-q5", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הוצאת שני כדורים מכד ללא החזרה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2016-8-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציונים בהתפלגות נורמלית: הסתברות, אחוז ומספר תלמידים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

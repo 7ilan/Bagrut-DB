@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2021-9", "questions": [
-  {"id": "35182-2021-9-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages"], "summary": "מבצע הנחה בחנות בגדים: מחיר לפני ההנחה ותשלום כולל", "confidence": "high", "note": ""},
-  {"id": "35182-2021-9-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "rate-of-change"], "summary": "כמות מים בשני מכלים מתמלאים לפי גרף", "confidence": "high", "note": ""},
-  {"id": "35182-2021-9-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית יורדת לפי הפרש ואיבר שביעי", "confidence": "high", "note": ""},
-  {"id": "35182-2021-9-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "median-midsegment"], "summary": "משולש ישר זווית במערכת צירים: היקף, אמצע צלע ושטח", "confidence": "high", "note": ""},
-  {"id": "35182-2021-9-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry"], "summary": "מגלשה וסולם: זווית ומרחקים על הקרקע", "confidence": "high", "note": ""},
-  {"id": "35182-2021-9-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הוצאת אבן דומינו מתוך מערכה שלמה", "confidence": "high", "note": ""}
+  {"id": "35182-2021-9-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages"], "summary": "מבצע הנחה בחנות בגדים: מחיר לפני ההנחה ותשלום כולל", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2021-9-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "rate-of-change"], "summary": "כמות מים בשני מכלים מתמלאים לפי גרף", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35182-2021-9-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית יורדת לפי הפרש ואיבר שביעי", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2021-9-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "median-midsegment"], "summary": "משולש ישר זווית במערכת צירים: היקף, אמצע צלע ושטח", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35182-2021-9-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry"], "summary": "מגלשה וסולם: זווית ומרחקים על הקרקע", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2021-9-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הוצאת אבן דומינו מתוך מערכה שלמה", "confidence": "high", "note": "", "difficulty": 2}
 ] }

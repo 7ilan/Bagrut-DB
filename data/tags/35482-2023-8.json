@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35482-2023-8", "questions": [
-  {"id": "35482-2023-8-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית: מספר איברים ומחיקת כל איבר שלישי", "confidence": "high", "note": ""},
-  {"id": "35482-2023-8-q2", "topics": ["solid-trigonometry"], "contents": ["box", "pyramid", "angle-in-space", "surface-area"], "summary": "תיבה ריבועית: זווית אלכסון ושטח מעטפת פירמידה פנימית", "confidence": "high", "note": ""},
-  {"id": "35482-2023-8-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "tangent-line", "area-integral"], "summary": "חקירת פונקציה עם סינוס, משיק ושטח בינה לבינו", "confidence": "high", "note": ""},
-  {"id": "35482-2023-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "derivative-graph", "area-integral"], "summary": "חקירת מכפלה מעריכית, התאמת גרף הנגזרת ושטח", "confidence": "high", "note": ""},
-  {"id": "35482-2023-8-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "tangent-line", "area-integral", "graph-transformation"], "summary": "חקירת פונקציה לוגריתמית, משיק ושטחים שווים", "confidence": "high", "note": ""}
+  {"id": "35482-2023-8-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית: מספר איברים ומחיקת כל איבר שלישי", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35482-2023-8-q2", "topics": ["solid-trigonometry"], "contents": ["box", "pyramid", "angle-in-space", "surface-area"], "summary": "תיבה ריבועית: זווית אלכסון ושטח מעטפת פירמידה פנימית", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35482-2023-8-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "tangent-line", "area-integral"], "summary": "חקירת פונקציה עם סינוס, משיק ושטח בינה לבינו", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35482-2023-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "derivative-graph", "area-integral"], "summary": "חקירת מכפלה מעריכית, התאמת גרף הנגזרת ושטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35482-2023-8-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "tangent-line", "area-integral", "graph-transformation"], "summary": "חקירת פונקציה לוגריתמית, משיק ושטחים שווים", "confidence": "high", "note": "", "difficulty": 4}
 ] }

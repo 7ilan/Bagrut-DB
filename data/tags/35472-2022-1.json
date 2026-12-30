@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35472-2022-1", "questions": [
-  {"id": "35472-2022-1-q1", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "pyramid", "volume", "angle-in-space"], "summary": "פירמידה משולשת: מכפלות סקלריות, זווית, ניצבות ונפח", "confidence": "high", "note": ""},
-  {"id": "35472-2022-1-q2", "topics": ["statistics"], "contents": ["regression", "standard-deviation"], "summary": "מלנומה וקו רוחב: סטיית תקן, מתאם ורגרסיה", "confidence": "high", "note": ""},
-  {"id": "35472-2022-1-q3", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "עלייה וירידה מעריכית של חולים בנגיף לפני חיסון ואחריו", "confidence": "high", "note": ""},
-  {"id": "35472-2022-1-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "parameter", "area-integral", "graph-transformation"], "summary": "חקירת פונקציה מעריכית עם פרמטר והשוואת שטחים", "confidence": "high", "note": ""},
-  {"id": "35472-2022-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "asymptote", "inequality"], "summary": "חקירת מנת לוגריתם ותחום חיוביות מכפלה בנגזרת", "confidence": "high", "note": ""}
+  {"id": "35472-2022-1-q1", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "pyramid", "volume", "angle-in-space"], "summary": "פירמידה משולשת: מכפלות סקלריות, זווית, ניצבות ונפח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35472-2022-1-q2", "topics": ["statistics"], "contents": ["regression", "standard-deviation"], "summary": "מלנומה וקו רוחב: סטיית תקן, מתאם ורגרסיה", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35472-2022-1-q3", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "עלייה וירידה מעריכית של חולים בנגיף לפני חיסון ואחריו", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35472-2022-1-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "parameter", "area-integral", "graph-transformation"], "summary": "חקירת פונקציה מעריכית עם פרמטר והשוואת שטחים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35472-2022-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "asymptote", "inequality"], "summary": "חקירת מנת לוגריתם ותחום חיוביות מכפלה בנגזרת", "confidence": "high", "note": "", "difficulty": 5}
 ] }

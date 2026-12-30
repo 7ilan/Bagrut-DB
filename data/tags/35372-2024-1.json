@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35372-2024-1", "questions": [
-  {"id": "35372-2024-1-q1", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "right-triangle"], "summary": "מרובע עם צלעות מאונכות: משוואות ישרים, קודקודים ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35372-2024-1-q2", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "מפעל סוכריות ומסטיקים: בחירת מערכת אילוצים ורווח מקסימלי", "confidence": "high", "note": ""},
-  {"id": "35372-2024-1-q3", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation", "mean"], "summary": "שטחי דירות בהתפלגות נורמלית: ממוצע, סטיית תקן ומקומות חניה", "confidence": "high", "note": ""},
-  {"id": "35372-2024-1-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "quadratic-equation", "extremum"], "summary": "גובה אבן שנזרקה: גובה התחלתי, מקסימלי וזמנים לגובה נתון", "confidence": "high", "note": ""},
-  {"id": "35372-2024-1-q5", "topics": ["solid-trigonometry"], "contents": ["box", "volume", "surface-area"], "summary": "בריכות שחייה בצורת תיבה: נפח, שטח קירות ואורכי צלעות", "confidence": "high", "note": ""},
-  {"id": "35372-2024-1-q6", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "שלושה מבני קוביות: התאמת מבט מלמעלה, תרשים מספרים והוספת קוביות", "confidence": "high", "note": ""}
+  {"id": "35372-2024-1-q1", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "right-triangle"], "summary": "מרובע עם צלעות מאונכות: משוואות ישרים, קודקודים ושטח משולש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35372-2024-1-q2", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "מפעל סוכריות ומסטיקים: בחירת מערכת אילוצים ורווח מקסימלי", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35372-2024-1-q3", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation", "mean"], "summary": "שטחי דירות בהתפלגות נורמלית: ממוצע, סטיית תקן ומקומות חניה", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35372-2024-1-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "quadratic-equation", "extremum"], "summary": "גובה אבן שנזרקה: גובה התחלתי, מקסימלי וזמנים לגובה נתון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35372-2024-1-q5", "topics": ["solid-trigonometry"], "contents": ["box", "volume", "surface-area"], "summary": "בריכות שחייה בצורת תיבה: נפח, שטח קירות ואורכי צלעות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35372-2024-1-q6", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "שלושה מבני קוביות: התאמת מבט מלמעלה, תרשים מספרים והוספת קוביות", "confidence": "high", "note": "", "difficulty": 2}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2022-6", "questions": [
-  {"id": "35182-2022-6-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling", "linear-equation"], "summary": "מחיר תותים לפי אחוזים מענבים וכמות שנקנתה", "confidence": "high", "note": ""},
-  {"id": "35182-2022-6-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "rate-of-change"], "summary": "גרף כמות מים במכל, קריאת ערכים וקצב מילוי", "confidence": "high", "note": ""},
-  {"id": "35182-2022-6-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית יורדת, איברים וסכום ששת האחרונים", "confidence": "high", "note": ""},
-  {"id": "35182-2022-6-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משולש בין שני ישרים וציר x, חיתוכים, אורך ושטח", "confidence": "high", "note": ""},
-  {"id": "35182-2022-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "מלבן עם אלכסון וזווית, צלעות, היקף וזווית בין אלכסונים", "confidence": "high", "note": ""},
-  {"id": "35182-2022-6-q6", "topics": ["statistics"], "contents": ["mean"], "summary": "ממוצע ציוני תלמיד, ממוצע מרבי וציון חסר", "confidence": "high", "note": ""}
+  {"id": "35182-2022-6-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling", "linear-equation"], "summary": "מחיר תותים לפי אחוזים מענבים וכמות שנקנתה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35182-2022-6-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "rate-of-change"], "summary": "גרף כמות מים במכל, קריאת ערכים וקצב מילוי", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35182-2022-6-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית יורדת, איברים וסכום ששת האחרונים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2022-6-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משולש בין שני ישרים וציר x, חיתוכים, אורך ושטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2022-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "מלבן עם אלכסון וזווית, צלעות, היקף וזווית בין אלכסונים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2022-6-q6", "topics": ["statistics"], "contents": ["mean"], "summary": "ממוצע ציוני תלמיד, ממוצע מרבי וציון חסר", "confidence": "high", "note": "", "difficulty": 2}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35382-2021-1", "questions": [
-  {"id": "35382-2021-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "סוחר חולצות לבנות ושחורות: מחיר, כמות ואחוז רווח", "confidence": "high", "note": ""},
-  {"id": "35382-2021-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment", "area-perimeter"], "summary": "משולש במערכת צירים: אמצע צלע, קטע מקביל ושטח", "confidence": "high", "note": ""},
-  {"id": "35382-2021-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "area-perimeter"], "summary": "מעגל: חיתוך עם ציר y, משיק, קוטר ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35382-2021-1-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "tangent-line"], "summary": "פונקציה רציונלית: קיצון, עלייה וירידה ומשיק בשיפוע נתון", "confidence": "high", "note": ""},
-  {"id": "35382-2021-1-q5", "topics": ["polynomial-functions"], "contents": ["extremum", "tangent-line", "area-integral"], "summary": "פונקציה ממעלה שלישית: קיצון, משיק במינימום ושטח", "confidence": "high", "note": ""},
-  {"id": "35382-2021-1-q6", "topics": ["polynomial-functions"], "contents": ["optimization"], "summary": "קטע אנכי באורך מקסימלי בין שני גרפים", "confidence": "high", "note": ""}
+  {"id": "35382-2021-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "סוחר חולצות לבנות ושחורות: מחיר, כמות ואחוז רווח", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35382-2021-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment", "area-perimeter"], "summary": "משולש במערכת צירים: אמצע צלע, קטע מקביל ושטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2021-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "area-perimeter"], "summary": "מעגל: חיתוך עם ציר y, משיק, קוטר ושטח משולש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35382-2021-1-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "tangent-line"], "summary": "פונקציה רציונלית: קיצון, עלייה וירידה ומשיק בשיפוע נתון", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35382-2021-1-q5", "topics": ["polynomial-functions"], "contents": ["extremum", "tangent-line", "area-integral"], "summary": "פונקציה ממעלה שלישית: קיצון, משיק במינימום ושטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2021-1-q6", "topics": ["polynomial-functions"], "contents": ["optimization"], "summary": "קטע אנכי באורך מקסימלי בין שני גרפים", "confidence": "high", "note": "", "difficulty": 4}
 ] }

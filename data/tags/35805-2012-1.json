@@ -1,6 +1,6 @@
 { "schema": 1, "exam_id": "35805-2012-1", "questions": [
-  {"id": "35805-2012-1-q1", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum", "motion"], "summary": "שני רוכבים בקצב משתנה חשבונית: זמן המפגש ביניהם", "confidence": "high", "note": ""},
-  {"id": "35805-2012-1-q2", "topics": ["logarithmic-functions"], "contents": ["tangent-line", "derivative-graph"], "summary": "פונקציית הפרש לוגריתמים: תחום, משיקים וסימן הנגזרת", "confidence": "high", "note": ""},
-  {"id": "35805-2012-1-q3", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "area-integral", "parameter"], "summary": "פונקציה לפי תכונות: סקיצה, מציאת פרמטר וחישוב שטח", "confidence": "high", "note": ""},
-  {"id": "35805-2012-1-q4", "topics": ["solid-trigonometry"], "contents": ["box", "right-triangle-trigonometry", "angle-in-space", "volume"], "summary": "תיבה לפי אלכסון וזוויות: אורכי צלעות ונפח", "confidence": "high", "note": ""}
+  {"id": "35805-2012-1-q1", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum", "motion"], "summary": "שני רוכבים בקצב משתנה חשבונית: זמן המפגש ביניהם", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35805-2012-1-q2", "topics": ["logarithmic-functions"], "contents": ["tangent-line", "derivative-graph"], "summary": "פונקציית הפרש לוגריתמים: תחום, משיקים וסימן הנגזרת", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35805-2012-1-q3", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "area-integral", "parameter"], "summary": "פונקציה לפי תכונות: סקיצה, מציאת פרמטר וחישוב שטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35805-2012-1-q4", "topics": ["solid-trigonometry"], "contents": ["box", "right-triangle-trigonometry", "angle-in-space", "volume"], "summary": "תיבה לפי אלכסון וזוויות: אורכי צלעות ונפח", "confidence": "high", "note": "", "difficulty": 4}
 ] }

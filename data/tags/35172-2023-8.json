@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35172-2023-8", "questions": [
-  {"id": "35172-2023-8-q1", "topics": ["statistics"], "contents": ["mean", "median-mode", "percentages"], "summary": "גילי תלמידים במסיבה, ממוצע, שכיח, אחוז והשפעת מצטרפים", "confidence": "high", "note": ""},
-  {"id": "35172-2023-8-q2", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הוצאת כדור ממוספר אחד והסתברויות לפי תכונות המספר", "confidence": "high", "note": ""},
-  {"id": "35172-2023-8-q3", "topics": ["plane-geometry", "word-problems"], "contents": ["parallelogram", "right-triangle", "area-perimeter", "motion"], "summary": "בריכה מלבנית, מציאת צלעות ואלכסון וזמן שחייה לאורכו", "confidence": "high", "note": ""},
-  {"id": "35172-2023-8-q4", "topics": ["plane-geometry"], "contents": ["area-perimeter", "parallelogram"], "summary": "היקף חישוק עגול ושטח מלבן המשובץ באבנים ריבועיות", "confidence": "high", "note": ""},
-  {"id": "35172-2023-8-q5", "topics": ["graph-reading", "financial-mathematics"], "contents": ["reading-graph", "buying-selling"], "summary": "קריאת גרף מדרגות של מחיר משלוח לפי משקל וחישוב חיסכון", "confidence": "high", "note": ""},
-  {"id": "35172-2023-8-q6", "topics": ["algebra", "word-problems"], "contents": ["system-of-equations", "percentages", "buying-selling"], "summary": "מחירי כניסה לבריכה, אחוזים ופתרון שתי משוואות בשני נעלמים", "confidence": "high", "note": ""}
+  {"id": "35172-2023-8-q1", "topics": ["statistics"], "contents": ["mean", "median-mode", "percentages"], "summary": "גילי תלמידים במסיבה, ממוצע, שכיח, אחוז והשפעת מצטרפים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2023-8-q2", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הוצאת כדור ממוספר אחד והסתברויות לפי תכונות המספר", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35172-2023-8-q3", "topics": ["plane-geometry", "word-problems"], "contents": ["parallelogram", "right-triangle", "area-perimeter", "motion"], "summary": "בריכה מלבנית, מציאת צלעות ואלכסון וזמן שחייה לאורכו", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2023-8-q4", "topics": ["plane-geometry"], "contents": ["area-perimeter", "parallelogram"], "summary": "היקף חישוק עגול ושטח מלבן המשובץ באבנים ריבועיות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2023-8-q5", "topics": ["graph-reading", "financial-mathematics"], "contents": ["reading-graph", "buying-selling"], "summary": "קריאת גרף מדרגות של מחיר משלוח לפי משקל וחישוב חיסכון", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35172-2023-8-q6", "topics": ["algebra", "word-problems"], "contents": ["system-of-equations", "percentages", "buying-selling"], "summary": "מחירי כניסה לבריכה, אחוזים ופתרון שתי משוואות בשני נעלמים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

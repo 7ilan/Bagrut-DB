@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35382-2022-8", "questions": [
-  {"id": "35382-2022-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "מחירי טבעת וצמידים בהנחות שונות בחנות ובאתר", "confidence": "high", "note": ""},
-  {"id": "35382-2022-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle"], "summary": "מרובע במערכת צירים: שיפועים, אמצע קטע ומשולש שווה שוקיים", "confidence": "high", "note": ""},
-  {"id": "35382-2022-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "משוואת מעגל לפי מרכז, משיק, ישר מקביל ושטח", "confidence": "high", "note": ""},
-  {"id": "35382-2022-8-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "number-of-solutions"], "summary": "חקירת פונקציית שורש, התאמת גרף ובדיקת טענות", "confidence": "high", "note": ""},
-  {"id": "35382-2022-8-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "area-integral"], "summary": "חיתוך פרבולה וישר והשטח עם הצירים", "confidence": "high", "note": ""},
-  {"id": "35382-2022-8-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "parabola-graph", "area-perimeter"], "summary": "מלבן בין פרבולה לישר אופקי, שטח מקסימלי", "confidence": "high", "note": ""}
+  {"id": "35382-2022-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "מחירי טבעת וצמידים בהנחות שונות בחנות ובאתר", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35382-2022-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle"], "summary": "מרובע במערכת צירים: שיפועים, אמצע קטע ומשולש שווה שוקיים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35382-2022-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "משוואת מעגל לפי מרכז, משיק, ישר מקביל ושטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35382-2022-8-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "number-of-solutions"], "summary": "חקירת פונקציית שורש, התאמת גרף ובדיקת טענות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2022-8-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "area-integral"], "summary": "חיתוך פרבולה וישר והשטח עם הצירים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35382-2022-8-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "parabola-graph", "area-perimeter"], "summary": "מלבן בין פרבולה לישר אופקי, שטח מקסימלי", "confidence": "high", "note": "", "difficulty": 3}
 ] }

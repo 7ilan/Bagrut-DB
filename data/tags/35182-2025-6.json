@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2025-6", "questions": [
-  {"id": "35182-2025-6-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling", "linear-equation"], "summary": "מחיר תותים לפי אחוזים מענבים וכמות שנקנתה", "confidence": "high", "note": ""},
-  {"id": "35182-2025-6-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "קריאת גרף מרחק וזמן של שתי שחייניות בבריכה", "confidence": "high", "note": ""},
-  {"id": "35182-2025-6-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "אימון ריצה בתוספת קבועה לדקה, מרחקים וסך הכול", "confidence": "high", "note": ""},
-  {"id": "35182-2025-6-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משולש עם קדקודים על הצירים וצלע מקבילה, שטח", "confidence": "high", "note": ""},
-  {"id": "35182-2025-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "isosceles-triangle", "area-perimeter"], "summary": "גובה לבסיס במשולש שווה שוקיים, אורכים ושטח", "confidence": "high", "note": ""},
-  {"id": "35182-2025-6-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הסתברויות בבחירה אקראית של אבן דומינו", "confidence": "high", "note": ""}
+  {"id": "35182-2025-6-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling", "linear-equation"], "summary": "מחיר תותים לפי אחוזים מענבים וכמות שנקנתה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35182-2025-6-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "קריאת גרף מרחק וזמן של שתי שחייניות בבריכה", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35182-2025-6-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "אימון ריצה בתוספת קבועה לדקה, מרחקים וסך הכול", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2025-6-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משולש עם קדקודים על הצירים וצלע מקבילה, שטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2025-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "isosceles-triangle", "area-perimeter"], "summary": "גובה לבסיס במשולש שווה שוקיים, אורכים ושטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2025-6-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הסתברויות בבחירה אקראית של אבן דומינו", "confidence": "high", "note": "", "difficulty": 2}
 ] }

@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35006-2007-6", "questions": [
-  {"id": "35006-2007-6-q1", "topics": ["word-problems"], "contents": ["motion", "percentages"], "summary": "מכונית צעצוע וכדור שמתנגשים, מציאת מהירות המכונית", "confidence": "high", "note": ""},
-  {"id": "35006-2007-6-q2", "topics": ["induction"], "contents": ["proof"], "summary": "הוכחת שוויון של מנת מכפלות וחישוב ביטוי בעזרתו", "confidence": "high", "note": ""},
-  {"id": "35006-2007-6-q3", "topics": ["trigonometric-functions"], "contents": ["extremum", "inflection", "number-of-solutions", "trigonometric-equation"], "summary": "חקירת פונקציה טריגונומטרית: קיצון, קעירות ומספר פתרונות", "confidence": "high", "note": ""},
-  {"id": "35006-2007-6-q4", "topics": ["root-functions"], "contents": ["asymptote", "area-integral", "parameter", "function-investigation"], "summary": "פרבולה ופונקציה עם שורש במכנה, מציאת פרמטרים לפי שטח", "confidence": "high", "note": ""},
-  {"id": "35006-2007-6-q5", "topics": ["solid-trigonometry"], "contents": ["pyramid", "volume", "angle-in-space", "sine-law", "inscribed-circumscribed"], "summary": "פירמידה ישרה משולשת: רדיוס חוסם, נפח וזווית פאה", "confidence": "high", "note": ""}
+  {"id": "35006-2007-6-q1", "topics": ["word-problems"], "contents": ["motion", "percentages"], "summary": "מכונית צעצוע וכדור שמתנגשים, מציאת מהירות המכונית", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2007-6-q2", "topics": ["induction"], "contents": ["proof"], "summary": "הוכחת שוויון של מנת מכפלות וחישוב ביטוי בעזרתו", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35006-2007-6-q3", "topics": ["trigonometric-functions"], "contents": ["extremum", "inflection", "number-of-solutions", "trigonometric-equation"], "summary": "חקירת פונקציה טריגונומטרית: קיצון, קעירות ומספר פתרונות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35006-2007-6-q4", "topics": ["root-functions"], "contents": ["asymptote", "area-integral", "parameter", "function-investigation"], "summary": "פרבולה ופונקציה עם שורש במכנה, מציאת פרמטרים לפי שטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35006-2007-6-q5", "topics": ["solid-trigonometry"], "contents": ["pyramid", "volume", "angle-in-space", "sine-law", "inscribed-circumscribed"], "summary": "פירמידה ישרה משולשת: רדיוס חוסם, נפח וזווית פאה", "confidence": "high", "note": "", "difficulty": 3}
 ] }

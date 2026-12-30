@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35006-2008-1", "questions": [
-  {"id": "35006-2008-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations", "quadratic-equation"], "summary": "מכירה מיוחדת של שני מוצרים, מציאת מחיר ליחידה", "confidence": "high", "note": ""},
-  {"id": "35006-2008-1-q2", "topics": ["induction", "sequences"], "contents": ["proof", "geometric-sequence", "sequence-sum"], "summary": "סכום מתחלף של איברי סדרה מעריכית באינדוקציה", "confidence": "high", "note": ""},
-  {"id": "35006-2008-1-q3", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote", "solid-of-revolution", "parameter"], "summary": "חקירת שורש חלקי x עם פרמטר ונפח סיבוב", "confidence": "high", "note": ""},
-  {"id": "35006-2008-1-q4", "topics": ["plane-trigonometry", "quadratic-functions"], "contents": ["optimization", "cosine-law", "motion"], "summary": "שני רוכבי אופניים בזווית, מרחק מינימלי ומציאת המרחק ההתחלתי", "confidence": "high", "note": ""},
-  {"id": "35006-2008-1-q5", "topics": ["solid-trigonometry"], "contents": ["prism", "angle-in-space", "trapezoid", "right-triangle-trigonometry"], "summary": "מנסרה ישרה שבסיסה טרפז: גובה וזווית מישור עם הבסיס", "confidence": "high", "note": ""}
+  {"id": "35006-2008-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations", "quadratic-equation"], "summary": "מכירה מיוחדת של שני מוצרים, מציאת מחיר ליחידה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2008-1-q2", "topics": ["induction", "sequences"], "contents": ["proof", "geometric-sequence", "sequence-sum"], "summary": "סכום מתחלף של איברי סדרה מעריכית באינדוקציה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2008-1-q3", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote", "solid-of-revolution", "parameter"], "summary": "חקירת שורש חלקי x עם פרמטר ונפח סיבוב", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35006-2008-1-q4", "topics": ["plane-trigonometry", "quadratic-functions"], "contents": ["optimization", "cosine-law", "motion"], "summary": "שני רוכבי אופניים בזווית, מרחק מינימלי ומציאת המרחק ההתחלתי", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35006-2008-1-q5", "topics": ["solid-trigonometry"], "contents": ["prism", "angle-in-space", "trapezoid", "right-triangle-trigonometry"], "summary": "מנסרה ישרה שבסיסה טרפז: גובה וזווית מישור עם הבסיס", "confidence": "high", "note": "", "difficulty": 4}
 ] }

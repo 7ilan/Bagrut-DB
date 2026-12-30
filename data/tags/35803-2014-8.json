@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35803-2014-8", "questions": [
-  {"id": "35803-2014-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "שתי קבוצות סועדים בתפריטים שונים: מספר הסועדים בכל קבוצה", "confidence": "high", "note": ""},
-  {"id": "35803-2014-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle"], "summary": "משולש שווה שוקיים: גובה לבסיס ושיעורי קדקוד", "confidence": "high", "note": ""},
-  {"id": "35803-2014-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "משיק למעגל בשיפוע נתון ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35803-2014-8-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-matching"], "summary": "חקירת 2x-8√x והתאמת גרף", "confidence": "high", "note": ""},
-  {"id": "35803-2014-8-q5", "topics": ["polynomial-functions"], "contents": ["extremum", "tangent-line", "area-integral"], "summary": "קיצון של פולינום ושטח בינו למשיק בנקודת המינימום", "confidence": "high", "note": ""},
-  {"id": "35803-2014-8-q6", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter"], "summary": "מלבן שקדקודו על גרף רציונלי: היקף מינימלי", "confidence": "high", "note": ""}
+  {"id": "35803-2014-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "שתי קבוצות סועדים בתפריטים שונים: מספר הסועדים בכל קבוצה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35803-2014-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle"], "summary": "משולש שווה שוקיים: גובה לבסיס ושיעורי קדקוד", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35803-2014-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "משיק למעגל בשיפוע נתון ושטח משולש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35803-2014-8-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-matching"], "summary": "חקירת 2x-8√x והתאמת גרף", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35803-2014-8-q5", "topics": ["polynomial-functions"], "contents": ["extremum", "tangent-line", "area-integral"], "summary": "קיצון של פולינום ושטח בינו למשיק בנקודת המינימום", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35803-2014-8-q6", "topics": ["rational-functions"], "contents": ["optimization", "area-perimeter"], "summary": "מלבן שקדקודו על גרף רציונלי: היקף מינימלי", "confidence": "high", "note": "", "difficulty": 3}
 ] }

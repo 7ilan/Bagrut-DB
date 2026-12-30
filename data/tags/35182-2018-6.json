@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2018-6", "questions": [
-  {"id": "35182-2018-6-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling"], "summary": "הנחה באחוזים על חולצות, מחיר מקורי ותשלום כולל", "confidence": "high", "note": ""},
-  {"id": "35182-2018-6-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "rate-of-change"], "summary": "קריאת גרף כמות מים במכל, מילוי וקצב ריקון", "confidence": "high", "note": ""},
-  {"id": "35182-2018-6-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית לפי שני איברים, הפרש, איבר ראשון וסכום", "confidence": "high", "note": ""},
-  {"id": "35182-2018-6-q4", "topics": ["analytic-geometry"], "contents": ["line"], "summary": "נקודת חיתוך של שני ישרים, בדיקת ישר נוסף ומרחק", "confidence": "high", "note": ""},
-  {"id": "35182-2018-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "isosceles-triangle", "area-perimeter"], "summary": "גובה לשוק במשולש שווה שוקיים, אורכים ושטח", "confidence": "high", "note": ""},
-  {"id": "35182-2018-6-q6", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "median-mode", "reading-graph"], "summary": "דיאגרמת ציונים, ממוצע, חציון, שכיח והסתברות", "confidence": "high", "note": ""}
+  {"id": "35182-2018-6-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling"], "summary": "הנחה באחוזים על חולצות, מחיר מקורי ותשלום כולל", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2018-6-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "rate-of-change"], "summary": "קריאת גרף כמות מים במכל, מילוי וקצב ריקון", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35182-2018-6-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית לפי שני איברים, הפרש, איבר ראשון וסכום", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2018-6-q4", "topics": ["analytic-geometry"], "contents": ["line"], "summary": "נקודת חיתוך של שני ישרים, בדיקת ישר נוסף ומרחק", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2018-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "isosceles-triangle", "area-perimeter"], "summary": "גובה לשוק במשולש שווה שוקיים, אורכים ושטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2018-6-q6", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "median-mode", "reading-graph"], "summary": "דיאגרמת ציונים, ממוצע, חציון, שכיח והסתברות", "confidence": "high", "note": "", "difficulty": 2}
 ] }

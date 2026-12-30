@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35172-2025-1", "questions": [
-  {"id": "35172-2025-1-q1", "topics": ["graph-reading", "word-problems"], "contents": ["chart", "percentages", "reading-graph"], "summary": "דיאגרמת עיגול של תוצאות בחירות ואפשרויות להקמת קואליציה", "confidence": "high", "note": ""},
-  {"id": "35172-2025-1-q2", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability"], "summary": "טבלת חיסוני שפעת לפי כיתה והסתברויות, כולל מותנות", "confidence": "high", "note": ""},
-  {"id": "35172-2025-1-q3", "topics": ["plane-geometry"], "contents": ["area-perimeter", "parallelogram"], "summary": "שינוי צלעות גינה מלבנית והשוואת היקף ושטח", "confidence": "high", "note": ""},
-  {"id": "35172-2025-1-q4", "topics": ["plane-geometry"], "contents": ["area-perimeter", "percentages"], "summary": "היקף ושטח מכסים עגולים, מציאת רדיוס והשוואה באחוזים", "confidence": "high", "note": ""},
-  {"id": "35172-2025-1-q5", "topics": ["linear-functions", "financial-mathematics"], "contents": ["linear-function-graph", "system-of-equations", "buying-selling"], "summary": "התאמת גרפים וביטויים לתעריפי הסעה של שני בתי ספר", "confidence": "high", "note": ""},
-  {"id": "35172-2025-1-q6", "topics": ["statistics", "algebra"], "contents": ["mean", "median-mode", "linear-equation"], "summary": "שתי דרגות שכר במפעל, מציאת שכר מהממוצע, שכיח וחציון", "confidence": "high", "note": ""}
+  {"id": "35172-2025-1-q1", "topics": ["graph-reading", "word-problems"], "contents": ["chart", "percentages", "reading-graph"], "summary": "דיאגרמת עיגול של תוצאות בחירות ואפשרויות להקמת קואליציה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2025-1-q2", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability"], "summary": "טבלת חיסוני שפעת לפי כיתה והסתברויות, כולל מותנות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2025-1-q3", "topics": ["plane-geometry"], "contents": ["area-perimeter", "parallelogram"], "summary": "שינוי צלעות גינה מלבנית והשוואת היקף ושטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35172-2025-1-q4", "topics": ["plane-geometry"], "contents": ["area-perimeter", "percentages"], "summary": "היקף ושטח מכסים עגולים, מציאת רדיוס והשוואה באחוזים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2025-1-q5", "topics": ["linear-functions", "financial-mathematics"], "contents": ["linear-function-graph", "system-of-equations", "buying-selling"], "summary": "התאמת גרפים וביטויים לתעריפי הסעה של שני בתי ספר", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2025-1-q6", "topics": ["statistics", "algebra"], "contents": ["mean", "median-mode", "linear-equation"], "summary": "שתי דרגות שכר במפעל, מציאת שכר מהממוצע, שכיח וחציון", "confidence": "high", "note": "", "difficulty": 5}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35382-2019-8", "questions": [
-  {"id": "35382-2019-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "קנייה ומכירה של שני סוגי כובעים ואחוז הרווח", "confidence": "high", "note": ""},
-  {"id": "35382-2019-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "area-perimeter"], "summary": "משולש במערכת צירים: משוואת ישר, קודקודים, שוקיים ושטח", "confidence": "high", "note": ""},
-  {"id": "35382-2019-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "area-perimeter"], "summary": "מעגל: משוואה, משיק, חיתוך עם המשך קוטר ושטח", "confidence": "high", "note": ""},
-  {"id": "35382-2019-8-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "number-of-solutions"], "summary": "חקירת פונקציה עם שורש: קיצון, התאמת גרף וחיתוך עם ישר", "confidence": "high", "note": ""},
-  {"id": "35382-2019-8-q5", "topics": ["polynomial-functions"], "contents": ["extremum", "tangent-line", "area-integral"], "summary": "פונקציה ממעלה שלישית: קיצון, משיק ושטח כלוא", "confidence": "high", "note": ""},
-  {"id": "35382-2019-8-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "area-perimeter"], "summary": "מלבן בהיקף קבוע ומלבן צמוד: שטח מקסימלי", "confidence": "high", "note": ""}
+  {"id": "35382-2019-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "קנייה ומכירה של שני סוגי כובעים ואחוז הרווח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2019-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "area-perimeter"], "summary": "משולש במערכת צירים: משוואת ישר, קודקודים, שוקיים ושטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2019-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "area-perimeter"], "summary": "מעגל: משוואה, משיק, חיתוך עם המשך קוטר ושטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2019-8-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "number-of-solutions"], "summary": "חקירת פונקציה עם שורש: קיצון, התאמת גרף וחיתוך עם ישר", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2019-8-q5", "topics": ["polynomial-functions"], "contents": ["extremum", "tangent-line", "area-integral"], "summary": "פונקציה ממעלה שלישית: קיצון, משיק ושטח כלוא", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2019-8-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "area-perimeter"], "summary": "מלבן בהיקף קבוע ומלבן צמוד: שטח מקסימלי", "confidence": "high", "note": "", "difficulty": 3}
 ] }

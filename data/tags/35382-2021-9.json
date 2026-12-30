@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35382-2021-9", "questions": [
-  {"id": "35382-2021-9-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "מחירי גבינה וקמח לפני שינוי ואחריו וכמות פיצות", "confidence": "high", "note": ""},
-  {"id": "35382-2021-9-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "ריבוע לפי מפגש אלכסונים וקדקוד: ישרים, שיעורים והיקף", "confidence": "high", "note": ""},
-  {"id": "35382-2021-9-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל וישר אופקי: נקודת חיתוך, משיק ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35382-2021-9-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "tangent-line"], "summary": "פונקציה עם x במכנה: קיצון, משיקים ונקודת חיתוך ביניהם", "confidence": "high", "note": ""},
-  {"id": "35382-2021-9-q5", "topics": ["polynomial-functions"], "contents": ["area-integral", "parabola-graph", "graph-matching"], "summary": "שתי פרבולות וציר x: התאמת גרפים ושטח כלוא", "confidence": "high", "note": ""},
-  {"id": "35382-2021-9-q6", "topics": ["polynomial-functions"], "contents": ["optimization", "parabola-graph", "area-perimeter"], "summary": "נקודה על פרבולה ומשולש בעל שטח מקסימלי", "confidence": "high", "note": ""}
+  {"id": "35382-2021-9-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "מחירי גבינה וקמח לפני שינוי ואחריו וכמות פיצות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35382-2021-9-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "ריבוע לפי מפגש אלכסונים וקדקוד: ישרים, שיעורים והיקף", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2021-9-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל וישר אופקי: נקודת חיתוך, משיק ושטח משולש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35382-2021-9-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "tangent-line"], "summary": "פונקציה עם x במכנה: קיצון, משיקים ונקודת חיתוך ביניהם", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35382-2021-9-q5", "topics": ["polynomial-functions"], "contents": ["area-integral", "parabola-graph", "graph-matching"], "summary": "שתי פרבולות וציר x: התאמת גרפים ושטח כלוא", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35382-2021-9-q6", "topics": ["polynomial-functions"], "contents": ["optimization", "parabola-graph", "area-perimeter"], "summary": "נקודה על פרבולה ומשולש בעל שטח מקסימלי", "confidence": "high", "note": "", "difficulty": 4}
 ] }

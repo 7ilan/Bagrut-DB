@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35172-2023-1", "questions": [
-  {"id": "35172-2023-1-q1", "topics": ["statistics"], "contents": ["frequency-table", "mean", "median-mode", "percentages"], "summary": "טבלת מספר מכוניות למשפחה, ממוצע, שכיח ואחוז משפחות", "confidence": "high", "note": ""},
-  {"id": "35172-2023-1-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הוצאת כדורים שחורים ולבנים עם החזרה וחישוב הסתברויות", "confidence": "high", "note": ""},
-  {"id": "35172-2023-1-q3", "topics": ["plane-geometry", "word-problems"], "contents": ["area-perimeter", "buying-selling"], "summary": "שטח והיקף של מפה עגולה ועלות הבד וסרט הקישוט", "confidence": "high", "note": ""},
-  {"id": "35172-2023-1-q4", "topics": ["plane-geometry", "word-problems"], "contents": ["area-perimeter", "percentages", "buying-selling"], "summary": "ריצוף קיר מלבני באריחים, תוספת באחוזים והפרש במחיר", "confidence": "high", "note": ""},
-  {"id": "35172-2023-1-q5", "topics": ["graph-reading", "statistics"], "contents": ["chart", "reading-graph", "percentages", "frequency-table"], "summary": "פיקטוגרמה של כרטיסים לפי מחיר, השלמת טבלה, הכנסה ואחוזים", "confidence": "high", "note": ""},
-  {"id": "35172-2023-1-q6", "topics": ["financial-mathematics", "linear-functions"], "contents": ["linear-equation", "linear-function-graph", "buying-selling"], "summary": "בחירה בין שתי הצעות להדפסה וכריכה ומציאת מספר העמודים", "confidence": "high", "note": ""}
+  {"id": "35172-2023-1-q1", "topics": ["statistics"], "contents": ["frequency-table", "mean", "median-mode", "percentages"], "summary": "טבלת מספר מכוניות למשפחה, ממוצע, שכיח ואחוז משפחות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2023-1-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הוצאת כדורים שחורים ולבנים עם החזרה וחישוב הסתברויות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2023-1-q3", "topics": ["plane-geometry", "word-problems"], "contents": ["area-perimeter", "buying-selling"], "summary": "שטח והיקף של מפה עגולה ועלות הבד וסרט הקישוט", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2023-1-q4", "topics": ["plane-geometry", "word-problems"], "contents": ["area-perimeter", "percentages", "buying-selling"], "summary": "ריצוף קיר מלבני באריחים, תוספת באחוזים והפרש במחיר", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35172-2023-1-q5", "topics": ["graph-reading", "statistics"], "contents": ["chart", "reading-graph", "percentages", "frequency-table"], "summary": "פיקטוגרמה של כרטיסים לפי מחיר, השלמת טבלה, הכנסה ואחוזים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2023-1-q6", "topics": ["financial-mathematics", "linear-functions"], "contents": ["linear-equation", "linear-function-graph", "buying-selling"], "summary": "בחירה בין שתי הצעות להדפסה וכריכה ומציאת מספר העמודים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

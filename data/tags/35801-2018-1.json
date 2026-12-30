@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35801-2018-1", "questions": [
-  {"id": "35801-2018-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations"], "summary": "מספר מבוגרים וילדים לפי מחירי כרטיסים למוזאון", "confidence": "high", "note": ""},
-  {"id": "35801-2018-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "התאמת נקודות בגרף עלות וזמן לנסיעות ברכבת ובמטוס", "confidence": "high", "note": ""},
-  {"id": "35801-2018-1-q3", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "ריבוע במערכת צירים לפי שני קדקודים, צלע, שטח ואלכסון", "confidence": "high", "note": ""},
-  {"id": "35801-2018-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "median-midsegment", "right-triangle"], "summary": "תיכון לניצב במשולש ישר זווית וחישוב זוויות", "confidence": "high", "note": ""},
-  {"id": "35801-2018-1-q5", "topics": ["statistics"], "contents": ["frequency-table", "chart", "mean", "median-mode"], "summary": "טבלת מספר ילדים במשפחה, דיאגרמה, ממוצע, חציון ושכיח", "confidence": "high", "note": ""},
-  {"id": "35801-2018-1-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הטלת שתי קוביות והסתברויות לגבי סכום המספרים", "confidence": "high", "note": ""}
+  {"id": "35801-2018-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations"], "summary": "מספר מבוגרים וילדים לפי מחירי כרטיסים למוזאון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35801-2018-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "התאמת נקודות בגרף עלות וזמן לנסיעות ברכבת ובמטוס", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35801-2018-1-q3", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "ריבוע במערכת צירים לפי שני קדקודים, צלע, שטח ואלכסון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35801-2018-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "median-midsegment", "right-triangle"], "summary": "תיכון לניצב במשולש ישר זווית וחישוב זוויות", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35801-2018-1-q5", "topics": ["statistics"], "contents": ["frequency-table", "chart", "mean", "median-mode"], "summary": "טבלת מספר ילדים במשפחה, דיאגרמה, ממוצע, חציון ושכיח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35801-2018-1-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הטלת שתי קוביות והסתברויות לגבי סכום המספרים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

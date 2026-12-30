@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35381-2020-1", "questions": [
-  {"id": "35381-2020-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter"], "summary": "פרבולה: חיתוכים, שליליות, קדקוד ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35381-2020-1-q2", "topics": ["sequences", "graph-reading"], "contents": ["arithmetic-sequence", "sequence-sum", "reading-graph"], "summary": "סדרה חשבונית לפי גרף: הפרש, מקום איבר וסכום", "confidence": "high", "note": ""},
-  {"id": "35381-2020-1-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "גידול משכורות באחוז קבוע: סכום, שנה ואחוז", "confidence": "high", "note": ""},
-  {"id": "35381-2020-1-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space", "surface-area"], "summary": "פירמידה עם בסיס מלבן: גובה, גובה פאה ושטח", "confidence": "high", "note": ""},
-  {"id": "35381-2020-1-q5", "topics": ["statistics"], "contents": ["mean", "median-mode"], "summary": "ציוני כיתה: ממוצע, חציון ושינוי לאחר תוספת", "confidence": "high", "note": ""},
-  {"id": "35381-2020-1-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציוני קבלה נורמליים: אחוזים ומספר הנבחנים", "confidence": "high", "note": ""}
+  {"id": "35381-2020-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter"], "summary": "פרבולה: חיתוכים, שליליות, קדקוד ושטח משולש", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2020-1-q2", "topics": ["sequences", "graph-reading"], "contents": ["arithmetic-sequence", "sequence-sum", "reading-graph"], "summary": "סדרה חשבונית לפי גרף: הפרש, מקום איבר וסכום", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2020-1-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "גידול משכורות באחוז קבוע: סכום, שנה ואחוז", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35381-2020-1-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space", "surface-area"], "summary": "פירמידה עם בסיס מלבן: גובה, גובה פאה ושטח", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35381-2020-1-q5", "topics": ["statistics"], "contents": ["mean", "median-mode"], "summary": "ציוני כיתה: ממוצע, חציון ושינוי לאחר תוספת", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35381-2020-1-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציוני קבלה נורמליים: אחוזים ומספר הנבחנים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

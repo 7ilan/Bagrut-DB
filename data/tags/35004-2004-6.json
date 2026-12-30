@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35004-2004-6", "questions": [
-  {"id": "35004-2004-6-q1", "topics": ["algebra"], "contents": ["exponential-equation", "logarithmic-equation", "quadratic-equation"], "summary": "פתרון משוואה מעריכית ומשוואה שבה לוגריתם במעריך", "confidence": "high", "note": ""},
-  {"id": "35004-2004-6-q2", "topics": ["algebra"], "contents": ["powers-roots", "quadratic-equation"], "summary": "פתרון משוואה עם הפרש של שני שורשים ריבועיים", "confidence": "high", "note": ""},
-  {"id": "35004-2004-6-q3", "topics": ["plane-trigonometry"], "contents": ["right-triangle", "right-triangle-trigonometry", "angle-bisector"], "summary": "משולש ישר זווית עם גובה וחוצה זווית: ביטוי אורכי קטעים", "confidence": "high", "note": ""},
-  {"id": "35004-2004-6-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "parameter"], "summary": "מציאת פרמטר לפי אסימפטוטה וקיצון של פונקציה רציונלית", "confidence": "high", "note": ""},
-  {"id": "35004-2004-6-q5", "topics": ["rational-functions"], "contents": ["area-integral", "definite-integral"], "summary": "שטח בין גרף של פונקציה רציונלית, ציר x ושני ישרים", "confidence": "high", "note": ""},
-  {"id": "35004-2004-6-q6", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum"], "summary": "נקודות חיתוך וקיצון של פונקציית סינוס מוזזת בקטע נתון", "confidence": "high", "note": ""}
+  {"id": "35004-2004-6-q1", "topics": ["algebra"], "contents": ["exponential-equation", "logarithmic-equation", "quadratic-equation"], "summary": "פתרון משוואה מעריכית ומשוואה שבה לוגריתם במעריך", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35004-2004-6-q2", "topics": ["algebra"], "contents": ["powers-roots", "quadratic-equation"], "summary": "פתרון משוואה עם הפרש של שני שורשים ריבועיים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35004-2004-6-q3", "topics": ["plane-trigonometry"], "contents": ["right-triangle", "right-triangle-trigonometry", "angle-bisector"], "summary": "משולש ישר זווית עם גובה וחוצה זווית: ביטוי אורכי קטעים", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35004-2004-6-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "parameter"], "summary": "מציאת פרמטר לפי אסימפטוטה וקיצון של פונקציה רציונלית", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35004-2004-6-q5", "topics": ["rational-functions"], "contents": ["area-integral", "definite-integral"], "summary": "שטח בין גרף של פונקציה רציונלית, ציר x ושני ישרים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2004-6-q6", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum"], "summary": "נקודות חיתוך וקיצון של פונקציית סינוס מוזזת בקטע נתון", "confidence": "high", "note": "", "difficulty": 1}
 ] }

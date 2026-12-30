@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35001-2008-1", "questions": [
-  {"id": "35001-2008-1-q1", "topics": ["algebra"], "contents": ["quadratic-equation"], "summary": "פתרון משוואה עם שברים ונעלם במכנה", "confidence": "high", "note": ""},
-  {"id": "35001-2008-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "השוואת טמפרטורות קרקע בשני עומקים לפי גרף", "confidence": "high", "note": ""},
-  {"id": "35001-2008-1-q3", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment"], "summary": "משוואת תיכון במשולש לפי שיעורי הקדקודים", "confidence": "high", "note": ""},
-  {"id": "35001-2008-1-q4", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "right-triangle-trigonometry", "area-perimeter"], "summary": "גובה לשוק, אורך השוק ושטח במשולש שווה-שוקיים", "confidence": "high", "note": ""},
-  {"id": "35001-2008-1-q5", "topics": ["statistics", "probability"], "contents": ["chart", "percentages"], "summary": "דיאגרמת עיגול של התפלגות תושבים, אחוזים והסתברות", "confidence": "high", "note": ""},
-  {"id": "35001-2008-1-q6", "topics": ["statistics", "graph-reading"], "contents": ["chart", "mean", "reading-graph"], "summary": "צריכת חשמל ממוצעת לפי דיאגרמת עמודות", "confidence": "high", "note": ""}
+  {"id": "35001-2008-1-q1", "topics": ["algebra"], "contents": ["quadratic-equation"], "summary": "פתרון משוואה עם שברים ונעלם במכנה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35001-2008-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "השוואת טמפרטורות קרקע בשני עומקים לפי גרף", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35001-2008-1-q3", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment"], "summary": "משוואת תיכון במשולש לפי שיעורי הקדקודים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35001-2008-1-q4", "topics": ["plane-trigonometry"], "contents": ["isosceles-triangle", "right-triangle-trigonometry", "area-perimeter"], "summary": "גובה לשוק, אורך השוק ושטח במשולש שווה-שוקיים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35001-2008-1-q5", "topics": ["statistics", "probability"], "contents": ["chart", "percentages"], "summary": "דיאגרמת עיגול של התפלגות תושבים, אחוזים והסתברות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35001-2008-1-q6", "topics": ["statistics", "graph-reading"], "contents": ["chart", "mean", "reading-graph"], "summary": "צריכת חשמל ממוצעת לפי דיאגרמת עמודות", "confidence": "high", "note": "", "difficulty": 2}
 ] }

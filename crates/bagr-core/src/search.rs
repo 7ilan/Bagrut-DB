@@ -6,6 +6,7 @@ use std::sync::OnceLock;
 use serde::{Deserialize, Serialize};
 
 use crate::catalog::{Catalog, ExamIx, QuestionIx, Solved};
+use crate::library::LEVELS;
 use crate::labels::{Sitting, exam_label, units_label};
 use crate::text::{Query, Term, Words, haystack};
 
@@ -60,6 +61,8 @@ pub struct Filter {
     pub contents: BTreeSet<String>,
     /// Whether a question needs one of `contents` or all of them.
     pub contents_match: Match,
+    /// 1 (easy) to 5 (hard).
+    pub levels: BTreeSet<u8>,
     pub text: String,
     /// Only questions whose cut or tags a person should look at.
     pub needs_review: bool,
@@ -79,6 +82,7 @@ impl Default for Filter {
             topics: BTreeSet::new(),
             contents: BTreeSet::new(),
             contents_match: Match::Any,
+            levels: BTreeSet::new(),
             text: String::new(),
             needs_review: false,
             has_solution: false,
@@ -121,6 +125,8 @@ pub struct Facets {
     /// Taxonomy order, as are `contents`.
     pub topics: Vec<Facet<String>>,
     pub contents: Vec<Facet<String>>,
+    /// Easy to hard.
+    pub levels: Vec<Facet<u8>>,
     pub needs_review: u32,
     pub has_solution: u32,
 }
@@ -140,12 +146,14 @@ const CONTENTS: usize = 5;
 const TEXT: u16 = 1 << 6;
 const REVIEW: u16 = 1 << 7;
 const SOLUTION: u16 = 1 << 8;
+const LEVEL: usize = 9;
 
 /// What the index needs to know about a question's current tags.
 pub(crate) struct Tagged<'a> {
     pub topics: &'a [String],
     pub contents: &'a [String],
     pub summary: &'a str,
+    pub difficulty: u8,
     pub needs_review: bool,
 }
 
@@ -161,6 +169,8 @@ struct ExamRow {
 struct QuestionRow {
     topics: Vec<u16>,
     contents: Vec<u16>,
+    /// Counted from 0; empty when it is not known.
+    level: Option<u16>,
     text: String,
     /// The names of its tags in English.
     english: String,
@@ -256,6 +266,7 @@ impl Index {
         self.questions[ix.0 as usize] = QuestionRow {
             topics: slugs(t.topics, &self.topics),
             contents: slugs(t.contents, &self.contents),
+            level: (1..=LEVELS).contains(&t.difficulty).then(|| u16::from(t.difficulty) - 1),
             text: haystack(&parts),
             english: haystack(&t.topics.iter().chain(t.contents).map(String::as_str).collect::<Vec<_>>()),
             needs_review: t.needs_review,
@@ -287,6 +298,7 @@ impl Index {
         match group {
             0..4 => &self.exams[exam].values[group..=group],
             4 => &q.topics,
+            LEVEL => q.level.as_slice(),
             _ => &q.contents,
         }
     }
@@ -328,6 +340,7 @@ impl Index {
             let questions = c.questions_of(ix);
             if questions.len() == 0 && !row.hidden {
                 let mut bits = exam_fail;
+                bits |= u16::from(!f.levels.is_empty()) << LEVEL;
                 bits |= u16::from(!topics.is_empty()) << 4 | u16::from(!contents.is_empty()) << 5;
                 if !in_exam.iter().all(|&x| x) {
                     bits |= TEXT;
@@ -345,6 +358,9 @@ impl Index {
                 let mut bits = exam_fail;
                 if !topics.is_empty() && !topics.iter().any(|t| row.topics.contains(t)) {
                     bits |= 1 << 4;
+                }
+                if !f.levels.is_empty() && !row.level.is_some_and(|l| f.levels.contains(&(l as u8 + 1))) {
+                    bits |= 1 << LEVEL;
                 }
                 let has = |t: &u16| row.contents.contains(t);
                 let ok = match f.contents_match {
@@ -468,6 +484,7 @@ impl Index {
         r.sittings = facets(Sitting::ALL.into_iter(), count(3, Sitting::ALL.len()));
         r.topics = facets(tax.topics.iter().map(|t| t.id.clone()), count(4, tax.topics.len()));
         r.contents = facets(tax.contents.iter().map(|t| t.id.clone()), count(CONTENTS, tax.contents.len()));
+        r.levels = facets(1..=LEVELS, count(LEVEL, LEVELS.into()));
         results
     }
 }

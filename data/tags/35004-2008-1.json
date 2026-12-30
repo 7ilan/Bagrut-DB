@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35004-2008-1", "questions": [
-  {"id": "35004-2008-1-q1", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה ישרה מרובעת: זווית ראש וזווית מקצוע עם הבסיס", "confidence": "high", "note": ""},
-  {"id": "35004-2008-1-q2", "topics": ["trigonometric-functions"], "contents": ["extremum", "number-of-solutions"], "summary": "קיצון מוחלט ומספר חיתוכים של פונקציה טריגונומטרית בקטע", "confidence": "high", "note": ""},
-  {"id": "35004-2008-1-q3", "topics": ["growth-decay"], "contents": ["population-growth", "percentages", "exponential-equation"], "summary": "גידול חיידקים בשתי תרביות: זמן ליחס נתון ואחוז גידול", "confidence": "high", "note": ""},
-  {"id": "35004-2008-1-q4", "topics": ["algebra"], "contents": ["logarithmic-equation", "exponential-equation", "inequality"], "summary": "פתרון משוואה עם ln ואי שוויון מעריכי", "confidence": "high", "note": ""},
-  {"id": "35004-2008-1-q5", "topics": ["rational-functions"], "contents": ["area-integral", "definite-integral"], "summary": "שטח בין גרף פונקציה רציונלית, ציר x, ישר ואנך", "confidence": "high", "note": ""}
+  {"id": "35004-2008-1-q1", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה ישרה מרובעת: זווית ראש וזווית מקצוע עם הבסיס", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2008-1-q2", "topics": ["trigonometric-functions"], "contents": ["extremum", "number-of-solutions"], "summary": "קיצון מוחלט ומספר חיתוכים של פונקציה טריגונומטרית בקטע", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2008-1-q3", "topics": ["growth-decay"], "contents": ["population-growth", "percentages", "exponential-equation"], "summary": "גידול חיידקים בשתי תרביות: זמן ליחס נתון ואחוז גידול", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2008-1-q4", "topics": ["algebra"], "contents": ["logarithmic-equation", "exponential-equation", "inequality"], "summary": "פתרון משוואה עם ln ואי שוויון מעריכי", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35004-2008-1-q5", "topics": ["rational-functions"], "contents": ["area-integral", "definite-integral"], "summary": "שטח בין גרף פונקציה רציונלית, ציר x, ישר ואנך", "confidence": "high", "note": "", "difficulty": 2}
 ] }

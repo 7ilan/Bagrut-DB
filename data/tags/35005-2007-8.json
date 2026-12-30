@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35005-2007-8", "questions": [
-  {"id": "35005-2007-8-q1", "topics": ["algebra"], "contents": ["linear-equation", "parameter", "inequality"], "summary": "משוואה עם פרמטר, פתרון יחיד המקיים אי־שוויון", "confidence": "high", "note": ""},
-  {"id": "35005-2007-8-q2", "topics": ["sequences", "word-problems"], "contents": ["geometric-sequence", "sequence-sum"], "summary": "מילוי מכל מים בכמויות שהן סדרה הנדסית", "confidence": "high", "note": ""},
-  {"id": "35005-2007-8-q3", "topics": ["plane-geometry"], "contents": ["parallelogram", "isosceles-triangle", "right-triangle", "proof"], "summary": "משולשים שווי־צלעות בתוך ריבוע, הוכחת מעוין וחישוב גובה", "confidence": "high", "note": ""},
-  {"id": "35005-2007-8-q4", "topics": ["plane-geometry"], "contents": ["similarity", "right-triangle", "parallelogram", "proof"], "summary": "ריבוע ואנך לקטע, חישוב אורכים והוכחת דמיון", "confidence": "high", "note": ""},
-  {"id": "35005-2007-8-q5", "topics": ["probability"], "contents": ["binomial", "conditional-probability", "tree-diagram"], "summary": "מבחן אמריקני עם ניחוש, הסתברות ציון ומותנית", "confidence": "high", "note": ""},
-  {"id": "35005-2007-8-q6", "topics": ["probability"], "contents": ["conditional-probability"], "summary": "פרופסורים ואנשי עסקים הקוראים ירחון מדעי בטיסה", "confidence": "high", "note": ""}
+  {"id": "35005-2007-8-q1", "topics": ["algebra"], "contents": ["linear-equation", "parameter", "inequality"], "summary": "משוואה עם פרמטר, פתרון יחיד המקיים אי־שוויון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35005-2007-8-q2", "topics": ["sequences", "word-problems"], "contents": ["geometric-sequence", "sequence-sum"], "summary": "מילוי מכל מים בכמויות שהן סדרה הנדסית", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35005-2007-8-q3", "topics": ["plane-geometry"], "contents": ["parallelogram", "isosceles-triangle", "right-triangle", "proof"], "summary": "משולשים שווי־צלעות בתוך ריבוע, הוכחת מעוין וחישוב גובה", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35005-2007-8-q4", "topics": ["plane-geometry"], "contents": ["similarity", "right-triangle", "parallelogram", "proof"], "summary": "ריבוע ואנך לקטע, חישוב אורכים והוכחת דמיון", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35005-2007-8-q5", "topics": ["probability"], "contents": ["binomial", "conditional-probability", "tree-diagram"], "summary": "מבחן אמריקני עם ניחוש, הסתברות ציון ומותנית", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2007-8-q6", "topics": ["probability"], "contents": ["conditional-probability"], "summary": "פרופסורים ואנשי עסקים הקוראים ירחון מדעי בטיסה", "confidence": "high", "note": "", "difficulty": 1}
 ] }

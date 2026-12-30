@@ -1,0 +1,79 @@
+// The scale of difficulty, from green to red. Its words come from Rust (bagr_core::labels::difficulty).
+import { Theme } from "../theme.slint";
+import { Pressable, Icon, Txt } from "basics.slint";
+
+export struct LevelStep { level: int, text: string, on: bool, tip: string }
+
+// How hard a question is. `match` = it is what the user searched for.
+export component LevelTag inherits Rectangle {
+    in property <int> level;
+    in property <string> text;
+    in property <bool> match;
+    height: Theme.u(24px);
+    min-width: t.preferred-width + Theme.u(18px);
+    preferred-width: self.min-width;
+    horizontal-stretch: 0;
+    border-radius: Theme.r-tag;
+    border-width: match ? 2px : 0px;
+    border-color: Theme.mark;
+    background: Theme.level(level);
+    accessible-role: AccessibleRole.text;
+    accessible-label: "רמת קושי: " + text;
+    t := Text {
+        text: root.text;
+        font-size: Theme.text-tiny;
+        font-weight: 700;
+        color: Theme.onlevel;
+    }
+}
+
+// The five steps as buttons, the easiest at the right. When some are chosen the others step back.
+export component LevelSteps inherits Rectangle {
+    in property <[LevelStep]> steps;
+    in property <bool> any-on;
+    // For one of the steps, instead of `on`.
+    in property <int> chosen;
+    // With the word of each step instead of its number.
+    in property <bool> words;
+    in property <string> element-id;
+    callback clicked(level: int);
+    property <length> gap: Theme.u(5px);
+    property <length> cell: (self.width - 4 * gap) / 5;
+    height: Theme.u(32px);
+    min-width: Theme.u(words ? 440px : 180px);
+    for step[i] in root.steps: button := Pressable {
+        x: (4 - i) * (root.cell + root.gap);
+        width: root.cell;
+        height: root.height;
+        border-radius: Theme.r-icon;
+        label: "רמת קושי: " + step.text;
+        tip: step.tip;
+        element-id: root.element-id + "-" + step.level;
+        accessible-role: checkbox;
+        accessible-checkable: true;
+        accessible-checked: step.on || step.level == root.chosen;
+        property <bool> quiet: root.any-on && !step.on && step.level != root.chosen;
+        background: quiet && !self.hover ? Theme.well : Theme.level(step.level);
+        animate background { duration: Theme.d-hover; }
+        clicked => { root.clicked(step.level); }
+        Text {
+            y: 0px;
+            height: parent.height - (button.quiet ? 4px : 0px);
+            vertical-alignment: center;
+            horizontal-alignment: center;
+            width: parent.width;
+            text: root.words ? step.text : step.level;
+            font-size: Theme.text-small;
+            font-weight: 700;
+            color: button.quiet && !button.hover ? Theme.ink2 : Theme.onlevel;
+        }
+        if button.quiet && !button.hover: Rectangle {
+            x: Theme.u(6px);
+            y: parent.height - 5px;
+            width: parent.width - 2 * self.x;
+            height: 3px;
+            border-radius: 1.5px;
+            background: Theme.level(step.level);
+        }
+    }
+}

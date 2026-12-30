@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35172-2024-8", "questions": [
-  {"id": "35172-2024-8-q1", "topics": ["statistics"], "contents": ["mean"], "summary": "ממוצע ציוני מבחנים והשפעת ציון נוסף וערעור", "confidence": "high", "note": ""},
-  {"id": "35172-2024-8-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הטלת שתי קוביות והסתברויות לפי זהות וסכום המספרים", "confidence": "high", "note": ""},
-  {"id": "35172-2024-8-q3", "topics": ["plane-geometry"], "contents": ["right-triangle", "area-perimeter", "percentages", "parallelogram"], "summary": "מסך טלוויזיה לפי אלכסון ואורך, רוחב, שטח ואחוז תמונה", "confidence": "high", "note": ""},
-  {"id": "35172-2024-8-q4", "topics": ["algebra", "plane-geometry"], "contents": ["linear-equation", "area-perimeter", "parallelogram"], "summary": "הגדלת מגרש מלבני, ביטוי אלגברי להיקף הגדר ומציאת צלע", "confidence": "high", "note": ""},
-  {"id": "35172-2024-8-q5", "topics": ["linear-functions", "financial-mathematics"], "contents": ["linear-function-graph", "linear-equation", "reading-graph"], "summary": "כיסוי חוב ועד בית, התאמת נוסחה קווית וקריאה מגרף", "confidence": "high", "note": ""},
-  {"id": "35172-2024-8-q6", "topics": ["graph-reading", "financial-mathematics"], "contents": ["reading-graph", "buying-selling"], "summary": "השוואת תעריף חניה קבוע לגרף מדרגות של חניון אחר", "confidence": "high", "note": ""}
+  {"id": "35172-2024-8-q1", "topics": ["statistics"], "contents": ["mean"], "summary": "ממוצע ציוני מבחנים והשפעת ציון נוסף וערעור", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2024-8-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הטלת שתי קוביות והסתברויות לפי זהות וסכום המספרים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2024-8-q3", "topics": ["plane-geometry"], "contents": ["right-triangle", "area-perimeter", "percentages", "parallelogram"], "summary": "מסך טלוויזיה לפי אלכסון ואורך, רוחב, שטח ואחוז תמונה", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35172-2024-8-q4", "topics": ["algebra", "plane-geometry"], "contents": ["linear-equation", "area-perimeter", "parallelogram"], "summary": "הגדלת מגרש מלבני, ביטוי אלגברי להיקף הגדר ומציאת צלע", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2024-8-q5", "topics": ["linear-functions", "financial-mathematics"], "contents": ["linear-function-graph", "linear-equation", "reading-graph"], "summary": "כיסוי חוב ועד בית, התאמת נוסחה קווית וקריאה מגרף", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2024-8-q6", "topics": ["graph-reading", "financial-mathematics"], "contents": ["reading-graph", "buying-selling"], "summary": "השוואת תעריף חניה קבוע לגרף מדרגות של חניון אחר", "confidence": "high", "note": "", "difficulty": 1}
 ] }

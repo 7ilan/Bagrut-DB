@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35006-2012-1", "questions": [
-  {"id": "35006-2012-1-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations"], "summary": "משאית ומכונית הלוך ושוב, שלוש פגישות", "confidence": "high", "note": ""},
-  {"id": "35006-2012-1-q2", "topics": ["induction"], "contents": ["proof", "inequality", "sequence-sum"], "summary": "אי־שוויון על מכפלת שברים והסקה לגבי הסכום", "confidence": "high", "note": ""},
-  {"id": "35006-2012-1-q3", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote", "extremum", "composite-function"], "summary": "חקירת פונקציה עם שורש במכנה ותחומי עלייה של פונקציה נגזרת", "confidence": "high", "note": ""},
-  {"id": "35006-2012-1-q4", "topics": ["trigonometric-functions"], "contents": ["definite-integral", "area-integral", "parameter", "antiderivative"], "summary": "מנת קוסינוס ושורש: סימן, אינטגרל ומציאת פרמטר", "confidence": "high", "note": ""},
-  {"id": "35006-2012-1-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "right-triangle", "inscribed-circumscribed", "ratio", "right-triangle-trigonometry"], "summary": "משולש ישר־זווית עם נקודה על הגובה, יחסי רדיוסים", "confidence": "high", "note": ""}
+  {"id": "35006-2012-1-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations"], "summary": "משאית ומכונית הלוך ושוב, שלוש פגישות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2012-1-q2", "topics": ["induction"], "contents": ["proof", "inequality", "sequence-sum"], "summary": "אי־שוויון על מכפלת שברים והסקה לגבי הסכום", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2012-1-q3", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote", "extremum", "composite-function"], "summary": "חקירת פונקציה עם שורש במכנה ותחומי עלייה של פונקציה נגזרת", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2012-1-q4", "topics": ["trigonometric-functions"], "contents": ["definite-integral", "area-integral", "parameter", "antiderivative"], "summary": "מנת קוסינוס ושורש: סימן, אינטגרל ומציאת פרמטר", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35006-2012-1-q5", "topics": ["plane-trigonometry"], "contents": ["sine-law", "right-triangle", "inscribed-circumscribed", "ratio", "right-triangle-trigonometry"], "summary": "משולש ישר־זווית עם נקודה על הגובה, יחסי רדיוסים", "confidence": "high", "note": "", "difficulty": 5}
 ] }

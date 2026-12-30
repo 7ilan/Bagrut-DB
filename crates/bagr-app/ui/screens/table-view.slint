@@ -1,5 +1,6 @@
 // What the table screen shows and asks for. Filled by src/screens/table.rs.
 import { Theme } from "../theme.slint";
+import { LevelStep } from "../components/levels.slint";
 
 export struct Paper { code: string, units: int, short: string, years: string, brief-years: string, tip: string }
 // Neighbouring columns with the same number of units.
@@ -173,6 +174,9 @@ export global TableView {
     in-out property <bool> with-solution;
     in property <string> solution-count;
     callback toggle-solution(on: bool);
+    in property <[LevelStep]> levels;
+    in property <bool> any-level;
+    callback toggle-level(level: int);
     in-out property <bool> doubtful;
     in property <string> doubtful-count;
     callback toggle-doubtful(on: bool);

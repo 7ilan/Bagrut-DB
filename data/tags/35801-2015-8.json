@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35801-2015-8", "questions": [
-  {"id": "35801-2015-8-q1", "topics": ["word-problems"], "contents": ["buying-selling"], "summary": "השוואת הכנסות של שני חניונים לפי תעריפים", "confidence": "high", "note": ""},
-  {"id": "35801-2015-8-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "קריאת גרף מרחק־זמן של משאית בין בסיסים", "confidence": "high", "note": ""},
-  {"id": "35801-2015-8-q3", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment", "area-perimeter"], "summary": "חיתוך ישרים, אמצע קטע, משוואת ישר ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35801-2015-8-q4", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "אימון אופניים: מרחק ביום, סכום וימים אחרונים", "confidence": "high", "note": ""},
-  {"id": "35801-2015-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "קוסינוס, זווית, ניצב וגובה במשולש ישר־זווית", "confidence": "high", "note": ""},
-  {"id": "35801-2015-8-q6", "topics": ["statistics"], "contents": ["chart", "percentages", "simple-probability"], "summary": "דיאגרמת עוגה של תוצאות בחירות לעירייה", "confidence": "high", "note": ""}
+  {"id": "35801-2015-8-q1", "topics": ["word-problems"], "contents": ["buying-selling"], "summary": "השוואת הכנסות של שני חניונים לפי תעריפים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35801-2015-8-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "קריאת גרף מרחק־זמן של משאית בין בסיסים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35801-2015-8-q3", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment", "area-perimeter"], "summary": "חיתוך ישרים, אמצע קטע, משוואת ישר ושטח משולש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35801-2015-8-q4", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "אימון אופניים: מרחק ביום, סכום וימים אחרונים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35801-2015-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "קוסינוס, זווית, ניצב וגובה במשולש ישר־זווית", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35801-2015-8-q6", "topics": ["statistics"], "contents": ["chart", "percentages", "simple-probability"], "summary": "דיאגרמת עוגה של תוצאות בחירות לעירייה", "confidence": "high", "note": "", "difficulty": 3}
 ] }

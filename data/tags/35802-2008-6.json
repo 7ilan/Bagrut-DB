@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35802-2008-6", "questions": [
-  {"id": "35802-2008-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum"], "summary": "פרבולה נתונה: חיתוך עם הצירים, תחום עלייה ונקודת מקסימום", "confidence": "high", "note": ""},
-  {"id": "35802-2008-6-q2", "topics": ["growth-decay"], "contents": ["population-growth", "doubling-time"], "summary": "חיידקים מוכפלים כל חצי שעה: כמות בשעה מאוחרת ומוקדמת", "confidence": "high", "note": ""},
-  {"id": "35802-2008-6-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "חיסכון שבועי שגדל בקבוע: מספר השבועות לסכום נתון", "confidence": "high", "note": ""},
-  {"id": "35802-2008-6-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry"], "summary": "טרפז שווה שוקיים עם אלכסון מאונך לשוק: בסיסים והיטל", "confidence": "high", "note": ""},
-  {"id": "35802-2008-6-q5", "topics": ["statistics"], "contents": ["mean", "median-mode", "frequency-table"], "summary": "ציוני כיתה בטבלה: שכיחות חסרה לפי הממוצע וחציון", "confidence": "high", "note": ""},
-  {"id": "35802-2008-6-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "דף עם מסגרת שחורה נגזר לריבועים: הסתברויות לפי צלעות צבועות", "confidence": "high", "note": ""}
+  {"id": "35802-2008-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum"], "summary": "פרבולה נתונה: חיתוך עם הצירים, תחום עלייה ונקודת מקסימום", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35802-2008-6-q2", "topics": ["growth-decay"], "contents": ["population-growth", "doubling-time"], "summary": "חיידקים מוכפלים כל חצי שעה: כמות בשעה מאוחרת ומוקדמת", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2008-6-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "חיסכון שבועי שגדל בקבוע: מספר השבועות לסכום נתון", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2008-6-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry"], "summary": "טרפז שווה שוקיים עם אלכסון מאונך לשוק: בסיסים והיטל", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2008-6-q5", "topics": ["statistics"], "contents": ["mean", "median-mode", "frequency-table"], "summary": "ציוני כיתה בטבלה: שכיחות חסרה לפי הממוצע וחציון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2008-6-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "דף עם מסגרת שחורה נגזר לריבועים: הסתברויות לפי צלעות צבועות", "confidence": "high", "note": "", "difficulty": 3}
 ] }

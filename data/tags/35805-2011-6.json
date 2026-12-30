@@ -1,6 +1,6 @@
 { "schema": 1, "exam_id": "35805-2011-6", "questions": [
-  {"id": "35805-2011-6-q1", "topics": ["sequences"], "contents": ["infinite-series", "geometric-sequence"], "summary": "טור הנדסי אינסופי: מנה לפי סכום המקומות הזוגיים", "confidence": "high", "note": ""},
-  {"id": "35805-2011-6-q2", "topics": ["rational-functions"], "contents": ["tangent-line", "area-integral", "parameter"], "summary": "משיקים מקבילים לפונקציה עם פרמטר ושטח כלוא", "confidence": "high", "note": ""},
-  {"id": "35805-2011-6-q3", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "number-of-solutions"], "summary": "סכום פונקציות מעריכיות: קיצון, סקיצה וחיתוך עם ישר", "confidence": "high", "note": ""},
-  {"id": "35805-2011-6-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שגובהה שווה לאלכסון הבסיס: זוויות וצלע", "confidence": "high", "note": ""}
+  {"id": "35805-2011-6-q1", "topics": ["sequences"], "contents": ["infinite-series", "geometric-sequence"], "summary": "טור הנדסי אינסופי: מנה לפי סכום המקומות הזוגיים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35805-2011-6-q2", "topics": ["rational-functions"], "contents": ["tangent-line", "area-integral", "parameter"], "summary": "משיקים מקבילים לפונקציה עם פרמטר ושטח כלוא", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35805-2011-6-q3", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "number-of-solutions"], "summary": "סכום פונקציות מעריכיות: קיצון, סקיצה וחיתוך עם ישר", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35805-2011-6-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שגובהה שווה לאלכסון הבסיס: זוויות וצלע", "confidence": "high", "note": "", "difficulty": 3}
 ] }

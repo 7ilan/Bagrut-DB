@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35004-2007-6", "questions": [
-  {"id": "35004-2007-6-q1", "topics": ["plane-trigonometry"], "contents": ["right-triangle", "median-midsegment", "right-triangle-trigonometry", "cosine-law"], "summary": "תיכון לניצב והמשכו: חישוב זווית ואורך הניצב", "confidence": "high", "note": ""},
-  {"id": "35004-2007-6-q2", "topics": ["trigonometric-functions"], "contents": ["antiderivative", "tangent-line", "extremum", "parameter"], "summary": "מציאת פונקציה מנגזרתה ומשיק נתון, ונקודות הקיצון שלה", "confidence": "high", "note": ""},
-  {"id": "35004-2007-6-q3", "topics": ["growth-decay"], "contents": ["percentages", "exponential-equation"], "summary": "ירידה ואחר כך עלייה בערך מגרש באחוזים קבועים", "confidence": "high", "note": ""},
-  {"id": "35004-2007-6-q4", "topics": ["logarithmic-functions"], "contents": ["logarithmic-equation", "tangent-line"], "summary": "תחום, חיתוך ומשיק של פונקציה ריבועית בלוגריתם", "confidence": "high", "note": ""},
-  {"id": "35004-2007-6-q5", "topics": ["exponential-functions"], "contents": ["tangent-line", "area-integral"], "summary": "משיק לפונקציה מעריכית לפי שיפועו ושטח בינו לגרף ולציר", "confidence": "high", "note": ""}
+  {"id": "35004-2007-6-q1", "topics": ["plane-trigonometry"], "contents": ["right-triangle", "median-midsegment", "right-triangle-trigonometry", "cosine-law"], "summary": "תיכון לניצב והמשכו: חישוב זווית ואורך הניצב", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35004-2007-6-q2", "topics": ["trigonometric-functions"], "contents": ["antiderivative", "tangent-line", "extremum", "parameter"], "summary": "מציאת פונקציה מנגזרתה ומשיק נתון, ונקודות הקיצון שלה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35004-2007-6-q3", "topics": ["growth-decay"], "contents": ["percentages", "exponential-equation"], "summary": "ירידה ואחר כך עלייה בערך מגרש באחוזים קבועים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35004-2007-6-q4", "topics": ["logarithmic-functions"], "contents": ["logarithmic-equation", "tangent-line"], "summary": "תחום, חיתוך ומשיק של פונקציה ריבועית בלוגריתם", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35004-2007-6-q5", "topics": ["exponential-functions"], "contents": ["tangent-line", "area-integral"], "summary": "משיק לפונקציה מעריכית לפי שיפועו ושטח בינו לגרף ולציר", "confidence": "high", "note": "", "difficulty": 2}
 ] }

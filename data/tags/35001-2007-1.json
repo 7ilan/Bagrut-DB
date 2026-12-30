@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35001-2007-1", "questions": [
-  {"id": "35001-2007-1-q1", "topics": ["graph-reading"], "contents": ["reading-graph", "linear-function-graph"], "summary": "קריאת גרף תעריף טלפון ומחיר לפעימה", "confidence": "high", "note": ""},
-  {"id": "35001-2007-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משוואת ישר לפי נקודה ושיפוע ושטח עם הצירים", "confidence": "high", "note": ""},
-  {"id": "35001-2007-1-q3", "topics": ["algebra"], "contents": ["linear-equation"], "summary": "נוסחת המרה מפרנהייט לצלזיוס ובידוד משתנה", "confidence": "high", "note": ""},
-  {"id": "35001-2007-1-q4", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry", "area-perimeter"], "summary": "אלכסונים ושטח של מעוין לבניית עפיפון", "confidence": "high", "note": ""},
-  {"id": "35001-2007-1-q5", "topics": ["statistics", "probability"], "contents": ["frequency-table", "chart", "percentages"], "summary": "דיאגרמה, הסתברות ושכיחות יחסית של מספר ילדים למשפחה", "confidence": "high", "note": ""},
-  {"id": "35001-2007-1-q6", "topics": ["probability"], "contents": ["independent-events"], "summary": "הסתברויות בסיבוב שתי רולטות עם גזרות שונות", "confidence": "high", "note": ""}
+  {"id": "35001-2007-1-q1", "topics": ["graph-reading"], "contents": ["reading-graph", "linear-function-graph"], "summary": "קריאת גרף תעריף טלפון ומחיר לפעימה", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35001-2007-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משוואת ישר לפי נקודה ושיפוע ושטח עם הצירים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2007-1-q3", "topics": ["algebra"], "contents": ["linear-equation"], "summary": "נוסחת המרה מפרנהייט לצלזיוס ובידוד משתנה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35001-2007-1-q4", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry", "area-perimeter"], "summary": "אלכסונים ושטח של מעוין לבניית עפיפון", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35001-2007-1-q5", "topics": ["statistics", "probability"], "contents": ["frequency-table", "chart", "percentages"], "summary": "דיאגרמה, הסתברות ושכיחות יחסית של מספר ילדים למשפחה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2007-1-q6", "topics": ["probability"], "contents": ["independent-events"], "summary": "הסתברויות בסיבוב שתי רולטות עם גזרות שונות", "confidence": "high", "note": "", "difficulty": 3}
 ] }

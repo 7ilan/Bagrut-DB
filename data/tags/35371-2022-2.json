@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35371-2022-2", "questions": [
-  {"id": "35371-2022-2-q1", "topics": ["growth-decay", "graph-reading"], "contents": ["population-growth", "percentages", "reading-graph"], "summary": "שתי אוכלוסיות ארנבים, אחת גדלה ואחת קטנה, לפי גרף", "confidence": "high", "note": ""},
-  {"id": "35371-2022-2-q2", "topics": ["probability"], "contents": ["independent-events", "tree-diagram"], "summary": "שני רמזורים בדרך לבית הספר: הסתברות לאור ירוק", "confidence": "high", "note": ""},
-  {"id": "35371-2022-2-q3", "topics": ["plane-geometry"], "contents": ["similarity", "isosceles-triangle", "percentages", "area-perimeter"], "summary": "גופי תאורה בצורת משולשים דומים: אורכי פסים", "confidence": "high", "note": ""},
-  {"id": "35371-2022-2-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "קיר בניין בצורת מקבילית: גובה, שטח ואלכסון", "confidence": "high", "note": ""},
-  {"id": "35371-2022-2-q5", "topics": ["linear-functions", "financial-mathematics"], "contents": ["linear-equation", "buying-selling", "percentages"], "summary": "השוואת שתי הצעות תשלום במכון כושר", "confidence": "high", "note": ""},
-  {"id": "35371-2022-2-q6", "topics": ["statistics"], "contents": ["mean", "standard-deviation", "median-mode"], "summary": "משכורות בחברה קטנה: ממוצע, סטיית תקן וחציון", "confidence": "high", "note": ""}
+  {"id": "35371-2022-2-q1", "topics": ["growth-decay", "graph-reading"], "contents": ["population-growth", "percentages", "reading-graph"], "summary": "שתי אוכלוסיות ארנבים, אחת גדלה ואחת קטנה, לפי גרף", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35371-2022-2-q2", "topics": ["probability"], "contents": ["independent-events", "tree-diagram"], "summary": "שני רמזורים בדרך לבית הספר: הסתברות לאור ירוק", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35371-2022-2-q3", "topics": ["plane-geometry"], "contents": ["similarity", "isosceles-triangle", "percentages", "area-perimeter"], "summary": "גופי תאורה בצורת משולשים דומים: אורכי פסים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35371-2022-2-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "קיר בניין בצורת מקבילית: גובה, שטח ואלכסון", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35371-2022-2-q5", "topics": ["linear-functions", "financial-mathematics"], "contents": ["linear-equation", "buying-selling", "percentages"], "summary": "השוואת שתי הצעות תשלום במכון כושר", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35371-2022-2-q6", "topics": ["statistics"], "contents": ["mean", "standard-deviation", "median-mode"], "summary": "משכורות בחברה קטנה: ממוצע, סטיית תקן וחציון", "confidence": "high", "note": "", "difficulty": 2}
 ] }

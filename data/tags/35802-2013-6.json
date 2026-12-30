@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35802-2013-6", "questions": [
-  {"id": "35802-2013-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "inequality"], "summary": "פרבולה וישר: נקודות חיתוך, תחומים וקדקוד הפרבולה", "confidence": "high", "note": ""},
-  {"id": "35802-2013-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "sequence-sum"], "summary": "סדרה הנדסית לפי שני איברים עוקבים: סכום תשעה איברים", "confidence": "high", "note": ""},
-  {"id": "35802-2013-6-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "ריבה מתקררת בדעיכה מעריכית: אחוז ירידה וטמפרטורה בזמנים", "confidence": "high", "note": ""},
-  {"id": "35802-2013-6-q4", "topics": ["analytic-geometry", "plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry"], "summary": "טרפז על רשת צירים: שיעורי קדקודים וזוויות עם האלכסון", "confidence": "high", "note": ""},
-  {"id": "35802-2013-6-q5", "topics": ["statistics"], "contents": ["chart", "median-mode", "frequency-table", "percentages"], "summary": "סקר טיול: דיאגרמת עוגה, השלמת טבלה וחציון", "confidence": "high", "note": ""},
-  {"id": "35802-2013-6-q6", "topics": ["statistics"], "contents": ["normal-distribution", "percentages"], "summary": "ציוני מתמטיקה מתפלגים נורמלית: אחוז מצטיינים ומספר נבחנים", "confidence": "high", "note": ""}
+  {"id": "35802-2013-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "inequality"], "summary": "פרבולה וישר: נקודות חיתוך, תחומים וקדקוד הפרבולה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2013-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "sequence-sum"], "summary": "סדרה הנדסית לפי שני איברים עוקבים: סכום תשעה איברים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2013-6-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "ריבה מתקררת בדעיכה מעריכית: אחוז ירידה וטמפרטורה בזמנים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35802-2013-6-q4", "topics": ["analytic-geometry", "plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry"], "summary": "טרפז על רשת צירים: שיעורי קדקודים וזוויות עם האלכסון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2013-6-q5", "topics": ["statistics"], "contents": ["chart", "median-mode", "frequency-table", "percentages"], "summary": "סקר טיול: דיאגרמת עוגה, השלמת טבלה וחציון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2013-6-q6", "topics": ["statistics"], "contents": ["normal-distribution", "percentages"], "summary": "ציוני מתמטיקה מתפלגים נורמלית: אחוז מצטיינים ומספר נבחנים", "confidence": "high", "note": "", "difficulty": 3}
 ] }

@@ -1,6 +1,6 @@
 { "schema": 1, "exam_id": "35805-2012-6", "questions": [
-  {"id": "35805-2012-6-q1", "topics": ["sequences"], "contents": ["recursive-sequence", "geometric-sequence", "sequence-sum", "proof"], "summary": "סדרה לפי כלל נסיגה וסדרה הנדסית נגזרת ממנה", "confidence": "high", "note": ""},
-  {"id": "35805-2012-6-q2", "topics": ["exponential-functions"], "contents": ["tangent-line", "antiderivative", "area-integral", "parameter"], "summary": "מציאת פונקציה מעריכית מנגזרת ומשיק וחישוב שטח", "confidence": "high", "note": ""},
-  {"id": "35805-2012-6-q3", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "graph-matching"], "summary": "מנה עם לוגריתם: תחום, קיצון והתאמת גרף", "confidence": "high", "note": ""},
-  {"id": "35805-2012-6-q4", "topics": ["solid-trigonometry"], "contents": ["box", "right-triangle-trigonometry", "angle-in-space", "volume"], "summary": "תיבה שבסיסה ריבוע: נפח וזווית אלכסון עם הבסיס", "confidence": "high", "note": ""}
+  {"id": "35805-2012-6-q1", "topics": ["sequences"], "contents": ["recursive-sequence", "geometric-sequence", "sequence-sum", "proof"], "summary": "סדרה לפי כלל נסיגה וסדרה הנדסית נגזרת ממנה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35805-2012-6-q2", "topics": ["exponential-functions"], "contents": ["tangent-line", "antiderivative", "area-integral", "parameter"], "summary": "מציאת פונקציה מעריכית מנגזרת ומשיק וחישוב שטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35805-2012-6-q3", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "graph-matching"], "summary": "מנה עם לוגריתם: תחום, קיצון והתאמת גרף", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35805-2012-6-q4", "topics": ["solid-trigonometry"], "contents": ["box", "right-triangle-trigonometry", "angle-in-space", "volume"], "summary": "תיבה שבסיסה ריבוע: נפח וזווית אלכסון עם הבסיס", "confidence": "high", "note": "", "difficulty": 4}
 ] }

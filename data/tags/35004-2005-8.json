@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35004-2005-8", "questions": [
-  {"id": "35004-2005-8-q1", "topics": ["plane-trigonometry"], "contents": ["sine-law", "inscribed-circumscribed", "area-perimeter"], "summary": "שטח משולש קהה זווית לפי צלע, זווית וקוטר המעגל החוסם", "confidence": "high", "note": ""},
-  {"id": "35004-2005-8-q2", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "tangent-line"], "summary": "חיתוך, קיצון והמרחק בין המשיקים בנקודות הקיצון של פונקציית סינוס", "confidence": "high", "note": ""},
-  {"id": "35004-2005-8-q3", "topics": ["algebra"], "contents": ["logarithmic-equation", "inequality"], "summary": "ביטוי לוגריתמים באמצעות נתונים ופתרון אי שוויון לוגריתמי", "confidence": "high", "note": ""},
-  {"id": "35004-2005-8-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "parameter"], "summary": "מציאת פרמטר לפי אסימפטוטה אופקית וחקירת פונקציה רציונלית", "confidence": "high", "note": ""},
-  {"id": "35004-2005-8-q5", "topics": ["exponential-functions"], "contents": ["area-integral", "exponential-equation", "ratio"], "summary": "יחס בין שני שטחים התחומים על ידי פונקציות מעריכיות", "confidence": "high", "note": ""}
+  {"id": "35004-2005-8-q1", "topics": ["plane-trigonometry"], "contents": ["sine-law", "inscribed-circumscribed", "area-perimeter"], "summary": "שטח משולש קהה זווית לפי צלע, זווית וקוטר המעגל החוסם", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35004-2005-8-q2", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "tangent-line"], "summary": "חיתוך, קיצון והמרחק בין המשיקים בנקודות הקיצון של פונקציית סינוס", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2005-8-q3", "topics": ["algebra"], "contents": ["logarithmic-equation", "inequality"], "summary": "ביטוי לוגריתמים באמצעות נתונים ופתרון אי שוויון לוגריתמי", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2005-8-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "parameter"], "summary": "מציאת פרמטר לפי אסימפטוטה אופקית וחקירת פונקציה רציונלית", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35004-2005-8-q5", "topics": ["exponential-functions"], "contents": ["area-integral", "exponential-equation", "ratio"], "summary": "יחס בין שני שטחים התחומים על ידי פונקציות מעריכיות", "confidence": "high", "note": "", "difficulty": 2}
 ] }

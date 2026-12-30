@@ -8,6 +8,9 @@ use crate::catalog::{Catalog, Confidence, QuestionIx};
 use crate::labels;
 use crate::search::{Filter, Index, SearchResults, Tagged};
 
+/// How many steps the scale of difficulty has.
+pub const LEVELS: u8 = 5;
+
 /// The user's replacement for some of a question's shipped tags. `None` = as shipped.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -18,6 +21,8 @@ pub struct TagEdit {
     pub contents: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub summary: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub difficulty: Option<u8>,
     /// The user looked at doubtful tags and found them right.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub confirmed: bool,
@@ -43,6 +48,8 @@ pub struct EffectiveTags<'a> {
     pub topics: &'a [String],
     pub contents: &'a [String],
     pub summary: &'a str,
+    /// 1 (easy) to 5 (hard), 0 = not known.
+    pub difficulty: u8,
     pub edited: bool,
 }
 
@@ -94,7 +101,7 @@ impl Library {
     pub fn review_reasons(&self, q: QuestionIx) -> Vec<ReviewReason> {
         let question = self.catalog.question(q);
         let mut out: Vec<_> = question.review.iter().cloned().map(ReviewReason::Cut).collect();
-        if !self.tags(q).edited {
+        if tagged(&self.catalog, &self.overlay, q).needs_review {
             match &question.tags {
                 None => out.push(ReviewReason::Untagged),
                 Some(t) if t.confidence == Confidence::Low => out.push(ReviewReason::Tags(t.note.clone())),
@@ -134,6 +141,10 @@ impl Library {
     pub fn set_summary(&mut self, q: QuestionIx, summary: String) {
         self.edit(q, |e| e.summary = Some(summary));
     }
+    /// 1 (easy) to 5 (hard).
+    pub fn set_difficulty(&mut self, q: QuestionIx, level: u8) {
+        self.edit(q, |e| e.difficulty = Some(level.clamp(1, LEVELS)));
+    }
     /// The tags are right as they are: they are no longer doubtful.
     pub fn confirm_tags(&mut self, q: QuestionIx) {
         self.edit(q, |e| e.confirmed = true);
@@ -153,6 +164,7 @@ impl Library {
             edit.topics = edit.topics.filter(|v| *v != t.topics);
             edit.contents = edit.contents.filter(|v| *v != t.contents);
             edit.summary = edit.summary.filter(|v| *v != t.summary);
+            edit.difficulty = edit.difficulty.filter(|v| *v != t.difficulty);
         }
         if edit != TagEdit::default() {
             self.overlay.edits.insert(question.id.clone(), edit);
@@ -172,17 +184,22 @@ fn effective<'a>(catalog: &'a Catalog, overlay: &'a TagOverlay, q: QuestionIx) -
     let topics = edit.and_then(|e| e.topics.as_deref()).or(shipped.map(|t| &t.topics[..])).unwrap_or_default();
     let contents = edit.and_then(|e| e.contents.as_deref()).or(shipped.map(|t| &t.contents[..])).unwrap_or_default();
     let summary = edit.and_then(|e| e.summary.as_deref()).or(shipped.map(|t| &t.summary[..])).unwrap_or_default();
-    EffectiveTags { topics, contents, summary, edited: edit.is_some() }
+    let difficulty = edit.and_then(|e| e.difficulty).or(shipped.map(|t| t.difficulty)).unwrap_or_default();
+    EffectiveTags { topics, contents, summary, difficulty, edited: edit.is_some() }
 }
 
 fn tagged<'a>(catalog: &'a Catalog, overlay: &'a TagOverlay, q: QuestionIx) -> Tagged<'a> {
     let t = effective(catalog, overlay, q);
     let question = catalog.question(q);
-    let doubtful = !t.edited && question.tags.as_ref().is_none_or(|t| t.confidence == Confidence::Low);
+    // Another difficulty says nothing about the topics.
+    let looked_at = overlay.edits.get(&catalog.question(question.canonical).id);
+    let looked_at = looked_at.is_some_and(|e| *e != TagEdit { difficulty: e.difficulty, ..Default::default() });
+    let doubtful = !looked_at && question.tags.as_ref().is_none_or(|t| t.confidence == Confidence::Low);
     Tagged {
         topics: t.topics,
         contents: t.contents,
         summary: t.summary,
+        difficulty: t.difficulty,
         needs_review: doubtful,
     }
 }
@@ -271,10 +288,11 @@ mod tests {
     fn review() {
         let l = lib();
         let f = Filter { needs_review: true, ..Default::default() };
-        assert_eq!(ids(&l, &f), ["35582-2023-6-q1", "35007-2006-1-q2"]);
+        // A remark about the cut of 35007-2006-1-q2 says nothing about its tags.
+        assert_eq!(ids(&l, &f), ["35582-2023-6-q1"]);
         let q = l.catalog().question_by_id("35582-2023-6-q1").unwrap();
         assert_eq!(l.review_reasons(q), [ReviewReason::Untagged]);
-        assert_eq!(l.search(&Filter::default()).facets.needs_review, 2);
+        assert_eq!(l.search(&Filter::default()).facets.needs_review, 1);
     }
 
     #[test]
@@ -323,6 +341,7 @@ mod tests {
             Filter { hide_duplicates: false, text: "חורף".into(), ..Default::default() },
             Filter { topics: set(["vectors"]), years: YearFilter::Set([2004].into()), ..Default::default() },
             Filter { contents: set(["ellipse"]), contents_match: Match::All, ..Default::default() },
+            Filter { levels: [1, 4].into(), ..Default::default() },
             Filter { contents: set(["ellipse"]), codes: set(["35007"]), needs_review: true, ..Default::default() },
         ];
         for base in bases {
@@ -353,6 +372,9 @@ mod tests {
                 }
                 f.contents.insert(x.value);
                 check(x.questions, x.exams, f);
+            }
+            for x in facets.levels {
+                check(x.questions, x.exams, Filter { levels: [x.value].into(), ..base.clone() });
             }
             let r = l.search(&Filter { needs_review: true, ..base.clone() });
             assert_eq!(facets.needs_review, r.questions.len() as u32);
@@ -398,6 +420,31 @@ mod tests {
         assert!(l.review_reasons(q).is_empty());
         assert_eq!(l.default_title(q), "וקטורים");
         assert_eq!(l.source_label(q), "קיץ 2023, שאלון 35582, שאלה 1");
+    }
+
+    #[test]
+    fn another_difficulty() {
+        let mut bundle = small_bundle();
+        let tags = bundle.tags.iter_mut().flat_map(|f| &mut f.questions).find(|q| q.id == "35007-2006-1-q1").unwrap();
+        tags.confidence = Confidence::Low;
+        let mut l = Library::new(Catalog::new(bundle), TagOverlay::default());
+        let q = l.catalog().question_by_id("35007-2006-1-q1").unwrap();
+        let (doubtful, shipped) = (l.review_reasons(q), l.tags(q).difficulty);
+        l.set_difficulty(q, shipped % 5 + 1);
+        assert_eq!((l.tags(q).difficulty, l.tags(q).edited), (shipped % 5 + 1, true));
+        assert_eq!(l.review_reasons(q), doubtful, "it says nothing about the topics");
+        let only = Filter { levels: [shipped % 5 + 1].into(), ..Default::default() };
+        assert!(l.search(&only).questions.contains(&q));
+        l.set_difficulty(q, shipped);
+        assert!(l.tags(q).difficulty == shipped);
+        l.revert_tags(q);
+        assert!(l.overlay().edits.is_empty());
+    }
+
+    #[test]
+    fn every_question_has_a_difficulty() {
+        let l = Library::new(Catalog::embedded(), TagOverlay::default());
+        assert!((0..l.catalog().questions().len()).all(|i| (1..=5).contains(&l.tags(QuestionIx(i as u32)).difficulty)));
     }
 
     #[test]

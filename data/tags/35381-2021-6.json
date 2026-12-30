@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35381-2021-6", "questions": [
-  {"id": "35381-2021-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "graph-matching", "area-perimeter"], "summary": "שתי פרבולות: התאמת גרפים, קדקודים ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35381-2021-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "area-perimeter"], "summary": "היקפי ריבועים בסדרה חשבונית: איבר ומספר ריבועים", "confidence": "high", "note": ""},
-  {"id": "35381-2021-6-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "ירידת ערך מכונית באחוז קבוע: עתיד ועבר", "confidence": "high", "note": ""},
-  {"id": "35381-2021-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "trapezoid"], "summary": "טרפז שווה שוקיים: גובה, זוויות ואלכסון", "confidence": "high", "note": ""},
-  {"id": "35381-2021-6-q5", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הטלת שתי קוביות: מספרים זהים וסכומים", "confidence": "high", "note": ""},
-  {"id": "35381-2021-6-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציוני כניסה למכללה: אחוזים וקבלה לפי ציון", "confidence": "high", "note": ""}
+  {"id": "35381-2021-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "graph-matching", "area-perimeter"], "summary": "שתי פרבולות: התאמת גרפים, קדקודים ושטח משולש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35381-2021-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "area-perimeter"], "summary": "היקפי ריבועים בסדרה חשבונית: איבר ומספר ריבועים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35381-2021-6-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "ירידת ערך מכונית באחוז קבוע: עתיד ועבר", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35381-2021-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "trapezoid"], "summary": "טרפז שווה שוקיים: גובה, זוויות ואלכסון", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35381-2021-6-q5", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הטלת שתי קוביות: מספרים זהים וסכומים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35381-2021-6-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציוני כניסה למכללה: אחוזים וקבלה לפי ציון", "confidence": "high", "note": "", "difficulty": 2}
 ] }

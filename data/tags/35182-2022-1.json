@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2022-1", "questions": [
-  {"id": "35182-2022-1-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling"], "summary": "מחירי שני סוגי דלק וצריכת דלק בנסיעה באחוזים", "confidence": "high", "note": ""},
-  {"id": "35182-2022-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "קריאת גרף שווי מניה לאורך ימי השבוע", "confidence": "high", "note": ""},
-  {"id": "35182-2022-1-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית לפי איבר ראשון ושביעי, הפרש וסכום", "confidence": "high", "note": ""},
-  {"id": "35182-2022-1-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משולש בין שני ישרים וציר x, קדקודים, מרחק ושטח", "confidence": "high", "note": ""},
-  {"id": "35182-2022-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "angle-bisector", "right-triangle", "area-perimeter"], "summary": "חוצה זווית במשולש ישר זווית, צלעות והיקף המשולש", "confidence": "high", "note": ""},
-  {"id": "35182-2022-1-q6", "topics": ["statistics", "probability"], "contents": ["mean", "percentages"], "summary": "ממוצע ציוני מבחנים, הסתברות וציון שנתי משוקלל", "confidence": "high", "note": ""}
+  {"id": "35182-2022-1-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling"], "summary": "מחירי שני סוגי דלק וצריכת דלק בנסיעה באחוזים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2022-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "קריאת גרף שווי מניה לאורך ימי השבוע", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35182-2022-1-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית לפי איבר ראשון ושביעי, הפרש וסכום", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2022-1-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משולש בין שני ישרים וציר x, קדקודים, מרחק ושטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2022-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "angle-bisector", "right-triangle", "area-perimeter"], "summary": "חוצה זווית במשולש ישר זווית, צלעות והיקף המשולש", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35182-2022-1-q6", "topics": ["statistics", "probability"], "contents": ["mean", "percentages"], "summary": "ממוצע ציוני מבחנים, הסתברות וציון שנתי משוקלל", "confidence": "high", "note": "", "difficulty": 3}
 ] }

@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35482-2020-1", "questions": [
-  {"id": "35482-2020-1-q1", "topics": ["sequences"], "contents": ["geometric-sequence", "infinite-series"], "summary": "טור הנדסי אין־סופי ושילוב איברים חדשים בין איבריו", "confidence": "high", "note": ""},
-  {"id": "35482-2020-1-q2", "topics": ["solid-trigonometry"], "contents": ["prism", "angle-in-space", "area-perimeter", "right-triangle"], "summary": "מנסרה ישרה שבסיסה משולש ישר־זווית: זוויות, שטח וקטע", "confidence": "high", "note": ""},
-  {"id": "35482-2020-1-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "area-integral", "trigonometric-equation"], "summary": "חקירת סינוס של זווית כפולה ושטח בין שתי פונקציות", "confidence": "high", "note": ""},
-  {"id": "35482-2020-1-q4", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "area-integral"], "summary": "חקירת פונקציה עם ln בריבוע ושטח תחת גרף הנגזרת", "confidence": "high", "note": ""},
-  {"id": "35482-2020-1-q5", "topics": ["growth-decay"], "contents": ["half-life", "exponential-equation", "function-investigation"], "summary": "דעיכת חומר רדיואקטיבי וסקיצת הפונקציה המעריכית המתאימה", "confidence": "high", "note": ""}
+  {"id": "35482-2020-1-q1", "topics": ["sequences"], "contents": ["geometric-sequence", "infinite-series"], "summary": "טור הנדסי אין־סופי ושילוב איברים חדשים בין איבריו", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35482-2020-1-q2", "topics": ["solid-trigonometry"], "contents": ["prism", "angle-in-space", "area-perimeter", "right-triangle"], "summary": "מנסרה ישרה שבסיסה משולש ישר־זווית: זוויות, שטח וקטע", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35482-2020-1-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "area-integral", "trigonometric-equation"], "summary": "חקירת סינוס של זווית כפולה ושטח בין שתי פונקציות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35482-2020-1-q4", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "derivative-graph", "area-integral"], "summary": "חקירת פונקציה עם ln בריבוע ושטח תחת גרף הנגזרת", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35482-2020-1-q5", "topics": ["growth-decay"], "contents": ["half-life", "exponential-equation", "function-investigation"], "summary": "דעיכת חומר רדיואקטיבי וסקיצת הפונקציה המעריכית המתאימה", "confidence": "high", "note": "", "difficulty": 2}
 ] }

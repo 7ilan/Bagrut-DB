@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35004-2006-1", "questions": [
-  {"id": "35004-2006-1-q1", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "trigonometric-equation"], "summary": "חיתוך, קיצון ותחומי עלייה של פונקציית קוסינוס בקטע", "confidence": "high", "note": ""},
-  {"id": "35004-2006-1-q2", "topics": ["plane-trigonometry"], "contents": ["cosine-law"], "summary": "חישוב צלע במשולש עם נקודה על צלע וזווית נתונה", "confidence": "high", "note": ""},
-  {"id": "35004-2006-1-q3", "topics": ["growth-decay"], "contents": ["population-growth", "exponential-equation", "percentages"], "summary": "גידול מעריכי של אוכלוסייה בין מפקדים: מקדם גידול וזמן", "confidence": "high", "note": ""},
-  {"id": "35004-2006-1-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "tangent-line", "asymptote", "extremum", "number-of-solutions"], "summary": "פרמטר לפי משיק אופקי, חקירת פונקציה רציונלית ומספר חיתוכים", "confidence": "high", "note": ""},
-  {"id": "35004-2006-1-q5", "topics": ["rational-functions"], "contents": ["area-integral", "definite-integral"], "summary": "שטח בין גרף פונקציה רציונלית לבין שני ישרים", "confidence": "high", "note": ""}
+  {"id": "35004-2006-1-q1", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "trigonometric-equation"], "summary": "חיתוך, קיצון ותחומי עלייה של פונקציית קוסינוס בקטע", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35004-2006-1-q2", "topics": ["plane-trigonometry"], "contents": ["cosine-law"], "summary": "חישוב צלע במשולש עם נקודה על צלע וזווית נתונה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35004-2006-1-q3", "topics": ["growth-decay"], "contents": ["population-growth", "exponential-equation", "percentages"], "summary": "גידול מעריכי של אוכלוסייה בין מפקדים: מקדם גידול וזמן", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2006-1-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "parameter", "tangent-line", "asymptote", "extremum", "number-of-solutions"], "summary": "פרמטר לפי משיק אופקי, חקירת פונקציה רציונלית ומספר חיתוכים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35004-2006-1-q5", "topics": ["rational-functions"], "contents": ["area-integral", "definite-integral"], "summary": "שטח בין גרף פונקציה רציונלית לבין שני ישרים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

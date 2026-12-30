@@ -1,6 +1,6 @@
 //! The sentences of the table.
 
-use bagr_core::labels::{Sitting, short_code};
+use bagr_core::labels::{difficulty, Sitting, short_code};
 use bagr_core::library::Library;
 use bagr_core::search::{Filter, YearFilter};
 
@@ -58,6 +58,10 @@ fn describe(f: &Filter, lib: &Library) -> String {
     }
     if !f.topics.is_empty() {
         parts.push(f.topics.iter().map(|x| c.topic_label(x)).collect::<Vec<_>>().join(" או "));
+    }
+    if !f.levels.is_empty() {
+        let names: Vec<_> = f.levels.iter().map(|&l| difficulty(l)).collect();
+        parts.push(format!("רמת קושי {}", names.join(" או ")));
     }
     let text = f.text.trim();
     if !text.is_empty() {

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35172-2022-6", "questions": [
-  {"id": "35172-2022-6-q1", "topics": ["graph-reading", "statistics"], "contents": ["reading-graph", "mean"], "summary": "קריאת ציוני מבחנים בשני מקצועות מגרף נקודות והשוואת ממוצעים", "confidence": "high", "note": ""},
-  {"id": "35172-2022-6-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "שעון מספרים ומעטפת פתקים, טבלת סכומים וחישוב הסתברויות", "confidence": "high", "note": ""},
-  {"id": "35172-2022-6-q3", "topics": ["plane-geometry"], "contents": ["area-perimeter", "isosceles-triangle", "right-triangle"], "summary": "שטחי ערוגות משולשות בגינה מלבנית, היקף ומספר לבנים לקישוט", "confidence": "high", "note": ""},
-  {"id": "35172-2022-6-q4", "topics": ["plane-geometry", "word-problems"], "contents": ["area-perimeter", "motion"], "summary": "רדיוס והיקף של גלגל ענק וזמן הנסיעה במהירות קבועה", "confidence": "high", "note": ""},
-  {"id": "35172-2022-6-q5", "topics": ["graph-reading", "word-problems"], "contents": ["chart", "percentages", "buying-selling", "reading-graph"], "summary": "דיאגרמת עיגול של מוצרים שנמכרו, כמויות והכנסה כוללת", "confidence": "high", "note": ""},
-  {"id": "35172-2022-6-q6", "topics": ["algebra", "word-problems"], "contents": ["linear-equation", "percentages"], "summary": "משכורות של שני עובדים, העלאה והורדה באחוזים ופתרון משוואה", "confidence": "high", "note": ""}
+  {"id": "35172-2022-6-q1", "topics": ["graph-reading", "statistics"], "contents": ["reading-graph", "mean"], "summary": "קריאת ציוני מבחנים בשני מקצועות מגרף נקודות והשוואת ממוצעים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35172-2022-6-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "שעון מספרים ומעטפת פתקים, טבלת סכומים וחישוב הסתברויות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2022-6-q3", "topics": ["plane-geometry"], "contents": ["area-perimeter", "isosceles-triangle", "right-triangle"], "summary": "שטחי ערוגות משולשות בגינה מלבנית, היקף ומספר לבנים לקישוט", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2022-6-q4", "topics": ["plane-geometry", "word-problems"], "contents": ["area-perimeter", "motion"], "summary": "רדיוס והיקף של גלגל ענק וזמן הנסיעה במהירות קבועה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2022-6-q5", "topics": ["graph-reading", "word-problems"], "contents": ["chart", "percentages", "buying-selling", "reading-graph"], "summary": "דיאגרמת עיגול של מוצרים שנמכרו, כמויות והכנסה כוללת", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2022-6-q6", "topics": ["algebra", "word-problems"], "contents": ["linear-equation", "percentages"], "summary": "משכורות של שני עובדים, העלאה והורדה באחוזים ופתרון משוואה", "confidence": "high", "note": "", "difficulty": 2}
 ] }

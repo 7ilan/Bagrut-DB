@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35004-2013-1", "questions": [
-  {"id": "35004-2013-1-q1", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "isosceles-triangle", "cosine-law", "right-triangle-trigonometry"], "summary": "טרפז שווה שוקיים ומשולש צמוד: אורכים וזווית", "confidence": "high", "note": ""},
-  {"id": "35004-2013-1-q2", "topics": ["trigonometric-functions"], "contents": ["extremum", "tangent-line", "area-integral"], "summary": "קיצון מוחלט, משיק אופקי ושטח של x ועוד קוסינוס", "confidence": "high", "note": ""},
-  {"id": "35004-2013-1-q3", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "antiderivative", "derivative-graph"], "summary": "חקירת מנה עם חזקה של e וקיצון של פונקציה קדומה", "confidence": "high", "note": ""},
-  {"id": "35004-2013-1-q4", "topics": ["rational-functions"], "contents": ["asymptote", "tangent-line", "area-integral", "parameter"], "summary": "משיק להיפרבולה ושטח נתון שקובע את הגבול", "confidence": "high", "note": ""},
-  {"id": "35004-2013-1-q5", "topics": ["root-functions"], "contents": ["extremum", "number-of-solutions"], "summary": "קיצון מוחלט של פונקציה עם שורש ומספר חיתוכים", "confidence": "high", "note": ""}
+  {"id": "35004-2013-1-q1", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "isosceles-triangle", "cosine-law", "right-triangle-trigonometry"], "summary": "טרפז שווה שוקיים ומשולש צמוד: אורכים וזווית", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35004-2013-1-q2", "topics": ["trigonometric-functions"], "contents": ["extremum", "tangent-line", "area-integral"], "summary": "קיצון מוחלט, משיק אופקי ושטח של x ועוד קוסינוס", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2013-1-q3", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "antiderivative", "derivative-graph"], "summary": "חקירת מנה עם חזקה של e וקיצון של פונקציה קדומה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35004-2013-1-q4", "topics": ["rational-functions"], "contents": ["asymptote", "tangent-line", "area-integral", "parameter"], "summary": "משיק להיפרבולה ושטח נתון שקובע את הגבול", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35004-2013-1-q5", "topics": ["root-functions"], "contents": ["extremum", "number-of-solutions"], "summary": "קיצון מוחלט של פונקציה עם שורש ומספר חיתוכים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

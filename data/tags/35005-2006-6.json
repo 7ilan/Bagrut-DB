@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35005-2006-6", "questions": [
-  {"id": "35005-2006-6-q1", "topics": ["algebra"], "contents": ["system-of-equations", "parameter", "inequality"], "summary": "מערכת משוואות עם פרמטר, פתרון יחיד המקיים אי־שוויון", "confidence": "high", "note": ""},
-  {"id": "35005-2006-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "proof"], "summary": "סדרה חשבונית עם סכומים שווים, מציאת האיבר החיובי הראשון", "confidence": "high", "note": ""},
-  {"id": "35005-2006-6-q3", "topics": ["plane-geometry"], "contents": ["parallelogram", "inscribed-circumscribed", "circle-geometry", "area-perimeter", "proof"], "summary": "מעוין ומעגל חוסם משולש, הוכחות וחישוב שטח", "confidence": "high", "note": ""},
-  {"id": "35005-2006-6-q4", "topics": ["plane-geometry"], "contents": ["trapezoid", "tangent-to-circle", "congruence", "cyclic-quadrilateral", "similarity"], "summary": "טרפז חסום ומשיק, חפיפת משולשים וחישוב אורך המשיק", "confidence": "high", "note": ""},
-  {"id": "35005-2006-6-q5", "topics": ["probability"], "contents": ["binomial", "conditional-probability", "tree-diagram"], "summary": "שליפת סוכריות משקיות, השוואת הסתברויות והסתברות מותנית", "confidence": "high", "note": ""},
-  {"id": "35005-2006-6-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "percentages"], "summary": "יעילות כדורי הרזיה של שתי חברות, השוואת טענות", "confidence": "high", "note": ""}
+  {"id": "35005-2006-6-q1", "topics": ["algebra"], "contents": ["system-of-equations", "parameter", "inequality"], "summary": "מערכת משוואות עם פרמטר, פתרון יחיד המקיים אי־שוויון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35005-2006-6-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "proof"], "summary": "סדרה חשבונית עם סכומים שווים, מציאת האיבר החיובי הראשון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35005-2006-6-q3", "topics": ["plane-geometry"], "contents": ["parallelogram", "inscribed-circumscribed", "circle-geometry", "area-perimeter", "proof"], "summary": "מעוין ומעגל חוסם משולש, הוכחות וחישוב שטח", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35005-2006-6-q4", "topics": ["plane-geometry"], "contents": ["trapezoid", "tangent-to-circle", "congruence", "cyclic-quadrilateral", "similarity"], "summary": "טרפז חסום ומשיק, חפיפת משולשים וחישוב אורך המשיק", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35005-2006-6-q5", "topics": ["probability"], "contents": ["binomial", "conditional-probability", "tree-diagram"], "summary": "שליפת סוכריות משקיות, השוואת הסתברויות והסתברות מותנית", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2006-6-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "percentages"], "summary": "יעילות כדורי הרזיה של שתי חברות, השוואת טענות", "confidence": "high", "note": "", "difficulty": 1}
 ] }

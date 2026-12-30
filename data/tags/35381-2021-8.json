@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35381-2021-8", "questions": [
-  {"id": "35381-2021-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "system-of-equations"], "summary": "פרבולה וישר משיק: קדקוד, עלייה וירידה ונקודות", "confidence": "high", "note": ""},
-  {"id": "35381-2021-8-q2", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "מחירי ארבעה בולים בסדרה חשבונית לפי סכום", "confidence": "high", "note": ""},
-  {"id": "35381-2021-8-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "דעיכת חומר רדיואקטיבי לפי שעות: אחוז, כמות ושעה", "confidence": "high", "note": ""},
-  {"id": "35381-2021-8-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "trapezoid", "area-perimeter"], "summary": "טרפז עם גובה: בסיס, שטח וזוויות", "confidence": "high", "note": ""},
-  {"id": "35381-2021-8-q5", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "simple-probability"], "summary": "דיאגרמת עמודות של ציונים: ממוצע, הסתברות ועדכון", "confidence": "high", "note": ""},
-  {"id": "35381-2021-8-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציונים נורמליים: ממוצע, הסתברות, מספר וציון סף", "confidence": "high", "note": ""}
+  {"id": "35381-2021-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "system-of-equations"], "summary": "פרבולה וישר משיק: קדקוד, עלייה וירידה ונקודות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2021-8-q2", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "מחירי ארבעה בולים בסדרה חשבונית לפי סכום", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35381-2021-8-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "דעיכת חומר רדיואקטיבי לפי שעות: אחוז, כמות ושעה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35381-2021-8-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "trapezoid", "area-perimeter"], "summary": "טרפז עם גובה: בסיס, שטח וזוויות", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35381-2021-8-q5", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "simple-probability"], "summary": "דיאגרמת עמודות של ציונים: ממוצע, הסתברות ועדכון", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35381-2021-8-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציונים נורמליים: ממוצע, הסתברות, מספר וציון סף", "confidence": "high", "note": "", "difficulty": 2}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35803-2014-6", "questions": [
-  {"id": "35803-2014-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "מחירי שני סוגי צעצוע לפני ואחרי התייקרות", "confidence": "high", "note": ""},
-  {"id": "35803-2014-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "isosceles-triangle", "area-perimeter"], "summary": "משולש על ישרים נתונים: הוכחה שהוא ישר זווית ושווה שוקיים", "confidence": "high", "note": ""},
-  {"id": "35803-2014-6-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "מעגל עם מיתר מקביל לציר x והיקף משולש", "confidence": "high", "note": ""},
-  {"id": "35803-2014-6-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "graph-matching"], "summary": "חקירת x+4+4/x והתאמת גרף", "confidence": "high", "note": ""},
-  {"id": "35803-2014-6-q5", "topics": ["polynomial-functions"], "contents": ["antiderivative", "tangent-line"], "summary": "מציאת פונקציה מנגזרתה ומשיק בשיפוע נתון", "confidence": "high", "note": ""},
-  {"id": "35803-2014-6-q6", "topics": ["rational-functions"], "contents": ["optimization"], "summary": "רשת מלבנית ממוטות: מינימום אורך כולל", "confidence": "high", "note": ""}
+  {"id": "35803-2014-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "מחירי שני סוגי צעצוע לפני ואחרי התייקרות", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35803-2014-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "isosceles-triangle", "area-perimeter"], "summary": "משולש על ישרים נתונים: הוכחה שהוא ישר זווית ושווה שוקיים", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35803-2014-6-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "מעגל עם מיתר מקביל לציר x והיקף משולש", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35803-2014-6-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum", "graph-matching"], "summary": "חקירת x+4+4/x והתאמת גרף", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35803-2014-6-q5", "topics": ["polynomial-functions"], "contents": ["antiderivative", "tangent-line"], "summary": "מציאת פונקציה מנגזרתה ומשיק בשיפוע נתון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35803-2014-6-q6", "topics": ["rational-functions"], "contents": ["optimization"], "summary": "רשת מלבנית ממוטות: מינימום אורך כולל", "confidence": "high", "note": "", "difficulty": 2}
 ] }

@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35006-2005-8", "questions": [
-  {"id": "35006-2005-8-q1", "topics": ["word-problems"], "contents": ["work-rate", "percentages", "system-of-equations"], "summary": "שתי קבוצות פועלים סוללות כביש, ימים לכל קבוצה", "confidence": "high", "note": ""},
-  {"id": "35006-2005-8-q2", "topics": ["induction"], "contents": ["proof", "powers-roots", "geometric-sequence"], "summary": "הוכחת התחלקות ב־15 של סכום חזקות של 2", "confidence": "high", "note": ""},
-  {"id": "35006-2005-8-q3", "topics": ["solid-trigonometry"], "contents": ["box", "angle-in-space", "right-triangle-trigonometry"], "summary": "תיבה עם בסיס ריבוע: זוויות בין מישורים וישרים", "confidence": "high", "note": ""},
-  {"id": "35006-2005-8-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "parameter", "antiderivative"], "summary": "חקירת פונקציה רציונלית עם פרמטר ותחומי עלייה של קדומתה", "confidence": "high", "note": ""},
-  {"id": "35006-2005-8-q5", "topics": ["rational-functions"], "contents": ["area-integral", "definite-integral", "parameter"], "summary": "מציאת פרמטר לפי שטח בין פונקציה רציונלית לישר", "confidence": "high", "note": ""}
+  {"id": "35006-2005-8-q1", "topics": ["word-problems"], "contents": ["work-rate", "percentages", "system-of-equations"], "summary": "שתי קבוצות פועלים סוללות כביש, ימים לכל קבוצה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35006-2005-8-q2", "topics": ["induction"], "contents": ["proof", "powers-roots", "geometric-sequence"], "summary": "הוכחת התחלקות ב־15 של סכום חזקות של 2", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2005-8-q3", "topics": ["solid-trigonometry"], "contents": ["box", "angle-in-space", "right-triangle-trigonometry"], "summary": "תיבה עם בסיס ריבוע: זוויות בין מישורים וישרים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35006-2005-8-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "parameter", "antiderivative"], "summary": "חקירת פונקציה רציונלית עם פרמטר ותחומי עלייה של קדומתה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2005-8-q5", "topics": ["rational-functions"], "contents": ["area-integral", "definite-integral", "parameter"], "summary": "מציאת פרמטר לפי שטח בין פונקציה רציונלית לישר", "confidence": "high", "note": "", "difficulty": 3}
 ] }

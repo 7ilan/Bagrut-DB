@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35172-2022-1", "questions": [
-  {"id": "35172-2022-1-q1", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "motion", "linear-function-graph"], "summary": "גרפי רכיבה של שני רוכבים, קריאת מרחקים, זמנים ונקודת מפגש", "confidence": "high", "note": ""},
-  {"id": "35172-2022-1-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הסתברויות בסיבוב שני סביבונים והשוואת סיכויי זכייה של שני שחקנים", "confidence": "high", "note": ""},
-  {"id": "35172-2022-1-q3", "topics": ["plane-geometry", "word-problems"], "contents": ["right-triangle", "area-perimeter", "buying-selling"], "summary": "גובה ושטח של משולשים שווי-צלעות ליצירת מגן דוד ומחיר סרט", "confidence": "high", "note": ""},
-  {"id": "35172-2022-1-q4", "topics": ["algebra", "plane-geometry"], "contents": ["linear-equation", "area-perimeter", "parallelogram"], "summary": "בריכה מלבנית מוקפת גינה, מציאת מידות ושטח לפי אורך הגדר", "confidence": "high", "note": ""},
-  {"id": "35172-2022-1-q5", "topics": ["statistics", "graph-reading"], "contents": ["chart", "frequency-table", "mean", "median-mode"], "summary": "דיאגרמת מחירי ספרים, בניית טבלת שכיחויות וחישוב ממוצע, שכיח וחציון", "confidence": "high", "note": ""},
-  {"id": "35172-2022-1-q6", "topics": ["word-problems"], "contents": ["percentages", "buying-selling"], "summary": "התייקרות שולחן באחוזים וחישוב אחוז ההוזלה שאחריה", "confidence": "high", "note": ""}
+  {"id": "35172-2022-1-q1", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "motion", "linear-function-graph"], "summary": "גרפי רכיבה של שני רוכבים, קריאת מרחקים, זמנים ונקודת מפגש", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35172-2022-1-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הסתברויות בסיבוב שני סביבונים והשוואת סיכויי זכייה של שני שחקנים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2022-1-q3", "topics": ["plane-geometry", "word-problems"], "contents": ["right-triangle", "area-perimeter", "buying-selling"], "summary": "גובה ושטח של משולשים שווי-צלעות ליצירת מגן דוד ומחיר סרט", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2022-1-q4", "topics": ["algebra", "plane-geometry"], "contents": ["linear-equation", "area-perimeter", "parallelogram"], "summary": "בריכה מלבנית מוקפת גינה, מציאת מידות ושטח לפי אורך הגדר", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2022-1-q5", "topics": ["statistics", "graph-reading"], "contents": ["chart", "frequency-table", "mean", "median-mode"], "summary": "דיאגרמת מחירי ספרים, בניית טבלת שכיחויות וחישוב ממוצע, שכיח וחציון", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2022-1-q6", "topics": ["word-problems"], "contents": ["percentages", "buying-selling"], "summary": "התייקרות שולחן באחוזים וחישוב אחוז ההוזלה שאחריה", "confidence": "high", "note": "", "difficulty": 3}
 ] }

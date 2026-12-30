@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35003-2009-1", "questions": [
-  {"id": "35003-2009-1-q1", "topics": ["word-problems"], "contents": ["box", "area-perimeter", "quadratic-equation"], "summary": "צלע בסיס תיבה לפי עלות חומרי הבנייה", "confidence": "high", "note": ""},
-  {"id": "35003-2009-1-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "חיתוך מעגל עם ישר, קוטר ושטח מרובע", "confidence": "high", "note": ""},
-  {"id": "35003-2009-1-q3", "topics": ["rational-functions"], "contents": ["parameter", "tangent-line", "function-investigation"], "summary": "פונקציה רציונלית: פרמטר לפי משיק ותחומי עלייה", "confidence": "high", "note": ""},
-  {"id": "35003-2009-1-q4", "topics": ["quadratic-functions"], "contents": ["area-integral", "parabola-graph", "linear-function-graph", "extremum"], "summary": "שטח בין פרבולה, ישר והצירים", "confidence": "high", "note": ""},
-  {"id": "35003-2009-1-q5", "topics": ["analytic-geometry", "quadratic-functions"], "contents": ["line", "optimization"], "summary": "הנקודה על ישר הקרובה ביותר לנקודה נתונה", "confidence": "high", "note": ""},
-  {"id": "35003-2009-1-q6", "topics": ["polynomial-functions"], "contents": ["definite-integral", "parameter"], "summary": "מציאת גבול אינטגרציה שעבורו האינטגרל מתאפס", "confidence": "high", "note": ""}
+  {"id": "35003-2009-1-q1", "topics": ["word-problems"], "contents": ["box", "area-perimeter", "quadratic-equation"], "summary": "צלע בסיס תיבה לפי עלות חומרי הבנייה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35003-2009-1-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "חיתוך מעגל עם ישר, קוטר ושטח מרובע", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35003-2009-1-q3", "topics": ["rational-functions"], "contents": ["parameter", "tangent-line", "function-investigation"], "summary": "פונקציה רציונלית: פרמטר לפי משיק ותחומי עלייה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35003-2009-1-q4", "topics": ["quadratic-functions"], "contents": ["area-integral", "parabola-graph", "linear-function-graph", "extremum"], "summary": "שטח בין פרבולה, ישר והצירים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35003-2009-1-q5", "topics": ["analytic-geometry", "quadratic-functions"], "contents": ["line", "optimization"], "summary": "הנקודה על ישר הקרובה ביותר לנקודה נתונה", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35003-2009-1-q6", "topics": ["polynomial-functions"], "contents": ["definite-integral", "parameter"], "summary": "מציאת גבול אינטגרציה שעבורו האינטגרל מתאפס", "confidence": "high", "note": "", "difficulty": 4}
 ] }

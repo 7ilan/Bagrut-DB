@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35001-2008-8", "questions": [
-  {"id": "35001-2008-8-q1", "topics": ["word-problems"], "contents": ["percentages", "linear-equation"], "summary": "מציאת סכום כסף שחולק בין שלושה אחים באחוזים", "confidence": "high", "note": ""},
-  {"id": "35001-2008-8-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "ניתוח גרף מהירות של מכונית לאורך זמן", "confidence": "high", "note": ""},
-  {"id": "35001-2008-8-q3", "topics": ["analytic-geometry"], "contents": ["area-perimeter", "median-midsegment"], "summary": "שטחי משולש וקטע אמצעים במערכת צירים", "confidence": "high", "note": ""},
-  {"id": "35001-2008-8-q4", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry"], "summary": "אלכסון וזווית קהה במעוין לפי צלע ואלכסון", "confidence": "high", "note": ""},
-  {"id": "35001-2008-8-q5", "topics": ["statistics", "probability"], "contents": ["frequency-table", "mean", "chart"], "summary": "טבלת שכיחויות, ממוצע, דיאגרמה והסתברות מרשימת ציונים", "confidence": "high", "note": ""},
-  {"id": "35001-2008-8-q6", "topics": ["probability"], "contents": ["independent-events"], "summary": "השוואת סיכויי מאורעות בהטלת זוג קוביות", "confidence": "high", "note": ""}
+  {"id": "35001-2008-8-q1", "topics": ["word-problems"], "contents": ["percentages", "linear-equation"], "summary": "מציאת סכום כסף שחולק בין שלושה אחים באחוזים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2008-8-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "ניתוח גרף מהירות של מכונית לאורך זמן", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35001-2008-8-q3", "topics": ["analytic-geometry"], "contents": ["area-perimeter", "median-midsegment"], "summary": "שטחי משולש וקטע אמצעים במערכת צירים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2008-8-q4", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry"], "summary": "אלכסון וזווית קהה במעוין לפי צלע ואלכסון", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35001-2008-8-q5", "topics": ["statistics", "probability"], "contents": ["frequency-table", "mean", "chart"], "summary": "טבלת שכיחויות, ממוצע, דיאגרמה והסתברות מרשימת ציונים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2008-8-q6", "topics": ["probability"], "contents": ["independent-events"], "summary": "השוואת סיכויי מאורעות בהטלת זוג קוביות", "confidence": "high", "note": "", "difficulty": 2}
 ] }

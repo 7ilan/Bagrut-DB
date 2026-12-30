@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35004-2011-1", "questions": [
-  {"id": "35004-2011-1-q1", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "sine-law", "parallelogram", "similarity"], "summary": "ריבוע ומשולש עם ישר מקביל: זוויות ואורך קטע", "confidence": "high", "note": ""},
-  {"id": "35004-2011-1-q2", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "parameter", "extremum", "area-integral"], "summary": "פרמטר לפי משיק אופקי וחקירת sin(ax) ושטח", "confidence": "high", "note": ""},
-  {"id": "35004-2011-1-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum"], "summary": "חקירה וסקיצה של מנה של ריבועי ביטויים קוויים", "confidence": "high", "note": ""},
-  {"id": "35004-2011-1-q4", "topics": ["root-functions"], "contents": ["tangent-line", "area-integral", "ratio"], "summary": "משיק לפונקציית שורש ויחס בין שני שטחים", "confidence": "high", "note": ""},
-  {"id": "35004-2011-1-q5", "topics": ["logarithmic-functions"], "contents": ["optimization", "graph-matching", "parameter"], "summary": "התאמת גרפי ln ואורך מרבי של קטע אנכי ביניהם", "confidence": "high", "note": ""}
+  {"id": "35004-2011-1-q1", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "sine-law", "parallelogram", "similarity"], "summary": "ריבוע ומשולש עם ישר מקביל: זוויות ואורך קטע", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35004-2011-1-q2", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "parameter", "extremum", "area-integral"], "summary": "פרמטר לפי משיק אופקי וחקירת sin(ax) ושטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35004-2011-1-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum"], "summary": "חקירה וסקיצה של מנה של ריבועי ביטויים קוויים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2011-1-q4", "topics": ["root-functions"], "contents": ["tangent-line", "area-integral", "ratio"], "summary": "משיק לפונקציית שורש ויחס בין שני שטחים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35004-2011-1-q5", "topics": ["logarithmic-functions"], "contents": ["optimization", "graph-matching", "parameter"], "summary": "התאמת גרפי ln ואורך מרבי של קטע אנכי ביניהם", "confidence": "high", "note": "", "difficulty": 4}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35002-2012-1", "questions": [
-  {"id": "35002-2012-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "quadratic-equation", "area-perimeter"], "summary": "פרבולה: חיתוך, נקודת מקסימום ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35002-2012-1-q2", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "גידול אוכלוסיית עופות דורסים באחוז קבוע בכל שנתיים", "confidence": "high", "note": ""},
-  {"id": "35002-2012-1-q3", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "area-perimeter", "right-triangle"], "summary": "משולש ישר זווית עם נקודה על ניצב: אורכים ושטח", "confidence": "high", "note": ""},
-  {"id": "35002-2012-1-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה שבסיסה מלבן: אלכסון, גובה ומקצוע צדדי", "confidence": "high", "note": ""},
-  {"id": "35002-2012-1-q5", "topics": ["statistics", "probability"], "contents": ["frequency-table", "mean"], "summary": "סקר קריאת ספרים: שכיחות חסרה, ממוצע והסתברות", "confidence": "high", "note": ""},
-  {"id": "35002-2012-1-q6", "topics": ["statistics", "probability"], "contents": ["normal-distribution", "standard-deviation", "conditional-probability"], "summary": "משקל ביצים בהתפלגות נורמלית: סטיית תקן והסתברויות", "confidence": "high", "note": ""}
+  {"id": "35002-2012-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "quadratic-equation", "area-perimeter"], "summary": "פרבולה: חיתוך, נקודת מקסימום ושטח משולש", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35002-2012-1-q2", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "גידול אוכלוסיית עופות דורסים באחוז קבוע בכל שנתיים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35002-2012-1-q3", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "area-perimeter", "right-triangle"], "summary": "משולש ישר זווית עם נקודה על ניצב: אורכים ושטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35002-2012-1-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה שבסיסה מלבן: אלכסון, גובה ומקצוע צדדי", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35002-2012-1-q5", "topics": ["statistics", "probability"], "contents": ["frequency-table", "mean"], "summary": "סקר קריאת ספרים: שכיחות חסרה, ממוצע והסתברות", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35002-2012-1-q6", "topics": ["statistics", "probability"], "contents": ["normal-distribution", "standard-deviation", "conditional-probability"], "summary": "משקל ביצים בהתפלגות נורמלית: סטיית תקן והסתברויות", "confidence": "high", "note": "", "difficulty": 2}
 ] }

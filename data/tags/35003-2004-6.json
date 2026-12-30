@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35003-2004-6", "questions": [
-  {"id": "35003-2004-6-q1", "topics": ["sequences"], "contents": ["recursive-sequence", "arithmetic-sequence", "parameter"], "summary": "סדרת נסיגה עם פרמטר שאיבריה יוצרים סדרה חשבונית", "confidence": "high", "note": ""},
-  {"id": "35003-2004-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment"], "summary": "משולש עם תיכון ואנך נתונים, מציאת קדקודים", "confidence": "high", "note": ""},
-  {"id": "35003-2004-6-q3", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "קנייה ומכירה של שני מוצרים ברווח ובהפסד", "confidence": "high", "note": ""},
-  {"id": "35003-2004-6-q4", "topics": ["polynomial-functions"], "contents": ["area-integral", "definite-integral"], "summary": "שטח בין פונקציה ממעלה שלישית, ישר אופקי וציר y", "confidence": "high", "note": ""},
-  {"id": "35003-2004-6-q5", "topics": ["root-functions"], "contents": ["extremum", "tangent-line"], "summary": "פונקציית שורש: נקודה ששיפועה אפס ומשיק בחיתוך עם הציר", "confidence": "high", "note": ""},
-  {"id": "35003-2004-6-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "area-perimeter"], "summary": "מלבן בתוך מלבן עם שוליים, שטח פנימי מרבי", "confidence": "high", "note": ""}
+  {"id": "35003-2004-6-q1", "topics": ["sequences"], "contents": ["recursive-sequence", "arithmetic-sequence", "parameter"], "summary": "סדרת נסיגה עם פרמטר שאיבריה יוצרים סדרה חשבונית", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35003-2004-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment"], "summary": "משולש עם תיכון ואנך נתונים, מציאת קדקודים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35003-2004-6-q3", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "קנייה ומכירה של שני מוצרים ברווח ובהפסד", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35003-2004-6-q4", "topics": ["polynomial-functions"], "contents": ["area-integral", "definite-integral"], "summary": "שטח בין פונקציה ממעלה שלישית, ישר אופקי וציר y", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35003-2004-6-q5", "topics": ["root-functions"], "contents": ["extremum", "tangent-line"], "summary": "פונקציית שורש: נקודה ששיפועה אפס ומשיק בחיתוך עם הציר", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35003-2004-6-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "area-perimeter"], "summary": "מלבן בתוך מלבן עם שוליים, שטח פנימי מרבי", "confidence": "high", "note": "", "difficulty": 4}
 ] }

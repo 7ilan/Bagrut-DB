@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35172-2026-6", "questions": [
-  {"id": "35172-2026-6-q1", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "motion", "linear-function-graph"], "summary": "גרף מרחק של רוכב אופניים, עצירות, מרחק כולל ומהירות", "confidence": "high", "note": ""},
-  {"id": "35172-2026-6-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "בחירת פתק על ידי כל אחת משתיים והסתברויות לסכום", "confidence": "high", "note": ""},
-  {"id": "35172-2026-6-q3", "topics": ["plane-geometry", "word-problems"], "contents": ["area-perimeter", "percentages"], "summary": "היקף ורדיוס גלגלי עגלה והמרחק לפי מספר הסיבובים", "confidence": "high", "note": ""},
-  {"id": "35172-2026-6-q4", "topics": ["plane-geometry"], "contents": ["right-triangle", "area-perimeter", "parallelogram", "ratio"], "summary": "אריח מלבני לפי אלכסון, אריח ריבועי, היקפים ויחס שטחים", "confidence": "high", "note": ""},
-  {"id": "35172-2026-6-q5", "topics": ["statistics", "graph-reading"], "contents": ["chart", "mean", "median-mode", "buying-selling", "percentages"], "summary": "מחירי כלי כתיבה, מחיר ממוצע, מוצר שכיח והכנסה", "confidence": "high", "note": ""},
-  {"id": "35172-2026-6-q6", "topics": ["financial-mathematics", "linear-functions"], "contents": ["linear-equation", "buying-selling"], "summary": "השוואת קניית חולצות בחנות ובאינטרנט עם דמי משלוח", "confidence": "high", "note": ""}
+  {"id": "35172-2026-6-q1", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "motion", "linear-function-graph"], "summary": "גרף מרחק של רוכב אופניים, עצירות, מרחק כולל ומהירות", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35172-2026-6-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "בחירת פתק על ידי כל אחת משתיים והסתברויות לסכום", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2026-6-q3", "topics": ["plane-geometry", "word-problems"], "contents": ["area-perimeter", "percentages"], "summary": "היקף ורדיוס גלגלי עגלה והמרחק לפי מספר הסיבובים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2026-6-q4", "topics": ["plane-geometry"], "contents": ["right-triangle", "area-perimeter", "parallelogram", "ratio"], "summary": "אריח מלבני לפי אלכסון, אריח ריבועי, היקפים ויחס שטחים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35172-2026-6-q5", "topics": ["statistics", "graph-reading"], "contents": ["chart", "mean", "median-mode", "buying-selling", "percentages"], "summary": "מחירי כלי כתיבה, מחיר ממוצע, מוצר שכיח והכנסה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2026-6-q6", "topics": ["financial-mathematics", "linear-functions"], "contents": ["linear-equation", "buying-selling"], "summary": "השוואת קניית חולצות בחנות ובאינטרנט עם דמי משלוח", "confidence": "high", "note": "", "difficulty": 2}
 ] }

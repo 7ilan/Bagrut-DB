@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2026-1", "questions": [
-  {"id": "35182-2026-1-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling", "linear-equation"], "summary": "מחיר עגבניות לפי אחוזים ממלפפונים וכמות שנקנתה", "confidence": "high", "note": ""},
-  {"id": "35182-2026-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "קריאת גרף של כמות המים במכל לאורך זמן", "confidence": "high", "note": ""},
-  {"id": "35182-2026-1-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "אימוני ריצה בתוספת קבועה, מרחקים, מרתון וסך הכול", "confidence": "high", "note": ""},
-  {"id": "35182-2026-1-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משולש בין שני ישרים וציר x, קדקודים ושטח", "confidence": "high", "note": ""},
-  {"id": "35182-2026-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "מלבן עם אלכסון וזווית, צלעות, היקף וזווית בין אלכסונים", "confidence": "high", "note": ""},
-  {"id": "35182-2026-1-q6", "topics": ["statistics"], "contents": ["mean", "median-mode", "percentages"], "summary": "תוצאות קפיצה לרוחק, ממוצע, קפיצה נוספת וחציון", "confidence": "high", "note": ""}
+  {"id": "35182-2026-1-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling", "linear-equation"], "summary": "מחיר עגבניות לפי אחוזים ממלפפונים וכמות שנקנתה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2026-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "קריאת גרף של כמות המים במכל לאורך זמן", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35182-2026-1-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "אימוני ריצה בתוספת קבועה, מרחקים, מרתון וסך הכול", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2026-1-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משולש בין שני ישרים וציר x, קדקודים ושטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2026-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "מלבן עם אלכסון וזווית, צלעות, היקף וזווית בין אלכסונים", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35182-2026-1-q6", "topics": ["statistics"], "contents": ["mean", "median-mode", "percentages"], "summary": "תוצאות קפיצה לרוחק, ממוצע, קפיצה נוספת וחציון", "confidence": "high", "note": "", "difficulty": 3}
 ] }

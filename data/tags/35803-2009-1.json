@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35803-2009-1", "questions": [
-  {"id": "35803-2009-1-q1", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "right-triangle"], "summary": "מקבילית שקדקוד ישר בראשית: משוואות צלעות ושיעורי קדקודים", "confidence": "high", "note": ""},
-  {"id": "35803-2009-1-q2", "topics": ["analytic-geometry"], "contents": ["circle", "parallelogram", "area-perimeter"], "summary": "מעגל ומלבן חסום: נקודות חיתוך, קדקודים והיקף משולש", "confidence": "high", "note": ""},
-  {"id": "35803-2009-1-q3", "topics": ["word-problems"], "contents": ["motion", "linear-equation"], "summary": "שני רוכבי אופניים יוצאים זה לקראת זה, מתי ייפגשו", "confidence": "high", "note": ""},
-  {"id": "35803-2009-1-q4", "topics": ["rational-functions"], "contents": ["tangent-line"], "summary": "משיקים לגרף 2x+1/x בנקודות חיתוך עם ישר ונקודת מפגשם", "confidence": "high", "note": ""},
-  {"id": "35803-2009-1-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "area-integral", "extremum"], "summary": "פרבולה וישר: נקודת חיתוך, מינימום ושטח מוגבל", "confidence": "high", "note": ""},
-  {"id": "35803-2009-1-q6", "topics": ["polynomial-functions"], "contents": ["antiderivative", "extremum"], "summary": "נתונה הנגזרת: נקודת קיצון ומציאת הפונקציה", "confidence": "high", "note": ""}
+  {"id": "35803-2009-1-q1", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "right-triangle"], "summary": "מקבילית שקדקוד ישר בראשית: משוואות צלעות ושיעורי קדקודים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35803-2009-1-q2", "topics": ["analytic-geometry"], "contents": ["circle", "parallelogram", "area-perimeter"], "summary": "מעגל ומלבן חסום: נקודות חיתוך, קדקודים והיקף משולש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35803-2009-1-q3", "topics": ["word-problems"], "contents": ["motion", "linear-equation"], "summary": "שני רוכבי אופניים יוצאים זה לקראת זה, מתי ייפגשו", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35803-2009-1-q4", "topics": ["rational-functions"], "contents": ["tangent-line"], "summary": "משיקים לגרף 2x+1/x בנקודות חיתוך עם ישר ונקודת מפגשם", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35803-2009-1-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "area-integral", "extremum"], "summary": "פרבולה וישר: נקודת חיתוך, מינימום ושטח מוגבל", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35803-2009-1-q6", "topics": ["polynomial-functions"], "contents": ["antiderivative", "extremum"], "summary": "נתונה הנגזרת: נקודת קיצון ומציאת הפונקציה", "confidence": "high", "note": "", "difficulty": 4}
 ] }

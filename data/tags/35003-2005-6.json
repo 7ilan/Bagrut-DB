@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35003-2005-6", "questions": [
-  {"id": "35003-2005-6-q1", "topics": ["word-problems"], "contents": ["motion", "percentages"], "summary": "רוכב אופניים בשני קטעי דרך במהירויות שונות", "confidence": "high", "note": ""},
-  {"id": "35003-2005-6-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "tangent-to-conic"], "summary": "חיתוך מעגל עם ישר אופקי ומשוואת משיק", "confidence": "high", "note": ""},
-  {"id": "35003-2005-6-q3", "topics": ["exponential-functions"], "contents": ["extremum", "function-investigation"], "summary": "קיצון ותחומי עלייה וירידה של מכפלת פולינום ומעריכית", "confidence": "high", "note": ""},
-  {"id": "35003-2005-6-q4", "topics": ["root-functions"], "contents": ["optimization", "right-triangle", "median-midsegment"], "summary": "אורך תיכון מינימלי במשולש ישר זווית", "confidence": "high", "note": ""},
-  {"id": "35003-2005-6-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "tangent-line", "area-integral"], "summary": "מקסימום של פרבולה, משיק בו ושטח עם הצירים", "confidence": "high", "note": ""}
+  {"id": "35003-2005-6-q1", "topics": ["word-problems"], "contents": ["motion", "percentages"], "summary": "רוכב אופניים בשני קטעי דרך במהירויות שונות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35003-2005-6-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "tangent-to-conic"], "summary": "חיתוך מעגל עם ישר אופקי ומשוואת משיק", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35003-2005-6-q3", "topics": ["exponential-functions"], "contents": ["extremum", "function-investigation"], "summary": "קיצון ותחומי עלייה וירידה של מכפלת פולינום ומעריכית", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35003-2005-6-q4", "topics": ["root-functions"], "contents": ["optimization", "right-triangle", "median-midsegment"], "summary": "אורך תיכון מינימלי במשולש ישר זווית", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35003-2005-6-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "tangent-line", "area-integral"], "summary": "מקסימום של פרבולה, משיק בו ושטח עם הצירים", "confidence": "high", "note": "", "difficulty": 3}
 ] }

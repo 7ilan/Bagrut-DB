@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35801-2011-1", "questions": [
-  {"id": "35801-2011-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "quadratic-equation"], "summary": "חיתוך פרבולה הפוכה עם הצירים ומרחקים בין הנקודות", "confidence": "high", "note": ""},
-  {"id": "35801-2011-1-q2", "topics": ["word-problems"], "contents": ["percentages", "linear-equation"], "summary": "משכורות לפני ואחרי העלאות באחוזים שונים", "confidence": "high", "note": ""},
-  {"id": "35801-2011-1-q3", "topics": ["graph-reading"], "contents": ["reading-graph", "buying-selling"], "summary": "השוואת תשלום בשני חניונים לפי גרף מדרגות", "confidence": "high", "note": ""},
-  {"id": "35801-2011-1-q4", "topics": ["analytic-geometry"], "contents": ["area-perimeter", "right-triangle", "median-midsegment"], "summary": "שטחי משולשים במערכת צירים ואמצע צלע", "confidence": "high", "note": ""},
-  {"id": "35801-2011-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "מעוין לפי צלע ואלכסון: אלכסון שני, זווית ושטח", "confidence": "high", "note": ""},
-  {"id": "35801-2011-1-q6", "topics": ["probability"], "contents": ["simple-probability", "independent-events", "tree-diagram"], "summary": "סיבוב שני שעוני צעצוע והסתברות למכפלה חיובית", "confidence": "high", "note": ""}
+  {"id": "35801-2011-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "quadratic-equation"], "summary": "חיתוך פרבולה הפוכה עם הצירים ומרחקים בין הנקודות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35801-2011-1-q2", "topics": ["word-problems"], "contents": ["percentages", "linear-equation"], "summary": "משכורות לפני ואחרי העלאות באחוזים שונים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35801-2011-1-q3", "topics": ["graph-reading"], "contents": ["reading-graph", "buying-selling"], "summary": "השוואת תשלום בשני חניונים לפי גרף מדרגות", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35801-2011-1-q4", "topics": ["analytic-geometry"], "contents": ["area-perimeter", "right-triangle", "median-midsegment"], "summary": "שטחי משולשים במערכת צירים ואמצע צלע", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35801-2011-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "מעוין לפי צלע ואלכסון: אלכסון שני, זווית ושטח", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35801-2011-1-q6", "topics": ["probability"], "contents": ["simple-probability", "independent-events", "tree-diagram"], "summary": "סיבוב שני שעוני צעצוע והסתברות למכפלה חיובית", "confidence": "high", "note": "", "difficulty": 3}
 ] }

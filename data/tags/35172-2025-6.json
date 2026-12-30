@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35172-2025-6", "questions": [
-  {"id": "35172-2025-6-q1", "topics": ["statistics", "graph-reading"], "contents": ["chart", "mean", "percentages", "frequency-table"], "summary": "דיאגרמת מדליות לספורטאים, ממוצע, אחוז והשפעת תוספת", "confidence": "high", "note": ""},
-  {"id": "35172-2025-6-q2", "topics": ["probability"], "contents": ["simple-probability"], "summary": "בחירת אבן דומינו והסתברויות לפי זהות, סכום ומכפלה", "confidence": "high", "note": ""},
-  {"id": "35172-2025-6-q3", "topics": ["plane-geometry"], "contents": ["area-perimeter", "right-triangle", "percentages", "parallelogram"], "summary": "מגרש ריבועי, צלע ואלכסון והגדלת השטח באחוזים", "confidence": "high", "note": ""},
-  {"id": "35172-2025-6-q4", "topics": ["plane-geometry", "word-problems"], "contents": ["area-perimeter", "parallelogram", "buying-selling"], "summary": "שטח ומסגרת של ראי ממלבן וחצי עיגול ובדיקת עלות", "confidence": "high", "note": ""},
-  {"id": "35172-2025-6-q5", "topics": ["graph-reading", "financial-mathematics"], "contents": ["reading-graph", "buying-selling"], "summary": "קריאת גרף מדרגות של מחיר משלוח לפי משקל וחישוב חיסכון", "confidence": "high", "note": ""},
-  {"id": "35172-2025-6-q6", "topics": ["financial-mathematics", "linear-functions"], "contents": ["linear-equation", "buying-selling"], "summary": "השוואת תשלום קבוע לתשלום לשיעור נהיגה ומציאת נקודת שוויון", "confidence": "high", "note": ""}
+  {"id": "35172-2025-6-q1", "topics": ["statistics", "graph-reading"], "contents": ["chart", "mean", "percentages", "frequency-table"], "summary": "דיאגרמת מדליות לספורטאים, ממוצע, אחוז והשפעת תוספת", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2025-6-q2", "topics": ["probability"], "contents": ["simple-probability"], "summary": "בחירת אבן דומינו והסתברויות לפי זהות, סכום ומכפלה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2025-6-q3", "topics": ["plane-geometry"], "contents": ["area-perimeter", "right-triangle", "percentages", "parallelogram"], "summary": "מגרש ריבועי, צלע ואלכסון והגדלת השטח באחוזים", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35172-2025-6-q4", "topics": ["plane-geometry", "word-problems"], "contents": ["area-perimeter", "parallelogram", "buying-selling"], "summary": "שטח ומסגרת של ראי ממלבן וחצי עיגול ובדיקת עלות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2025-6-q5", "topics": ["graph-reading", "financial-mathematics"], "contents": ["reading-graph", "buying-selling"], "summary": "קריאת גרף מדרגות של מחיר משלוח לפי משקל וחישוב חיסכון", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2025-6-q6", "topics": ["financial-mathematics", "linear-functions"], "contents": ["linear-equation", "buying-selling"], "summary": "השוואת תשלום קבוע לתשלום לשיעור נהיגה ומציאת נקודת שוויון", "confidence": "high", "note": "", "difficulty": 2}
 ] }

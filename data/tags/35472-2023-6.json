@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35472-2023-6", "questions": [
-  {"id": "35472-2023-6-q1", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "pyramid", "volume"], "summary": "פירמידה עם מקצועות מאונכים: אורכים, ניצבות ונפח", "confidence": "high", "note": ""},
-  {"id": "35472-2023-6-q2", "topics": ["statistics"], "contents": ["regression", "standard-deviation"], "summary": "ציון עבודה וציון סופי: מתאם, רגרסיה והעלאת ציונים", "confidence": "high", "note": ""},
-  {"id": "35472-2023-6-q3", "topics": ["growth-decay", "financial-mathematics"], "contents": ["compound-interest", "loan-saving", "percentages"], "summary": "ריבית על פיקדון ועל הלוואה בבנק והשוואת החובות", "confidence": "high", "note": ""},
-  {"id": "35472-2023-6-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "area-integral"], "summary": "חקירת פונקציה מעריכית, חיתוך עם e^3x ושטח", "confidence": "high", "note": ""},
-  {"id": "35472-2023-6-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "asymptote", "graph-transformation", "composite-function"], "summary": "תחום וקיצון של לוגריתם של פולינום ממעלה שלישית", "confidence": "high", "note": ""}
+  {"id": "35472-2023-6-q1", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "pyramid", "volume"], "summary": "פירמידה עם מקצועות מאונכים: אורכים, ניצבות ונפח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35472-2023-6-q2", "topics": ["statistics"], "contents": ["regression", "standard-deviation"], "summary": "ציון עבודה וציון סופי: מתאם, רגרסיה והעלאת ציונים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35472-2023-6-q3", "topics": ["growth-decay", "financial-mathematics"], "contents": ["compound-interest", "loan-saving", "percentages"], "summary": "ריבית על פיקדון ועל הלוואה בבנק והשוואת החובות", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35472-2023-6-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "area-integral"], "summary": "חקירת פונקציה מעריכית, חיתוך עם e^3x ושטח", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35472-2023-6-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "asymptote", "graph-transformation", "composite-function"], "summary": "תחום וקיצון של לוגריתם של פולינום ממעלה שלישית", "confidence": "high", "note": "", "difficulty": 3}
 ] }

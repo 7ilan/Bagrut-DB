@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35802-2012-6", "questions": [
-  {"id": "35802-2012-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph"], "summary": "פרבולה נתונה: חיתוך עם הצירים, קדקוד ותחום עלייה", "confidence": "high", "note": ""},
-  {"id": "35802-2012-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "sequence-sum"], "summary": "מרחק הליכה שקטן בכל שעה ביחס קבוע: ראשון וסך הכול", "confidence": "high", "note": ""},
-  {"id": "35802-2012-6-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "מחיר מכונית יורד באחוז קבוע: מחיר הקנייה והמחיר העתידי", "confidence": "high", "note": ""},
-  {"id": "35802-2012-6-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry", "area-perimeter"], "summary": "טרפז לפי שוקיים, בסיס וזווית: גובה, זווית ושטח", "confidence": "high", "note": ""},
-  {"id": "35802-2012-6-q5", "topics": ["statistics"], "contents": ["mean", "standard-deviation", "simple-probability"], "summary": "ממוצעים וסטיות תקן של כיתות: ממוצע שכבתי והסתברות", "confidence": "high", "note": ""},
-  {"id": "35802-2012-6-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "הסתברות להתקבל לחוגים לפי ציון פסיכומטרי נורמלי", "confidence": "high", "note": ""}
+  {"id": "35802-2012-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph"], "summary": "פרבולה נתונה: חיתוך עם הצירים, קדקוד ותחום עלייה", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35802-2012-6-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "sequence-sum"], "summary": "מרחק הליכה שקטן בכל שעה ביחס קבוע: ראשון וסך הכול", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2012-6-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "מחיר מכונית יורד באחוז קבוע: מחיר הקנייה והמחיר העתידי", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35802-2012-6-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry", "area-perimeter"], "summary": "טרפז לפי שוקיים, בסיס וזווית: גובה, זווית ושטח", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35802-2012-6-q5", "topics": ["statistics"], "contents": ["mean", "standard-deviation", "simple-probability"], "summary": "ממוצעים וסטיות תקן של כיתות: ממוצע שכבתי והסתברות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35802-2012-6-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "הסתברות להתקבל לחוגים לפי ציון פסיכומטרי נורמלי", "confidence": "high", "note": "", "difficulty": 3}
 ] }

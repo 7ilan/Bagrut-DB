@@ -165,6 +165,14 @@ pub struct TagEntry {
     pub confidence: Confidence,
     #[serde(default)]
     pub note: String,
+    /// How hard it is beside the other questions of its paper, 1 (easy) to 5 (hard); 0 = not known. An estimate, see
+    /// `tools/difficulty`.
+    #[serde(default, skip_serializing_if = "no_level")]
+    pub difficulty: u8,
+}
+
+fn no_level(n: &u8) -> bool {
+    *n == 0
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

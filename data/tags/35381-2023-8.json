@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35381-2023-8", "questions": [
-  {"id": "35381-2023-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter"], "summary": "פרבולה וישר מקביל: קדקוד, נקודות ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35381-2023-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "מסלולי מסע יומיים בסדרה חשבונית ובדיקת טענות", "confidence": "high", "note": ""},
-  {"id": "35381-2023-8-q3", "topics": ["growth-decay", "graph-reading"], "contents": ["percentages", "reading-graph", "chart"], "summary": "הפקת נפט בגידול קבוע לפי דיאגרמה ודעיכה במדינה שכנה", "confidence": "high", "note": ""},
-  {"id": "35381-2023-8-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space", "volume"], "summary": "פירמידה עם בסיס מלבן: זווית מקצוע, גובה ונפח", "confidence": "high", "note": ""},
-  {"id": "35381-2023-8-q5", "topics": ["statistics", "graph-reading"], "contents": ["chart", "mean", "median-mode", "percentages"], "summary": "מכירות מוצרים לפי דיאגרמת עוגה: ממוצע וחציון", "confidence": "high", "note": ""},
-  {"id": "35381-2023-8-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "אורך גבעולי פרחים: סטיית תקן, אחוזים ומספר לייצוא", "confidence": "high", "note": ""}
+  {"id": "35381-2023-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter"], "summary": "פרבולה וישר מקביל: קדקוד, נקודות ושטח משולש", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2023-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "מסלולי מסע יומיים בסדרה חשבונית ובדיקת טענות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2023-8-q3", "topics": ["growth-decay", "graph-reading"], "contents": ["percentages", "reading-graph", "chart"], "summary": "הפקת נפט בגידול קבוע לפי דיאגרמה ודעיכה במדינה שכנה", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35381-2023-8-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space", "volume"], "summary": "פירמידה עם בסיס מלבן: זווית מקצוע, גובה ונפח", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35381-2023-8-q5", "topics": ["statistics", "graph-reading"], "contents": ["chart", "mean", "median-mode", "percentages"], "summary": "מכירות מוצרים לפי דיאגרמת עוגה: ממוצע וחציון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2023-8-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "אורך גבעולי פרחים: סטיית תקן, אחוזים ומספר לייצוא", "confidence": "high", "note": "", "difficulty": 2}
 ] }

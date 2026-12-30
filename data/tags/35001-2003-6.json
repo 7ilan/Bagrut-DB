@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35001-2003-6", "questions": [
-  {"id": "35001-2003-6-q1", "topics": ["algebra"], "contents": ["linear-equation"], "summary": "פתרון משוואה ממעלה ראשונה עם שברים", "confidence": "high", "note": ""},
-  {"id": "35001-2003-6-q2", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "linear-function-graph", "buying-selling"], "summary": "קריאת גרף מחיר כולל לפי מספר הספרים הנקנים", "confidence": "high", "note": ""},
-  {"id": "35001-2003-6-q3", "topics": ["word-problems"], "contents": ["percentages", "system-of-equations"], "summary": "מציאת שני מספרים לפי סכומם ויחס באחוזים", "confidence": "high", "note": ""},
-  {"id": "35001-2003-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "שטח וזוויות במשולש ישר-זווית המחולק בקטע", "confidence": "high", "note": ""},
-  {"id": "35001-2003-6-q5", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry", "area-perimeter"], "summary": "אלכסונים ושטח של מעוין לפי צלע וזווית קהה", "confidence": "high", "note": ""},
-  {"id": "35001-2003-6-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הסתברויות זכייה בפרסים שונים בהגרלת כרטיסים", "confidence": "high", "note": ""}
+  {"id": "35001-2003-6-q1", "topics": ["algebra"], "contents": ["linear-equation"], "summary": "פתרון משוואה ממעלה ראשונה עם שברים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35001-2003-6-q2", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "linear-function-graph", "buying-selling"], "summary": "קריאת גרף מחיר כולל לפי מספר הספרים הנקנים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35001-2003-6-q3", "topics": ["word-problems"], "contents": ["percentages", "system-of-equations"], "summary": "מציאת שני מספרים לפי סכומם ויחס באחוזים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35001-2003-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "שטח וזוויות במשולש ישר-זווית המחולק בקטע", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35001-2003-6-q5", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry", "area-perimeter"], "summary": "אלכסונים ושטח של מעוין לפי צלע וזווית קהה", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35001-2003-6-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הסתברויות זכייה בפרסים שונים בהגרלת כרטיסים", "confidence": "high", "note": "", "difficulty": 3}
 ] }

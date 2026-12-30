@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35802-2010-8", "questions": [
-  {"id": "35802-2010-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter", "trapezoid"], "summary": "פרבולה נתונה: נקודות חיתוך ושטח טרפז החסום בה", "confidence": "high", "note": ""},
-  {"id": "35802-2010-8-q2", "topics": ["financial-mathematics"], "contents": ["compound-interest", "percentages", "loan-saving"], "summary": "בחירה בין ריבית שנתית לדו־שנתית לחיסכון של ארבע שנים", "confidence": "high", "note": ""},
-  {"id": "35802-2010-8-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית לפי קשרים בין איברים: הפרש וסכום", "confidence": "high", "note": ""},
-  {"id": "35802-2010-8-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry"], "summary": "טרפז שווה שוקיים עם אלכסון מאונך לשוק: בסיסים וגובה", "confidence": "high", "note": ""},
-  {"id": "35802-2010-8-q5", "topics": ["solid-trigonometry"], "contents": ["box", "right-triangle-trigonometry", "angle-in-space"], "summary": "תיבה: אלכסון הבסיס וזווית אלכסון התיבה עם הבסיס", "confidence": "high", "note": ""},
-  {"id": "35802-2010-8-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "אורך חיי נורה מתפלג נורמלית: אחוזים והסתברות בתחום", "confidence": "high", "note": ""}
+  {"id": "35802-2010-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter", "trapezoid"], "summary": "פרבולה נתונה: נקודות חיתוך ושטח טרפז החסום בה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2010-8-q2", "topics": ["financial-mathematics"], "contents": ["compound-interest", "percentages", "loan-saving"], "summary": "בחירה בין ריבית שנתית לדו־שנתית לחיסכון של ארבע שנים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2010-8-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית לפי קשרים בין איברים: הפרש וסכום", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35802-2010-8-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry"], "summary": "טרפז שווה שוקיים עם אלכסון מאונך לשוק: בסיסים וגובה", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2010-8-q5", "topics": ["solid-trigonometry"], "contents": ["box", "right-triangle-trigonometry", "angle-in-space"], "summary": "תיבה: אלכסון הבסיס וזווית אלכסון התיבה עם הבסיס", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2010-8-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "אורך חיי נורה מתפלג נורמלית: אחוזים והסתברות בתחום", "confidence": "high", "note": "", "difficulty": 2}
 ] }

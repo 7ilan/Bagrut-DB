@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35801-2015-1", "questions": [
-  {"id": "35801-2015-1-q1", "topics": ["word-problems"], "contents": ["percentages", "system-of-equations"], "summary": "חשבון חשמל עם תשלום קבוע שהועלה באחוזים", "confidence": "high", "note": ""},
-  {"id": "35801-2015-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "rate-of-change"], "summary": "קריאת גרף טמפרטורה לפי שעות היום", "confidence": "high", "note": ""},
-  {"id": "35801-2015-1-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "אימון אופניים שגדל בקבוע: יום מסוים וסך מרחק", "confidence": "high", "note": ""},
-  {"id": "35801-2015-1-q4", "topics": ["analytic-geometry"], "contents": ["area-perimeter", "parallelogram"], "summary": "ריבוע במערכת צירים: צלע, שטח, קדקוד ואלכסונים", "confidence": "high", "note": ""},
-  {"id": "35801-2015-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "median-midsegment", "right-triangle", "area-perimeter"], "summary": "משולש ישר־זווית עם תיכון: ניצבים ושטחי משולשים", "confidence": "high", "note": ""},
-  {"id": "35801-2015-1-q6", "topics": ["probability"], "contents": ["simple-probability", "independent-events", "tree-diagram"], "summary": "הסתברויות צבעי כדורים בקופסה ומספר הכדורים מכל צבע", "confidence": "high", "note": ""}
+  {"id": "35801-2015-1-q1", "topics": ["word-problems"], "contents": ["percentages", "system-of-equations"], "summary": "חשבון חשמל עם תשלום קבוע שהועלה באחוזים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35801-2015-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "rate-of-change"], "summary": "קריאת גרף טמפרטורה לפי שעות היום", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35801-2015-1-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "אימון אופניים שגדל בקבוע: יום מסוים וסך מרחק", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35801-2015-1-q4", "topics": ["analytic-geometry"], "contents": ["area-perimeter", "parallelogram"], "summary": "ריבוע במערכת צירים: צלע, שטח, קדקוד ואלכסונים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35801-2015-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "median-midsegment", "right-triangle", "area-perimeter"], "summary": "משולש ישר־זווית עם תיכון: ניצבים ושטחי משולשים", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35801-2015-1-q6", "topics": ["probability"], "contents": ["simple-probability", "independent-events", "tree-diagram"], "summary": "הסתברויות צבעי כדורים בקופסה ומספר הכדורים מכל צבע", "confidence": "high", "note": "", "difficulty": 3}
 ] }

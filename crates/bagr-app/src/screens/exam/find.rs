@@ -38,7 +38,7 @@ pub fn question_matches(lib: &Library, filter: &Filter, results: &SearchResults,
     if !found(&q) && !c.twins(q).iter().any(found) {
         return false;
     }
-    if !filter.topics.is_empty() || !filter.contents.is_empty() || filter.needs_review {
+    if !filter.topics.is_empty() || !filter.contents.is_empty() || !filter.levels.is_empty() || filter.needs_review {
         return true;
     }
     let tags = lib.tags(q);

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35371-2026-1", "questions": [
-  {"id": "35371-2026-1-q1", "topics": ["statistics", "graph-reading"], "contents": ["chart", "percentages", "mean", "frequency-table"], "summary": "דיאגרמת עצי פרי במטע ומשקל פירות ממוצע לעץ", "confidence": "high", "note": ""},
-  {"id": "35371-2026-1-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "גלגל מזל בקניון עם סיבוב אחד או שניים וזכיות", "confidence": "high", "note": ""},
-  {"id": "35371-2026-1-q3", "topics": ["plane-geometry"], "contents": ["similarity", "isosceles-triangle", "right-triangle", "buying-selling"], "summary": "מיתרי גשר במשולשים דומים, אורכים ועלות שיפוץ", "confidence": "high", "note": ""},
-  {"id": "35371-2026-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "trapezoid", "right-triangle", "area-perimeter"], "summary": "מתקן באולינג בצורת טרפז, אורכים, שטח וזווית", "confidence": "high", "note": ""},
-  {"id": "35371-2026-1-q5", "topics": ["growth-decay"], "contents": ["percentages", "graph-matching"], "summary": "מחירי שתי דירות בעלייה ובירידה והתאמת סרטוט", "confidence": "high", "note": ""},
-  {"id": "35371-2026-1-q6", "topics": ["linear-functions", "financial-mathematics"], "contents": ["linear-function-graph", "linear-equation", "buying-selling"], "summary": "תשלום למלצר בשני אולמות לפי מספר שולחנות", "confidence": "high", "note": ""}
+  {"id": "35371-2026-1-q1", "topics": ["statistics", "graph-reading"], "contents": ["chart", "percentages", "mean", "frequency-table"], "summary": "דיאגרמת עצי פרי במטע ומשקל פירות ממוצע לעץ", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35371-2026-1-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "גלגל מזל בקניון עם סיבוב אחד או שניים וזכיות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35371-2026-1-q3", "topics": ["plane-geometry"], "contents": ["similarity", "isosceles-triangle", "right-triangle", "buying-selling"], "summary": "מיתרי גשר במשולשים דומים, אורכים ועלות שיפוץ", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35371-2026-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "trapezoid", "right-triangle", "area-perimeter"], "summary": "מתקן באולינג בצורת טרפז, אורכים, שטח וזווית", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35371-2026-1-q5", "topics": ["growth-decay"], "contents": ["percentages", "graph-matching"], "summary": "מחירי שתי דירות בעלייה ובירידה והתאמת סרטוט", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35371-2026-1-q6", "topics": ["linear-functions", "financial-mathematics"], "contents": ["linear-function-graph", "linear-equation", "buying-selling"], "summary": "תשלום למלצר בשני אולמות לפי מספר שולחנות", "confidence": "high", "note": "", "difficulty": 1}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35172-2026-1", "questions": [
-  {"id": "35172-2026-1-q1", "topics": ["statistics"], "contents": ["mean", "median-mode", "percentages"], "summary": "תוצאות קפיצה לרוחק, ממוצע, קפיצה נוספת וחציון", "confidence": "high", "note": ""},
-  {"id": "35172-2026-1-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "בחירת קלף מכל אחת משתי חפיסות והסתברות לסכום", "confidence": "high", "note": ""},
-  {"id": "35172-2026-1-q3", "topics": ["plane-geometry", "word-problems"], "contents": ["area-perimeter", "right-triangle", "parallelogram", "buying-selling"], "summary": "מידות דלתות ארון מלבני, אורך אלכסון ועלות פסי עץ", "confidence": "high", "note": ""},
-  {"id": "35172-2026-1-q4", "topics": ["plane-geometry"], "contents": ["area-perimeter", "percentages"], "summary": "שטח והיקף צלחות עגולות ומציאת רדיוס לאחר הגדלה באחוזים", "confidence": "high", "note": ""},
-  {"id": "35172-2026-1-q5", "topics": ["graph-reading", "financial-mathematics"], "contents": ["chart", "reading-graph", "percentages", "buying-selling"], "summary": "פיקטוגרמה של הוצאות מספרה, השוואה להכנסות ואחוזים", "confidence": "high", "note": ""},
-  {"id": "35172-2026-1-q6", "topics": ["financial-mathematics", "linear-functions"], "contents": ["linear-equation", "loan-saving"], "summary": "כיסוי גירעון בחשבון בנק בהפקדות חודשיות וביטוי מתאים", "confidence": "high", "note": ""}
+  {"id": "35172-2026-1-q1", "topics": ["statistics"], "contents": ["mean", "median-mode", "percentages"], "summary": "תוצאות קפיצה לרוחק, ממוצע, קפיצה נוספת וחציון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2026-1-q2", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "בחירת קלף מכל אחת משתי חפיסות והסתברות לסכום", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2026-1-q3", "topics": ["plane-geometry", "word-problems"], "contents": ["area-perimeter", "right-triangle", "parallelogram", "buying-selling"], "summary": "מידות דלתות ארון מלבני, אורך אלכסון ועלות פסי עץ", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2026-1-q4", "topics": ["plane-geometry"], "contents": ["area-perimeter", "percentages"], "summary": "שטח והיקף צלחות עגולות ומציאת רדיוס לאחר הגדלה באחוזים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2026-1-q5", "topics": ["graph-reading", "financial-mathematics"], "contents": ["chart", "reading-graph", "percentages", "buying-selling"], "summary": "פיקטוגרמה של הוצאות מספרה, השוואה להכנסות ואחוזים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2026-1-q6", "topics": ["financial-mathematics", "linear-functions"], "contents": ["linear-equation", "loan-saving"], "summary": "כיסוי גירעון בחשבון בנק בהפקדות חודשיות וביטוי מתאים", "confidence": "high", "note": "", "difficulty": 3}
 ] }

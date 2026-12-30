@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35372-2022-8", "questions": [
-  {"id": "35372-2022-8-q1", "topics": ["statistics"], "contents": ["normal-distribution", "mean"], "summary": "יבול עצי תמר בהתפלגות נורמלית: ממוצע, אחוזים ומספר עצים לדישון", "confidence": "high", "note": ""},
-  {"id": "35372-2022-8-q2", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality", "reading-graph"], "summary": "שני מפעלי חולצות: התאמת תחומים למערכות אילוצים והשוואת רווח מקסימלי", "confidence": "high", "note": ""},
-  {"id": "35372-2022-8-q3", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle"], "summary": "מרובע עם זווית ישרה: משוואת צלע, קודקודים, ניצבות ומשולש שווה־שוקיים", "confidence": "high", "note": ""},
-  {"id": "35372-2022-8-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "cone", "surface-area", "right-triangle"], "summary": "אוהלים בצורת פירמידה וחרוט: גבהים, רדיוס ושטחי בד", "confidence": "high", "note": ""},
-  {"id": "35372-2022-8-q5", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "מבנה קוביות מוסתר בחלקו: בחירת תרשים מספרים ושרטוט מבט מלפנים", "confidence": "high", "note": ""}
+  {"id": "35372-2022-8-q1", "topics": ["statistics"], "contents": ["normal-distribution", "mean"], "summary": "יבול עצי תמר בהתפלגות נורמלית: ממוצע, אחוזים ומספר עצים לדישון", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35372-2022-8-q2", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality", "reading-graph"], "summary": "שני מפעלי חולצות: התאמת תחומים למערכות אילוצים והשוואת רווח מקסימלי", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35372-2022-8-q3", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle"], "summary": "מרובע עם זווית ישרה: משוואת צלע, קודקודים, ניצבות ומשולש שווה־שוקיים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35372-2022-8-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "cone", "surface-area", "right-triangle"], "summary": "אוהלים בצורת פירמידה וחרוט: גבהים, רדיוס ושטחי בד", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35372-2022-8-q5", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "מבנה קוביות מוסתר בחלקו: בחירת תרשים מספרים ושרטוט מבט מלפנים", "confidence": "high", "note": "", "difficulty": 1}
 ] }

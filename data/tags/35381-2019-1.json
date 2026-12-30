@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35381-2019-1", "questions": [
-  {"id": "35381-2019-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter"], "summary": "פרבולה: חיתוכים, חיוביות, נקודה ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35381-2019-1-q2", "topics": ["sequences", "word-problems"], "contents": ["geometric-sequence", "sequence-sum"], "summary": "הליכה בסדרה הנדסית: מרחק בשעה ראשונה ובסך הכול", "confidence": "high", "note": ""},
-  {"id": "35381-2019-1-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "ירידת ערך שתי מכוניות באחוז קבוע והשוואתן", "confidence": "high", "note": ""},
-  {"id": "35381-2019-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "מעוין עם גובה וזווית חדה: צלע, היקף ושטח", "confidence": "high", "note": ""},
-  {"id": "35381-2019-1-q5", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הוצאת שני כדורים מכד ללא החזרה", "confidence": "high", "note": ""},
-  {"id": "35381-2019-1-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "משקל ביצים: סטיית תקן, הסתברות ומספר ביצים", "confidence": "high", "note": ""}
+  {"id": "35381-2019-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter"], "summary": "פרבולה: חיתוכים, חיוביות, נקודה ושטח משולש", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2019-1-q2", "topics": ["sequences", "word-problems"], "contents": ["geometric-sequence", "sequence-sum"], "summary": "הליכה בסדרה הנדסית: מרחק בשעה ראשונה ובסך הכול", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2019-1-q3", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "ירידת ערך שתי מכוניות באחוז קבוע והשוואתן", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35381-2019-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "מעוין עם גובה וזווית חדה: צלע, היקף ושטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35381-2019-1-q5", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הוצאת שני כדורים מכד ללא החזרה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2019-1-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "משקל ביצים: סטיית תקן, הסתברות ומספר ביצים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

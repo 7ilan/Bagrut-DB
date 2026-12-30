@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35004-2012-6", "questions": [
-  {"id": "35004-2012-6-q1", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "sine-law", "right-triangle-trigonometry", "area-perimeter"], "summary": "מקבילית עם זווית ישרה פנימית: צלע, שטח והיקף", "confidence": "high", "note": ""},
-  {"id": "35004-2012-6-q2", "topics": ["trigonometric-functions"], "contents": ["extremum", "area-integral", "parameter"], "summary": "קיצון של פונקציית סינוסים ושטח בינה לישר אופקי", "confidence": "high", "note": ""},
-  {"id": "35004-2012-6-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "tangent-line"], "summary": "חקירת מנה ריבועית ושטח משולש שיוצר משיק", "confidence": "high", "note": ""},
-  {"id": "35004-2012-6-q4", "topics": ["exponential-functions", "growth-decay"], "contents": ["extremum", "half-life", "exponential-equation"], "summary": "קיצון מוחלט של מנה עם e, ודעיכה לפי זמן מחצית חיים", "confidence": "high", "note": ""},
-  {"id": "35004-2012-6-q5", "topics": ["rational-functions"], "contents": ["extremum", "area-integral", "tangent-line"], "summary": "מקסימום של פונקציה רציונלית ושטח בינה למשיק", "confidence": "high", "note": ""}
+  {"id": "35004-2012-6-q1", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "sine-law", "right-triangle-trigonometry", "area-perimeter"], "summary": "מקבילית עם זווית ישרה פנימית: צלע, שטח והיקף", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35004-2012-6-q2", "topics": ["trigonometric-functions"], "contents": ["extremum", "area-integral", "parameter"], "summary": "קיצון של פונקציית סינוסים ושטח בינה לישר אופקי", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35004-2012-6-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "tangent-line"], "summary": "חקירת מנה ריבועית ושטח משולש שיוצר משיק", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2012-6-q4", "topics": ["exponential-functions", "growth-decay"], "contents": ["extremum", "half-life", "exponential-equation"], "summary": "קיצון מוחלט של מנה עם e, ודעיכה לפי זמן מחצית חיים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2012-6-q5", "topics": ["rational-functions"], "contents": ["extremum", "area-integral", "tangent-line"], "summary": "מקסימום של פונקציה רציונלית ושטח בינה למשיק", "confidence": "high", "note": "", "difficulty": 2}
 ] }

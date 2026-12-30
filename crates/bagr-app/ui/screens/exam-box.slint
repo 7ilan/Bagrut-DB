@@ -2,6 +2,7 @@
 import { Theme, Txt, Btn, ButtonKind, TextBtn, Tag } from "exam-imports.slint";
 import { ExamView, ExamBox } from "exam-state.slint";
 import { Nearness, Snapped, Skeleton, Broken, SolutionPanel } from "exam-parts.slint";
+import { LevelTag } from "../components/levels.slint";
 import { TagEditor } from "exam-tags.slint";
 
 export component QuestionCard inherits Rectangle {
@@ -111,6 +112,7 @@ export component QuestionCard inherits Rectangle {
                     flex-direction: row-reverse;
                     alignment: start;
                     spacing: Theme.u(5px);
+                    if root.box.level > 0: LevelTag { level: root.box.level; text: root.box.level-text; match: root.box.level-match; accessible-id: "level-" + root.nr; }
                     for tag[i] in root.box.tags: Tag { text: tag.text; match: tag.match; accessible-id: "tag-" + root.nr + "-" + i; }
                     if root.box.hidden-tags > 0: TextBtn {
                         height: Theme.u(24px);
@@ -182,6 +184,7 @@ export component QuestionCard inherits Rectangle {
                 topics: root.box.topics;
                 contents: root.box.contents;
                 summary: root.box.summary;
+                level: root.box.level;
                 doubtful: root.box.doubtful;
                 edited: root.box.edited;
                 note: root.box.note;

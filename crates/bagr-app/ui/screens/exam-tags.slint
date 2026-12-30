@@ -1,5 +1,6 @@
 // Editing the tags of a question, inside its box.
 import { Theme, Txt, Icon, Pressable, Btn, TextBtn, HebrewField } from "exam-imports.slint";
+import { LevelSteps } from "../components/levels.slint";
 import { ExamView, ExamTag } from "exam-state.slint";
 
 component EditTag inherits Rectangle {
@@ -125,6 +126,7 @@ export component TagEditor inherits Rectangle {
     in property <[ExamTag]> topics;
     in property <[ExamTag]> contents;
     in property <string> summary;
+    in property <int> level;
     in property <bool> doubtful;
     in property <bool> edited;
     in property <string> note;
@@ -166,6 +168,20 @@ export component TagEditor inherits Rectangle {
         }
         TagRow { nr: root.nr; topic: true; label: "נושא"; placeholder: "הוספת נושא…"; tags: root.topics; }
         TagRow { nr: root.nr; topic: false; label: "מה יש בשאלה"; placeholder: "הוספת תגית…"; tags: root.contents; }
+        Rectangle {
+            height: Theme.u(32px);
+            Label { x: parent.width - Theme.u(96px); height: Theme.u(32px); text: "רמת קושי"; }
+            LevelSteps {
+                x: parent.width - Theme.u(108px) - self.width;
+                width: min(parent.width - Theme.u(108px), Theme.u(480px));
+                words: true;
+                any-on: root.level > 0;
+                chosen: root.level;
+                steps: ExamView.levels;
+                element-id: "set-level-" + root.nr;
+                clicked(level) => { ExamView.set-level(root.nr, level); }
+            }
+        }
         Rectangle {
             height: Theme.u(40px);
             Label { x: parent.width - Theme.u(96px); height: Theme.u(40px); text: "תקציר"; }

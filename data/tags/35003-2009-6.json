@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35003-2009-6", "questions": [
-  {"id": "35003-2009-6-q1", "topics": ["word-problems"], "contents": ["motion"], "summary": "רכבת שהתעכבה והגבירה מהירות כדי להגיע בזמן", "confidence": "high", "note": ""},
-  {"id": "35003-2009-6-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "tangent-to-conic", "area-perimeter"], "summary": "משיק למעגל בנקודה נתונה ושטח משולש עם המרכז", "confidence": "high", "note": ""},
-  {"id": "35003-2009-6-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum"], "summary": "תחום, חיתוך, קיצון ועלייה וירידה של פונקציה רציונלית", "confidence": "high", "note": ""},
-  {"id": "35003-2009-6-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral", "graph-matching", "tangent-line"], "summary": "זיהוי שתי פרבולות ושטח ביניהן לבין משיק אופקי", "confidence": "high", "note": ""},
-  {"id": "35003-2009-6-q5", "topics": ["quadratic-functions"], "contents": ["optimization", "area-perimeter"], "summary": "שינוי ממדי חלקה מלבנית לקבלת שטח מרבי", "confidence": "high", "note": ""},
-  {"id": "35003-2009-6-q6", "topics": ["polynomial-functions"], "contents": ["function-investigation", "extremum"], "summary": "קיצון ותחומי עלייה וירידה של פולינום ממעלה רביעית", "confidence": "high", "note": ""}
+  {"id": "35003-2009-6-q1", "topics": ["word-problems"], "contents": ["motion"], "summary": "רכבת שהתעכבה והגבירה מהירות כדי להגיע בזמן", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35003-2009-6-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "tangent-to-conic", "area-perimeter"], "summary": "משיק למעגל בנקודה נתונה ושטח משולש עם המרכז", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35003-2009-6-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "extremum"], "summary": "תחום, חיתוך, קיצון ועלייה וירידה של פונקציה רציונלית", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35003-2009-6-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral", "graph-matching", "tangent-line"], "summary": "זיהוי שתי פרבולות ושטח ביניהן לבין משיק אופקי", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35003-2009-6-q5", "topics": ["quadratic-functions"], "contents": ["optimization", "area-perimeter"], "summary": "שינוי ממדי חלקה מלבנית לקבלת שטח מרבי", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35003-2009-6-q6", "topics": ["polynomial-functions"], "contents": ["function-investigation", "extremum"], "summary": "קיצון ותחומי עלייה וירידה של פולינום ממעלה רביעית", "confidence": "high", "note": "", "difficulty": 3}
 ] }

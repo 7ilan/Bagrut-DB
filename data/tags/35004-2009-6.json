@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35004-2009-6", "questions": [
-  {"id": "35004-2009-6-q1", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "sine-law", "right-triangle-trigonometry", "area-perimeter"], "summary": "מקבילית עם זווית ישרה פנימית: אורך קטע ושטחים", "confidence": "high", "note": ""},
-  {"id": "35004-2009-6-q2", "topics": ["trigonometric-functions"], "contents": ["tangent-line", "area-integral", "ratio"], "summary": "יחס בין שטחים שנוצרים על ידי גרף סינוס, משיק ואנך", "confidence": "high", "note": ""},
-  {"id": "35004-2009-6-q3", "topics": ["rational-functions"], "contents": ["asymptote", "parameter", "tangent-line", "function-investigation"], "summary": "מנה של ביטויים קוויים עם פרמטר: ירידה ומשיקים מקבילים", "confidence": "high", "note": ""},
-  {"id": "35004-2009-6-q4", "topics": ["exponential-functions"], "contents": ["graph-matching", "area-integral", "exponential-equation"], "summary": "שתי פונקציות מעריכיות: קטע אנכי באורך נתון ושטח ביניהן", "confidence": "high", "note": ""},
-  {"id": "35004-2009-6-q5", "topics": ["quadratic-functions"], "contents": ["optimization", "area-perimeter"], "summary": "ריבוע ומשולש שווה צלעות בסכום היקפים נתון: סכום שטחים מינימלי", "confidence": "high", "note": ""}
+  {"id": "35004-2009-6-q1", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "sine-law", "right-triangle-trigonometry", "area-perimeter"], "summary": "מקבילית עם זווית ישרה פנימית: אורך קטע ושטחים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35004-2009-6-q2", "topics": ["trigonometric-functions"], "contents": ["tangent-line", "area-integral", "ratio"], "summary": "יחס בין שטחים שנוצרים על ידי גרף סינוס, משיק ואנך", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35004-2009-6-q3", "topics": ["rational-functions"], "contents": ["asymptote", "parameter", "tangent-line", "function-investigation"], "summary": "מנה של ביטויים קוויים עם פרמטר: ירידה ומשיקים מקבילים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35004-2009-6-q4", "topics": ["exponential-functions"], "contents": ["graph-matching", "area-integral", "exponential-equation"], "summary": "שתי פונקציות מעריכיות: קטע אנכי באורך נתון ושטח ביניהן", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2009-6-q5", "topics": ["quadratic-functions"], "contents": ["optimization", "area-perimeter"], "summary": "ריבוע ומשולש שווה צלעות בסכום היקפים נתון: סכום שטחים מינימלי", "confidence": "high", "note": "", "difficulty": 3}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35001-2005-6", "questions": [
-  {"id": "35001-2005-6-q1", "topics": ["algebra"], "contents": ["system-of-equations", "linear-equation"], "summary": "פתרון מערכת של שתי משוואות ליניאריות עם שברים", "confidence": "high", "note": ""},
-  {"id": "35001-2005-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "linear-function-graph", "system-of-equations"], "summary": "התאמת משוואות לישרים בסרטוט, ישר מקביל ונקודת חיתוך", "confidence": "high", "note": ""},
-  {"id": "35001-2005-6-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "איבר ראשון, הפרש וסכום בסדרה חשבונית", "confidence": "high", "note": ""},
-  {"id": "35001-2005-6-q4", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry"], "summary": "זווית ואורך אלכסון במלבן לפי צלעותיו", "confidence": "high", "note": ""},
-  {"id": "35001-2005-6-q5", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הסתברויות זכייה ואי-זכייה בהגרלת פרסים", "confidence": "high", "note": ""},
-  {"id": "35001-2005-6-q6", "topics": ["statistics"], "contents": ["frequency-table", "mean", "percentages"], "summary": "טבלת שכיחויות ציונים עם נעלם, שכיחות יחסית וממוצע", "confidence": "high", "note": ""}
+  {"id": "35001-2005-6-q1", "topics": ["algebra"], "contents": ["system-of-equations", "linear-equation"], "summary": "פתרון מערכת של שתי משוואות ליניאריות עם שברים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35001-2005-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "linear-function-graph", "system-of-equations"], "summary": "התאמת משוואות לישרים בסרטוט, ישר מקביל ונקודת חיתוך", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2005-6-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "איבר ראשון, הפרש וסכום בסדרה חשבונית", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35001-2005-6-q4", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry"], "summary": "זווית ואורך אלכסון במלבן לפי צלעותיו", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35001-2005-6-q5", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הסתברויות זכייה ואי-זכייה בהגרלת פרסים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2005-6-q6", "topics": ["statistics"], "contents": ["frequency-table", "mean", "percentages"], "summary": "טבלת שכיחויות ציונים עם נעלם, שכיחות יחסית וממוצע", "confidence": "high", "note": "", "difficulty": 3}
 ] }

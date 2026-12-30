@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35372-2026-8", "questions": [
-  {"id": "35372-2026-8-q1", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality", "system-of-equations"], "summary": "אריזת סוכריות עם אילוצי משקל וכמות ומציאת רווח מקסימלי", "confidence": "high", "note": ""},
-  {"id": "35372-2026-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "isosceles-triangle", "area-perimeter", "median-midsegment"], "summary": "מרובע במערכת צירים: קודקודים, אמצע צלע והיקף משולש שווה־שוקיים", "confidence": "high", "note": ""},
-  {"id": "35372-2026-8-q3", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "סכומי קנייה בהתפלגות נורמלית: סטיית תקן, אחוזים ומספר לקוחות", "confidence": "high", "note": ""},
-  {"id": "35372-2026-8-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "quadratic-equation"], "summary": "מסילת רכבת הרים פרבולית: גבהים, מקסימום ונקודות בגובה נתון", "confidence": "high", "note": ""},
-  {"id": "35372-2026-8-q5", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "שלושה מבני קוביות: תרשים מספרים, השוואת מבטים והוספת קוביות", "confidence": "high", "note": ""},
-  {"id": "35372-2026-8-q6", "topics": ["solid-trigonometry"], "contents": ["box", "cylinder", "volume", "percentages"], "summary": "אקווריום תיבתי ומסנן גלילי: נפחים והתאמה לדרישות התקן", "confidence": "high", "note": ""}
+  {"id": "35372-2026-8-q1", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality", "system-of-equations"], "summary": "אריזת סוכריות עם אילוצי משקל וכמות ומציאת רווח מקסימלי", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35372-2026-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "isosceles-triangle", "area-perimeter", "median-midsegment"], "summary": "מרובע במערכת צירים: קודקודים, אמצע צלע והיקף משולש שווה־שוקיים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35372-2026-8-q3", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "סכומי קנייה בהתפלגות נורמלית: סטיית תקן, אחוזים ומספר לקוחות", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35372-2026-8-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "quadratic-equation"], "summary": "מסילת רכבת הרים פרבולית: גבהים, מקסימום ונקודות בגובה נתון", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35372-2026-8-q5", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "שלושה מבני קוביות: תרשים מספרים, השוואת מבטים והוספת קוביות", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35372-2026-8-q6", "topics": ["solid-trigonometry"], "contents": ["box", "cylinder", "volume", "percentages"], "summary": "אקווריום תיבתי ומסנן גלילי: נפחים והתאמה לדרישות התקן", "confidence": "high", "note": "", "difficulty": 3}
 ] }

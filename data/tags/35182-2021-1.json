@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2021-1", "questions": [
-  {"id": "35182-2021-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations", "percentages"], "summary": "מחירי שולחן וכיסא לפי הפרש וסכום והתייקרות השולחן", "confidence": "high", "note": ""},
-  {"id": "35182-2021-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "גרף מהירות של רוכב אופניים לאורך חמש שעות", "confidence": "high", "note": ""},
-  {"id": "35182-2021-1-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית לפי שני איברים, הפרש, איבר ראשון וסכום", "confidence": "high", "note": ""},
-  {"id": "35182-2021-1-q4", "topics": ["analytic-geometry"], "contents": ["line"], "summary": "משולש עם צלע מקבילה לציר, משוואות צלעות וקדקודים", "confidence": "high", "note": ""},
-  {"id": "35182-2021-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "משולש ישר זווית עם נקודה על ניצב, זוויות ואורכים", "confidence": "high", "note": ""},
-  {"id": "35182-2021-1-q6", "topics": ["probability"], "contents": ["two-way-table"], "summary": "טבלת סכומים בסיבוב שני סביבונים והסתברויות", "confidence": "high", "note": ""}
+  {"id": "35182-2021-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations", "percentages"], "summary": "מחירי שולחן וכיסא לפי הפרש וסכום והתייקרות השולחן", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2021-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "גרף מהירות של רוכב אופניים לאורך חמש שעות", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35182-2021-1-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית לפי שני איברים, הפרש, איבר ראשון וסכום", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2021-1-q4", "topics": ["analytic-geometry"], "contents": ["line"], "summary": "משולש עם צלע מקבילה לציר, משוואות צלעות וקדקודים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2021-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "משולש ישר זווית עם נקודה על ניצב, זוויות ואורכים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2021-1-q6", "topics": ["probability"], "contents": ["two-way-table"], "summary": "טבלת סכומים בסיבוב שני סביבונים והסתברויות", "confidence": "high", "note": "", "difficulty": 2}
 ] }

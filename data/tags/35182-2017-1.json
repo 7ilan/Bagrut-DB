@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2017-1", "questions": [
-  {"id": "35182-2017-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations", "percentages"], "summary": "מחירי תאנים וענבים לפי שני תנאים והפרש באחוזים", "confidence": "high", "note": ""},
-  {"id": "35182-2017-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "התאמת גרפי מרחק וזמן לנסיעות של אח ואחות", "confidence": "high", "note": ""},
-  {"id": "35182-2017-1-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence"], "summary": "סדרה חשבונית לפי שני איברים סמוכים ומיקום איבר נתון", "confidence": "high", "note": ""},
-  {"id": "35182-2017-1-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "median-midsegment"], "summary": "נקודות במערכת צירים, אורך, היקף משולש, אמצע קטע ותיכון", "confidence": "high", "note": ""},
-  {"id": "35182-2017-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter", "cosine-law"], "summary": "מעוין עם צלע ואלכסון, חישוב זווית, אלכסון שני ושטח", "confidence": "high", "note": ""},
-  {"id": "35182-2017-1-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הסתברויות בבחירה אקראית של אבן דומינו לפי הספרות שעליה", "confidence": "high", "note": ""}
+  {"id": "35182-2017-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations", "percentages"], "summary": "מחירי תאנים וענבים לפי שני תנאים והפרש באחוזים", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35182-2017-1-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "התאמת גרפי מרחק וזמן לנסיעות של אח ואחות", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35182-2017-1-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence"], "summary": "סדרה חשבונית לפי שני איברים סמוכים ומיקום איבר נתון", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2017-1-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "median-midsegment"], "summary": "נקודות במערכת צירים, אורך, היקף משולש, אמצע קטע ותיכון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2017-1-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter", "cosine-law"], "summary": "מעוין עם צלע ואלכסון, חישוב זווית, אלכסון שני ושטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2017-1-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הסתברויות בבחירה אקראית של אבן דומינו לפי הספרות שעליה", "confidence": "high", "note": "", "difficulty": 3}
 ] }

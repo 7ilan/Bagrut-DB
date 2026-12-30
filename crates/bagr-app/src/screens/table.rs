@@ -10,15 +10,15 @@ use std::collections::BTreeSet;
 use std::rc::Rc;
 
 use bagr_core::catalog::{Catalog, ExamIx, Solved};
-use bagr_core::labels::{Sitting as Season, exam_label, short_code, units_label};
-use bagr_core::search::{Filter, Match, YearFilter};
+use bagr_core::labels::{Sitting as Season, difficulty, exam_label, short_code, units_label};
+use bagr_core::search::{Facet, Filter, Match, YearFilter};
 use bagr_core::table::{Cell, Table};
 use slint::platform::Key;
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 
 use crate::app::{App, Event};
 use crate::words::{num, questions};
-use crate::{CellLook, Choice, ExamCell, OwnExam, Paper, Pill, PillGroup, Sitting, Solution, TableSize, TableView, UnitBand};
+use crate::{CellLook, Choice, ExamCell, LevelStep, OwnExam, Paper, Pill, PillGroup, Sitting, Solution, TableSize, TableView, UnitBand};
 
 /// The contents that are offered at first.
 const COMMON: [&str; 10] = [
@@ -53,6 +53,7 @@ struct State {
     pill_groups: Rc<VecModel<PillGroup>>,
     topics: Rc<VecModel<Choice>>,
     codes: Rc<VecModel<SharedString>>,
+    levels: Rc<VecModel<LevelStep>>,
     /// Contents and topics that at least one question has.
     used: BTreeSet<String>,
     /// The search that is on show, and where the table was before there was one.
@@ -77,6 +78,7 @@ pub fn wire(app: &App) {
         view.set_contents(s.pill_groups.clone().into());
         view.set_topics(s.topics.clone().into());
         view.set_codes(s.codes.clone().into());
+        view.set_levels(s.levels.clone().into());
     });
 
     view.on_size(|width, papers, zoom, text| zoom::size(width, papers.max(1) as usize, zoom, text));
@@ -123,6 +125,15 @@ pub fn wire(app: &App) {
     });
     let a = app.clone();
     view.on_toggle_topic(move |id| a.edit_filter(|f| flip(&mut f.topics, &id)));
+    let a = app.clone();
+    view.on_toggle_level(move |level| {
+        a.edit_filter(|f| {
+            let level = level as u8;
+            if !f.levels.remove(&level) {
+                f.levels.insert(level);
+            }
+        })
+    });
     let a = app.clone();
     view.on_show_all_contents(move |all| {
         STATE.with_borrow_mut(|s| s.all_contents = all);
@@ -569,6 +580,14 @@ fn refresh(app: &App) {
         view.set_search_text(filter.text.as_str().into());
         view.set_with_solution(filter.has_solution);
         view.set_solution_count(results.facets.has_solution.to_string().into());
+        let step = |f: &Facet<u8>| LevelStep {
+            level: f.value.into(),
+            text: difficulty(f.value).into(),
+            on: filter.levels.contains(&f.value),
+            tip: format!("{}: {}", difficulty(f.value), questions(f.questions as usize)).into(),
+        };
+        sync(&s.levels, results.facets.levels.iter().map(step).collect());
+        view.set_any_level(!filter.levels.is_empty());
         view.set_doubtful(filter.needs_review);
         view.set_doubtful_count(results.facets.needs_review.to_string().into());
 

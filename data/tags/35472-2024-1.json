@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35472-2024-1", "questions": [
-  {"id": "35472-2024-1-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "geometric-sequence", "sequence-sum"], "summary": "ייצור מחשבים בסדרה חשבונית ומכירה בסדרה הנדסית", "confidence": "high", "note": ""},
-  {"id": "35472-2024-1-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "algebraic-vectors", "dot-product", "pyramid", "volume"], "summary": "פירמידה שבסיסה מעוין: ניצבות, קואורדינטות ונפח", "confidence": "high", "note": ""},
-  {"id": "35472-2024-1-q3", "topics": ["growth-decay"], "contents": ["percentages", "population-growth"], "summary": "הפשרת שני קרחונים וגידול מספר כלבי ים", "confidence": "high", "note": ""},
-  {"id": "35472-2024-1-q4", "topics": ["exponential-functions"], "contents": ["derivative-graph", "function-investigation", "extremum", "area-integral", "graph-matching"], "summary": "זיהוי גרף נגזרת, חקירה מעריכית ושטחים", "confidence": "high", "note": ""},
-  {"id": "35472-2024-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "asymptote", "graph-matching", "number-of-solutions", "tangent-line"], "summary": "חקירת מנה עם לוגריתם, התאמת גרף וחיתוך ישר", "confidence": "high", "note": ""}
+  {"id": "35472-2024-1-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "geometric-sequence", "sequence-sum"], "summary": "ייצור מחשבים בסדרה חשבונית ומכירה בסדרה הנדסית", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35472-2024-1-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "algebraic-vectors", "dot-product", "pyramid", "volume"], "summary": "פירמידה שבסיסה מעוין: ניצבות, קואורדינטות ונפח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35472-2024-1-q3", "topics": ["growth-decay"], "contents": ["percentages", "population-growth"], "summary": "הפשרת שני קרחונים וגידול מספר כלבי ים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35472-2024-1-q4", "topics": ["exponential-functions"], "contents": ["derivative-graph", "function-investigation", "extremum", "area-integral", "graph-matching"], "summary": "זיהוי גרף נגזרת, חקירה מעריכית ושטחים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35472-2024-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "asymptote", "graph-matching", "number-of-solutions", "tangent-line"], "summary": "חקירת מנה עם לוגריתם, התאמת גרף וחיתוך ישר", "confidence": "high", "note": "", "difficulty": 4}
 ] }

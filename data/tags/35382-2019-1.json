@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35382-2019-1", "questions": [
-  {"id": "35382-2019-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages"], "summary": "סוחר חולצות: מחיר קנייה ואחוז הרווח הכולל", "confidence": "high", "note": ""},
-  {"id": "35382-2019-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment", "area-perimeter"], "summary": "משולש וישר דרך הראשית: נקודות חיתוך, אמצע והיקף", "confidence": "high", "note": ""},
-  {"id": "35382-2019-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "area-perimeter"], "summary": "מעגל עם קוטר: משיק, חיתוך עם ציר x ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35382-2019-1-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum"], "summary": "חקירת פונקציה עם שורש: תחום, קיצון ותחומי עלייה", "confidence": "high", "note": ""},
-  {"id": "35382-2019-1-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "tangent-line", "area-integral"], "summary": "פרבולה: חיתוך, קיצון, משיק ושטח כלוא", "confidence": "high", "note": ""},
-  {"id": "35382-2019-1-q6", "topics": ["rational-functions"], "contents": ["optimization", "right-triangle"], "summary": "משולש ישר־זווית בשטח קבוע: סכום ניצבים מינימלי", "confidence": "high", "note": ""}
+  {"id": "35382-2019-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages"], "summary": "סוחר חולצות: מחיר קנייה ואחוז הרווח הכולל", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35382-2019-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment", "area-perimeter"], "summary": "משולש וישר דרך הראשית: נקודות חיתוך, אמצע והיקף", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35382-2019-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "area-perimeter"], "summary": "מעגל עם קוטר: משיק, חיתוך עם ציר x ושטח משולש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35382-2019-1-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum"], "summary": "חקירת פונקציה עם שורש: תחום, קיצון ותחומי עלייה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35382-2019-1-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "tangent-line", "area-integral"], "summary": "פרבולה: חיתוך, קיצון, משיק ושטח כלוא", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35382-2019-1-q6", "topics": ["rational-functions"], "contents": ["optimization", "right-triangle"], "summary": "משולש ישר־זווית בשטח קבוע: סכום ניצבים מינימלי", "confidence": "high", "note": "", "difficulty": 3}
 ] }

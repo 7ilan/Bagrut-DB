@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35802-2009-1", "questions": [
-  {"id": "35802-2009-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "inequality"], "summary": "פרבולה וישר: נקודות חיתוך ותחום שבו הפרבולה מתחת", "confidence": "high", "note": ""},
-  {"id": "35802-2009-1-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "חיסכון שבועי שגדל בקבוע: מספר השבועות לסכום כולל", "confidence": "high", "note": ""},
-  {"id": "35802-2009-1-q3", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "אוכלוסייה הגדלה באחוז קבוע: מספר התושבים אחרי ולפני מפקד", "confidence": "high", "note": ""},
-  {"id": "35802-2009-1-q4", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry", "area-perimeter"], "summary": "מעוין לפי אורכי אלכסונים: חישוב זוויות והיקף", "confidence": "high", "note": ""},
-  {"id": "35802-2009-1-q5", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הוצאת שני כדורים ללא החזרה: שניהם שחורים או באותו צבע", "confidence": "high", "note": ""},
-  {"id": "35802-2009-1-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "אורך חיי נורה מתפלג נורמלית: אחוזים והסתברות בתחום", "confidence": "high", "note": ""}
+  {"id": "35802-2009-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "inequality"], "summary": "פרבולה וישר: נקודות חיתוך ותחום שבו הפרבולה מתחת", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2009-1-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "חיסכון שבועי שגדל בקבוע: מספר השבועות לסכום כולל", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2009-1-q3", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "אוכלוסייה הגדלה באחוז קבוע: מספר התושבים אחרי ולפני מפקד", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35802-2009-1-q4", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry", "area-perimeter"], "summary": "מעוין לפי אורכי אלכסונים: חישוב זוויות והיקף", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35802-2009-1-q5", "topics": ["probability"], "contents": ["tree-diagram"], "summary": "הוצאת שני כדורים ללא החזרה: שניהם שחורים או באותו צבע", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2009-1-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "אורך חיי נורה מתפלג נורמלית: אחוזים והסתברות בתחום", "confidence": "high", "note": "", "difficulty": 2}
 ] }

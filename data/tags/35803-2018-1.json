@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35803-2018-1", "questions": [
-  {"id": "35803-2018-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "מחירי שולחן וכיסא במבצע ובדיקת החיסכון", "confidence": "high", "note": ""},
-  {"id": "35803-2018-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "ריבוע במערכת צירים: קודקודים, אלכסונים והיקף משולש", "confidence": "high", "note": ""},
-  {"id": "35803-2018-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "מעגל עם קוטר: קודקודים, ישר מקביל ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35803-2018-1-q4", "topics": ["rational-functions"], "contents": ["extremum", "tangent-line"], "summary": "פונקציה רציונלית: תחום, קיצון, שני משיקים ונקודת חיתוכם", "confidence": "high", "note": ""},
-  {"id": "35803-2018-1-q5", "topics": ["polynomial-functions"], "contents": ["area-integral"], "summary": "פונקציה ממעלה שלישית: ישר אופקי ושטחים כלואים", "confidence": "high", "note": ""},
-  {"id": "35803-2018-1-q6", "topics": ["root-functions"], "contents": ["optimization", "area-perimeter"], "summary": "מלבן מתחת לגרף שורש: היקף מינימלי", "confidence": "high", "note": ""}
+  {"id": "35803-2018-1-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "מחירי שולחן וכיסא במבצע ובדיקת החיסכון", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35803-2018-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "ריבוע במערכת צירים: קודקודים, אלכסונים והיקף משולש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35803-2018-1-q3", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter"], "summary": "מעגל עם קוטר: קודקודים, ישר מקביל ושטח משולש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35803-2018-1-q4", "topics": ["rational-functions"], "contents": ["extremum", "tangent-line"], "summary": "פונקציה רציונלית: תחום, קיצון, שני משיקים ונקודת חיתוכם", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35803-2018-1-q5", "topics": ["polynomial-functions"], "contents": ["area-integral"], "summary": "פונקציה ממעלה שלישית: ישר אופקי ושטחים כלואים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35803-2018-1-q6", "topics": ["root-functions"], "contents": ["optimization", "area-perimeter"], "summary": "מלבן מתחת לגרף שורש: היקף מינימלי", "confidence": "high", "note": "", "difficulty": 3}
 ] }

@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35006-2007-1", "questions": [
-  {"id": "35006-2007-1-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations"], "summary": "רכבת שמאטה בדרך, מציאת מרחק ומהירות לפי איחורים", "confidence": "high", "note": ""},
-  {"id": "35006-2007-1-q2", "topics": ["induction"], "contents": ["proof", "inequality"], "summary": "הוכחת אי־שוויון על סכום שברים והסקה לסכום מספרי", "confidence": "high", "note": ""},
-  {"id": "35006-2007-1-q3", "topics": ["root-functions", "plane-geometry"], "contents": ["optimization", "right-triangle", "area-perimeter"], "summary": "קיפול דף מלבני, שטח מקסימלי של המשולש הנוצר", "confidence": "high", "note": ""},
-  {"id": "35006-2007-1-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "isosceles-triangle", "circle-geometry", "area-perimeter", "sine-law"], "summary": "חצי מעגל על בסיס משולש שווה־שוקיים, שטח הטרפז", "confidence": "high", "note": ""},
-  {"id": "35006-2007-1-q5", "topics": ["polynomial-functions"], "contents": ["tangent-line", "area-integral", "parabola-graph"], "summary": "משיק לפרבולה וישר מהראשית שחוצה את השטח", "confidence": "high", "note": ""}
+  {"id": "35006-2007-1-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations"], "summary": "רכבת שמאטה בדרך, מציאת מרחק ומהירות לפי איחורים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2007-1-q2", "topics": ["induction"], "contents": ["proof", "inequality"], "summary": "הוכחת אי־שוויון על סכום שברים והסקה לסכום מספרי", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2007-1-q3", "topics": ["root-functions", "plane-geometry"], "contents": ["optimization", "right-triangle", "area-perimeter"], "summary": "קיפול דף מלבני, שטח מקסימלי של המשולש הנוצר", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2007-1-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "isosceles-triangle", "circle-geometry", "area-perimeter", "sine-law"], "summary": "חצי מעגל על בסיס משולש שווה־שוקיים, שטח הטרפז", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35006-2007-1-q5", "topics": ["polynomial-functions"], "contents": ["tangent-line", "area-integral", "parabola-graph"], "summary": "משיק לפרבולה וישר מהראשית שחוצה את השטח", "confidence": "high", "note": "", "difficulty": 4}
 ] }

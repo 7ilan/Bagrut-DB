@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35004-2012-1", "questions": [
-  {"id": "35004-2012-1-q1", "topics": ["plane-trigonometry"], "contents": ["right-triangle", "sine-law", "trigonometric-equation", "proof", "ratio"], "summary": "משולש ישר זווית עם שתי זוויות שוות: יחסי קטעים על היתר", "confidence": "high", "note": ""},
-  {"id": "35004-2012-1-q2", "topics": ["trigonometric-functions"], "contents": ["area-integral", "parameter", "extremum", "tangent-line"], "summary": "פרמטר לפי שטח בין גרף לישר, קיצון ובדיקת השקה", "confidence": "high", "note": ""},
-  {"id": "35004-2012-1-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "derivative-graph", "graph-matching"], "summary": "חקירת מנה רציונלית והתאמת גרף הנגזרת", "confidence": "high", "note": ""},
-  {"id": "35004-2012-1-q4", "topics": ["exponential-functions"], "contents": ["graph-matching", "exponential-equation", "area-integral", "tangent-line"], "summary": "שתי פונקציות בבסיס 2: התאמה, חיתוכים ושטח", "confidence": "high", "note": ""},
-  {"id": "35004-2012-1-q5", "topics": ["root-functions"], "contents": ["optimization", "area-perimeter"], "summary": "מלבן בין שני גרפי שורש: שטח מרבי", "confidence": "high", "note": ""}
+  {"id": "35004-2012-1-q1", "topics": ["plane-trigonometry"], "contents": ["right-triangle", "sine-law", "trigonometric-equation", "proof", "ratio"], "summary": "משולש ישר זווית עם שתי זוויות שוות: יחסי קטעים על היתר", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35004-2012-1-q2", "topics": ["trigonometric-functions"], "contents": ["area-integral", "parameter", "extremum", "tangent-line"], "summary": "פרמטר לפי שטח בין גרף לישר, קיצון ובדיקת השקה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35004-2012-1-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "derivative-graph", "graph-matching"], "summary": "חקירת מנה רציונלית והתאמת גרף הנגזרת", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2012-1-q4", "topics": ["exponential-functions"], "contents": ["graph-matching", "exponential-equation", "area-integral", "tangent-line"], "summary": "שתי פונקציות בבסיס 2: התאמה, חיתוכים ושטח", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2012-1-q5", "topics": ["root-functions"], "contents": ["optimization", "area-perimeter"], "summary": "מלבן בין שני גרפי שורש: שטח מרבי", "confidence": "high", "note": "", "difficulty": 3}
 ] }

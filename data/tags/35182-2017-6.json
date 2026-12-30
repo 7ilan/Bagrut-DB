@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2017-6", "questions": [
-  {"id": "35182-2017-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "linear-equation"], "summary": "מחיר השתתפות בטיול לשתי קבוצות בתשלום כולל שווה", "confidence": "high", "note": ""},
-  {"id": "35182-2017-6-q2", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "linear-function-graph", "buying-selling"], "summary": "השוואת הצעות מחיר של שני גננים לפי גרפים", "confidence": "high", "note": ""},
-  {"id": "35182-2017-6-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית סופית לפי שני איברים, הפרש, איבר ראשון וסכום", "confidence": "high", "note": ""},
-  {"id": "35182-2017-6-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "median-midsegment"], "summary": "משולש בין שני ישרים וציר x, שטח, אמצע צלע ושיפוע", "confidence": "high", "note": ""},
-  {"id": "35182-2017-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry"], "summary": "מגלשה וסולם בגן שעשועים, חישוב זוויות ומרחקים", "confidence": "high", "note": ""},
-  {"id": "35182-2017-6-q6", "topics": ["statistics"], "contents": ["frequency-table", "mean"], "summary": "טבלת ציונים עם שכיחות חסרה, מספר תלמידים וממוצע", "confidence": "high", "note": ""}
+  {"id": "35182-2017-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "linear-equation"], "summary": "מחיר השתתפות בטיול לשתי קבוצות בתשלום כולל שווה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2017-6-q2", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "linear-function-graph", "buying-selling"], "summary": "השוואת הצעות מחיר של שני גננים לפי גרפים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35182-2017-6-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית סופית לפי שני איברים, הפרש, איבר ראשון וסכום", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2017-6-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "median-midsegment"], "summary": "משולש בין שני ישרים וציר x, שטח, אמצע צלע ושיפוע", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35182-2017-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry"], "summary": "מגלשה וסולם בגן שעשועים, חישוב זוויות ומרחקים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2017-6-q6", "topics": ["statistics"], "contents": ["frequency-table", "mean"], "summary": "טבלת ציונים עם שכיחות חסרה, מספר תלמידים וממוצע", "confidence": "high", "note": "", "difficulty": 2}
 ] }

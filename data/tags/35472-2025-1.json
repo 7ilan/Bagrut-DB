@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35472-2025-1", "questions": [
-  {"id": "35472-2025-1-q1", "topics": ["sequences"], "contents": ["geometric-sequence", "arithmetic-sequence", "sequence-sum"], "summary": "סדרה הנדסית וסדרה חשבונית הקשורות בסכומיהן", "confidence": "high", "note": ""},
-  {"id": "35472-2025-1-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "algebraic-vectors", "dot-product", "box", "area-perimeter"], "summary": "תיבה: וקטורים, ניצבות, שטח משולש וקואורדינטות", "confidence": "high", "note": ""},
-  {"id": "35472-2025-1-q3", "topics": ["growth-decay"], "contents": ["percentages", "exponential-equation"], "summary": "ירידת נפח גלגל ים ומזרן באחוז קבוע", "confidence": "high", "note": ""},
-  {"id": "35472-2025-1-q4", "topics": ["exponential-functions"], "contents": ["derivative-graph", "function-investigation", "extremum", "area-integral"], "summary": "זיהוי גרף נגזרת, חקירת מכפלה מעריכית ושטח", "confidence": "high", "note": ""},
-  {"id": "35472-2025-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "asymptote", "graph-matching", "antiderivative", "parameter"], "summary": "חקירת מנה לוגריתמית וקיצון של פונקציה לפי נגזרתה", "confidence": "high", "note": ""}
+  {"id": "35472-2025-1-q1", "topics": ["sequences"], "contents": ["geometric-sequence", "arithmetic-sequence", "sequence-sum"], "summary": "סדרה הנדסית וסדרה חשבונית הקשורות בסכומיהן", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35472-2025-1-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "algebraic-vectors", "dot-product", "box", "area-perimeter"], "summary": "תיבה: וקטורים, ניצבות, שטח משולש וקואורדינטות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35472-2025-1-q3", "topics": ["growth-decay"], "contents": ["percentages", "exponential-equation"], "summary": "ירידת נפח גלגל ים ומזרן באחוז קבוע", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35472-2025-1-q4", "topics": ["exponential-functions"], "contents": ["derivative-graph", "function-investigation", "extremum", "area-integral"], "summary": "זיהוי גרף נגזרת, חקירת מכפלה מעריכית ושטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35472-2025-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "asymptote", "graph-matching", "antiderivative", "parameter"], "summary": "חקירת מנה לוגריתמית וקיצון של פונקציה לפי נגזרתה", "confidence": "high", "note": "", "difficulty": 4}
 ] }

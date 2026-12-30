@@ -17,6 +17,7 @@ pub mod own;
 pub mod pdfs;
 pub mod search;
 pub mod sheet;
+pub mod similar;
 pub mod state;
 pub mod supplement;
 pub mod table;

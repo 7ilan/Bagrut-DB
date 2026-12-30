@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35005-2007-6", "questions": [
-  {"id": "35005-2007-6-q1", "topics": ["algebra", "rational-functions"], "contents": ["inequality", "number-of-solutions", "parameter"], "summary": "סימן פונקציה רציונלית וחיתוכה עם ישר אופקי", "confidence": "high", "note": ""},
-  {"id": "35005-2007-6-q2", "topics": ["sequences"], "contents": ["recursive-sequence", "geometric-sequence", "infinite-series", "proof"], "summary": "סדרה לפי כלל נסיגה, סדרה הנדסית וסכום איברים זוגיים", "confidence": "high", "note": ""},
-  {"id": "35005-2007-6-q3", "topics": ["plane-geometry"], "contents": ["congruence", "cyclic-quadrilateral", "isosceles-triangle", "proof"], "summary": "משולשים שווי־צלעות על צלעות משולש, חפיפה וזוויות", "confidence": "high", "note": ""},
-  {"id": "35005-2007-6-q4", "topics": ["plane-geometry"], "contents": ["trapezoid", "thales", "area-perimeter"], "summary": "ישר מקביל לבסיסי טרפז, אורך ויחס שטחים", "confidence": "high", "note": ""},
-  {"id": "35005-2007-6-q5", "topics": ["probability"], "contents": ["binomial", "tree-diagram"], "summary": "משחק נקודות, מציאת הסתברות וסכום בשלושה משחקים", "confidence": "high", "note": ""},
-  {"id": "35005-2007-6-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "independent-events"], "summary": "קבלה לתחרות שירה לפי מקום מגורים", "confidence": "high", "note": ""}
+  {"id": "35005-2007-6-q1", "topics": ["algebra", "rational-functions"], "contents": ["inequality", "number-of-solutions", "parameter"], "summary": "סימן פונקציה רציונלית וחיתוכה עם ישר אופקי", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35005-2007-6-q2", "topics": ["sequences"], "contents": ["recursive-sequence", "geometric-sequence", "infinite-series", "proof"], "summary": "סדרה לפי כלל נסיגה, סדרה הנדסית וסכום איברים זוגיים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35005-2007-6-q3", "topics": ["plane-geometry"], "contents": ["congruence", "cyclic-quadrilateral", "isosceles-triangle", "proof"], "summary": "משולשים שווי־צלעות על צלעות משולש, חפיפה וזוויות", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35005-2007-6-q4", "topics": ["plane-geometry"], "contents": ["trapezoid", "thales", "area-perimeter"], "summary": "ישר מקביל לבסיסי טרפז, אורך ויחס שטחים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35005-2007-6-q5", "topics": ["probability"], "contents": ["binomial", "tree-diagram"], "summary": "משחק נקודות, מציאת הסתברות וסכום בשלושה משחקים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35005-2007-6-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "independent-events"], "summary": "קבלה לתחרות שירה לפי מקום מגורים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

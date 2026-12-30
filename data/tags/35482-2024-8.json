@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35482-2024-8", "questions": [
-  {"id": "35482-2024-8-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "שתי סדרות חשבוניות וסדרת סכומי האיברים", "confidence": "high", "note": ""},
-  {"id": "35482-2024-8-q2", "topics": ["solid-trigonometry"], "contents": ["box", "angle-in-space", "area-perimeter", "surface-area"], "summary": "תיבה ריבועית: זוויות קטעים, שטח משולש ושטח מעטפת", "confidence": "high", "note": ""},
-  {"id": "35482-2024-8-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "number-of-solutions"], "summary": "חקירת פונקציה טריגונומטרית ושל שיקופה והזזתה", "confidence": "high", "note": ""},
-  {"id": "35482-2024-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "parameter", "asymptote", "graph-transformation"], "summary": "חקירת מנה מעריכית עם פרמטר והזזה אנכית", "confidence": "high", "note": ""},
-  {"id": "35482-2024-8-q5", "topics": ["logarithmic-functions"], "contents": ["graph-matching", "derivative-graph", "function-investigation", "extremum", "area-integral"], "summary": "זיהוי גרף פונקציה ונגזרת עם ln, אורך קטע ושטח", "confidence": "high", "note": ""}
+  {"id": "35482-2024-8-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "שתי סדרות חשבוניות וסדרת סכומי האיברים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35482-2024-8-q2", "topics": ["solid-trigonometry"], "contents": ["box", "angle-in-space", "area-perimeter", "surface-area"], "summary": "תיבה ריבועית: זוויות קטעים, שטח משולש ושטח מעטפת", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35482-2024-8-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "number-of-solutions"], "summary": "חקירת פונקציה טריגונומטרית ושל שיקופה והזזתה", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35482-2024-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "parameter", "asymptote", "graph-transformation"], "summary": "חקירת מנה מעריכית עם פרמטר והזזה אנכית", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35482-2024-8-q5", "topics": ["logarithmic-functions"], "contents": ["graph-matching", "derivative-graph", "function-investigation", "extremum", "area-integral"], "summary": "זיהוי גרף פונקציה ונגזרת עם ln, אורך קטע ושטח", "confidence": "high", "note": "", "difficulty": 3}
 ] }

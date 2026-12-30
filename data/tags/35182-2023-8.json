@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2023-8", "questions": [
-  {"id": "35182-2023-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "linear-equation"], "summary": "הוצאות והכנסות של מכבסה לפי משקל הכביסה", "confidence": "high", "note": ""},
-  {"id": "35182-2023-8-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "גרף משקל ומחיר של פירות שנקנו בשוק", "confidence": "high", "note": ""},
-  {"id": "35182-2023-8-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "אימון שחייה בתוספת קבועה לדקה, מרחקים וסך הכול", "confidence": "high", "note": ""},
-  {"id": "35182-2023-8-q4", "topics": ["analytic-geometry"], "contents": ["line"], "summary": "משולש לפי משוואות צלעות, חיתוכים עם הצירים ואורך קטע", "confidence": "high", "note": ""},
-  {"id": "35182-2023-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "מעוין לפי אורכי האלכסונים, צלע, היקף וזוויות", "confidence": "high", "note": ""},
-  {"id": "35182-2023-8-q6", "topics": ["probability"], "contents": ["two-way-table", "independent-events"], "summary": "הטלת קובייה פעמיים והסתברויות לתוצאות ולסכומים", "confidence": "high", "note": ""}
+  {"id": "35182-2023-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "linear-equation"], "summary": "הוצאות והכנסות של מכבסה לפי משקל הכביסה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35182-2023-8-q2", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "גרף משקל ומחיר של פירות שנקנו בשוק", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35182-2023-8-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "אימון שחייה בתוספת קבועה לדקה, מרחקים וסך הכול", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2023-8-q4", "topics": ["analytic-geometry"], "contents": ["line"], "summary": "משולש לפי משוואות צלעות, חיתוכים עם הצירים ואורך קטע", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2023-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "מעוין לפי אורכי האלכסונים, צלע, היקף וזוויות", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2023-8-q6", "topics": ["probability"], "contents": ["two-way-table", "independent-events"], "summary": "הטלת קובייה פעמיים והסתברויות לתוצאות ולסכומים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

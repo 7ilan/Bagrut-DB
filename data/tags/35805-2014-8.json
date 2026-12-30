@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35805-2014-8", "questions": [
-  {"id": "35805-2014-8-q1", "topics": ["sequences"], "contents": ["recursive-sequence", "geometric-sequence", "sequence-sum", "proof"], "summary": "סדרה לפי כלל נסיגה וסדרה הנדסית נגזרת וסכומים", "confidence": "high", "note": ""},
-  {"id": "35805-2014-8-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שבסיסה מלבן: צלעות וזוויות בין גבהי פאות", "confidence": "high", "note": ""},
-  {"id": "35805-2014-8-q3", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "reciprocal-function"], "summary": "חקירת סכום ביטויים מעריכיים וסימן הפונקציה ההופכית", "confidence": "high", "note": ""},
-  {"id": "35805-2014-8-q4", "topics": ["trigonometric-functions"], "contents": ["tangent-line", "area-integral", "trigonometric-equation", "parameter"], "summary": "הפרש פונקציות סינוס עם פרמטר: משיק, אפסים ושטח", "confidence": "high", "note": ""},
-  {"id": "35805-2014-8-q5", "topics": ["logarithmic-functions"], "contents": ["derivative-graph", "graph-matching", "area-integral"], "summary": "פונקציה לוגריתמית: תחום, עלייה, גרף הנגזרת ושטח", "confidence": "high", "note": ""}
+  {"id": "35805-2014-8-q1", "topics": ["sequences"], "contents": ["recursive-sequence", "geometric-sequence", "sequence-sum", "proof"], "summary": "סדרה לפי כלל נסיגה וסדרה הנדסית נגזרת וסכומים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35805-2014-8-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שבסיסה מלבן: צלעות וזוויות בין גבהי פאות", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35805-2014-8-q3", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "reciprocal-function"], "summary": "חקירת סכום ביטויים מעריכיים וסימן הפונקציה ההופכית", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35805-2014-8-q4", "topics": ["trigonometric-functions"], "contents": ["tangent-line", "area-integral", "trigonometric-equation", "parameter"], "summary": "הפרש פונקציות סינוס עם פרמטר: משיק, אפסים ושטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35805-2014-8-q5", "topics": ["logarithmic-functions"], "contents": ["derivative-graph", "graph-matching", "area-integral"], "summary": "פונקציה לוגריתמית: תחום, עלייה, גרף הנגזרת ושטח", "confidence": "high", "note": "", "difficulty": 2}
 ] }

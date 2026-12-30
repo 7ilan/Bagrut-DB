@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35382-2022-2", "questions": [
-  {"id": "35382-2022-2-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "תלמידים ומורים בברכה: מספרם ומחירי כרטיסים בהנחה", "confidence": "high", "note": ""},
-  {"id": "35382-2022-2-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "median-midsegment", "area-perimeter"], "summary": "משולש ישר זווית במערכת צירים: צלעות, אמצע ושטחים", "confidence": "high", "note": ""},
-  {"id": "35382-2022-2-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל ושני משיקים מנקודה: משוואות ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35382-2022-2-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "tangent-line"], "summary": "פונקציה עם שורש וביטוי ליניארי: תחום, קיצון ומשיק", "confidence": "high", "note": ""},
-  {"id": "35382-2022-2-q5", "topics": ["polynomial-functions"], "contents": ["extremum", "area-integral"], "summary": "פונקציה ממעלה שלישית וישר דרך המקסימום: שטח כלוא", "confidence": "high", "note": ""},
-  {"id": "35382-2022-2-q6", "topics": ["polynomial-functions"], "contents": ["optimization", "parabola-graph", "parallelogram"], "summary": "מלבן בין פרבולה לצירים בעל שטח מקסימלי", "confidence": "high", "note": ""}
+  {"id": "35382-2022-2-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "system-of-equations"], "summary": "תלמידים ומורים בברכה: מספרם ומחירי כרטיסים בהנחה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35382-2022-2-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "median-midsegment", "area-perimeter"], "summary": "משולש ישר זווית במערכת צירים: צלעות, אמצע ושטחים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35382-2022-2-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל ושני משיקים מנקודה: משוואות ושטח משולש", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35382-2022-2-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "tangent-line"], "summary": "פונקציה עם שורש וביטוי ליניארי: תחום, קיצון ומשיק", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35382-2022-2-q5", "topics": ["polynomial-functions"], "contents": ["extremum", "area-integral"], "summary": "פונקציה ממעלה שלישית וישר דרך המקסימום: שטח כלוא", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35382-2022-2-q6", "topics": ["polynomial-functions"], "contents": ["optimization", "parabola-graph", "parallelogram"], "summary": "מלבן בין פרבולה לצירים בעל שטח מקסימלי", "confidence": "high", "note": "", "difficulty": 4}
 ] }

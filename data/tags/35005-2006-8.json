@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35005-2006-8", "questions": [
-  {"id": "35005-2006-8-q1", "topics": ["algebra", "rational-functions"], "contents": ["inequality"], "summary": "השוואת שתי פונקציות רציונליות באמצעות אי־שוויונות", "confidence": "high", "note": ""},
-  {"id": "35005-2006-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "proof"], "summary": "סדרה חשבונית שסכום האי־זוגיים בה אפס", "confidence": "high", "note": ""},
-  {"id": "35005-2006-8-q3", "topics": ["plane-geometry"], "contents": ["similarity", "median-midsegment", "inscribed-circumscribed", "proof"], "summary": "קטע אמצעים ומרכזי מעגלים חוסמים, דמיון ויחס", "confidence": "high", "note": ""},
-  {"id": "35005-2006-8-q4", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "circle-geometry", "congruence", "similarity", "proof"], "summary": "משיק ומיתרים במעגל, הוכחת חפיפה ושוויון מכפלות", "confidence": "high", "note": ""},
-  {"id": "35005-2006-8-q5", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability", "binomial"], "summary": "בחירת שני אנשים מחדר, מציאת מספר הגברים", "confidence": "high", "note": ""},
-  {"id": "35005-2006-8-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability"], "summary": "דיוק מכשיר לגילוי מתכות, בדיקת טענות", "confidence": "high", "note": ""}
+  {"id": "35005-2006-8-q1", "topics": ["algebra", "rational-functions"], "contents": ["inequality"], "summary": "השוואת שתי פונקציות רציונליות באמצעות אי־שוויונות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2006-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum", "proof"], "summary": "סדרה חשבונית שסכום האי־זוגיים בה אפס", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35005-2006-8-q3", "topics": ["plane-geometry"], "contents": ["similarity", "median-midsegment", "inscribed-circumscribed", "proof"], "summary": "קטע אמצעים ומרכזי מעגלים חוסמים, דמיון ויחס", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35005-2006-8-q4", "topics": ["plane-geometry"], "contents": ["tangent-to-circle", "circle-geometry", "congruence", "similarity", "proof"], "summary": "משיק ומיתרים במעגל, הוכחת חפיפה ושוויון מכפלות", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35005-2006-8-q5", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability", "binomial"], "summary": "בחירת שני אנשים מחדר, מציאת מספר הגברים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2006-8-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability"], "summary": "דיוק מכשיר לגילוי מתכות, בדיקת טענות", "confidence": "high", "note": "", "difficulty": 1}
 ] }

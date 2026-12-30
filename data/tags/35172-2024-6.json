@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35172-2024-6", "questions": [
-  {"id": "35172-2024-6-q1", "topics": ["statistics", "graph-reading"], "contents": ["chart", "mean", "reading-graph"], "summary": "דיאגרמת שעות גלישה, ממוצע ושינויו ומציאת ערך חסר", "confidence": "high", "note": ""},
-  {"id": "35172-2024-6-q2", "topics": ["probability"], "contents": ["tree-diagram", "two-way-table", "independent-events"], "summary": "הטלת שתי קוביות והסתברויות לפי זהות וסכום המספרים", "confidence": "high", "note": ""},
-  {"id": "35172-2024-6-q3", "topics": ["plane-geometry"], "contents": ["area-perimeter"], "summary": "היקף ושטח של טרמפולינה עגולה ומציאת רדיוס מהיקף", "confidence": "high", "note": ""},
-  {"id": "35172-2024-6-q4", "topics": ["plane-geometry", "algebra"], "contents": ["parallelogram", "linear-equation", "area-perimeter", "right-triangle"], "summary": "מגרש מלבני, צלעות לפי היקף הגדר ואורך האלכסון", "confidence": "high", "note": ""},
-  {"id": "35172-2024-6-q5", "topics": ["graph-reading"], "contents": ["chart", "reading-graph", "percentages"], "summary": "פיקטוגרמה של מכירות מכוניות לפי שנה ואחוז גידול", "confidence": "high", "note": ""},
-  {"id": "35172-2024-6-q6", "topics": ["financial-mathematics", "linear-functions"], "contents": ["linear-equation", "buying-selling"], "summary": "חבילת סלולר עם תשלום על דקות נוספות והתאמת ביטוי", "confidence": "high", "note": ""}
+  {"id": "35172-2024-6-q1", "topics": ["statistics", "graph-reading"], "contents": ["chart", "mean", "reading-graph"], "summary": "דיאגרמת שעות גלישה, ממוצע ושינויו ומציאת ערך חסר", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2024-6-q2", "topics": ["probability"], "contents": ["tree-diagram", "two-way-table", "independent-events"], "summary": "הטלת שתי קוביות והסתברויות לפי זהות וסכום המספרים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2024-6-q3", "topics": ["plane-geometry"], "contents": ["area-perimeter"], "summary": "היקף ושטח של טרמפולינה עגולה ומציאת רדיוס מהיקף", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2024-6-q4", "topics": ["plane-geometry", "algebra"], "contents": ["parallelogram", "linear-equation", "area-perimeter", "right-triangle"], "summary": "מגרש מלבני, צלעות לפי היקף הגדר ואורך האלכסון", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35172-2024-6-q5", "topics": ["graph-reading"], "contents": ["chart", "reading-graph", "percentages"], "summary": "פיקטוגרמה של מכירות מכוניות לפי שנה ואחוז גידול", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2024-6-q6", "topics": ["financial-mathematics", "linear-functions"], "contents": ["linear-equation", "buying-selling"], "summary": "חבילת סלולר עם תשלום על דקות נוספות והתאמת ביטוי", "confidence": "high", "note": "", "difficulty": 2}
 ] }

@@ -1,11 +1,11 @@
 { "schema": 1, "exam_id": "35804-2011-8", "questions": [
-  {"id": "35804-2011-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages"], "summary": "רווח והפסד ממכירת גופיות ומחיר הקנייה", "confidence": "high", "note": ""},
-  {"id": "35804-2011-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "trapezoid", "area-perimeter"], "summary": "טרפז בין ישרים: קדקודים ושטח עם פרמטר", "confidence": "high", "note": ""},
-  {"id": "35804-2011-8-q3", "topics": ["probability"], "contents": ["independent-events", "binomial", "simple-probability"], "summary": "בדיקת אי־תלות בהטלת קובייה והטלות חוזרות", "confidence": "high", "note": ""},
-  {"id": "35804-2011-8-q4", "topics": ["plane-geometry"], "contents": ["congruence", "median-midsegment", "proof"], "summary": "הוכחת חפיפת משולשים לפי שתי צלעות ותיכון", "confidence": "high", "note": ""},
-  {"id": "35804-2011-8-q5", "topics": ["plane-geometry"], "contents": ["circle-geometry", "isosceles-triangle", "sine-law", "proof"], "summary": "מיתרים מאונכים במעגל: הוכחות וחישוב זוויות", "confidence": "high", "note": ""},
-  {"id": "35804-2011-8-q6", "topics": ["plane-trigonometry"], "contents": ["sine-law", "isosceles-triangle", "area-perimeter"], "summary": "יחס קטעים ושטחים במשולש שווה־שוקיים באמצעות זווית", "confidence": "high", "note": ""},
-  {"id": "35804-2011-8-q7", "topics": ["trigonometric-functions"], "contents": ["area-integral", "definite-integral", "parameter"], "summary": "שוויון שטחים מתחת לפרבולה ולגרף סינוס", "confidence": "high", "note": ""},
-  {"id": "35804-2011-8-q8", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "number-of-solutions"], "summary": "חקירת סכום שני שורשים ומספר פתרונות משוואה", "confidence": "high", "note": ""},
-  {"id": "35804-2011-8-q9", "topics": ["rational-functions"], "contents": ["asymptote", "tangent-line", "area-integral", "parameter"], "summary": "אסימפטוטות, משיק ושטח לפונקציה רציונלית עם פרמטר", "confidence": "high", "note": ""}
+  {"id": "35804-2011-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages"], "summary": "רווח והפסד ממכירת גופיות ומחיר הקנייה", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35804-2011-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "trapezoid", "area-perimeter"], "summary": "טרפז בין ישרים: קדקודים ושטח עם פרמטר", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35804-2011-8-q3", "topics": ["probability"], "contents": ["independent-events", "binomial", "simple-probability"], "summary": "בדיקת אי־תלות בהטלת קובייה והטלות חוזרות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35804-2011-8-q4", "topics": ["plane-geometry"], "contents": ["congruence", "median-midsegment", "proof"], "summary": "הוכחת חפיפת משולשים לפי שתי צלעות ותיכון", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35804-2011-8-q5", "topics": ["plane-geometry"], "contents": ["circle-geometry", "isosceles-triangle", "sine-law", "proof"], "summary": "מיתרים מאונכים במעגל: הוכחות וחישוב זוויות", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35804-2011-8-q6", "topics": ["plane-trigonometry"], "contents": ["sine-law", "isosceles-triangle", "area-perimeter"], "summary": "יחס קטעים ושטחים במשולש שווה־שוקיים באמצעות זווית", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35804-2011-8-q7", "topics": ["trigonometric-functions"], "contents": ["area-integral", "definite-integral", "parameter"], "summary": "שוויון שטחים מתחת לפרבולה ולגרף סינוס", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35804-2011-8-q8", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "number-of-solutions"], "summary": "חקירת סכום שני שורשים ומספר פתרונות משוואה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35804-2011-8-q9", "topics": ["rational-functions"], "contents": ["asymptote", "tangent-line", "area-integral", "parameter"], "summary": "אסימפטוטות, משיק ושטח לפונקציה רציונלית עם פרמטר", "confidence": "high", "note": "", "difficulty": 3}
 ] }

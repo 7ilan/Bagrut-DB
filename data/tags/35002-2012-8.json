@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35002-2012-8", "questions": [
-  {"id": "35002-2012-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum"], "summary": "פרבולה: חיתוך עם הצירים, קדקוד וסרטוט", "confidence": "high", "note": ""},
-  {"id": "35002-2012-8-q2", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "גידול אוכלוסייה באחוז קבוע: חישוב קדימה ואחורה בזמן", "confidence": "high", "note": ""},
-  {"id": "35002-2012-8-q3", "topics": ["plane-trigonometry"], "contents": ["median-midsegment", "right-triangle-trigonometry", "area-perimeter", "angle-bisector"], "summary": "משולש שווה צלעות עם תיכון נתון: צלע, היקף וחוצה זווית", "confidence": "high", "note": ""},
-  {"id": "35002-2012-8-q4", "topics": ["solid-trigonometry"], "contents": ["box", "angle-in-space", "right-triangle-trigonometry"], "summary": "תיבה: אלכסון הבסיס, זווית ואורך אלכסון התיבה", "confidence": "high", "note": ""},
-  {"id": "35002-2012-8-q5", "topics": ["probability"], "contents": ["area-perimeter"], "summary": "ריבועים שנגזרו מדף צבוע בשוליים: הסתברות לצלעות צבועות", "confidence": "high", "note": ""},
-  {"id": "35002-2012-8-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation", "mean"], "summary": "תנובת חלב בהתפלגות נורמלית: ממוצע, סטיית תקן ואחוזים", "confidence": "high", "note": ""}
+  {"id": "35002-2012-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum"], "summary": "פרבולה: חיתוך עם הצירים, קדקוד וסרטוט", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35002-2012-8-q2", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "גידול אוכלוסייה באחוז קבוע: חישוב קדימה ואחורה בזמן", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35002-2012-8-q3", "topics": ["plane-trigonometry"], "contents": ["median-midsegment", "right-triangle-trigonometry", "area-perimeter", "angle-bisector"], "summary": "משולש שווה צלעות עם תיכון נתון: צלע, היקף וחוצה זווית", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35002-2012-8-q4", "topics": ["solid-trigonometry"], "contents": ["box", "angle-in-space", "right-triangle-trigonometry"], "summary": "תיבה: אלכסון הבסיס, זווית ואורך אלכסון התיבה", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35002-2012-8-q5", "topics": ["probability"], "contents": ["area-perimeter"], "summary": "ריבועים שנגזרו מדף צבוע בשוליים: הסתברות לצלעות צבועות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35002-2012-8-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation", "mean"], "summary": "תנובת חלב בהתפלגות נורמלית: ממוצע, סטיית תקן ואחוזים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

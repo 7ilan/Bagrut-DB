@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35381-2017-8", "questions": [
-  {"id": "35381-2017-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "system-of-equations"], "summary": "פרבולה וישר: קדקוד, עלייה וירידה, חיתוך ואורך קטע", "confidence": "high", "note": ""},
-  {"id": "35381-2017-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "שלבי סולם שאורכם קטן בקביעות: הפרש וסכום", "confidence": "high", "note": ""},
-  {"id": "35381-2017-8-q3", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "חיידקים בשתי מבחנות: כמות ואחוז גידול חודשי", "confidence": "high", "note": ""},
-  {"id": "35381-2017-8-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space", "area-perimeter"], "summary": "פירמידה עם בסיס מלבן: זווית מקצוע והיקף פאה", "confidence": "high", "note": ""},
-  {"id": "35381-2017-8-q5", "topics": ["statistics"], "contents": ["mean", "median-mode"], "summary": "ציוני מבחנים: ממוצע, חציון וציון נדרש", "confidence": "high", "note": ""},
-  {"id": "35381-2017-8-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "גבהי ילדים: ממוצע וסטיית תקן לפי אחוזים", "confidence": "high", "note": ""}
+  {"id": "35381-2017-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "system-of-equations"], "summary": "פרבולה וישר: קדקוד, עלייה וירידה, חיתוך ואורך קטע", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2017-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "שלבי סולם שאורכם קטן בקביעות: הפרש וסכום", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35381-2017-8-q3", "topics": ["growth-decay"], "contents": ["population-growth", "percentages"], "summary": "חיידקים בשתי מבחנות: כמות ואחוז גידול חודשי", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2017-8-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space", "area-perimeter"], "summary": "פירמידה עם בסיס מלבן: זווית מקצוע והיקף פאה", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35381-2017-8-q5", "topics": ["statistics"], "contents": ["mean", "median-mode"], "summary": "ציוני מבחנים: ממוצע, חציון וציון נדרש", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2017-8-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "גבהי ילדים: ממוצע וסטיית תקן לפי אחוזים", "confidence": "high", "note": "", "difficulty": 3}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35801-2010-6", "questions": [
-  {"id": "35801-2010-6-q1", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "קריאת גרף טמפרטורות במשך יממה", "confidence": "high", "note": ""},
-  {"id": "35801-2010-6-q2", "topics": ["algebra", "word-problems"], "contents": ["linear-equation"], "summary": "המרת טמפרטורה מפרנהייט לצלזיוס לבדיקת חום", "confidence": "high", "note": ""},
-  {"id": "35801-2010-6-q3", "topics": ["analytic-geometry"], "contents": ["parallelogram", "area-perimeter"], "summary": "מלבן מקביל לצירים: קדקודים לפי מפגש אלכסונים ושטח", "confidence": "high", "note": ""},
-  {"id": "35801-2010-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "שטחים וזווית במשולש ישר-זווית המחולק בקטע", "confidence": "high", "note": ""},
-  {"id": "35801-2010-6-q5", "topics": ["statistics"], "contents": ["frequency-table", "mean", "median-mode"], "summary": "טבלת שכיחויות, ממוצע וחציון של ציוני כיתה", "confidence": "high", "note": ""},
-  {"id": "35801-2010-6-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הטלת קובייה שעל פאותיה רק שלושה מספרים", "confidence": "high", "note": ""}
+  {"id": "35801-2010-6-q1", "topics": ["graph-reading"], "contents": ["reading-graph"], "summary": "קריאת גרף טמפרטורות במשך יממה", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35801-2010-6-q2", "topics": ["algebra", "word-problems"], "contents": ["linear-equation"], "summary": "המרת טמפרטורה מפרנהייט לצלזיוס לבדיקת חום", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35801-2010-6-q3", "topics": ["analytic-geometry"], "contents": ["parallelogram", "area-perimeter"], "summary": "מלבן מקביל לצירים: קדקודים לפי מפגש אלכסונים ושטח", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35801-2010-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "שטחים וזווית במשולש ישר-זווית המחולק בקטע", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35801-2010-6-q5", "topics": ["statistics"], "contents": ["frequency-table", "mean", "median-mode"], "summary": "טבלת שכיחויות, ממוצע וחציון של ציוני כיתה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35801-2010-6-q6", "topics": ["probability"], "contents": ["simple-probability"], "summary": "הטלת קובייה שעל פאותיה רק שלושה מספרים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

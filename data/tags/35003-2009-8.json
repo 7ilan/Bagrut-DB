@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35003-2009-8", "questions": [
-  {"id": "35003-2009-8-q1", "topics": ["word-problems"], "contents": ["motion"], "summary": "שני הולכי רגל היוצאים בכיוונים מנוגדים", "confidence": "high", "note": ""},
-  {"id": "35003-2009-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "circle"], "summary": "מרחק נקודות על ישר ומעגל המשיק לצירים", "confidence": "high", "note": ""},
-  {"id": "35003-2009-8-q3", "topics": ["rational-functions"], "contents": ["tangent-line", "function-investigation", "proof"], "summary": "משיק לפונקציה רציונלית והוכחה שהיא יורדת וחיובית", "confidence": "high", "note": ""},
-  {"id": "35003-2009-8-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral"], "summary": "שטח בין שתי פרבולות המשיקות זו לזו והצירים", "confidence": "high", "note": ""},
-  {"id": "35003-2009-8-q5", "topics": ["quadratic-functions"], "contents": ["optimization"], "summary": "שני מספרים שסכומם קבוע וסכום ריבועיהם מינימלי", "confidence": "high", "note": ""},
-  {"id": "35003-2009-8-q6", "topics": ["rational-functions"], "contents": ["parameter", "extremum", "tangent-line"], "summary": "מציאת פרמטר לפי שיפוע משיק, קיצון ומשיק", "confidence": "high", "note": ""}
+  {"id": "35003-2009-8-q1", "topics": ["word-problems"], "contents": ["motion"], "summary": "שני הולכי רגל היוצאים בכיוונים מנוגדים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35003-2009-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "circle"], "summary": "מרחק נקודות על ישר ומעגל המשיק לצירים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35003-2009-8-q3", "topics": ["rational-functions"], "contents": ["tangent-line", "function-investigation", "proof"], "summary": "משיק לפונקציה רציונלית והוכחה שהיא יורדת וחיובית", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35003-2009-8-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral"], "summary": "שטח בין שתי פרבולות המשיקות זו לזו והצירים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35003-2009-8-q5", "topics": ["quadratic-functions"], "contents": ["optimization"], "summary": "שני מספרים שסכומם קבוע וסכום ריבועיהם מינימלי", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35003-2009-8-q6", "topics": ["rational-functions"], "contents": ["parameter", "extremum", "tangent-line"], "summary": "מציאת פרמטר לפי שיפוע משיק, קיצון ומשיק", "confidence": "high", "note": "", "difficulty": 3}
 ] }

@@ -159,6 +159,11 @@ pub fn chapter_label(n: usize) -> String {
     }
 }
 
+/// The words of the scale of difficulty; empty when it is not known.
+pub fn difficulty(level: u8) -> &'static str {
+    ["", "קל", "קל־בינוני", "בינוני", "בינוני־קשה", "קשה"].get(usize::from(level)).copied().unwrap_or_default()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

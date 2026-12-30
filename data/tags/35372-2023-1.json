@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35372-2023-1", "questions": [
-  {"id": "35372-2023-1-q1", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "יבול תפוחים בהתפלגות נורמלית: אחוזים, מספר עצים וציוני תקן", "confidence": "high", "note": ""},
-  {"id": "35372-2023-1-q2", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "תפריט בשר וסלט עם אילוצי קלוריות וחלבון, ומציאת מחיר מינימלי", "confidence": "high", "note": ""},
-  {"id": "35372-2023-1-q3", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "isosceles-triangle", "area-perimeter"], "summary": "משולש ישר־זווית במערכת צירים: משוואות ישרים, קודקודים, אמצע ושטח", "confidence": "high", "note": ""},
-  {"id": "35372-2023-1-q4", "topics": ["solid-trigonometry"], "contents": ["cone", "volume", "surface-area"], "summary": "גביעי גלידה בצורת חרוט: נפח, קו יוצר ושטח נייר", "confidence": "high", "note": ""},
-  {"id": "35372-2023-1-q5", "topics": ["solid-trigonometry"], "contents": ["spatial-views", "box", "volume"], "summary": "שני מבני קוביות: מבטים, תרשים מספרים ואורך מקצוע מתוך הנפח", "confidence": "high", "note": ""}
+  {"id": "35372-2023-1-q1", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "יבול תפוחים בהתפלגות נורמלית: אחוזים, מספר עצים וציוני תקן", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35372-2023-1-q2", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality"], "summary": "תפריט בשר וסלט עם אילוצי קלוריות וחלבון, ומציאת מחיר מינימלי", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35372-2023-1-q3", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "isosceles-triangle", "area-perimeter"], "summary": "משולש ישר־זווית במערכת צירים: משוואות ישרים, קודקודים, אמצע ושטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35372-2023-1-q4", "topics": ["solid-trigonometry"], "contents": ["cone", "volume", "surface-area"], "summary": "גביעי גלידה בצורת חרוט: נפח, קו יוצר ושטח נייר", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35372-2023-1-q5", "topics": ["solid-trigonometry"], "contents": ["spatial-views", "box", "volume"], "summary": "שני מבני קוביות: מבטים, תרשים מספרים ואורך מקצוע מתוך הנפח", "confidence": "high", "note": "", "difficulty": 2}
 ] }

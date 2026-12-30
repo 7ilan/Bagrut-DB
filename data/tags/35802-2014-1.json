@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35802-2014-1", "questions": [
-  {"id": "35802-2014-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph"], "summary": "פרבולה: חיתוך, קדקוד ונקודה מעל ישר דרך הקדקוד", "confidence": "high", "note": ""},
-  {"id": "35802-2014-1-q2", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "מחיר קרקע עולה באחוז קבוע: אחוז שנתי ומספר שנים", "confidence": "high", "note": ""},
-  {"id": "35802-2014-1-q3", "topics": ["analytic-geometry", "plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry", "area-perimeter"], "summary": "טרפז על רשת צירים: שיעורים, זוויות חדות ושטח", "confidence": "high", "note": ""},
-  {"id": "35802-2014-1-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "volume", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שבסיסה מלבן: גובה, נפח וזוויות פאות", "confidence": "high", "note": ""},
-  {"id": "35802-2014-1-q5", "topics": ["statistics"], "contents": ["mean", "median-mode", "frequency-table", "simple-probability"], "summary": "טבלת ציונים: שכיחות חסרה, שכיח, חציון והסתברות", "confidence": "high", "note": ""},
-  {"id": "35802-2014-1-q6", "topics": ["statistics"], "contents": ["normal-distribution", "mean", "standard-deviation"], "summary": "גובה תלמידים מתפלג נורמלית: ממוצע, סטיית תקן ואחוזים", "confidence": "high", "note": ""}
+  {"id": "35802-2014-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph"], "summary": "פרבולה: חיתוך, קדקוד ונקודה מעל ישר דרך הקדקוד", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2014-1-q2", "topics": ["growth-decay"], "contents": ["percentages"], "summary": "מחיר קרקע עולה באחוז קבוע: אחוז שנתי ומספר שנים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35802-2014-1-q3", "topics": ["analytic-geometry", "plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry", "area-perimeter"], "summary": "טרפז על רשת צירים: שיעורים, זוויות חדות ושטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2014-1-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "volume", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שבסיסה מלבן: גובה, נפח וזוויות פאות", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35802-2014-1-q5", "topics": ["statistics"], "contents": ["mean", "median-mode", "frequency-table", "simple-probability"], "summary": "טבלת ציונים: שכיחות חסרה, שכיח, חציון והסתברות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2014-1-q6", "topics": ["statistics"], "contents": ["normal-distribution", "mean", "standard-deviation"], "summary": "גובה תלמידים מתפלג נורמלית: ממוצע, סטיית תקן ואחוזים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2018-8", "questions": [
-  {"id": "35182-2018-8-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling"], "summary": "הנחה באחוזים על ספר ומחיר חוברת לפני הוזלה", "confidence": "high", "note": ""},
-  {"id": "35182-2018-8-q2", "topics": ["graph-reading"], "contents": ["chart", "reading-graph"], "summary": "דיאגרמת עמודות של תיירים והכנסות מתיירות לפי שנים", "confidence": "high", "note": ""},
-  {"id": "35182-2018-8-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית סופית, איברים מסוימים וסכום האיברים האחרונים", "confidence": "high", "note": ""},
-  {"id": "35182-2018-8-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משולש בין שני ישרים וציר x, קדקודים, צלע ושטח", "confidence": "high", "note": ""},
-  {"id": "35182-2018-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "median-midsegment"], "summary": "משולש ישר זווית עם אמצע ניצב, חישוב צלעות וזוויות", "confidence": "high", "note": ""},
-  {"id": "35182-2018-8-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability"], "summary": "טבלת חיסון ותחלואה באי והסתברויות לבחירת תושב", "confidence": "high", "note": ""}
+  {"id": "35182-2018-8-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling"], "summary": "הנחה באחוזים על ספר ומחיר חוברת לפני הוזלה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2018-8-q2", "topics": ["graph-reading"], "contents": ["chart", "reading-graph"], "summary": "דיאגרמת עמודות של תיירים והכנסות מתיירות לפי שנים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35182-2018-8-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "סדרה חשבונית סופית, איברים מסוימים וסכום האיברים האחרונים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2018-8-q4", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter"], "summary": "משולש בין שני ישרים וציר x, קדקודים, צלע ושטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2018-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "median-midsegment"], "summary": "משולש ישר זווית עם אמצע ניצב, חישוב צלעות וזוויות", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35182-2018-8-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability"], "summary": "טבלת חיסון ותחלואה באי והסתברויות לבחירת תושב", "confidence": "high", "note": "", "difficulty": 3}
 ] }

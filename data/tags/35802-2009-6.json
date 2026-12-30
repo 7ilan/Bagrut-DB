@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35802-2009-6", "questions": [
-  {"id": "35802-2009-6-q1", "topics": ["algebra"], "contents": ["quadratic-equation"], "summary": "פתרון משוואה עם שבר אלגברי המצטמצם למשוואה ריבועית", "confidence": "high", "note": ""},
-  {"id": "35802-2009-6-q2", "topics": ["sequences"], "contents": ["recursive-sequence"], "summary": "סדרה לפי כלל נסיגה: איברים ראשונים ומקום לפי הפרש", "confidence": "high", "note": ""},
-  {"id": "35802-2009-6-q3", "topics": ["analytic-geometry", "plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "משולש בשיעורים עם גובה ליתר: זווית ויחס קטעים", "confidence": "high", "note": ""},
-  {"id": "35802-2009-6-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שבסיסה מלבן: גובה, מקצוע צדדי וזווית עם הבסיס", "confidence": "high", "note": ""},
-  {"id": "35802-2009-6-q5", "topics": ["statistics"], "contents": ["mean", "median-mode"], "summary": "מציאת מספר נוסף כך שהממוצע שווה לחציון", "confidence": "high", "note": ""},
-  {"id": "35802-2009-6-q6", "topics": ["statistics"], "contents": ["normal-distribution", "percentages"], "summary": "הכנסה מתפלגת נורמלית: אחוז ומספר התושבים מתחת לקו העוני", "confidence": "high", "note": ""}
+  {"id": "35802-2009-6-q1", "topics": ["algebra"], "contents": ["quadratic-equation"], "summary": "פתרון משוואה עם שבר אלגברי המצטמצם למשוואה ריבועית", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35802-2009-6-q2", "topics": ["sequences"], "contents": ["recursive-sequence"], "summary": "סדרה לפי כלל נסיגה: איברים ראשונים ומקום לפי הפרש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2009-6-q3", "topics": ["analytic-geometry", "plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "משולש בשיעורים עם גובה ליתר: זווית ויחס קטעים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2009-6-q4", "topics": ["solid-trigonometry"], "contents": ["pyramid", "right-triangle-trigonometry", "angle-in-space"], "summary": "פירמידה שבסיסה מלבן: גובה, מקצוע צדדי וזווית עם הבסיס", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35802-2009-6-q5", "topics": ["statistics"], "contents": ["mean", "median-mode"], "summary": "מציאת מספר נוסף כך שהממוצע שווה לחציון", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35802-2009-6-q6", "topics": ["statistics"], "contents": ["normal-distribution", "percentages"], "summary": "הכנסה מתפלגת נורמלית: אחוז ומספר התושבים מתחת לקו העוני", "confidence": "high", "note": "", "difficulty": 3}
 ] }

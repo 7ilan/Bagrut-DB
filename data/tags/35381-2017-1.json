@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35381-2017-1", "questions": [
-  {"id": "35381-2017-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter"], "summary": "פרבולה: חיתוך עם הצירים, תחום חיוביות ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35381-2017-1-q2", "topics": ["sequences", "graph-reading"], "contents": ["arithmetic-sequence", "sequence-sum", "reading-graph"], "summary": "סדרה חשבונית לפי נקודות בגרף: הפרש, סכום ומקום איבר", "confidence": "high", "note": ""},
-  {"id": "35381-2017-1-q3", "topics": ["growth-decay", "financial-mathematics"], "contents": ["percentages", "loan-saving"], "summary": "השוואת חיסכון בריבית קבועה לתוספת קבועה", "confidence": "high", "note": ""},
-  {"id": "35381-2017-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "ריבוע עם קטע מקדקוד: צלע לפי שטח, אלכסון וזוויות", "confidence": "high", "note": ""},
-  {"id": "35381-2017-1-q5", "topics": ["probability"], "contents": ["simple-probability", "tree-diagram", "independent-events"], "summary": "כדורים בשלושה צבעים: שכיחות והוצאה עם החזרה", "confidence": "high", "note": ""},
-  {"id": "35381-2017-1-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "אורך חיי סוללות: ממוצע, סטיית תקן ואחוזים מגרף", "confidence": "high", "note": ""}
+  {"id": "35381-2017-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter"], "summary": "פרבולה: חיתוך עם הצירים, תחום חיוביות ושטח משולש", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35381-2017-1-q2", "topics": ["sequences", "graph-reading"], "contents": ["arithmetic-sequence", "sequence-sum", "reading-graph"], "summary": "סדרה חשבונית לפי נקודות בגרף: הפרש, סכום ומקום איבר", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35381-2017-1-q3", "topics": ["growth-decay", "financial-mathematics"], "contents": ["percentages", "loan-saving"], "summary": "השוואת חיסכון בריבית קבועה לתוספת קבועה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35381-2017-1-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle", "area-perimeter"], "summary": "ריבוע עם קטע מקדקוד: צלע לפי שטח, אלכסון וזוויות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2017-1-q5", "topics": ["probability"], "contents": ["simple-probability", "tree-diagram", "independent-events"], "summary": "כדורים בשלושה צבעים: שכיחות והוצאה עם החזרה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2017-1-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "אורך חיי סוללות: ממוצע, סטיית תקן ואחוזים מגרף", "confidence": "high", "note": "", "difficulty": 1}
 ] }

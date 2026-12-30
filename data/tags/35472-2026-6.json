@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35472-2026-6", "questions": [
-  {"id": "35472-2026-6-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "geometric-sequence", "sequence-sum"], "summary": "ייצור גלידה בסדרה חשבונית ומכירה בסדרה הנדסית", "confidence": "high", "note": ""},
-  {"id": "35472-2026-6-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "pyramid", "volume", "area-perimeter"], "summary": "פירמידה משולשת: וקטורים, נפח, ניצבות ושטח", "confidence": "high", "note": ""},
-  {"id": "35472-2026-6-q3", "topics": ["growth-decay"], "contents": ["percentages", "population-growth", "exponential-equation"], "summary": "גידול מספר המשתמשים בשני כלי בינה מלאכותית", "confidence": "high", "note": ""},
-  {"id": "35472-2026-6-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "parameter", "area-integral", "tangent-line"], "summary": "חקירת מכפלה מעריכית עם פרמטר ושטח", "confidence": "high", "note": ""},
-  {"id": "35472-2026-6-q5", "topics": ["logarithmic-functions"], "contents": ["derivative-graph", "function-investigation", "extremum", "graph-transformation"], "summary": "טענות לפי גרף נגזרת וחקירת פונקציה לוגריתמית", "confidence": "high", "note": ""}
+  {"id": "35472-2026-6-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "geometric-sequence", "sequence-sum"], "summary": "ייצור גלידה בסדרה חשבונית ומכירה בסדרה הנדסית", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35472-2026-6-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "pyramid", "volume", "area-perimeter"], "summary": "פירמידה משולשת: וקטורים, נפח, ניצבות ושטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35472-2026-6-q3", "topics": ["growth-decay"], "contents": ["percentages", "population-growth", "exponential-equation"], "summary": "גידול מספר המשתמשים בשני כלי בינה מלאכותית", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35472-2026-6-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "parameter", "area-integral", "tangent-line"], "summary": "חקירת מכפלה מעריכית עם פרמטר ושטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35472-2026-6-q5", "topics": ["logarithmic-functions"], "contents": ["derivative-graph", "function-investigation", "extremum", "graph-transformation"], "summary": "טענות לפי גרף נגזרת וחקירת פונקציה לוגריתמית", "confidence": "high", "note": "", "difficulty": 5}
 ] }

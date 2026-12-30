@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35006-2012-8", "questions": [
-  {"id": "35006-2012-8-q1", "topics": ["word-problems"], "contents": ["motion", "ratio", "inequality"], "summary": "אופנוע ואופניים זה לקראת זה, יחס ותחום מהירויות", "confidence": "high", "note": ""},
-  {"id": "35006-2012-8-q2", "topics": ["induction"], "contents": ["proof", "inequality", "sequence-sum"], "summary": "אי־שוויון על סכומי סדרה עם עצרת", "confidence": "high", "note": ""},
-  {"id": "35006-2012-8-q3", "topics": ["trigonometric-functions"], "contents": ["extremum", "even-odd", "tangent-line"], "summary": "חקירת קוסינוס בחזקה שלישית, זוגיות ומשיקים אופקיים", "confidence": "high", "note": ""},
-  {"id": "35006-2012-8-q4", "topics": ["root-functions"], "contents": ["asymptote", "function-investigation", "parameter", "definite-integral"], "summary": "חקירת פונקציה עם שורש במכנה ופרמטרים, סימן אינטגרל", "confidence": "high", "note": ""},
-  {"id": "35006-2012-8-q5", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "sine-law", "cosine-law", "area-perimeter"], "summary": "מעוין עם נקודות על צלעות, זווית והיקף מרובע", "confidence": "high", "note": ""}
+  {"id": "35006-2012-8-q1", "topics": ["word-problems"], "contents": ["motion", "ratio", "inequality"], "summary": "אופנוע ואופניים זה לקראת זה, יחס ותחום מהירויות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2012-8-q2", "topics": ["induction"], "contents": ["proof", "inequality", "sequence-sum"], "summary": "אי־שוויון על סכומי סדרה עם עצרת", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2012-8-q3", "topics": ["trigonometric-functions"], "contents": ["extremum", "even-odd", "tangent-line"], "summary": "חקירת קוסינוס בחזקה שלישית, זוגיות ומשיקים אופקיים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2012-8-q4", "topics": ["root-functions"], "contents": ["asymptote", "function-investigation", "parameter", "definite-integral"], "summary": "חקירת פונקציה עם שורש במכנה ופרמטרים, סימן אינטגרל", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35006-2012-8-q5", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "sine-law", "cosine-law", "area-perimeter"], "summary": "מעוין עם נקודות על צלעות, זווית והיקף מרובע", "confidence": "high", "note": "", "difficulty": 3}
 ] }

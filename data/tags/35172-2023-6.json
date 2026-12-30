@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35172-2023-6", "questions": [
-  {"id": "35172-2023-6-q1", "topics": ["graph-reading"], "contents": ["reading-graph", "rate-of-change", "linear-function-graph"], "summary": "קריאת גרף אורך שיער לאורך שנה, תספורות וקצב צמיחה", "confidence": "high", "note": ""},
-  {"id": "35172-2023-6-q2", "topics": ["probability"], "contents": ["tree-diagram", "independent-events"], "summary": "הטלת קובייה פעמיים והשוואת סיכויי הזכייה של שני שחקנים", "confidence": "high", "note": ""},
-  {"id": "35172-2023-6-q3", "topics": ["plane-geometry"], "contents": ["area-perimeter", "percentages"], "summary": "שטחי ציפוי של עוגה עגולה והתאמת מגש לעוגה גדולה יותר", "confidence": "high", "note": ""},
-  {"id": "35172-2023-6-q4", "topics": ["plane-geometry"], "contents": ["trapezoid", "right-triangle", "area-perimeter", "parallelogram"], "summary": "שולחן בצורת טרפז שווה-שוקיים, חישוב צלעות ויחס שטחים", "confidence": "high", "note": ""},
-  {"id": "35172-2023-6-q5", "topics": ["financial-mathematics", "linear-functions"], "contents": ["linear-equation", "linear-function-graph", "buying-selling", "reading-graph"], "summary": "השוואת שתי חבילות שיחות, התאמת גרפים ומספר דקות", "confidence": "high", "note": ""},
-  {"id": "35172-2023-6-q6", "topics": ["graph-reading", "statistics"], "contents": ["chart", "mean", "median-mode", "reading-graph"], "summary": "דיאגרמת מוצרי חלב, מוצר שכיח ומחיר ממוצע", "confidence": "high", "note": ""}
+  {"id": "35172-2023-6-q1", "topics": ["graph-reading"], "contents": ["reading-graph", "rate-of-change", "linear-function-graph"], "summary": "קריאת גרף אורך שיער לאורך שנה, תספורות וקצב צמיחה", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35172-2023-6-q2", "topics": ["probability"], "contents": ["tree-diagram", "independent-events"], "summary": "הטלת קובייה פעמיים והשוואת סיכויי הזכייה של שני שחקנים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2023-6-q3", "topics": ["plane-geometry"], "contents": ["area-perimeter", "percentages"], "summary": "שטחי ציפוי של עוגה עגולה והתאמת מגש לעוגה גדולה יותר", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35172-2023-6-q4", "topics": ["plane-geometry"], "contents": ["trapezoid", "right-triangle", "area-perimeter", "parallelogram"], "summary": "שולחן בצורת טרפז שווה-שוקיים, חישוב צלעות ויחס שטחים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35172-2023-6-q5", "topics": ["financial-mathematics", "linear-functions"], "contents": ["linear-equation", "linear-function-graph", "buying-selling", "reading-graph"], "summary": "השוואת שתי חבילות שיחות, התאמת גרפים ומספר דקות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35172-2023-6-q6", "topics": ["graph-reading", "statistics"], "contents": ["chart", "mean", "median-mode", "reading-graph"], "summary": "דיאגרמת מוצרי חלב, מוצר שכיח ומחיר ממוצע", "confidence": "high", "note": "", "difficulty": 2}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2024-8", "questions": [
-  {"id": "35182-2024-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations", "percentages"], "summary": "מבוגרים וילדים במוזאון לפי מחירי כרטיסים והנחה", "confidence": "high", "note": ""},
-  {"id": "35182-2024-8-q2", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "תוכנית אימוני ריצה בתוספת שבועית קבועה ומרחק מצטבר", "confidence": "high", "note": ""},
-  {"id": "35182-2024-8-q3", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "linear-function-graph", "buying-selling"], "summary": "השוואת הצעות מחיר של שני גננים לפי גרפים", "confidence": "high", "note": ""},
-  {"id": "35182-2024-8-q4", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment", "area-perimeter"], "summary": "משולש על ציר x עם אמצע צלע, משוואות ושטח", "confidence": "high", "note": ""},
-  {"id": "35182-2024-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "angle-bisector", "right-triangle", "area-perimeter"], "summary": "חוצה זווית במשולש ישר זווית, צלעות והיקף", "confidence": "high", "note": ""},
-  {"id": "35182-2024-8-q6", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "median-mode", "reading-graph"], "summary": "דיאגרמת ציונים בהיסטוריה, ממוצע, שכיח והסתברות", "confidence": "high", "note": ""}
+  {"id": "35182-2024-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations", "percentages"], "summary": "מבוגרים וילדים במוזאון לפי מחירי כרטיסים והנחה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2024-8-q2", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "תוכנית אימוני ריצה בתוספת שבועית קבועה ומרחק מצטבר", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2024-8-q3", "topics": ["graph-reading", "word-problems"], "contents": ["reading-graph", "linear-function-graph", "buying-selling"], "summary": "השוואת הצעות מחיר של שני גננים לפי גרפים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35182-2024-8-q4", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment", "area-perimeter"], "summary": "משולש על ציר x עם אמצע צלע, משוואות ושטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2024-8-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "angle-bisector", "right-triangle", "area-perimeter"], "summary": "חוצה זווית במשולש ישר זווית, צלעות והיקף", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35182-2024-8-q6", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "median-mode", "reading-graph"], "summary": "דיאגרמת ציונים בהיסטוריה, ממוצע, שכיח והסתברות", "confidence": "high", "note": "", "difficulty": 2}
 ] }

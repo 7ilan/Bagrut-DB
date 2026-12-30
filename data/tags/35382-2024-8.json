@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35382-2024-8", "questions": [
-  {"id": "35382-2024-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "כרטיסי כניסה לבריכה עם הנחה והשוואה באחוזים", "confidence": "high", "note": ""},
-  {"id": "35382-2024-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "area-perimeter"], "summary": "מרובע עם אלכסונים מאונכים, קודקודים והיקף", "confidence": "high", "note": ""},
-  {"id": "35382-2024-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל נתון, קוטר, משיק ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35382-2024-8-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "tangent-line"], "summary": "חקירת פונקציית שורש, התאמת גרף ונקודת השקה", "confidence": "high", "note": ""},
-  {"id": "35382-2024-8-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "extremum", "area-integral"], "summary": "חיתוך פרבולה וישר ושטח ליד הקודקוד", "confidence": "high", "note": ""},
-  {"id": "35382-2024-8-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "extremum", "area-perimeter"], "summary": "משולש עם גובה, שטח מקסימלי", "confidence": "high", "note": ""}
+  {"id": "35382-2024-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "linear-equation"], "summary": "כרטיסי כניסה לבריכה עם הנחה והשוואה באחוזים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35382-2024-8-q2", "topics": ["analytic-geometry"], "contents": ["line", "isosceles-triangle", "area-perimeter"], "summary": "מרובע עם אלכסונים מאונכים, קודקודים והיקף", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35382-2024-8-q3", "topics": ["analytic-geometry"], "contents": ["circle", "tangent-to-conic", "line", "area-perimeter"], "summary": "מעגל נתון, קוטר, משיק ושטח משולש", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35382-2024-8-q4", "topics": ["root-functions"], "contents": ["function-investigation", "extremum", "graph-matching", "tangent-line"], "summary": "חקירת פונקציית שורש, התאמת גרף ונקודת השקה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35382-2024-8-q5", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "extremum", "area-integral"], "summary": "חיתוך פרבולה וישר ושטח ליד הקודקוד", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35382-2024-8-q6", "topics": ["quadratic-functions"], "contents": ["optimization", "extremum", "area-perimeter"], "summary": "משולש עם גובה, שטח מקסימלי", "confidence": "high", "note": "", "difficulty": 4}
 ] }

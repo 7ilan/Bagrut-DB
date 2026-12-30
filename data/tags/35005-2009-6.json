@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35005-2009-6", "questions": [
-  {"id": "35005-2009-6-q1", "topics": ["quadratic-functions"], "contents": ["parameter", "parabola-graph", "inequality"], "summary": "ערכי פרמטר לפרבולה שאינה מתחת לציר ולקדקוד", "confidence": "high", "note": ""},
-  {"id": "35005-2009-6-q2", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "תשלומים חודשיים לטלוויזיה כסדרה חשבונית", "confidence": "high", "note": ""},
-  {"id": "35005-2009-6-q3", "topics": ["plane-geometry"], "contents": ["parallelogram", "median-midsegment", "congruence", "area-perimeter", "proof"], "summary": "משולש שווה־שוקיים על מלבן, שוויון קטעים ויחס שטחים", "confidence": "high", "note": ""},
-  {"id": "35005-2009-6-q4", "topics": ["plane-geometry"], "contents": ["angle-bisector", "thales", "isosceles-triangle", "proof"], "summary": "חוצה זווית ומקביל במשולשים, חישוב קטע והוכחה", "confidence": "high", "note": ""},
-  {"id": "35005-2009-6-q5", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability", "binomial"], "summary": "גרפולוגים הקובעים אמינות מועמדים לעבודה", "confidence": "high", "note": ""},
-  {"id": "35005-2009-6-q6", "topics": ["probability"], "contents": ["two-way-table", "independent-events", "percentages"], "summary": "קשר בין קריאת ספרים להרכבת משקפיים", "confidence": "high", "note": ""}
+  {"id": "35005-2009-6-q1", "topics": ["quadratic-functions"], "contents": ["parameter", "parabola-graph", "inequality"], "summary": "ערכי פרמטר לפרבולה שאינה מתחת לציר ולקדקוד", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35005-2009-6-q2", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "תשלומים חודשיים לטלוויזיה כסדרה חשבונית", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2009-6-q3", "topics": ["plane-geometry"], "contents": ["parallelogram", "median-midsegment", "congruence", "area-perimeter", "proof"], "summary": "משולש שווה־שוקיים על מלבן, שוויון קטעים ויחס שטחים", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35005-2009-6-q4", "topics": ["plane-geometry"], "contents": ["angle-bisector", "thales", "isosceles-triangle", "proof"], "summary": "חוצה זווית ומקביל במשולשים, חישוב קטע והוכחה", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35005-2009-6-q5", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability", "binomial"], "summary": "גרפולוגים הקובעים אמינות מועמדים לעבודה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2009-6-q6", "topics": ["probability"], "contents": ["two-way-table", "independent-events", "percentages"], "summary": "קשר בין קריאת ספרים להרכבת משקפיים", "confidence": "high", "note": "", "difficulty": 1}
 ] }

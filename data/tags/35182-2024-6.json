@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2024-6", "questions": [
-  {"id": "35182-2024-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations", "percentages"], "summary": "מחירי שולחן וכיסא לפי שתי קניות ושינויי מחירים", "confidence": "high", "note": ""},
-  {"id": "35182-2024-6-q2", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "מכירת כרטיסי קולנוע בתוספת יומית, ימים והכנסה", "confidence": "high", "note": ""},
-  {"id": "35182-2024-6-q3", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "גרף מרחק מהבית של רוכב אופניים לאורך היום", "confidence": "high", "note": ""},
-  {"id": "35182-2024-6-q4", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment", "area-perimeter"], "summary": "משולש על ציר x עם אמצע צלע, קדקודים ושטח", "confidence": "high", "note": ""},
-  {"id": "35182-2024-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "גובה במעוין עם זווית חדה, צלע, שטח וזווית", "confidence": "high", "note": ""},
-  {"id": "35182-2024-6-q6", "topics": ["probability"], "contents": ["two-way-table", "independent-events", "tree-diagram"], "summary": "הטלת שתי קוביות והסתברויות לתוצאות ולסכומים", "confidence": "high", "note": ""}
+  {"id": "35182-2024-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations", "percentages"], "summary": "מחירי שולחן וכיסא לפי שתי קניות ושינויי מחירים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35182-2024-6-q2", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "מכירת כרטיסי קולנוע בתוספת יומית, ימים והכנסה", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35182-2024-6-q3", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "גרף מרחק מהבית של רוכב אופניים לאורך היום", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35182-2024-6-q4", "topics": ["analytic-geometry"], "contents": ["line", "median-midsegment", "area-perimeter"], "summary": "משולש על ציר x עם אמצע צלע, קדקודים ושטח", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2024-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "גובה במעוין עם זווית חדה, צלע, שטח וזווית", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2024-6-q6", "topics": ["probability"], "contents": ["two-way-table", "independent-events", "tree-diagram"], "summary": "הטלת שתי קוביות והסתברויות לתוצאות ולסכומים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35372-2026-1", "questions": [
-  {"id": "35372-2026-1-q1", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality", "system-of-equations"], "summary": "מאפיית עוגות עם אילוצי זמן: קודקודי התחום ורווח מקסימלי", "confidence": "high", "note": ""},
-  {"id": "35372-2026-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "area-perimeter", "median-midsegment"], "summary": "מרובע עם זווית ישרה: משוואות צלעות, קודקודים והיקף משולש", "confidence": "high", "note": ""},
-  {"id": "35372-2026-1-q3", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "מרחקי נסיעת שליחים בהתפלגות נורמלית: סטיית תקן, אחוזים וציון תקן", "confidence": "high", "note": ""},
-  {"id": "35372-2026-1-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "quadratic-equation"], "summary": "מסלול סקייטבורד בצורת פרבולה: אורך, נקודת מינימום ותחום ירידה", "confidence": "high", "note": ""},
-  {"id": "35372-2026-1-q5", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "מבנה קוביות: תרשים מספרים, זיהוי מבטים והוספת קוביות", "confidence": "high", "note": ""},
-  {"id": "35372-2026-1-q6", "topics": ["solid-trigonometry"], "contents": ["box", "cylinder", "volume", "surface-area", "percentages"], "summary": "קרטון חלב תיבתי וכוסות גליליות: נפחים, גובה ואורך צלע", "confidence": "high", "note": ""}
+  {"id": "35372-2026-1-q1", "topics": ["linear-programming"], "contents": ["linear-programming", "inequality", "system-of-equations"], "summary": "מאפיית עוגות עם אילוצי זמן: קודקודי התחום ורווח מקסימלי", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35372-2026-1-q2", "topics": ["analytic-geometry"], "contents": ["line", "right-triangle", "area-perimeter", "median-midsegment"], "summary": "מרובע עם זווית ישרה: משוואות צלעות, קודקודים והיקף משולש", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35372-2026-1-q3", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "מרחקי נסיעת שליחים בהתפלגות נורמלית: סטיית תקן, אחוזים וציון תקן", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35372-2026-1-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "extremum", "quadratic-equation"], "summary": "מסלול סקייטבורד בצורת פרבולה: אורך, נקודת מינימום ותחום ירידה", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35372-2026-1-q5", "topics": ["solid-trigonometry"], "contents": ["spatial-views"], "summary": "מבנה קוביות: תרשים מספרים, זיהוי מבטים והוספת קוביות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35372-2026-1-q6", "topics": ["solid-trigonometry"], "contents": ["box", "cylinder", "volume", "surface-area", "percentages"], "summary": "קרטון חלב תיבתי וכוסות גליליות: נפחים, גובה ואורך צלע", "confidence": "high", "note": "", "difficulty": 3}
 ] }

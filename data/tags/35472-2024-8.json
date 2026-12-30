@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35472-2024-8", "questions": [
-  {"id": "35472-2024-8-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "שתי סדרות חשבוניות וסדרת סכומי האיברים", "confidence": "high", "note": ""},
-  {"id": "35472-2024-8-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "algebraic-vectors", "dot-product", "pyramid", "area-perimeter"], "summary": "פירמידה שבסיסה ריבוע: ניצבות, קואורדינטות ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35472-2024-8-q3", "topics": ["growth-decay"], "contents": ["percentages", "exponential-equation"], "summary": "כמות דבש בכוורת הקטנה וגדלה באחוז קבוע", "confidence": "high", "note": ""},
-  {"id": "35472-2024-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "parameter", "asymptote", "graph-transformation"], "summary": "חקירת מנה מעריכית עם פרמטר והזזה אנכית", "confidence": "high", "note": ""},
-  {"id": "35472-2024-8-q5", "topics": ["logarithmic-functions"], "contents": ["derivative-graph", "function-investigation", "extremum", "area-integral", "graph-matching"], "summary": "זיהוי גרף נגזרת, חקירה לוגריתמית ושטח", "confidence": "high", "note": ""}
+  {"id": "35472-2024-8-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "שתי סדרות חשבוניות וסדרת סכומי האיברים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35472-2024-8-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "algebraic-vectors", "dot-product", "pyramid", "area-perimeter"], "summary": "פירמידה שבסיסה ריבוע: ניצבות, קואורדינטות ושטח משולש", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35472-2024-8-q3", "topics": ["growth-decay"], "contents": ["percentages", "exponential-equation"], "summary": "כמות דבש בכוורת הקטנה וגדלה באחוז קבוע", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35472-2024-8-q4", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "parameter", "asymptote", "graph-transformation"], "summary": "חקירת מנה מעריכית עם פרמטר והזזה אנכית", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35472-2024-8-q5", "topics": ["logarithmic-functions"], "contents": ["derivative-graph", "function-investigation", "extremum", "area-integral", "graph-matching"], "summary": "זיהוי גרף נגזרת, חקירה לוגריתמית ושטח", "confidence": "high", "note": "", "difficulty": 4}
 ] }

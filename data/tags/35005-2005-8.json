@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35005-2005-8", "questions": [
-  {"id": "35005-2005-8-q1", "topics": ["quadratic-functions"], "contents": ["parameter", "parabola-graph", "inequality"], "summary": "ערכי פרמטר לחיתוך ציר ולמיקום פרבולה מעל ישר", "confidence": "high", "note": ""},
-  {"id": "35005-2005-8-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "infinite-series", "system-of-equations"], "summary": "טור הנדסי אין־סופי, סכום ואיברים במקומות זוגיים", "confidence": "high", "note": ""},
-  {"id": "35005-2005-8-q3", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "isosceles-triangle", "proof"], "summary": "שני מעגלים שווים ומשיקים, הוכחת שוויון קטעים", "confidence": "high", "note": ""},
-  {"id": "35005-2005-8-q4", "topics": ["plane-geometry"], "contents": ["similarity", "parallelogram", "proof"], "summary": "מלבן ואנכים לאלכסון, הוכחת דמיון ויחס קטעים", "confidence": "high", "note": ""},
-  {"id": "35005-2005-8-q5", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability"], "summary": "הוצאת כדורים מכד עם עצירה, הסתברות מותנית", "confidence": "high", "note": ""},
-  {"id": "35005-2005-8-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "independent-events"], "summary": "שיעורי בית והצלחה במבחן, פרופורציות וקשר סטטיסטי", "confidence": "high", "note": ""}
+  {"id": "35005-2005-8-q1", "topics": ["quadratic-functions"], "contents": ["parameter", "parabola-graph", "inequality"], "summary": "ערכי פרמטר לחיתוך ציר ולמיקום פרבולה מעל ישר", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35005-2005-8-q2", "topics": ["sequences"], "contents": ["geometric-sequence", "infinite-series", "system-of-equations"], "summary": "טור הנדסי אין־סופי, סכום ואיברים במקומות זוגיים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2005-8-q3", "topics": ["plane-geometry"], "contents": ["circle-geometry", "tangent-to-circle", "isosceles-triangle", "proof"], "summary": "שני מעגלים שווים ומשיקים, הוכחת שוויון קטעים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35005-2005-8-q4", "topics": ["plane-geometry"], "contents": ["similarity", "parallelogram", "proof"], "summary": "מלבן ואנכים לאלכסון, הוכחת דמיון ויחס קטעים", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35005-2005-8-q5", "topics": ["probability"], "contents": ["tree-diagram", "conditional-probability"], "summary": "הוצאת כדורים מכד עם עצירה, הסתברות מותנית", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2005-8-q6", "topics": ["probability"], "contents": ["two-way-table", "conditional-probability", "independent-events"], "summary": "שיעורי בית והצלחה במבחן, פרופורציות וקשר סטטיסטי", "confidence": "high", "note": "", "difficulty": 1}
 ] }

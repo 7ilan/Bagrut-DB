@@ -56,11 +56,19 @@ pub struct Tags {
     pub summary: String,
     pub confidence: Confidence,
     pub note: String,
+    pub difficulty: u8,
 }
 
 impl From<TagEntry> for Tags {
     fn from(t: TagEntry) -> Self {
-        Tags { topics: t.topics, contents: t.contents, summary: t.summary, confidence: t.confidence, note: t.note }
+        Tags {
+            topics: t.topics,
+            contents: t.contents,
+            summary: t.summary,
+            confidence: t.confidence,
+            note: t.note,
+            difficulty: t.difficulty,
+        }
     }
 }
 

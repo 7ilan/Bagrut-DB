@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35005-2009-1", "questions": [
-  {"id": "35005-2009-1-q1", "topics": ["quadratic-functions"], "contents": ["parameter", "parabola-graph", "quadratic-equation"], "summary": "ערכי פרמטר לנקודות חיתוך של שתי פרבולות", "confidence": "high", "note": ""},
-  {"id": "35005-2009-1-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "מחיקת איברים מסדרה חשבונית, סכום ומספר הנמחקים", "confidence": "high", "note": ""},
-  {"id": "35005-2009-1-q3", "topics": ["plane-geometry"], "contents": ["similarity", "circle-geometry", "inscribed-circumscribed", "right-triangle"], "summary": "משולש חסום ואנך לקוטר, דמיון וחישוב קטעים", "confidence": "high", "note": ""},
-  {"id": "35005-2009-1-q4", "topics": ["plane-geometry"], "contents": ["trapezoid", "angle-bisector", "median-midsegment", "proof"], "summary": "חוצי זוויות בטרפז, זווית ישרה וקטע אמצעים", "confidence": "high", "note": ""},
-  {"id": "35005-2009-1-q5", "topics": ["probability"], "contents": ["binomial", "conditional-probability"], "summary": "מבחן וריאיון לקבלה לעבודה, הסתברות בינומית", "confidence": "high", "note": ""},
-  {"id": "35005-2009-1-q6", "topics": ["probability"], "contents": ["conditional-probability"], "summary": "הערכת סבירות תיאור אדם, רואה חשבון או נגן", "confidence": "high", "note": ""}
+  {"id": "35005-2009-1-q1", "topics": ["quadratic-functions"], "contents": ["parameter", "parabola-graph", "quadratic-equation"], "summary": "ערכי פרמטר לנקודות חיתוך של שתי פרבולות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35005-2009-1-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "מחיקת איברים מסדרה חשבונית, סכום ומספר הנמחקים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35005-2009-1-q3", "topics": ["plane-geometry"], "contents": ["similarity", "circle-geometry", "inscribed-circumscribed", "right-triangle"], "summary": "משולש חסום ואנך לקוטר, דמיון וחישוב קטעים", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35005-2009-1-q4", "topics": ["plane-geometry"], "contents": ["trapezoid", "angle-bisector", "median-midsegment", "proof"], "summary": "חוצי זוויות בטרפז, זווית ישרה וקטע אמצעים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35005-2009-1-q5", "topics": ["probability"], "contents": ["binomial", "conditional-probability"], "summary": "מבחן וריאיון לקבלה לעבודה, הסתברות בינומית", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35005-2009-1-q6", "topics": ["probability"], "contents": ["conditional-probability"], "summary": "הערכת סבירות תיאור אדם, רואה חשבון או נגן", "confidence": "high", "note": "", "difficulty": 1}
 ] }

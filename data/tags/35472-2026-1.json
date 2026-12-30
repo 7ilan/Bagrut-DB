@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35472-2026-1", "questions": [
-  {"id": "35472-2026-1-q1", "topics": ["sequences"], "contents": ["geometric-sequence", "arithmetic-sequence", "sequence-sum"], "summary": "מכירות ביריד ספרים ותרומה בתשלומים עולים", "confidence": "high", "note": ""},
-  {"id": "35472-2026-1-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "prism", "volume", "area-perimeter"], "summary": "מנסרה שבסיסה מקבילית: מכפלות, נפח ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35472-2026-1-q3", "topics": ["growth-decay"], "contents": ["percentages", "exponential-equation"], "summary": "קירור שתי ריבות באחוז קבוע בכל דקה", "confidence": "high", "note": ""},
-  {"id": "35472-2026-1-q4", "topics": ["exponential-functions"], "contents": ["derivative-graph", "function-investigation", "extremum", "even-odd", "area-integral", "graph-matching"], "summary": "פונקציה מעריכית זוגית: זיהוי נגזרת, קיצון ושטח", "confidence": "high", "note": ""},
-  {"id": "35472-2026-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "parameter", "graph-matching", "graph-transformation", "tangent-line"], "summary": "חקירת פונקציה לוגריתמית עם פרמטר והזזה", "confidence": "high", "note": ""}
+  {"id": "35472-2026-1-q1", "topics": ["sequences"], "contents": ["geometric-sequence", "arithmetic-sequence", "sequence-sum"], "summary": "מכירות ביריד ספרים ותרומה בתשלומים עולים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35472-2026-1-q2", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "prism", "volume", "area-perimeter"], "summary": "מנסרה שבסיסה מקבילית: מכפלות, נפח ושטח משולש", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35472-2026-1-q3", "topics": ["growth-decay"], "contents": ["percentages", "exponential-equation"], "summary": "קירור שתי ריבות באחוז קבוע בכל דקה", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35472-2026-1-q4", "topics": ["exponential-functions"], "contents": ["derivative-graph", "function-investigation", "extremum", "even-odd", "area-integral", "graph-matching"], "summary": "פונקציה מעריכית זוגית: זיהוי נגזרת, קיצון ושטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35472-2026-1-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "parameter", "graph-matching", "graph-transformation", "tangent-line"], "summary": "חקירת פונקציה לוגריתמית עם פרמטר והזזה", "confidence": "high", "note": "", "difficulty": 4}
 ] }

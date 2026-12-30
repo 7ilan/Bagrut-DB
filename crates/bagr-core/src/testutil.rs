@@ -85,6 +85,7 @@ pub fn tags(id: &str, topics: &[&str], contents: &[&str], summary: &str) -> TagE
         summary: summary.into(),
         confidence: Confidence::High,
         note: String::new(),
+        difficulty: 1 + (id.bytes().map(u32::from).sum::<u32>() % 5) as u8,
     }
 }
 

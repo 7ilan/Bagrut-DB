@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35381-2026-8", "questions": [
-  {"id": "35381-2026-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter", "trapezoid"], "summary": "פרבולה: חיתוכים, ישר מקביל ושטח טרפז", "confidence": "high", "note": ""},
-  {"id": "35381-2026-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "ייצור חלקי חילוף בסדרה חשבונית ורווח כולל", "confidence": "high", "note": ""},
-  {"id": "35381-2026-8-q3", "topics": ["growth-decay", "financial-mathematics"], "contents": ["compound-interest", "percentages"], "summary": "חיסכון שגדל באחוזים מול מכונית שמחירה יורד", "confidence": "high", "note": ""},
-  {"id": "35381-2026-8-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "similarity"], "summary": "ריבוע עם קטע לאמצע צלע: זווית ואורכי קטעים", "confidence": "high", "note": ""},
-  {"id": "35381-2026-8-q5", "topics": ["statistics", "graph-reading"], "contents": ["chart", "mean", "frequency-table", "percentages"], "summary": "קליעות ילדים בדיאגרמה וטבלה: ממוצע ומציאת נעלם", "confidence": "high", "note": ""},
-  {"id": "35381-2026-8-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציוני מבחן ארצי: ממוצע, אחוזים ומספר נבחנים", "confidence": "high", "note": ""}
+  {"id": "35381-2026-8-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-perimeter", "trapezoid"], "summary": "פרבולה: חיתוכים, ישר מקביל ושטח טרפז", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35381-2026-8-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "ייצור חלקי חילוף בסדרה חשבונית ורווח כולל", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35381-2026-8-q3", "topics": ["growth-decay", "financial-mathematics"], "contents": ["compound-interest", "percentages"], "summary": "חיסכון שגדל באחוזים מול מכונית שמחירה יורד", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35381-2026-8-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "similarity"], "summary": "ריבוע עם קטע לאמצע צלע: זווית ואורכי קטעים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35381-2026-8-q5", "topics": ["statistics", "graph-reading"], "contents": ["chart", "mean", "frequency-table", "percentages"], "summary": "קליעות ילדים בדיאגרמה וטבלה: ממוצע ומציאת נעלם", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35381-2026-8-q6", "topics": ["statistics"], "contents": ["normal-distribution"], "summary": "ציוני מבחן ארצי: ממוצע, אחוזים ומספר נבחנים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

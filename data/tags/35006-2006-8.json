@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35006-2006-8", "questions": [
-  {"id": "35006-2006-8-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations"], "summary": "תחרות ריצה עם הלוך וחזור, מקום הפגישה השנייה", "confidence": "high", "note": ""},
-  {"id": "35006-2006-8-q2", "topics": ["induction"], "contents": ["proof", "powers-roots"], "summary": "הוכחת התחלקות ב־65 של הפרש חזקות", "confidence": "high", "note": ""},
-  {"id": "35006-2006-8-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "inflection", "parameter"], "summary": "חקירת פונקציה רציונלית עם פרמטר, כולל קעירות", "confidence": "high", "note": ""},
-  {"id": "35006-2006-8-q4", "topics": ["root-functions", "polynomial-functions"], "contents": ["area-integral", "graph-matching", "definite-integral"], "summary": "התאמת גרפים לפרבולה ולפונקציית שורש וחישוב שטח", "confidence": "high", "note": ""},
-  {"id": "35006-2006-8-q5", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה ריבועית ישרה, קטע אמצעים וזווית מישור עם הבסיס", "confidence": "high", "note": ""}
+  {"id": "35006-2006-8-q1", "topics": ["word-problems"], "contents": ["motion", "system-of-equations"], "summary": "תחרות ריצה עם הלוך וחזור, מקום הפגישה השנייה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35006-2006-8-q2", "topics": ["induction"], "contents": ["proof", "powers-roots"], "summary": "הוכחת התחלקות ב־65 של הפרש חזקות", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35006-2006-8-q3", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum", "inflection", "parameter"], "summary": "חקירת פונקציה רציונלית עם פרמטר, כולל קעירות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35006-2006-8-q4", "topics": ["root-functions", "polynomial-functions"], "contents": ["area-integral", "graph-matching", "definite-integral"], "summary": "התאמת גרפים לפרבולה ולפונקציית שורש וחישוב שטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35006-2006-8-q5", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry"], "summary": "פירמידה ריבועית ישרה, קטע אמצעים וזווית מישור עם הבסיס", "confidence": "high", "note": "", "difficulty": 3}
 ] }

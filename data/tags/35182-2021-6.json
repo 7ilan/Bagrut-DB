@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35182-2021-6", "questions": [
-  {"id": "35182-2021-6-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling", "system-of-equations"], "summary": "מחיר אגסים לפני התייקרות לפי שתי קניות זהות", "confidence": "high", "note": ""},
-  {"id": "35182-2021-6-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "linear-function-graph", "buying-selling"], "summary": "גרף תשלום לפי מספר ספרים עם הנחה מעל כמות", "confidence": "high", "note": ""},
-  {"id": "35182-2021-6-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "שורות כיסאות באולם כסדרה חשבונית, שורה אחרונה וסך הכול", "confidence": "high", "note": ""},
-  {"id": "35182-2021-6-q4", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "מלבן שצלעותיו מקבילות לצירים, קדקודים, שטח ומשוואת אלכסון", "confidence": "high", "note": ""},
-  {"id": "35182-2021-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "גובה במעוין עם זווית חדה, צלע, היקף וקטע", "confidence": "high", "note": ""},
-  {"id": "35182-2021-6-q6", "topics": ["probability"], "contents": ["two-way-table"], "summary": "טבלת חיסון ותחלואה ביישוב והסתברויות לבחירת תושב", "confidence": "high", "note": ""}
+  {"id": "35182-2021-6-q1", "topics": ["word-problems"], "contents": ["percentages", "buying-selling", "system-of-equations"], "summary": "מחיר אגסים לפני התייקרות לפי שתי קניות זהות", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2021-6-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "linear-function-graph", "buying-selling"], "summary": "גרף תשלום לפי מספר ספרים עם הנחה מעל כמות", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35182-2021-6-q3", "topics": ["sequences", "word-problems"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "שורות כיסאות באולם כסדרה חשבונית, שורה אחרונה וסך הכול", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35182-2021-6-q4", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "מלבן שצלעותיו מקבילות לצירים, קדקודים, שטח ומשוואת אלכסון", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2021-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "parallelogram", "area-perimeter"], "summary": "גובה במעוין עם זווית חדה, צלע, היקף וקטע", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35182-2021-6-q6", "topics": ["probability"], "contents": ["two-way-table"], "summary": "טבלת חיסון ותחלואה ביישוב והסתברויות לבחירת תושב", "confidence": "high", "note": "", "difficulty": 2}
 ] }

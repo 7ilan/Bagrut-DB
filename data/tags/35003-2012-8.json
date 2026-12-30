@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35003-2012-8", "questions": [
-  {"id": "35003-2012-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "quadratic-equation"], "summary": "הזמנת חולצות בשתי כמויות עם הנחה", "confidence": "high", "note": ""},
-  {"id": "35003-2012-8-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter", "right-triangle"], "summary": "מעגל המשיק לציר x ומיתרים מאונכים", "confidence": "high", "note": ""},
-  {"id": "35003-2012-8-q3", "topics": ["root-functions"], "contents": ["parameter", "function-investigation", "extremum"], "summary": "חקירה וסקיצה של פונקציית שורש עם פרמטר", "confidence": "high", "note": ""},
-  {"id": "35003-2012-8-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral"], "summary": "שטח ברביע הראשון בין פרבולה, ישר והצירים", "confidence": "high", "note": ""},
-  {"id": "35003-2012-8-q5", "topics": ["polynomial-functions"], "contents": ["optimization", "box", "volume"], "summary": "תיבה עם סכום ממדים קבוע ונפח מרבי", "confidence": "high", "note": ""},
-  {"id": "35003-2012-8-q6", "topics": ["polynomial-functions"], "contents": ["antiderivative", "parameter", "extremum"], "summary": "מציאת פונקציה לפי הנגזרת וערך המקסימום", "confidence": "high", "note": ""}
+  {"id": "35003-2012-8-q1", "topics": ["word-problems"], "contents": ["buying-selling", "percentages", "quadratic-equation"], "summary": "הזמנת חולצות בשתי כמויות עם הנחה", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35003-2012-8-q2", "topics": ["analytic-geometry"], "contents": ["circle", "line", "area-perimeter", "right-triangle"], "summary": "מעגל המשיק לציר x ומיתרים מאונכים", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35003-2012-8-q3", "topics": ["root-functions"], "contents": ["parameter", "function-investigation", "extremum"], "summary": "חקירה וסקיצה של פונקציית שורש עם פרמטר", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35003-2012-8-q4", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "area-integral"], "summary": "שטח ברביע הראשון בין פרבולה, ישר והצירים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35003-2012-8-q5", "topics": ["polynomial-functions"], "contents": ["optimization", "box", "volume"], "summary": "תיבה עם סכום ממדים קבוע ונפח מרבי", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35003-2012-8-q6", "topics": ["polynomial-functions"], "contents": ["antiderivative", "parameter", "extremum"], "summary": "מציאת פונקציה לפי הנגזרת וערך המקסימום", "confidence": "high", "note": "", "difficulty": 4}
 ] }

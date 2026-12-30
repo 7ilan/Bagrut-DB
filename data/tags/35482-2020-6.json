@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35482-2020-6", "questions": [
-  {"id": "35482-2020-6-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "proof", "sequence-sum"], "summary": "סכום שתי סדרות חשבוניות כסדרה חדשה וסכום איבריה", "confidence": "high", "note": ""},
-  {"id": "35482-2020-6-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry", "area-perimeter"], "summary": "פירמידה שבסיסה מלבן עם פרמטר: גבהי פאות ושטח משולש", "confidence": "high", "note": ""},
-  {"id": "35482-2020-6-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "tangent-line", "area-integral"], "summary": "חקירת סכום קוסינוסים, משיק במינימום ושטח", "confidence": "high", "note": ""},
-  {"id": "35482-2020-6-q4", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "graph-transformation"], "summary": "חקירת x כפול ln x וכפולה שלילית של הפונקציה", "confidence": "high", "note": ""},
-  {"id": "35482-2020-6-q5", "topics": ["exponential-functions"], "contents": ["derivative-graph", "parameter", "extremum", "asymptote", "function-investigation"], "summary": "מנה מעריכית עם פרמטר: הסקה מגרף הנגזרת וחקירה", "confidence": "high", "note": ""}
+  {"id": "35482-2020-6-q1", "topics": ["sequences"], "contents": ["arithmetic-sequence", "proof", "sequence-sum"], "summary": "סכום שתי סדרות חשבוניות כסדרה חדשה וסכום איבריה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35482-2020-6-q2", "topics": ["solid-trigonometry"], "contents": ["pyramid", "angle-in-space", "right-triangle-trigonometry", "area-perimeter"], "summary": "פירמידה שבסיסה מלבן עם פרמטר: גבהי פאות ושטח משולש", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35482-2020-6-q3", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "tangent-line", "area-integral"], "summary": "חקירת סכום קוסינוסים, משיק במינימום ושטח", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35482-2020-6-q4", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "extremum", "graph-transformation"], "summary": "חקירת x כפול ln x וכפולה שלילית של הפונקציה", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35482-2020-6-q5", "topics": ["exponential-functions"], "contents": ["derivative-graph", "parameter", "extremum", "asymptote", "function-investigation"], "summary": "מנה מעריכית עם פרמטר: הסקה מגרף הנגזרת וחקירה", "confidence": "high", "note": "", "difficulty": 4}
 ] }

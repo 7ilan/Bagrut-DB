@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35472-2022-8", "questions": [
-  {"id": "35472-2022-8-q1", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "pyramid"], "summary": "פירמידה משולשת: הבעת וקטורים ובדיקת טענות ניצבות", "confidence": "high", "note": ""},
-  {"id": "35472-2022-8-q2", "topics": ["statistics"], "contents": ["regression", "mean", "standard-deviation"], "summary": "פרסום והכנסות: מתאם, קו רגרסיה והמרת מטבע", "confidence": "high", "note": ""},
-  {"id": "35472-2022-8-q3", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "area-integral"], "summary": "חקירת פונקציה מעריכית ושטח בין גרף לכפולתו", "confidence": "high", "note": ""},
-  {"id": "35472-2022-8-q4", "topics": ["logarithmic-functions"], "contents": ["extremum", "graph-matching", "parameter", "inequality"], "summary": "פונקציות לוגריתמיות עם פרמטר, התאמת גרף וחיתוך", "confidence": "high", "note": ""},
-  {"id": "35472-2022-8-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "derivative-graph", "extremum"], "summary": "קיצון לפי גרף נגזרת וחקירת לוגריתם של ריבועית", "confidence": "high", "note": ""}
+  {"id": "35472-2022-8-q1", "topics": ["vectors"], "contents": ["geometric-vectors", "dot-product", "pyramid"], "summary": "פירמידה משולשת: הבעת וקטורים ובדיקת טענות ניצבות", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35472-2022-8-q2", "topics": ["statistics"], "contents": ["regression", "mean", "standard-deviation"], "summary": "פרסום והכנסות: מתאם, קו רגרסיה והמרת מטבע", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35472-2022-8-q3", "topics": ["exponential-functions"], "contents": ["function-investigation", "extremum", "graph-transformation", "area-integral"], "summary": "חקירת פונקציה מעריכית ושטח בין גרף לכפולתו", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35472-2022-8-q4", "topics": ["logarithmic-functions"], "contents": ["extremum", "graph-matching", "parameter", "inequality"], "summary": "פונקציות לוגריתמיות עם פרמטר, התאמת גרף וחיתוך", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35472-2022-8-q5", "topics": ["logarithmic-functions"], "contents": ["function-investigation", "derivative-graph", "extremum"], "summary": "קיצון לפי גרף נגזרת וחקירת לוגריתם של ריבועית", "confidence": "high", "note": "", "difficulty": 3}
 ] }

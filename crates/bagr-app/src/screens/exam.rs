@@ -13,8 +13,8 @@ use std::time::Duration;
 use bagr_core::catalog::{ExamIx, QuestionIx, Small};
 use bagr_core::data::Exam;
 use bagr_core::download::DownloadError;
-use bagr_core::labels::{chapter_label, exam_label, letter, question_label, short_code, short_exam};
-use bagr_core::library::{Library, ReviewReason};
+use bagr_core::labels::{chapter_label, difficulty, exam_label, letter, question_label, short_code, short_exam};
+use bagr_core::library::{LEVELS, Library, ReviewReason};
 use bagr_core::pdfs::PdfKind;
 use bagr_core::search::Filter;
 use bagr_core::sheet::Item;
@@ -26,7 +26,7 @@ use crate::pictures::{NoPicture, Picture, Subject, Ticket};
 use crate::shortcuts::latin;
 use crate::tabs::{Content, TEST, TabId};
 use crate::words::{num, questions};
-use crate::{ExamBox, ExamFile, ExamNotice, ExamPage, ExamSideItem, ExamSolution, ExamTag, ExamView};
+use crate::{ExamBox, ExamFile, ExamNotice, ExamPage, ExamSideItem, ExamSolution, ExamTag, ExamView, LevelStep};
 use geometry::Column;
 use solution::Plan;
 
@@ -170,6 +170,11 @@ pub fn wire(app: &App) {
     on!(on_edit, |a, row, on| edit(&a, on.then_some(row as usize)));
     on!(on_confirm, |a, row| with_question(row, |q| a.edit_tags(q, |lib| lib.confirm_tags(q))));
     on!(on_revert, |a, row| with_question(row, |q| a.edit_tags(q, |lib| lib.revert_tags(q))));
+    let step = |level: u8| LevelStep { level: level.into(), text: difficulty(level).into(), ..Default::default() };
+    view.set_levels(ModelRc::new(VecModel::from_iter((1..=LEVELS).map(step))));
+    on!(on_set_level, |a, row, level| {
+        with_question(row, |q| a.edit_tags(q, |lib| lib.set_difficulty(q, level as u8)));
+    });
     on!(on_set_summary, |a, row, text| {
         with_question(row, |q| a.edit_tags(q, |lib| lib.set_summary(q, text.into())));
     });
@@ -485,6 +490,9 @@ fn refresh(app: &App) {
             topic_match: topics.iter().any(|t| t.r#match),
             chapter: name.into(),
             chapter_about: about.into(),
+            level: tags.difficulty.into(),
+            level_text: difficulty(tags.difficulty).into(),
+            level_match: is_match && filter.levels.contains(&tags.difficulty),
             hidden_tags: if fold { contents.len() - TAGS } else { 0 } as i32,
             tags: keep(&old.tags, shown),
             r#match: is_match,

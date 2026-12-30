@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35003-2008-6", "questions": [
-  {"id": "35003-2008-6-q1", "topics": ["word-problems"], "contents": ["percentages", "area-perimeter"], "summary": "שינוי צלעות מלבן באחוזים והשוואת השטחים", "confidence": "high", "note": ""},
-  {"id": "35003-2008-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "אלכסוני מעוין, נקודת מפגשם ושטחו", "confidence": "high", "note": ""},
-  {"id": "35003-2008-6-q3", "topics": ["quadratic-functions"], "contents": ["parameter", "parabola-graph", "area-integral"], "summary": "פרבולה עם פרמטר ושטח מעל ומתחת לציר x", "confidence": "high", "note": ""},
-  {"id": "35003-2008-6-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum"], "summary": "תחום, אסימפטוטות וקיצון של פונקציה רציונלית", "confidence": "high", "note": ""},
-  {"id": "35003-2008-6-q5", "topics": ["quadratic-functions"], "contents": ["optimization", "parabola-graph"], "summary": "קטע אנכי מינימלי בין שתי פרבולות", "confidence": "high", "note": ""},
-  {"id": "35003-2008-6-q6", "topics": ["polynomial-functions"], "contents": ["tangent-line", "area-integral"], "summary": "שטח בין פונקציה ממעלה שלישית למשיק שלה", "confidence": "high", "note": ""}
+  {"id": "35003-2008-6-q1", "topics": ["word-problems"], "contents": ["percentages", "area-perimeter"], "summary": "שינוי צלעות מלבן באחוזים והשוואת השטחים", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35003-2008-6-q2", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram", "area-perimeter"], "summary": "אלכסוני מעוין, נקודת מפגשם ושטחו", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35003-2008-6-q3", "topics": ["quadratic-functions"], "contents": ["parameter", "parabola-graph", "area-integral"], "summary": "פרבולה עם פרמטר ושטח מעל ומתחת לציר x", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35003-2008-6-q4", "topics": ["rational-functions"], "contents": ["function-investigation", "asymptote", "extremum"], "summary": "תחום, אסימפטוטות וקיצון של פונקציה רציונלית", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35003-2008-6-q5", "topics": ["quadratic-functions"], "contents": ["optimization", "parabola-graph"], "summary": "קטע אנכי מינימלי בין שתי פרבולות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35003-2008-6-q6", "topics": ["polynomial-functions"], "contents": ["tangent-line", "area-integral"], "summary": "שטח בין פונקציה ממעלה שלישית למשיק שלה", "confidence": "high", "note": "", "difficulty": 4}
 ] }

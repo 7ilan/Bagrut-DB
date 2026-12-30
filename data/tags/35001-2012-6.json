@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35001-2012-6", "questions": [
-  {"id": "35001-2012-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "system-of-equations"], "summary": "נקודות חיתוך של פרבולה וישר ודוגמאות לערכים", "confidence": "high", "note": ""},
-  {"id": "35001-2012-6-q2", "topics": ["graph-reading", "financial-mathematics"], "contents": ["reading-graph", "linear-function-graph"], "summary": "השוואת הצעות מחיר של קבלני גינון לפי גרפים", "confidence": "high", "note": ""},
-  {"id": "35001-2012-6-q3", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "system-of-equations"], "summary": "קדקודים ושטח משולש בין שני ישרים וציר", "confidence": "high", "note": ""},
-  {"id": "35001-2012-6-q4", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry", "area-perimeter"], "summary": "היקף מעוין וקטע לפי גובה וזווית חדה", "confidence": "high", "note": ""},
-  {"id": "35001-2012-6-q5", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "median-mode"], "summary": "ממוצע, שכיח והסתברות לפי דיאגרמת מקלות", "confidence": "high", "note": ""},
-  {"id": "35001-2012-6-q6", "topics": ["probability"], "contents": ["independent-events"], "summary": "הסתברויות לסכומים בהטלת שתי קוביות משחק", "confidence": "high", "note": ""}
+  {"id": "35001-2012-6-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph", "system-of-equations"], "summary": "נקודות חיתוך של פרבולה וישר ודוגמאות לערכים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35001-2012-6-q2", "topics": ["graph-reading", "financial-mathematics"], "contents": ["reading-graph", "linear-function-graph"], "summary": "השוואת הצעות מחיר של קבלני גינון לפי גרפים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35001-2012-6-q3", "topics": ["analytic-geometry"], "contents": ["line", "area-perimeter", "system-of-equations"], "summary": "קדקודים ושטח משולש בין שני ישרים וציר", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35001-2012-6-q4", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "right-triangle-trigonometry", "area-perimeter"], "summary": "היקף מעוין וקטע לפי גובה וזווית חדה", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35001-2012-6-q5", "topics": ["statistics", "probability"], "contents": ["chart", "mean", "median-mode"], "summary": "ממוצע, שכיח והסתברות לפי דיאגרמת מקלות", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35001-2012-6-q6", "topics": ["probability"], "contents": ["independent-events"], "summary": "הסתברויות לסכומים בהטלת שתי קוביות משחק", "confidence": "high", "note": "", "difficulty": 2}
 ] }

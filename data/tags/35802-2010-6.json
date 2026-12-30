@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35802-2010-6", "questions": [
-  {"id": "35802-2010-6-q1", "topics": ["algebra"], "contents": ["linear-equation"], "summary": "פתרון משוואה עם שברים שבמכנה ביטויים אלגבריים", "confidence": "high", "note": ""},
-  {"id": "35802-2010-6-q2", "topics": ["growth-decay"], "contents": ["doubling-time", "population-growth"], "summary": "חיידקים שמתחלקים כל חצי שעה: כמות אחרי ולפני", "confidence": "high", "note": ""},
-  {"id": "35802-2010-6-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "חיסכון שבועי שגדל בקבוע: מספר השבועות לסכום כולל", "confidence": "high", "note": ""},
-  {"id": "35802-2010-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "מרחק נקודה משוק של זווית לפי מרחקה מהשוק האחרת", "confidence": "high", "note": ""},
-  {"id": "35802-2010-6-q5", "topics": ["solid-trigonometry"], "contents": ["box", "angle-in-space", "right-triangle-trigonometry"], "summary": "תיבה: גובה לפי זווית אלכסון פאה, ואלכסון פאה נוספת", "confidence": "high", "note": ""},
-  {"id": "35802-2010-6-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "השוואת הצלחה בשני מבחנים לפי ציוני תקן", "confidence": "high", "note": ""}
+  {"id": "35802-2010-6-q1", "topics": ["algebra"], "contents": ["linear-equation"], "summary": "פתרון משוואה עם שברים שבמכנה ביטויים אלגבריים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35802-2010-6-q2", "topics": ["growth-decay"], "contents": ["doubling-time", "population-growth"], "summary": "חיידקים שמתחלקים כל חצי שעה: כמות אחרי ולפני", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35802-2010-6-q3", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "חיסכון שבועי שגדל בקבוע: מספר השבועות לסכום כולל", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2010-6-q4", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "right-triangle"], "summary": "מרחק נקודה משוק של זווית לפי מרחקה מהשוק האחרת", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35802-2010-6-q5", "topics": ["solid-trigonometry"], "contents": ["box", "angle-in-space", "right-triangle-trigonometry"], "summary": "תיבה: גובה לפי זווית אלכסון פאה, ואלכסון פאה נוספת", "confidence": "high", "note": "", "difficulty": 5},
+  {"id": "35802-2010-6-q6", "topics": ["statistics"], "contents": ["normal-distribution", "standard-deviation"], "summary": "השוואת הצלחה בשני מבחנים לפי ציוני תקן", "confidence": "high", "note": "", "difficulty": 2}
 ] }

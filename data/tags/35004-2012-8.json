@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35004-2012-8", "questions": [
-  {"id": "35004-2012-8-q1", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "cosine-law", "sine-law"], "summary": "מעוין ואמצע צלע: אורכי קטעים וזווית", "confidence": "high", "note": ""},
-  {"id": "35004-2012-8-q2", "topics": ["trigonometric-functions"], "contents": ["tangent-line", "area-integral"], "summary": "משיק לגרף סינוס המקביל לישר ושטח לידו", "confidence": "high", "note": ""},
-  {"id": "35004-2012-8-q3", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote"], "summary": "חקירת מנה של שורש ב־x וישרים אנכיים שאינם חותכים", "confidence": "high", "note": ""},
-  {"id": "35004-2012-8-q4", "topics": ["exponential-functions", "growth-decay"], "contents": ["tangent-line", "percentages", "compound-interest"], "summary": "משיק אופקי לפונקציה מעריכית ואחוז עליית מחיר דירה", "confidence": "high", "note": ""},
-  {"id": "35004-2012-8-q5", "topics": ["rational-functions"], "contents": ["graph-matching", "area-integral", "definite-integral"], "summary": "התאמת גרפים נגדיים ושטח ביניהם לבין שני ישרים", "confidence": "high", "note": ""}
+  {"id": "35004-2012-8-q1", "topics": ["plane-trigonometry"], "contents": ["parallelogram", "cosine-law", "sine-law"], "summary": "מעוין ואמצע צלע: אורכי קטעים וזווית", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35004-2012-8-q2", "topics": ["trigonometric-functions"], "contents": ["tangent-line", "area-integral"], "summary": "משיק לגרף סינוס המקביל לישר ושטח לידו", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2012-8-q3", "topics": ["root-functions"], "contents": ["function-investigation", "asymptote"], "summary": "חקירת מנה של שורש ב־x וישרים אנכיים שאינם חותכים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2012-8-q4", "topics": ["exponential-functions", "growth-decay"], "contents": ["tangent-line", "percentages", "compound-interest"], "summary": "משיק אופקי לפונקציה מעריכית ואחוז עליית מחיר דירה", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35004-2012-8-q5", "topics": ["rational-functions"], "contents": ["graph-matching", "area-integral", "definite-integral"], "summary": "התאמת גרפים נגדיים ושטח ביניהם לבין שני ישרים", "confidence": "high", "note": "", "difficulty": 2}
 ] }

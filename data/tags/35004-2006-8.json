@@ -1,7 +1,7 @@
 { "schema": 1, "exam_id": "35004-2006-8", "questions": [
-  {"id": "35004-2006-8-q1", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "sine-law", "trapezoid", "parallelogram"], "summary": "טרפז הבנוי על מלבן: חישוב אורכים וזווית", "confidence": "high", "note": ""},
-  {"id": "35004-2006-8-q2", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "trigonometric-equation"], "summary": "קיצון מוחלט וסקיצה של פונקציה טריגונומטרית בקטע", "confidence": "high", "note": ""},
-  {"id": "35004-2006-8-q3", "topics": ["growth-decay"], "contents": ["compound-interest", "percentages", "exponential-equation"], "summary": "אחוז הגידול השנתי של כסף בשני בנקים", "confidence": "high", "note": ""},
-  {"id": "35004-2006-8-q4", "topics": ["root-functions", "rational-functions"], "contents": ["area-integral", "parameter"], "summary": "מציאת גבול שטח התחום על ידי פונקציית שורש ופונקציה רציונלית", "confidence": "high", "note": ""},
-  {"id": "35004-2006-8-q5", "topics": ["logarithmic-functions"], "contents": ["extremum", "parameter", "inequality"], "summary": "פרמטר לפי ערך קיצון של פונקציה עם ln ואי שוויון לוגריתמי", "confidence": "high", "note": ""}
+  {"id": "35004-2006-8-q1", "topics": ["plane-trigonometry"], "contents": ["cosine-law", "sine-law", "trapezoid", "parallelogram"], "summary": "טרפז הבנוי על מלבן: חישוב אורכים וזווית", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35004-2006-8-q2", "topics": ["trigonometric-functions"], "contents": ["function-investigation", "extremum", "trigonometric-equation"], "summary": "קיצון מוחלט וסקיצה של פונקציה טריגונומטרית בקטע", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2006-8-q3", "topics": ["growth-decay"], "contents": ["compound-interest", "percentages", "exponential-equation"], "summary": "אחוז הגידול השנתי של כסף בשני בנקים", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35004-2006-8-q4", "topics": ["root-functions", "rational-functions"], "contents": ["area-integral", "parameter"], "summary": "מציאת גבול שטח התחום על ידי פונקציית שורש ופונקציה רציונלית", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35004-2006-8-q5", "topics": ["logarithmic-functions"], "contents": ["extremum", "parameter", "inequality"], "summary": "פרמטר לפי ערך קיצון של פונקציה עם ln ואי שוויון לוגריתמי", "confidence": "high", "note": "", "difficulty": 4}
 ] }

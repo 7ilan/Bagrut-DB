@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35801-2014-6", "questions": [
-  {"id": "35801-2014-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations"], "summary": "מספר המבוגרים והילדים לפי תשלום הכניסה למוזאון", "confidence": "high", "note": ""},
-  {"id": "35801-2014-6-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "קריאת גרף מרחק־זמן של רכבת עם עצירה", "confidence": "high", "note": ""},
-  {"id": "35801-2014-6-q3", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram"], "summary": "מקבילית במערכת צירים: קדקוד, שיפועים ומשוואת צלע", "confidence": "high", "note": ""},
-  {"id": "35801-2014-6-q4", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "איברים וסכום בסדרה חשבונית לפי איבר והפרש", "confidence": "high", "note": ""},
-  {"id": "35801-2014-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "angle-bisector", "right-triangle"], "summary": "צלע, קטע וחוצה זווית במשולש ישר־זווית", "confidence": "high", "note": ""},
-  {"id": "35801-2014-6-q6", "topics": ["probability"], "contents": ["simple-probability", "independent-events", "tree-diagram"], "summary": "הוצאת כדורים צבעוניים מקופסה עם החזרה", "confidence": "high", "note": ""}
+  {"id": "35801-2014-6-q1", "topics": ["word-problems"], "contents": ["buying-selling", "system-of-equations"], "summary": "מספר המבוגרים והילדים לפי תשלום הכניסה למוזאון", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35801-2014-6-q2", "topics": ["graph-reading"], "contents": ["reading-graph", "motion"], "summary": "קריאת גרף מרחק־זמן של רכבת עם עצירה", "confidence": "high", "note": "", "difficulty": 1},
+  {"id": "35801-2014-6-q3", "topics": ["analytic-geometry"], "contents": ["line", "parallelogram"], "summary": "מקבילית במערכת צירים: קדקוד, שיפועים ומשוואת צלע", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35801-2014-6-q4", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "איברים וסכום בסדרה חשבונית לפי איבר והפרש", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35801-2014-6-q5", "topics": ["plane-trigonometry"], "contents": ["right-triangle-trigonometry", "angle-bisector", "right-triangle"], "summary": "צלע, קטע וחוצה זווית במשולש ישר־זווית", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35801-2014-6-q6", "topics": ["probability"], "contents": ["simple-probability", "independent-events", "tree-diagram"], "summary": "הוצאת כדורים צבעוניים מקופסה עם החזרה", "confidence": "high", "note": "", "difficulty": 3}
 ] }

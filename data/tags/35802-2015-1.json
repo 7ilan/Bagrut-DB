@@ -1,8 +1,8 @@
 { "schema": 1, "exam_id": "35802-2015-1", "questions": [
-  {"id": "35802-2015-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph"], "summary": "פרבולה וישר אופקי: נקודות חיתוך, קדקוד ואורך מאונך", "confidence": "high", "note": ""},
-  {"id": "35802-2015-1-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "עמודי קיר תמיכה בגבהים יורדים: מספרם, אורך כולל ועלות", "confidence": "high", "note": ""},
-  {"id": "35802-2015-1-q3", "topics": ["financial-mathematics", "growth-decay"], "contents": ["percentages"], "summary": "משכורות הגדלות באחוז קבוע: אחוז, סכום עתידי ומספר שנים", "confidence": "high", "note": ""},
-  {"id": "35802-2015-1-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry", "isosceles-triangle"], "summary": "טרפז שווה שוקיים עם שלוש צלעות שוות: זוויות וגובה", "confidence": "high", "note": ""},
-  {"id": "35802-2015-1-q5", "topics": ["probability"], "contents": ["binomial", "tree-diagram"], "summary": "תרופה לשלושה חולים: הסתברות שכולם או אף אחד יחלימו", "confidence": "high", "note": ""},
-  {"id": "35802-2015-1-q6", "topics": ["statistics"], "contents": ["normal-distribution", "mean", "standard-deviation"], "summary": "תנובת חלב מתפלגת נורמלית: ממוצע, סטיית תקן ואחוז", "confidence": "high", "note": ""}
+  {"id": "35802-2015-1-q1", "topics": ["quadratic-functions"], "contents": ["parabola-graph", "linear-function-graph"], "summary": "פרבולה וישר אופקי: נקודות חיתוך, קדקוד ואורך מאונך", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35802-2015-1-q2", "topics": ["sequences"], "contents": ["arithmetic-sequence", "sequence-sum"], "summary": "עמודי קיר תמיכה בגבהים יורדים: מספרם, אורך כולל ועלות", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2015-1-q3", "topics": ["financial-mathematics", "growth-decay"], "contents": ["percentages"], "summary": "משכורות הגדלות באחוז קבוע: אחוז, סכום עתידי ומספר שנים", "confidence": "high", "note": "", "difficulty": 2},
+  {"id": "35802-2015-1-q4", "topics": ["plane-trigonometry"], "contents": ["trapezoid", "right-triangle-trigonometry", "isosceles-triangle"], "summary": "טרפז שווה שוקיים עם שלוש צלעות שוות: זוויות וגובה", "confidence": "high", "note": "", "difficulty": 4},
+  {"id": "35802-2015-1-q5", "topics": ["probability"], "contents": ["binomial", "tree-diagram"], "summary": "תרופה לשלושה חולים: הסתברות שכולם או אף אחד יחלימו", "confidence": "high", "note": "", "difficulty": 3},
+  {"id": "35802-2015-1-q6", "topics": ["statistics"], "contents": ["normal-distribution", "mean", "standard-deviation"], "summary": "תנובת חלב מתפלגת נורמלית: ממוצע, סטיית תקן ואחוז", "confidence": "high", "note": "", "difficulty": 2}
 ] }
