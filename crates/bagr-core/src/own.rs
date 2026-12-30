@@ -12,6 +12,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::data::*;
 use crate::geom::Segment;
+use crate::state::write_file;
 
 const PREFIX: &str = "own-";
 /// Of a question without a box that is wider.
@@ -216,15 +217,37 @@ impl OwnExams {
         }
         fs::create_dir_all(&self.dir)?;
         if let Some(pdf) = pdf {
-            self.write(&self.pdf(&exam.id), pdf)?;
+            write_file(&self.pdf(&exam.id), pdf)?;
         }
-        self.write(&self.file(&exam.id, "json"), &serde_json::to_vec(exam)?)
+        write_file(&self.file(&exam.id, "json"), &serde_json::to_vec(exam)?)
     }
 
-    fn write(&self, to: &Path, bytes: &[u8]) -> io::Result<()> {
-        let tmp = to.with_extension(format!("tmp-{}", std::process::id()));
-        let written = fs::write(&tmp, bytes).and_then(|()| crate::state::replace(&tmp, to));
-        written.inspect_err(|_| drop(fs::remove_file(&tmp)))
+    /// For a backup: every exam that can be used, by id, as its description is on disk.
+    pub fn files(&self) -> Vec<(String, Vec<u8>)> {
+        let Ok(files) = fs::read_dir(&self.dir) else { return Vec::new() };
+        let ids = files.flatten().filter_map(|f| Some(f.file_name().to_str()?.strip_suffix(".json")?.to_owned()));
+        ids.filter_map(|id| {
+            let json = fs::read(self.file(&id, "json")).ok()?;
+            let e: OwnExam = serde_json::from_slice(&json).ok()?;
+            (e.id == id && e.is_sound() && self.pdf(&id).is_file()).then_some((id, json))
+        })
+        .collect()
+    }
+
+    /// An exam out of a backup. One that is here already gives way only if none of its questions would be lost. False if
+    /// it was not taken because it cannot be used.
+    pub fn take_in(&self, id: &str, json: &[u8], pdf: &[u8]) -> io::Result<bool> {
+        let usable = |e: &OwnExam| e.id == id && e.is_sound();
+        let Some(new) = serde_json::from_slice::<OwnExam>(json).ok().filter(usable) else { return Ok(false) };
+        if !pdf.starts_with(b"%PDF") {
+            return Ok(false);
+        }
+        let here = fs::read(self.file(id, "json")).ok().and_then(|b| serde_json::from_slice::<OwnExam>(&b).ok());
+        let has = |q: &OwnQuestion| new.questions.iter().any(|n| n.id == q.id);
+        if here.filter(usable).is_none_or(|h| h != new && h.questions.iter().all(has)) {
+            self.save(&new, Some(pdf))?;
+        }
+        Ok(true)
     }
 
     /// Deletes all but the questions that `used` names. Can be undone with [`Self::restore`] until the program starts
@@ -289,12 +312,16 @@ pub fn trim(rect: [f32; 4], scale: f32, ink: impl Fn(u32, u32) -> bool) -> Optio
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::catalog::Catalog;
     use crate::labels::{exam_label, source_label};
     use crate::table::Table;
     use crate::testutil::*;
+
+    pub fn save_one(root: &Path) {
+        OwnExams::at(root).save(&own(), Some(b"%PDF")).unwrap();
+    }
 
     fn own() -> OwnExam {
         let question = |n: u32, x: f32| OwnQuestion {

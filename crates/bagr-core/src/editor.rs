@@ -685,7 +685,7 @@ fn set_numbers(items: &mut [Item], new: impl IntoIterator<Item = u32>) {
 }
 
 /// A chapter of small questions, by its heading.
-fn is_of_small(title: &str) -> bool {
+pub(crate) fn is_of_small(title: &str) -> bool {
     title.contains("שאלות קצרות")
 }
 

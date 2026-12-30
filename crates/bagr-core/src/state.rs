@@ -11,6 +11,7 @@ use std::time::{Duration, SystemTime};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 
 use crate::editor::{DEFAULT_TITLE, SheetDoc, free_name};
+use crate::favourites::Favourites;
 use crate::library::TagOverlay;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -158,6 +159,14 @@ impl Store {
     }
     pub fn save_tag_edits(&self, o: &TagOverlay) -> Result<(), StateError> {
         save(&self.dir.join("tag-edits.json"), o)
+    }
+
+    /// See [`Self::load_settings`] about errors.
+    pub fn load_favourites(&self) -> Result<Loaded<Favourites>, StateError> {
+        load_or_default(&self.dir.join("favourites.json"))
+    }
+    pub fn save_favourites(&self, f: &Favourites) -> Result<(), StateError> {
+        save(&self.dir.join("favourites.json"), f)
     }
 
     fn sheet_path(&self, id: &str, deleted: bool) -> Result<PathBuf, StateError> {
@@ -350,6 +359,13 @@ fn save<T: Serialize>(path: &Path, value: &T) -> Result<(), StateError> {
         })
     };
     write().map_err(|error| StateError::Io { path: path.to_owned(), error })
+}
+
+/// Writes beside the target and then takes its place.
+pub(crate) fn write_file(to: &Path, bytes: &[u8]) -> io::Result<()> {
+    let tmp = to.with_extension(format!("tmp-{}", std::process::id()));
+    let written = fs::write(&tmp, bytes).and_then(|()| replace(&tmp, to));
+    written.inspect_err(|_| drop(fs::remove_file(&tmp)))
 }
 
 /// Rename over the target. Virus scanners and indexers hold new files open for a moment, so try a few times.
