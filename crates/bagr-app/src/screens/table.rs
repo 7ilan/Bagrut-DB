@@ -9,7 +9,7 @@ use std::cell::RefCell;
 use std::collections::BTreeSet;
 use std::rc::Rc;
 
-use bagr_core::catalog::{Catalog, ExamIx};
+use bagr_core::catalog::{Catalog, ExamIx, Solved};
 use bagr_core::labels::{Sitting as Season, exam_label, short_code, units_label};
 use bagr_core::search::{Filter, Match, YearFilter};
 use bagr_core::table::{Cell, Table};
@@ -18,7 +18,7 @@ use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 
 use crate::app::{App, Event};
 use crate::words::{num, questions};
-use crate::{CellLook, Choice, ExamCell, OwnExam, Paper, Pill, PillGroup, Sitting, TableSize, TableView, UnitBand};
+use crate::{CellLook, Choice, ExamCell, OwnExam, Paper, Pill, PillGroup, Sitting, Solution, TableSize, TableView, UnitBand};
 
 /// The contents that are offered at first.
 const COMMON: [&str; 10] = [
@@ -529,10 +529,20 @@ fn refresh(app: &App) {
         let hits = results.exams.iter().filter(|h| h.matched > 0);
         let (found, exams) = hits.fold((0, 0), |(q, e), h| (q + h.matched, e + 1));
         view.set_filtered(on);
+        // What was looked for instead of a misspelled word is what the title says.
+        let mut meant = filter.clone();
+        if let Some(text) = &results.corrected {
+            meant.text.clone_from(text);
+        }
         view.set_title(
-            if on { words::answer(&filter, &lib, found as usize, exams) } else { "כל הבגרויות".into() }.into(),
+            if on { words::answer(&meant, &lib, found as usize, exams) } else { "כל הבגרויות".into() }.into(),
         );
-        view.set_hint(if on { "" } else { "לוחצים על בגרות כדי לראות את השאלות שלה" }.into());
+        let hint = match &results.corrected {
+            Some(_) => format!("לא מצאנו \"\u{2068}{}\u{2069}\"", filter.text.trim()),
+            None if on => String::new(),
+            None => "לוחצים על בגרות כדי לראות את השאלות שלה".into(),
+        };
+        view.set_hint(hint.into());
 
         s.show_contents(c, &filter, &results.facets);
         s.show_topics(c, &filter, &results.facets);
@@ -641,7 +651,11 @@ impl State {
                     let cell = if pages { Cell { total: 0, ..cell } } else { cell };
                     let text = if cell.total == 0 { "בגרות".into() } else { questions(count as usize) };
                     let short = if cell.total == 0 { "–".into() } else { count.to_string() };
-                    let solution = c.exam_solution(cell.exam).is_some();
+                    let solution = match c.solved(cell.exam) {
+                        Solved::No => Solution::None,
+                        Solved::Partly => Solution::Part,
+                        Solved::Fully => Solution::All,
+                    };
                     let old = model.iter().find(|m| m.exam == exam.id.as_str());
                     let fresh = look == CellLook::Match && old.as_ref().is_some_and(|o| o.look != CellLook::Match);
                     any_fresh |= fresh;

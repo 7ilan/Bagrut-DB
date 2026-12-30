@@ -143,6 +143,14 @@ pub struct QuestionSolution<'a> {
     pub solution: &'a Solution,
 }
 
+/// Of how many questions of an exam there is an official solution, in its own file or in that of an identical question.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Solved {
+    No,
+    Partly,
+    Fully,
+}
+
 #[derive(Debug, Clone, Default)]
 pub struct Catalog {
     exams: Vec<Exam>,
@@ -156,6 +164,7 @@ pub struct Catalog {
     taxonomy: Taxonomy,
     /// By exam.
     solutions: Vec<Option<Solution>>,
+    solved: Vec<Solved>,
 }
 
 impl Catalog {
@@ -246,7 +255,8 @@ impl Catalog {
                 solutions[ix.0 as usize] = Solution::new(entry);
             }
         }
-        Catalog {
+        let mut catalog = Catalog {
+            solved: Vec::new(),
             solutions,
             exams,
             instructions,
@@ -256,7 +266,30 @@ impl Catalog {
             exam_ids,
             question_ids,
             taxonomy: bundle.taxonomy,
+        };
+        catalog.solved = (0..catalog.exams.len()).map(|e| catalog.count_solved(ExamIx(e as u32))).collect();
+        catalog
+    }
+
+    fn count_solved(&self, exam: ExamIx) -> Solved {
+        let all = self.questions_of(exam).filter(|&q| !self.question(q).is_page());
+        let (mut yes, mut no) = (false, false);
+        for q in all {
+            match self.question_solution(q) {
+                Some(_) => yes = true,
+                None => no = true,
+            }
         }
+        match (yes, no) {
+            (true, true) => Solved::Partly,
+            (true, false) => Solved::Fully,
+            // Not divided into questions: whatever there is is for all of it.
+            (false, false) if self.exam_solution(exam).is_some() => Solved::Fully,
+            _ => Solved::No,
+        }
+    }
+    pub fn solved(&self, exam: ExamIx) -> Solved {
+        self.solved[exam.0 as usize]
     }
 
     /// Newest first.

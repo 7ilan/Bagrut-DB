@@ -86,7 +86,7 @@ impl Library {
         &self.overlay
     }
     pub fn search(&self, filter: &Filter) -> SearchResults {
-        self.index.search(&self.catalog, filter)
+        self.index.search(&self.catalog, filter, |q| tagged(&self.catalog, &self.overlay, q))
     }
     pub fn tags(&self, q: QuestionIx) -> EffectiveTags<'_> {
         effective(&self.catalog, &self.overlay, q)

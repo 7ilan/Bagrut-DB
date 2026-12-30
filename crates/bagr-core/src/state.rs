@@ -9,7 +9,7 @@ use std::time::{Duration, SystemTime};
 
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 
-use crate::editor::SheetDoc;
+use crate::editor::{DEFAULT_TITLE, SheetDoc, free_name};
 use crate::library::TagOverlay;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -113,6 +113,17 @@ pub struct SheetSummary {
     pub modified: SystemTime,
 }
 
+/// The saved tests, and what happened to damaged ones on the way.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct SheetList {
+    /// Last changed first.
+    pub sheets: Vec<SheetSummary>,
+    /// Names of tests whose file was damaged and that came back from their second copy.
+    pub restored: Vec<String>,
+    /// How many were damaged and had no second copy. Their files are kept.
+    pub lost: usize,
+}
+
 #[derive(Debug, Clone)]
 pub struct Store {
     dir: PathBuf,
@@ -158,15 +169,15 @@ impl Store {
         Ok(self.dir.join(folder).join(format!("{id}.json")))
     }
 
-    /// Saved sheets, last changed first. Damaged files are skipped here and set aside when opened.
-    pub fn list_sheets(&self) -> Result<Vec<SheetSummary>, StateError> {
+    /// Every saved test. A damaged one comes back from its second copy, and one that has none yet gets it.
+    pub fn list_sheets(&self) -> Result<SheetList, StateError> {
         let dir = self.dir.join("sheets");
         let entries = match fs::read_dir(&dir) {
             Ok(e) => e,
-            Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(Vec::new()),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(SheetList::default()),
             Err(error) => return Err(StateError::Io { path: dir, error }),
         };
-        let mut out = Vec::new();
+        let mut out = SheetList::default();
         for entry in entries.flatten() {
             let path = entry.path();
             let (Some(id), Some("json")) =
@@ -174,27 +185,79 @@ impl Store {
             else {
                 continue;
             };
-            let Some(Ok(doc)) = fs::read(&path).ok().map(|b| parse::<SheetDoc>(&b)) else { continue };
-            out.push(SheetSummary {
+            let doc = match self.load_sheet(id) {
+                Ok(Loaded { value, set_aside }) => {
+                    if set_aside.is_some() {
+                        out.restored.push(value.display_name().to_owned());
+                    }
+                    value
+                }
+                Err(StateError::Corrupt { .. }) => {
+                    out.lost += 1;
+                    continue;
+                }
+                Err(_) => continue,
+            };
+            out.sheets.push(SheetSummary {
                 id: id.to_owned(),
                 name: doc.display_name().to_owned(),
-                questions: doc.sheet.items.iter().filter(|i| i.number().is_some()).count(),
-                modified: entry.metadata().and_then(|m| m.modified()).unwrap_or(SystemTime::UNIX_EPOCH),
+                questions: doc.sheet.question_count(),
+                modified: fs::metadata(&path).and_then(|m| m.modified()).unwrap_or(SystemTime::UNIX_EPOCH),
                 subtitle: doc.sheet.subtitle,
             });
         }
-        out.sort_by(|a, b| b.modified.cmp(&a.modified).then_with(|| b.id.cmp(&a.id)));
+        out.sheets.sort_by(|a, b| b.modified.cmp(&a.modified).then_with(|| b.id.cmp(&a.id)));
         Ok(out)
     }
-    pub fn load_sheet(&self, id: &str) -> Result<SheetDoc, StateError> {
+    fn copy_path(&self, id: &str) -> PathBuf {
+        self.dir.join("sheet-copies").join(format!("{id}.json"))
+    }
+    /// `set_aside` names the damaged file if the test came back from its second copy.
+    pub fn load_sheet(&self, id: &str) -> Result<Loaded<SheetDoc>, StateError> {
         let path = self.sheet_path(id, false)?;
-        let mut doc: SheetDoc = load(&path)?.ok_or_else(|| StateError::NotFound(id.to_owned()))?;
+        let copy = self.copy_path(id);
+        let (mut value, set_aside) = match load::<SheetDoc>(&path) {
+            Ok(doc) => (doc.ok_or_else(|| StateError::NotFound(id.to_owned()))?, None),
+            Err(StateError::Corrupt { kept_at, reason }) => {
+                let second = fs::read(&copy).ok().and_then(|b| parse::<SheetDoc>(&b).ok());
+                let Some(doc) = second else { return Err(StateError::Corrupt { kept_at, reason }) };
+                fs::copy(&copy, &path).map_err(|error| StateError::Io { path: path.clone(), error })?;
+                (doc, Some(kept_at))
+            }
+            Err(e) => return Err(e),
+        };
+        if set_aside.is_none() && !copy.exists() {
+            // A second copy is of help only later: without it the test is here all the same.
+            let _ = copy.parent().map_or(Ok(()), fs::create_dir_all).and_then(|()| fs::copy(&path, &copy).map(drop));
+        }
         // The file name decides, so that a file copied by hand does not save over the original.
-        doc.sheet.id = id.to_owned();
-        Ok(doc)
+        value.sheet.id = id.to_owned();
+        Ok(Loaded { value, set_aside })
     }
     pub fn save_sheet(&self, doc: &SheetDoc) -> Result<(), StateError> {
-        save(&self.sheet_path(&doc.sheet.id, false)?, doc)
+        save(&self.sheet_path(&doc.sheet.id, false)?, doc)?;
+        // Written on its own and not copied, so that damage to the one is not in the other.
+        let _ = save(&self.copy_path(&doc.sheet.id), doc);
+        Ok(())
+    }
+
+    /// Tests from before they were called `מבחן 1`, `מבחן 2`… that nobody named or titled: they get such names, the
+    /// oldest first, and keep their dates.
+    pub fn name_old_sheets(&self) -> Result<(), StateError> {
+        let list = self.list_sheets()?.sheets;
+        let mut names: Vec<String> = list.iter().map(|s| s.name.clone()).collect();
+        for old in list.iter().rev().filter(|s| s.name == DEFAULT_TITLE && s.questions > 0) {
+            let mut doc = self.load_sheet(&old.id)?.value;
+            if !doc.name.trim().is_empty() {
+                continue;
+            }
+            doc.name = free_name(&names);
+            names.push(doc.name.clone());
+            self.save_sheet(&doc)?;
+            let file = fs::File::options().write(true).open(self.sheet_path(&old.id, false)?);
+            let _ = file.and_then(|f| f.set_modified(old.modified));
+        }
+        Ok(())
     }
     /// Moves the sheet to `deleted-sheets`, from where [`Self::restore_sheet`] brings it back.
     pub fn delete_sheet(&self, id: &str) -> Result<(), StateError> {
@@ -209,7 +272,11 @@ impl Store {
             return Err(StateError::NotFound(id.to_owned()));
         }
         let moved = to.parent().map_or(Ok(()), fs::create_dir_all).and_then(|()| replace(&from, &to));
-        moved.map_err(|error| StateError::Io { path: from, error })
+        moved.map_err(|error| StateError::Io { path: from, error })?;
+        if !restore {
+            let _ = fs::remove_file(self.copy_path(id));
+        }
+        Ok(())
     }
 }
 
@@ -353,7 +420,7 @@ mod tests {
     #[test]
     fn sheets() {
         let (_t, s) = store();
-        assert!(s.list_sheets().unwrap().is_empty());
+        assert!(s.list_sheets().unwrap().sheets.is_empty());
         let mut a = SheetDoc::new(5, "35582");
         a.name = "כיתה יב".into();
         let b = a.duplicate();
@@ -361,22 +428,75 @@ mod tests {
         s.save_sheet(&a).unwrap();
         std::thread::sleep(Duration::from_millis(30));
         s.save_sheet(&b).unwrap();
-        let list = s.list_sheets().unwrap();
+        let list = s.list_sheets().unwrap().sheets;
         assert_eq!(list.iter().map(|x| &x.id).collect::<Vec<_>>(), [&b.sheet.id, &a.sheet.id]);
         assert_eq!(list[0].name, "כיתה יב");
-        assert_eq!(s.load_sheet(&a.sheet.id).unwrap(), a);
+        assert_eq!(s.load_sheet(&a.sheet.id).unwrap().value, a);
 
         s.delete_sheet(&a.sheet.id).unwrap();
         assert!(matches!(s.load_sheet(&a.sheet.id), Err(StateError::NotFound(_))));
         assert!(matches!(s.delete_sheet(&a.sheet.id), Err(StateError::NotFound(_))));
         s.restore_sheet(&a.sheet.id).unwrap();
-        assert_eq!(s.load_sheet(&a.sheet.id).unwrap(), a);
+        assert_eq!(s.load_sheet(&a.sheet.id).unwrap().value, a);
 
         fs::write(s.dir().join("sheets/bad.json"), "nope").unwrap();
-        assert_eq!(s.list_sheets().unwrap().len(), 2);
-        assert!(matches!(s.load_sheet("bad"), Err(StateError::Corrupt { kept_at, .. }) if kept_at.exists()));
+        let list = s.list_sheets().unwrap();
+        assert_eq!((list.sheets.len(), list.lost, list.restored.len()), (2, 1, 0));
+        assert!(s.dir().join("sheets/bad.json.corrupt-1").exists());
+        assert_eq!(s.list_sheets().unwrap().lost, 0, "said once");
         for id in ["", "../x", "a/b", "c:x"] {
             assert!(matches!(s.load_sheet(id), Err(StateError::InvalidId(_))), "{id}");
         }
+    }
+
+    #[test]
+    fn a_damaged_test_comes_back() {
+        let (_t, s) = store();
+        let mut doc = SheetDoc::new(5, "35582");
+        doc.name = "כיתה יב".into();
+        s.save_sheet(&doc).unwrap();
+        let file = s.dir().join("sheets").join(format!("{}.json", doc.sheet.id));
+        for damage in ["", "{ broken", "\0\0\0"] {
+            fs::write(&file, damage).unwrap();
+            let l = s.list_sheets().unwrap();
+            assert_eq!((l.sheets.len(), l.restored, l.lost), (1, vec!["כיתה יב".to_owned()], 0));
+            fs::write(&file, damage).unwrap();
+            let l = s.load_sheet(&doc.sheet.id).unwrap();
+            assert_eq!((&l.value, l.set_aside.is_some_and(|p| p.exists())), (&doc, true));
+            assert_eq!(s.list_sheets().unwrap().restored.len(), 0);
+        }
+        // A test from before there were second copies gets one by being read.
+        fs::remove_dir_all(s.dir().join("sheet-copies")).unwrap();
+        s.list_sheets().unwrap();
+        fs::write(&file, "").unwrap();
+        assert_eq!(s.load_sheet(&doc.sheet.id).unwrap().value, doc);
+        s.delete_sheet(&doc.sheet.id).unwrap();
+        assert!(s.list_sheets().unwrap().sheets.is_empty() && s.load_sheet(&doc.sheet.id).is_err());
+    }
+
+    #[test]
+    fn old_tests_get_names() {
+        let (_t, s) = store();
+        let one = |name: &str, title: &str| {
+            let mut doc = SheetDoc::new(5, "35582");
+            doc.name = name.into();
+            doc.sheet.title = title.into();
+            doc.sheet.items = vec![crate::sheet::Item::Question {
+                uid: 1,
+                question_id: "x".into(),
+                number: 1,
+                title: String::new(),
+            }];
+            s.save_sheet(&doc).unwrap();
+            std::thread::sleep(Duration::from_millis(30));
+            doc.sheet.id
+        };
+        let ids = [one("", DEFAULT_TITLE), one("מבחן 2", "x"), one("", DEFAULT_TITLE), one("", "שלי")];
+        let before = s.list_sheets().unwrap().sheets;
+        s.name_old_sheets().unwrap();
+        let name = |id: &str| s.load_sheet(id).unwrap().value.display_name().to_owned();
+        assert_eq!(ids.map(|id| name(&id)), ["מבחן 1", "מבחן 2", "מבחן 3", "שלי"]);
+        let after = s.list_sheets().unwrap().sheets;
+        assert!(before.iter().zip(&after).all(|(a, b)| (&a.id, a.modified) == (&b.id, b.modified)));
     }
 }

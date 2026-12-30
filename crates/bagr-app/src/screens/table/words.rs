@@ -4,7 +4,7 @@ use bagr_core::labels::{Sitting, short_code};
 use bagr_core::library::Library;
 use bagr_core::search::{Filter, YearFilter};
 
-use crate::CellLook;
+use crate::{CellLook, Solution};
 use crate::words::{exams, num, questions};
 
 /// `3 יחידות`
@@ -24,13 +24,18 @@ pub fn brief_span(from: u16, to: u16) -> String {
 }
 
 /// What a screen reader says for a cell.
-pub fn cell(label: &str, code: &str, count: &str, look: CellLook, solution: bool) -> String {
+pub fn cell(label: &str, code: &str, count: &str, look: CellLook, solution: Solution) -> String {
+    let solution = match solution {
+        Solution::None => "",
+        Solution::Part => ", יש פתרון לחלק מהשאלות",
+        Solution::All => ", יש פתרון",
+    };
     let found = match look {
         CellLook::Match => format!("נמצאו: {count}"),
         CellLook::Faded => format!("{count}, אף אחת לא מתאימה לחיפוש"),
         CellLook::Plain => count.into(),
     };
-    format!("{label}, שאלון {}, {found}{}", num(short_code(code)), if solution { ", יש פתרון" } else { "" })
+    format!("{label}, שאלון {}, {found}{solution}", num(short_code(code)))
 }
 
 /// `אליפסה: 39 שאלות ב־37 בגרויות`
@@ -57,7 +62,7 @@ fn describe(f: &Filter, lib: &Library) -> String {
     let text = f.text.trim();
     if !text.is_empty() {
         // Isolated with its own direction, because it can be anything.
-        parts.push(format!("„\u{2068}{text}\u{2069}”"));
+        parts.push(format!("\"\u{2068}{text}\u{2069}\""));
     }
     if f.needs_review {
         parts.push("תיוג לא ודאי".into());
@@ -101,7 +106,7 @@ mod tests {
             codes: ["35007".to_owned()].into(),
             ..f
         };
-        assert_eq!(plain(answer(&f, &lib, 2, 1)), "אליפסה, „sin”, שאלון 007, משנת 2010: 2 שאלות בבגרות אחת");
+        assert_eq!(plain(answer(&f, &lib, 2, 1)), "אליפסה, \"sin\", שאלון 007, משנת 2010: 2 שאלות בבגרות אחת");
         assert_eq!((plain(brief_span(2004, 2013)), plain(brief_span(2020, 2020))), ("04–13".into(), "2020".into()));
         assert_eq!((plain(span(2004, 2013)), plain(span(2020, 2020))), ("2004–2013".into(), "2020".into()));
     }

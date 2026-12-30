@@ -75,7 +75,7 @@ pub fn hit(page: usize, x: f32, y: f32) -> Option<Part> {
 }
 
 fn is_text(part: Part) -> bool {
-    !matches!(part, Part::Question(_) | Part::Answer(_) | Part::AnswersTitle | Part::PageNumber)
+    !matches!(part, Part::Question(_) | Part::Answer(_) | Part::AnswersTitle | Part::PageNumber | Part::MadeWith)
 }
 
 /// The texts that can be changed, from the first page to the last.
@@ -104,10 +104,11 @@ pub fn refresh(app: &App) {
 
 fn run(app: &App) {
     let looking = app.is_ready() && app.tabs().active().id == TEST;
-    let count = app.ui().global::<TestView>().get_question_count();
+    // The headings of a real exam are worth looking at before there are questions.
+    let shown = app.ui().global::<TestView>().get_question_count() > 0 || app.test().doc().template.is_some();
     let start = with(|s| {
         let p = &mut s.preview;
-        let start = looking && count > 0 && p.stale && !p.running;
+        let start = looking && shown && p.stale && !p.running;
         if start {
             (p.stale, p.running) = (false, true);
         }

@@ -46,7 +46,7 @@ fn hwnd() -> HWND {
     WINDOW.load(Relaxed) as HWND
 }
 
-fn wide(s: &str) -> Vec<u16> {
+pub fn wide(s: &str) -> Vec<u16> {
     s.encode_utf16().chain([0]).collect()
 }
 
@@ -261,6 +261,10 @@ unsafe extern "system" fn messenger(h: HWND, msg: u32, w: WPARAM, l: LPARAM, id:
 unsafe extern "system" fn procedure(h: HWND, msg: u32, w: WPARAM, l: LPARAM, id: usize, _: usize) -> LRESULT {
     // SAFETY: called by Windows with the parameters that belong to each message; `next` passes them on unchanged.
     let next = || unsafe { DefSubclassProc(h, msg, w, l) };
+    if msg == crate::single::show_message() {
+        crate::single::come_forward(h);
+        return 0;
+    }
     match msg {
         WM_NCDESTROY => {
             unsafe { RemoveWindowSubclass(h, Some(procedure), id) };

@@ -36,6 +36,8 @@ export struct TableSize {
     brief-sittings: bool,
 }
 
+// Official solutions of an exam. `part`: only for some of its questions.
+export enum Solution { none, part, all }
 export enum CellLook { plain, match, faded }
 
 export struct ExamCell {
@@ -49,7 +51,7 @@ export struct ExamCell {
     short: string,
     // For screen readers.
     name: string,
-    solution: bool,
+    solution: Solution,
     look: CellLook,
     // Began to match just now: the marker is drawn, not simply there.
     fresh: bool,

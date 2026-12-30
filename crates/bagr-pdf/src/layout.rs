@@ -67,6 +67,7 @@ pub enum Part {
     /// The answer to a question, with its heading.
     Answer(u64),
     PageNumber,
+    MadeWith,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -232,6 +233,12 @@ const PAGE_NUMBER: Style = Style {
     size: 10.5,
     bold: false,
     gray: BLACK,
+};
+
+const MADE_WITH: Style = Style {
+    size: 8.0,
+    bold: false,
+    gray: 0.5,
 };
 
 const FIELD_ROW: f32 = 27.0;
@@ -520,7 +527,7 @@ pub fn layout(sheet: &Sheet, resolver: &dyn Resolver, store: &PdfStore) -> Layou
         20.0 * MM
     };
     let width = A4.0 - 2.0 * margin;
-    let foot = if o.page_numbers {
+    let foot = if o.page_numbers || o.made_with {
         margin.max(13.0 * MM)
     } else {
         margin
@@ -587,6 +594,30 @@ pub fn layout(sheet: &Sheet, resolver: &dyn Resolver, store: &PdfStore) -> Layou
             &mut missing_answers,
         )
     });
+    if o.made_with {
+        // Beside the page number, at the left margin, or in the middle if there is none.
+        let align = if o.page_numbers {
+            Align::Left
+        } else {
+            Align::Center
+        };
+        let block = TextBlock::new(Part::MadeWith, "נוצר ב־Bagrut DB", MADE_WITH, width, align);
+        for page in &mut p.pages {
+            let line = block.lines[0].clone();
+            let top = A4.1 - foot / 2.0 - line.height() / 2.0;
+            page.items.push(PlacedItem {
+                part: Part::MadeWith,
+                rect: [margin, top, margin + width, top + line.height()],
+                ink: block.ink(margin),
+            });
+            page.ops.push(Op::Text {
+                x: margin,
+                y: top + line.ascent,
+                line,
+                gray: MADE_WITH.gray,
+            });
+        }
+    }
     if o.page_numbers {
         for (i, page) in p.pages.iter_mut().enumerate() {
             // The answers are counted on their own: they are handed out apart from the test, or not at all.
@@ -770,8 +801,14 @@ fn groups(
         _ => None,
     };
     let line = |part, text: &str, style| TextBlock::new(part, text, style, width, Align::Right);
-    for item in &sheet.items {
+    let points: HashMap<u64, String> = match sheet.options.points {
+        true => sheet.points_of().into_iter().collect(),
+        false => HashMap::new(),
+    };
+    for (index, item) in sheet.items.iter().enumerate() {
         match item {
+            // A chapter without questions is only in the list of the program.
+            Item::Chapter { .. } if !sheet.is_printed(index) => {}
             // A break between a chapter heading and its question moves before the heading.
             Item::PageBreak { .. } => new_page = true,
             Item::Chapter { uid, text } => {
@@ -787,7 +824,11 @@ fn groups(
             } => {
                 let part = Part::QuestionTitle(*uid);
                 heads.push((
-                    line(part, &question_title(*number, title), QUESTION),
+                    line(
+                        part,
+                        &question_title(*number, title, points.get(uid)),
+                        QUESTION,
+                    ),
                     AFTER_QUESTION_TITLE,
                 ));
                 let source = sources.get(question_id.as_str());
@@ -819,7 +860,7 @@ fn groups(
                 heads.push((
                     line(
                         Part::QuestionTitle(*uid),
-                        &question_title(*number, title),
+                        &question_title(*number, title, points.get(uid)),
                         QUESTION,
                     ),
                     AFTER_QUESTION_TITLE,
@@ -871,10 +912,15 @@ fn groups(
     out
 }
 
-fn question_title(number: u32, title: &str) -> String {
+fn question_title(number: u32, title: &str, points: Option<&String>) -> String {
+    let points = match points.map(String::as_str) {
+        None => String::new(),
+        Some("1") => " (נקודה אחת)".into(),
+        Some(p) => format!(" ({p} נקודות)"),
+    };
     match title.trim() {
-        "" => format!("שאלה {number}"),
-        t => format!("שאלה {number}: {t}"),
+        "" => format!("שאלה {number}{points}"),
+        t => format!("שאלה {number}: {t}{points}"),
     }
 }
 

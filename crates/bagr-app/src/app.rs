@@ -14,7 +14,7 @@ use std::time::{Duration, Instant};
 
 use bagr_core::catalog::{Bundle, Catalog, ExamIx, QuestionIx, embedded_bundle};
 use bagr_core::download::{DownloadError, Request};
-use bagr_core::editor::{Placement, SheetDoc, SheetEditor};
+use bagr_core::editor::{Placement, SheetDoc, SheetEditor, free_name};
 use bagr_core::labels::{exam_label, short_exam};
 use bagr_core::library::{Library, TagOverlay};
 use bagr_core::own::{self, OwnExam, OwnExams};
@@ -210,14 +210,29 @@ fn start(store: Option<&Store>, root: Option<&Path>, last_test: Option<&str>) ->
             TagOverlay::default()
         }
     };
+    let saved = store.and_then(|s| {
+        let _ = s.name_old_sheets();
+        s.list_sheets().ok()
+    });
+    let saved = saved.unwrap_or_default();
+    let told = notes.len();
+    match saved.restored.len() {
+        0 => {}
+        1 => notes.push("הקובץ של מבחן אחד נפגם, והמבחן חזר מהעותק השמור."),
+        _ => notes.push("הקבצים של כמה מבחנים נפגמו, והמבחנים חזרו מהעותקים השמורים."),
+    }
+    if saved.lost > 0 {
+        notes.push("קובץ של מבחן שמור נפגם ואין לו עותק. הקובץ הפגום נשמר בתיקייה של התוכנה.");
+    }
     // Unknown after the settings were damaged; then it is the one that was changed last.
-    let newest = || store?.list_sheets().ok()?.into_iter().next().map(|s| s.id);
+    let newest = || saved.sheets.first().map(|s| s.id.clone());
     let last_test = last_test.map(str::to_owned).or_else(newest);
     let test = match (store, &last_test) {
         (Some(store), Some(id)) => match store.load_sheet(id) {
-            Ok(doc) => Some(doc),
+            Ok(doc) => Some(doc.value),
             Err(StateError::NotFound(_) | StateError::InvalidId(_)) => None,
             Err(_) => {
+                notes.truncate(told);
                 notes.push("לא הצלחנו לפתוח את המבחן האחרון. הקובץ שלו נשמר, ונפתח מבחן חדש.");
                 None
             }
@@ -236,7 +251,11 @@ fn start(store: Option<&Store>, root: Option<&Path>, last_test: Option<&str>) ->
         library: Library::new(archive.catalog, overlay),
         supplement: archive.supplement,
         own: archive.own,
-        test: test.unwrap_or_else(|| SheetDoc::new(5, DEFAULT_CODE)),
+        test: test.unwrap_or_else(|| {
+            let mut doc = SheetDoc::new(5, DEFAULT_CODE);
+            doc.name = free_name(&saved.sheets.into_iter().map(|s| s.name).collect::<Vec<_>>());
+            doc
+        }),
         may_save_tags,
         note: (!notes.is_empty()).then(|| notes.join(" ")),
     }

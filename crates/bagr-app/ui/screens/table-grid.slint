@@ -3,7 +3,7 @@
 // cells that are not made yet.
 import { Theme, Motion } from "../theme.slint";
 import { Txt, FocusRing, ScrollArea, Overlay } from "../components/all.slint";
-import { TableView, ExamCell, CellLook, CellFace, TableSize, Sitting, Level } from "table-view.slint";
+import { TableView, ExamCell, CellLook, CellFace, Solution, TableSize, Sitting, Level } from "table-view.slint";
 
 component Cell inherits Rectangle {
     in property <ExamCell> cell;
@@ -15,11 +15,11 @@ component Cell inherits Rectangle {
     // What there is room for: all of it in words, or the number and a check.
     property <bool> words: m.face == CellFace.line || m.face == CellFace.stack || m.face == CellFace.check;
     property <bool> checked: m.face == CellFace.check || m.face == CellFace.chip;
-    property <bool> two-lines: cell.solution && (m.face == CellFace.stack || m.face == CellFace.word);
+    property <bool> two-lines: cell.solution != Solution.none && (m.face == CellFace.stack || m.face == CellFace.word);
     property <bool> invites: hot && self.width > 3.3 * m.text;
     property <length> marker-pad: hit ? ((self.width - 10px - count.preferred-width - (two-lines ? 0px : second-width)) / 2).clamp(2px, 10px) : 0px;
     property <length> text-width: count.preferred-width + 2 * marker-pad;
-    property <length> second-width: !cell.solution ? 0px : checked ? m.small + 2px : solution.preferred-width + 0.57 * m.text;
+    property <length> second-width: cell.solution == Solution.none ? 0px : checked ? m.small + 2px : solution.preferred-width + 0.57 * m.text;
     property <length> line-width: text-width + second-width;
     property <length> count-right: two-lines ? (self.width + text-width) / 2 : (self.width + line-width) / 2;
     property <length> first-line: round(1.57 * m.text / 1px) * 1px;
@@ -84,24 +84,25 @@ component Cell inherits Rectangle {
         vertical-alignment: center;
     }
     solution := Text {
-        visible: !root.invites && root.cell.solution && !root.checked;
+        visible: !root.invites && (root.cell.solution != Solution.none) && !root.checked;
         x: root.two-lines ? (parent.width - self.width) / 2 : (parent.width - root.line-width) / 2;
         y: root.two-lines ? root.first-y + root.first-line + 1px : (parent.height - self.height) / 2 + 1px;
         width: self.preferred-width;
         height: root.second-line;
-        text: root.words ? "יש פתרון" : "פתרון";
+        text: root.cell.solution == Solution.part ? (root.words ? "פתרון חלקי" : "חלקי") : root.words ? "יש פתרון" : "פתרון";
         font-size: root.m.small;
         color: root.cell.look == CellLook.faded && !root.hot ? Theme.ink3 : root.on;
         vertical-alignment: center;
     }
     // design/icons/check.svg as lines: for a coloured picture every button would keep a texture.
-    if root.checked && root.cell.solution && !root.invites: Path {
+    if root.checked && (root.cell.solution != Solution.none) && !root.invites: Path {
         x: (parent.width - root.line-width) / 2;
         width: root.m.small;
         height: root.m.small;
         viewbox-width: 20;
         viewbox-height: 20;
-        commands: "m4.5 10.5 3.7 3.7 7.3-8";
+        // Half of the mark for half of the solutions.
+        commands: root.cell.solution == Solution.part ? "m5 10.5h10" : "m4.5 10.5 3.7 3.7 7.3-8";
         stroke: root.cell.look == CellLook.faded && !root.hot ? Theme.ink3 : root.on;
         stroke-width: 0.1 * root.m.small;
         stroke-line-cap: round;
@@ -169,6 +170,11 @@ export component Grid inherits Rectangle {
         // Last, because the headings may just have changed with the zoom.
         TableView.area-height = area.height;
     }
+
+    property <bool> zooming;
+    property <float> zoom: TableView.zoom;
+    changed zoom => { zooming = true; zoomed.running = false; zoomed.running = true; }
+    zoomed := Timer { running: false; interval: 250ms; triggered => { self.running = false; root.zooming = false; } }
 
     // An answer is read from its beginning.
     property <bool> filtered: TableView.filtered;
@@ -284,7 +290,8 @@ export component Grid inherits Rectangle {
                 property <bool> near: row.shown && self.y + 2 * root.m.row > area.offset && self.y - root.m.row < area.offset + area.height;
                 if slot.near: Rectangle {
                     // Kept as a picture, so that a frame draws only the rows that changed: 4 ms instead of 18.
-                    cache-rendering-hint: true;
+                    // Not while the zoom changes: every step would make all the pictures anew, in another size.
+                    cache-rendering-hint: !root.zooming;
                     // From the cells, too, because they are inside.
                     over := TouchArea {
                         Rectangle {

@@ -166,9 +166,18 @@ component Row inherits Rectangle {
         ink: item.missing ? Theme.pen : Theme.ink3;
         accessible-role: none;
     }
-    if item.kind == ItemKind.chapter: FitTxt {
+    if item.kind == ItemKind.chapter && item.source != "": Txt {
         x: Theme.u(40px);
-        width: parent.width - Theme.u(80px);
+        width: Theme.u(74px);
+        text: item.source;
+        font-size: Theme.text-tiny;
+        color: Theme.ink3;
+        horizontal-alignment: left;
+        accessible-role: none;
+    }
+    if item.kind == ItemKind.chapter: FitTxt {
+        x: item.source != "" ? Theme.u(118px) : Theme.u(40px);
+        width: parent.width - self.x - Theme.u(40px);
         text: item.title;
         font-size: Theme.text-small;
         font-weight: 700;
@@ -218,9 +227,10 @@ component PageSettings inherits VerticalLayout {
         element-id: "answers";
         value: TestView.answers;
         can-less: TestView.answers > 1;
-        can-more: TestView.answers < 8;
+        can-more: TestView.answers < TestView.answers-most;
         step(by) => { TestView.step-answers(by); }
     }
+    SwitchRow { text: "ההוראות מתעדכנות לבד"; element-id: "option-automatic"; on: TestView.automatic; toggled(on) => { TestView.set-option("automatic", on); } }
     StepRow {
         text: "שוליים במ״מ";
         element-id: "margin";
@@ -233,7 +243,9 @@ component PageSettings inherits VerticalLayout {
     SwitchRow { text: "מאיזו בגרות כל שאלה"; element-id: "option-source"; on: TestView.source; toggled(on) => { TestView.set-option("source", on); } }
     SwitchRow { text: "כל שאלה בעמוד חדש"; element-id: "option-question-per-page"; on: TestView.question-per-page; toggled(on) => { TestView.set-option("question-per-page", on); } }
     SwitchRow { text: "מספרי עמודים"; element-id: "option-page-numbers"; on: TestView.page-numbers; toggled(on) => { TestView.set-option("page-numbers", on); } }
-    SwitchRow { text: "„בהצלחה!” בסוף"; element-id: "option-closing"; on: TestView.closing; toggled(on) => { TestView.set-option("closing", on); } }
+    SwitchRow { text: "\"בהצלחה!\" בסוף"; element-id: "option-closing"; on: TestView.closing; toggled(on) => { TestView.set-option("closing", on); } }
+    SwitchRow { text: "\"נוצר ב־Bagrut DB\" בתחתית"; element-id: "option-made-with"; on: TestView.made-with; toggled(on) => { TestView.set-option("made-with", on); } }
+    SwitchRow { text: "ניקוד ליד כל שאלה"; element-id: "option-points"; on: TestView.points; toggled(on) => { TestView.set-option("points", on); } }
     SwitchRow { text: "תשובות בסוף, בעמוד נפרד"; element-id: "option-answers"; on: TestView.answer-pages; toggled(on) => { TestView.set-option("answers", on); } }
 }
 
@@ -331,7 +343,9 @@ export component TestList inherits Rectangle {
     }
 
     foot := Rectangle {
-        property <length> open-height: Theme.u(45px) + settings.preferred-height;
+        // Never more than half: the list is what this side is for.
+        property <length> room: min(settings.preferred-height, max(Theme.u(150px), root.height * 0.46 - Theme.u(45px)));
+        property <length> open-height: Theme.u(45px) + room;
         y: parent.height - self.height;
         height: root.settings-open ? open-height : Theme.u(45px);
         animate height { duration: Theme.d-view; easing: Motion.ease; }
@@ -353,12 +367,13 @@ export component TestList inherits Rectangle {
             Txt { x: Theme.u(40px); width: parent.width - Theme.u(48px); text: "עיצוב הדף"; font-size: Theme.text-small; font-weight: 700; accessible-role: none; }
             Icon { x: Theme.u(10px); source: root.settings-open ? @image-url("../../../../design/icons/chevron-down.svg") : @image-url("../../../../design/icons/chevron-up.svg"); size: Theme.u(16px); }
         }
-        if root.settings-open || foot.height > Theme.u(46px): Rectangle {
+        if root.settings-open || foot.height > Theme.u(46px): ScrollArea {
             y: Theme.u(42px);
-            height: settings.preferred-height;
-            PageSettings { }
+            height: foot.room;
+            content-height: settings.preferred-height;
+            PageSettings { y: 0px; width: parent.width; height: settings.preferred-height; }
         }
         // Measures the height also while it is closed.
-        settings := Rectangle { visible: false; width: 0px; height: 0px; preferred-height: (TestView.answers > 0 ? 8 : 7) * Theme.u(32px) + Theme.u(54px); }
+        settings := Rectangle { visible: false; width: 0px; height: 0px; preferred-height: (TestView.answers > 0 ? 11 : 10) * Theme.u(32px) + Theme.u(54px); }
     }
 }

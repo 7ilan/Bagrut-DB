@@ -60,7 +60,7 @@ fn labels(e: f32) -> (f32, f32) {
 /// Every measure for a table `width` wide.
 pub fn size(width: f32, papers: usize, zoom: f32, text_size: f32) -> TableSize {
     let e = clamp(zoom, text_size) * text_size;
-    let (text, small, title) = ((14.0 * e).max(LETTER), (12.0 * e).max(LETTER), (20.0 * e).max(LETTER + 1.0));
+    let (text, small, title) = ((14.0 * e).max(LETTER).round(), (12.0 * e).max(LETTER).round(), (20.0 * e).max(LETTER + 1.0).round());
     let (year, sitting) = labels(e);
     let gap_x = (5.0 * e).clamp(2.0, 8.0).round();
     let gap_y = (4.0 * e).clamp(2.0, 7.0).round();

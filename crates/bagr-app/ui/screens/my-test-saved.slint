@@ -1,5 +1,5 @@
 // All saved tests, in the place of the list.
-import { Theme, Motion, Txt, FitTxt, Icon, Pressable, Btn, IconBtn, ScrollArea, HebrewField } from "../components/all.slint";
+import { Theme, Motion, Txt, FitTxt, Icon, Pressable, Btn, TextBtn, IconBtn, ScrollArea, HebrewField } from "../components/all.slint";
 import { TestView } from "my-test-view.slint";
 
 export component SavedTests inherits Rectangle {
@@ -16,8 +16,52 @@ export component SavedTests inherits Rectangle {
         element-id: "new-test";
         clicked => { TestView.new-test(); }
     }
+    // Laid out like a real exam: its chapters and its instructions.
+    Pressable {
+        x: Theme.u(12px);
+        y: Theme.u(92px);
+        width: parent.width - Theme.u(24px);
+        height: Theme.u(32px);
+        border-radius: Theme.r-icon;
+        background: self.hover ? Theme.hover : transparent;
+        label: "מבחן חדש במבנה של בגרות";
+        element-id: "templates";
+        accessible-expandable: true;
+        accessible-expanded: TestView.templates-open;
+        clicked => { TestView.templates-open = !TestView.templates-open; }
+        Txt { x: Theme.u(32px); width: parent.width - Theme.u(40px); text: "מבחן חדש במבנה של בגרות"; font-size: Theme.text-small; font-weight: 700; accessible-role: none; }
+        Icon { x: Theme.u(8px); source: TestView.templates-open ? @image-url("../../../../design/icons/chevron-up.svg") : @image-url("../../../../design/icons/chevron-down.svg"); size: Theme.u(16px); }
+    }
+    if TestView.templates-open: Rectangle {
+        x: Theme.u(12px);
+        y: Theme.u(128px);
+        width: parent.width - Theme.u(24px);
+        height: root.papers;
+        for row[r] in TestView.templates: Rectangle {
+            y: r * Theme.u(58px);
+            height: Theme.u(58px);
+            Txt { x: Theme.u(8px); y: 0px; width: parent.width - Theme.u(16px); height: Theme.u(20px); text: row.units; font-size: Theme.text-tiny; color: Theme.ink3; }
+            for code[c] in row.codes: Pressable {
+                property <length> step: (parent.width - Theme.u(8px)) / 6;
+                x: parent.width - Theme.u(4px) - (c + 1) * step + Theme.u(2px);
+                y: Theme.u(21px);
+                width: step - Theme.u(4px);
+                height: Theme.u(30px);
+                border-radius: Theme.r-icon;
+                border-width: 1px;
+                border-color: self.hover ? Theme.accent : Theme.line2;
+                background: self.hover ? Theme.soft : Theme.surface;
+                label: "מבחן חדש במבנה של שאלון " + code;
+                element-id: "template-" + code;
+                clicked => { TestView.templates-open = false; TestView.new-from(code); }
+                Text { text: code; font-size: Theme.text-small; font-weight: 700; color: Theme.accentink; accessible-role: none; }
+            }
+        }
+    }
+    property <length> papers: TestView.templates.length * Theme.u(58px);
     ScrollArea {
-        y: Theme.u(98px);
+        y: Theme.u(130px) + (TestView.templates-open ? root.papers : 0px);
+        animate y { duration: Theme.d-view; easing: Motion.ease; }
         height: parent.height - self.y;
         content-height: TestView.saved.length * Theme.u(62px) + Theme.u(12px);
         for test[i] in TestView.saved: Rectangle {

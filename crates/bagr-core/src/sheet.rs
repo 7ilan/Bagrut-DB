@@ -1,6 +1,10 @@
 //! The test sheet a user assembles. Everything printed on it is editable.
 
+use std::collections::BTreeMap;
+
 use serde::{Deserialize, Serialize};
+
+use crate::instructions::{self, Found, Rule};
 
 /// Inline markup in every text field: `__text__` underlines, and `{33 1/3}` or `{1/3}` is a stacked fraction.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -12,10 +16,105 @@ pub struct Sheet {
     /// Labels followed by a blank to fill in (name, date).
     pub fields: Vec<String>,
     pub instructions: String,
+    /// What the instructions say. `None` only in a file from before there were rules, see [`Sheet::settle`].
+    #[serde(default)]
+    pub rule: Option<Rule>,
+    /// The user wrote the instructions, so that they no longer follow the questions.
+    #[serde(default)]
+    pub by_hand: bool,
+    /// Points that the user gave to a question, by its `uid`. The other questions share the rest.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub points: BTreeMap<u64, u32>,
     pub items: Vec<Item>,
     /// Large centred line at the bottom of the last page. Empty = none.
     pub closing: String,
     pub options: Options,
+}
+
+impl Sheet {
+    /// Questions with their number.
+    fn numbered(&self) -> impl Iterator<Item = (u64, u32)> {
+        self.items.iter().filter_map(|i| match i {
+            Item::Question { uid, number, .. } | Item::Small { uid, number, .. } => Some((*uid, *number)),
+            _ => None,
+        })
+    }
+
+    pub fn question_count(&self) -> usize {
+        self.numbered().count()
+    }
+
+    /// Whether a heading is printed: a chapter without questions is not, unless there are no questions at all.
+    pub fn is_printed(&self, chapter: usize) -> bool {
+        let next = self.items[chapter + 1..].iter().find(|i| !matches!(i, Item::PageBreak { .. }));
+        next.is_some_and(|i| i.number().is_some()) || self.question_count() == 0
+    }
+
+    /// Finds the rule of a test from before there were rules.
+    pub fn settle(&mut self) {
+        if self.rule.is_none() {
+            self.rule = Rule::read(&self.instructions);
+            self.by_hand = self.rule.is_none();
+        }
+    }
+
+    pub fn write_instructions(&mut self) {
+        if self.by_hand {
+            return;
+        }
+        let Some(rule) = &self.rule else { return };
+        let numbers = || self.numbered().map(|q| q.1);
+        let printed = |(i, item): (usize, &Item)| matches!(item, Item::Chapter { .. }) && self.is_printed(i);
+        self.instructions = rule.text(Found {
+            questions: self.question_count() as u32,
+            low: numbers().min().unwrap_or(1),
+            high: numbers().max().unwrap_or(1),
+            chapters: self.items.iter().enumerate().filter(|&i| printed(i)).count() as u32,
+            own_points: self.options.points,
+        });
+    }
+
+    /// How many of the questions are answered: all of them, if the instructions do not say it in the usual words.
+    pub fn answered(&self) -> usize {
+        let all = self.question_count();
+        let n = match (&self.rule, self.by_hand) {
+            (Some(rule), false) if rule.answers == 0 => all,
+            (Some(rule), false) => rule.answered(all as u32) as usize,
+            _ => instructions::answers(&self.instructions).unwrap_or(all),
+        };
+        n.min(all)
+    }
+
+    /// The points of every question by its `uid`, as text. When all are answered they make 100 together.
+    pub fn points_of(&self) -> Vec<(u64, String)> {
+        let all: Vec<u64> = self.numbered().map(|q| q.0).collect();
+        let given = |uid: &u64| self.points.get(uid).copied();
+        let open = all.iter().filter(|u| given(u).is_none()).count() as u32;
+        if self.answered() < all.len() || self.rule.as_ref().is_some_and(|r| !self.by_hand && r.answers == 0) {
+            let each = match &self.rule {
+                Some(rule) if !self.by_hand => rule.points_each(all.len() as u32),
+                _ => instructions::points(self.answered()),
+            };
+            return all.iter().map(|u| (*u, given(u).map_or_else(|| each.clone(), |p| p.to_string()))).collect();
+        }
+        let left = 100u32.saturating_sub(all.iter().filter_map(given).sum());
+        let mut extra = if open == 0 { 0 } else { left % open };
+        let share = |uid: &u64| {
+            let points = given(uid).unwrap_or_else(|| {
+                let one = u32::from(extra > 0);
+                extra -= one;
+                left / open + one
+            });
+            (*uid, points.to_string())
+        };
+        all.iter().map(share).collect()
+    }
+
+    /// What the points add up to, if every question is answered.
+    pub fn points_total(&self) -> Option<u32> {
+        (self.answered() == self.question_count() && self.rule.as_ref().is_none_or(|r| self.by_hand || r.answers > 0))
+            .then(|| self.points_of().iter().filter_map(|p| p.1.parse::<u32>().ok()).sum())
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -105,6 +204,12 @@ pub struct Options {
     /// Extra pages at the end with the official answer to every question.
     #[serde(default)]
     pub answers: bool,
+    /// Print the points of every question beside its title.
+    #[serde(default)]
+    pub points: bool,
+    /// A small line at the foot of every page that names this program.
+    #[serde(default)]
+    pub made_with: bool,
 }
 
 /// Exams of different eras have text columns of 371 to 487 pt set in the same type size, so a sheet mixing them

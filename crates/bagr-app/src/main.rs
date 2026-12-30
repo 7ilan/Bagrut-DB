@@ -14,6 +14,7 @@ mod saver;
 mod screens;
 mod shell;
 mod shortcuts;
+mod single;
 mod tabs;
 mod theme;
 mod updates;

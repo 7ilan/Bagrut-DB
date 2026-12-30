@@ -6,8 +6,39 @@ use serde::{Deserialize, Serialize};
 
 use crate::catalog::{Catalog, QuestionIx};
 use crate::labels::chapter_label;
+use crate::instructions::{self, Rule};
 use crate::library::Library;
 use crate::sheet::{Item, Options, Scaling, Sheet, SmallPart, auto_note};
+
+pub const DEFAULT_TITLE: &str = "מתכונת במתמטיקה";
+
+/// `מבחן 4`: the lowest number that no other test has.
+pub fn free_name(taken: &[String]) -> String {
+    let name = |n: u32| format!("מבחן {n}");
+    let free = |n: &u32| !taken.iter().any(|t| t.trim() == name(*n));
+    name((1..).find(free).unwrap_or(1))
+}
+
+/// Whether a name was given by [`free_name`].
+pub fn is_free_name(name: &str) -> bool {
+    name.trim().strip_prefix("מבחן ").is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+}
+
+/// The name of a copy: `עותק של כיתה יב`, then `עותק של כיתה יב (2)`, also when what is copied is a copy.
+pub fn copy_name(of: &str, taken: &[String]) -> String {
+    const COPY: &str = "עותק של ";
+    let mut base = of.trim();
+    if let Some(rest) = base.strip_prefix(COPY) {
+        base = rest.trim_start_matches(COPY);
+        let number = base.rsplit_once(" (").filter(|(_, n)| {
+            n.strip_suffix(')').is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+        });
+        base = number.map_or(base, |(name, _)| name);
+    }
+    let name = |n: u32| if n == 1 { format!("{COPY}{base}") } else { format!("{COPY}{base} ({n})") };
+    let free = |n: &u32| !taken.iter().any(|t| t.trim() == name(*n));
+    name((1..).find(free).unwrap_or(1))
+}
 
 /// A sheet as it is saved: the printed content plus what only the editor needs.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -20,21 +51,25 @@ pub struct SheetDoc {
     /// Question numbers left out on purpose; renumbering jumps over them.
     #[serde(default)]
     pub skipped: BTreeSet<u32>,
+    /// The paper this test was laid out after, if the user chose one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub template: Option<String>,
 }
 
 impl SheetDoc {
     /// The default template: a two-chapter mock exam.
     pub fn new(units: u8, code: &str) -> SheetDoc {
-        SheetDoc {
+        let mut doc = SheetDoc {
             sheet: Sheet {
                 schema: 1,
                 id: new_id(),
-                title: "מתכונת במתמטיקה".into(),
+                title: DEFAULT_TITLE.into(),
                 subtitle: paper_line(units, code),
                 fields: vec!["שם:".into(), "תאריך:".into()],
-                instructions: "ענו על __שלוש__ מן השאלות 1–5, על שאלה __אחת__ לפחות מכל פרק \
-                               (לכל שאלה – {33 1/3} נקודות)."
-                    .into(),
+                instructions: String::new(),
+                rule: Some(Rule::default()),
+                by_hand: false,
+                points: Default::default(),
                 items: vec![
                     Item::Chapter { uid: 1, text: chapter_label(1) },
                     Item::Chapter { uid: 2, text: chapter_label(2) },
@@ -47,11 +82,16 @@ impl SheetDoc {
                     margin_mm: 20.0,
                     scaling: Scaling::SameType,
                     answers: false,
+                    points: false,
+                    made_with: false,
                 },
             },
             name: String::new(),
             skipped: BTreeSet::new(),
-        }
+            template: None,
+        };
+        doc.sheet.write_instructions();
+        doc
     }
 
     /// A copy to be saved as a sheet of its own.
@@ -168,6 +208,7 @@ enum Typing {
     ItemText(u64),
     Note(u64),
     Number(u64),
+    Points(u64),
 }
 
 const MAX_UNDO: usize = 200;
@@ -183,7 +224,8 @@ pub struct SheetEditor {
 }
 
 impl SheetEditor {
-    pub fn new(doc: SheetDoc) -> SheetEditor {
+    pub fn new(mut doc: SheetDoc) -> SheetEditor {
+        doc.sheet.settle();
         let next_uid = max_uid(&doc.sheet) + 1;
         SheetEditor { doc, undo: Vec::new(), redo: Vec::new(), typing: None, next_uid, revision: 0 }
     }
@@ -245,6 +287,9 @@ impl SheetEditor {
         if next == self.doc {
             return false;
         }
+        let kept: BTreeSet<u64> = next.sheet.items.iter().map(item_uid).collect();
+        next.sheet.points.retain(|uid, _| kept.contains(uid));
+        next.sheet.write_instructions();
         let previous = std::mem::replace(&mut self.doc, next);
         if typing.is_none() || typing != self.typing {
             if self.undo.len() == MAX_UNDO {
@@ -279,7 +324,39 @@ impl SheetEditor {
         self.change(Some(Typing::Fields), |d| d.sheet.fields = v);
     }
     pub fn set_instructions(&mut self, v: impl Into<String>) {
-        self.change(Some(Typing::Instructions), |d| d.sheet.instructions = v.into());
+        let v = v.into();
+        self.change(Some(Typing::Instructions), |d| {
+            d.sheet.by_hand |= d.sheet.instructions != v;
+            d.sheet.instructions = v;
+        });
+    }
+    /// Whether the instructions follow the questions.
+    pub fn set_automatic(&mut self, on: bool) {
+        self.change(None, |d| {
+            d.sheet.by_hand = !on;
+            d.sheet.rule.get_or_insert_default();
+        });
+    }
+    /// How many questions are answered, in the usual words of the instructions.
+    pub fn set_answers(&mut self, n: usize) {
+        self.change(None, |d| {
+            if d.sheet.by_hand {
+                if let Some(text) = instructions::with_answers(&d.sheet.instructions, n) {
+                    d.sheet.instructions = text;
+                }
+            } else if let Some(rule) = &mut d.sheet.rule {
+                (rule.answers, rule.points) = (n as u32, None);
+            }
+        });
+    }
+    /// Points of one question; `None` = its share of what the others leave.
+    pub fn set_points(&mut self, uid: u64, points: Option<u32>) {
+        self.change(Some(Typing::Points(uid)), |d| {
+            match points {
+                Some(p) => d.sheet.points.insert(uid, p.min(100)),
+                None => d.sheet.points.remove(&uid),
+            };
+        });
     }
     pub fn set_closing(&mut self, v: impl Into<String>) {
         self.change(Some(Typing::Closing), |d| d.sheet.closing = v.into());
@@ -341,24 +418,6 @@ impl SheetEditor {
         });
     }
 
-    /// The instructions with their `השאלות 1–5` range corrected to the numbers on the sheet. `None` when there is
-    /// nothing to correct. Only a suggestion: offer it, and apply it with [`Self::set_instructions`].
-    pub fn suggested_instructions(&self) -> Option<String> {
-        let text = &self.doc.sheet.instructions;
-        let start = text.find("השאלות ")? + "השאלות ".len();
-        let digits = |s: &str| s.len() - s.trim_start_matches(|c: char| c.is_ascii_digit()).len();
-        let first = digits(&text[start..]);
-        let dash = text[start + first..].chars().next().filter(|c| matches!(c, '–' | '-' | '־'))?;
-        let second = start + first + dash.len_utf8();
-        let end = second + digits(&text[second..]);
-        if first == 0 || end == second {
-            return None;
-        }
-        let (low, high) = (self.numbers().min()?, self.numbers().max()?);
-        let new = format!("{}{low}{dash}{high}{}", &text[..start], &text[end..]);
-        (new != *text).then_some(new)
-    }
-
     // Items
 
     fn numbers(&self) -> impl Iterator<Item = u32> {
@@ -397,14 +456,18 @@ impl SheetEditor {
         let paper = lib.catalog().exam(question.exam);
         let untouched = numbers_of(items).next().is_none()
             && paper.own.is_none()
+            && self.doc.template.is_none()
             && lib.catalog().exams().iter().any(|e| paper_line(e.units, &e.code) == self.doc.sheet.subtitle);
         let subtitle = untouched.then(|| paper_line(paper.units, &paper.code));
         let index = match at {
             Placement::End => items.len(),
             Placement::At(i) => i.min(items.len()),
             // Small questions come first, as in the exams that have them.
-            Placement::Auto if question.small.is_some() => first_index(items),
-            Placement::Auto => auto_index(items, question.chapter),
+            Placement::Auto if question.small.is_some() => {
+                let own = |i: &Item| matches!(i, Item::Chapter { text, .. } if is_of_small(text));
+                items.iter().position(own).map_or_else(|| first_index(items), |i| i + 1)
+            }
+            Placement::Auto => auto_index(items, self.chapter_here(lib, q)),
         };
         let free = |after: u32| (after + 1..).find(|n| !self.doc.skipped.contains(n)).unwrap_or(after);
         let mut number = free(numbers_of(&items[..index]).last().unwrap_or(0));
@@ -444,6 +507,24 @@ impl SheetEditor {
             }
         });
         Added { uid, index, number }
+    }
+
+    /// The chapter of the question, counted as in the paper that this test was laid out after: the papers that begin
+    /// with a chapter of small questions have the others one place later.
+    fn chapter_here(&self, lib: &Library, q: QuestionIx) -> Option<u32> {
+        let c = lib.catalog();
+        let question = c.question(q);
+        let chapter = question.chapter?;
+        if self.doc.template.is_none() {
+            return Some(chapter);
+        }
+        let first = c.questions_of(question.exam).next().and_then(|q| c.question(q).chapter_title.as_deref());
+        let here = self.doc.sheet.items.iter().any(|i| matches!(i, Item::Chapter { text, .. } if is_of_small(text)));
+        match (here, first.is_some_and(is_of_small)) {
+            (true, false) => Some(chapter + 1),
+            (false, true) => Some(chapter.saturating_sub(1).max(1)),
+            _ => Some(chapter),
+        }
     }
 
     /// At the end of the small questions that are item `index`.
@@ -603,6 +684,11 @@ fn set_numbers(items: &mut [Item], new: impl IntoIterator<Item = u32>) {
     numbers.zip(new).for_each(|(n, new)| *n = new);
 }
 
+/// A chapter of small questions, by its heading.
+fn is_of_small(title: &str) -> bool {
+    title.contains("שאלות קצרות")
+}
+
 /// Before the first question, under the headings above it.
 fn first_index(items: &[Item]) -> usize {
     let question = items.iter().position(|i| i.number().is_some());
@@ -661,6 +747,20 @@ mod tests {
         let old = json.replace(r#","answers":true"#, "");
         assert_ne!(old, json);
         assert!(!serde_json::from_str::<SheetDoc>(&old).unwrap().sheet.options.answers);
+    }
+
+    #[test]
+    fn names() {
+        let taken = |names: &[&str]| names.iter().map(|n| (*n).to_owned()).collect::<Vec<_>>();
+        assert_eq!(free_name(&[]), "מבחן 1");
+        assert_eq!(free_name(&taken(&["מבחן 1", "מבחן 3", "מתכונת", "מבחן 2 ב"])), "מבחן 2");
+        assert!(is_free_name("מבחן 12") && !is_free_name("מבחן ") && !is_free_name("מבחן 1 ב"));
+        assert_eq!(copy_name("א", &taken(&["א"])), "עותק של א");
+        assert_eq!(copy_name("א", &taken(&["א", "עותק של א"])), "עותק של א (2)");
+        assert_eq!(copy_name("עותק של א", &taken(&["עותק של א"])), "עותק של א (2)");
+        assert_eq!(copy_name("עותק של א (2)", &taken(&["עותק של א", "עותק של א (2)"])), "עותק של א (3)");
+        assert_eq!(copy_name("עותק של עותק של א", &[]), "עותק של א");
+        assert_eq!(copy_name("א (2)", &[]), "עותק של א (2)");
     }
 
     #[test]
@@ -877,16 +977,60 @@ mod tests {
     }
 
     #[test]
-    fn instructions_change_only_on_request() {
+    fn instructions_follow_until_written_by_hand() {
         let (mut e, u) = filled(4);
-        let original = e.sheet().instructions.clone();
-        assert_eq!(original, SheetDoc::new(5, "x").sheet.instructions);
-        assert_eq!(e.suggested_instructions().unwrap(), original.replace("1–5", "1–4"));
+        assert_eq!(e.sheet().instructions, "ענו על __שלוש__ מן השאלות 1–4 (לכל שאלה – {33 1/3} נקודות).");
         e.set_number(u[3], 5);
-        assert_eq!(e.suggested_instructions(), None);
-        e.set_instructions("ענו על כל השאלות.");
-        assert_eq!(e.suggested_instructions(), None);
-        assert_eq!(plain().suggested_instructions(), None);
+        assert!(e.sheet().instructions.contains("1–5"));
+        e.remove(u[0]);
+        assert!(e.sheet().instructions.starts_with("ענו על __כל__ השאלות 2–5"));
+        assert!(e.undo() && e.sheet().instructions.contains("מן השאלות 1–5"), "one step");
+        e.set_answers(2);
+        assert!(e.sheet().instructions.contains("__שתיים__") && e.sheet().instructions.contains("50 נקודות"));
+        e.set_instructions("ענו על שתיים מן השאלות 1–5.");
+        e.remove(u[0]);
+        assert_eq!(e.sheet().instructions, "ענו על שתיים מן השאלות 1–5.");
+        e.set_answers(1);
+        assert_eq!(e.sheet().instructions, "ענו על אחת מן השאלות 1–5.");
+        e.set_automatic(true);
+        assert!(e.sheet().instructions.starts_with("ענו על __שתיים__ מן השאלות 2–5"));
+    }
+
+    #[test]
+    fn instructions_of_tests_from_before_there_were_rules() {
+        let old = |text: &str| {
+            let mut json = serde_json::to_value(filled(4).0.doc()).unwrap();
+            let map = json.as_object_mut().unwrap();
+            map.insert("instructions".into(), text.into());
+            map.remove("rule");
+            map.remove("by_hand");
+            SheetEditor::new(serde_json::from_value(json).unwrap())
+        };
+        let usual = "ענו על __שלוש__ מן השאלות 1–5, על שאלה __אחת__ לפחות מכל פרק (לכל שאלה – {33 1/3} נקודות).";
+        let mut e = old(usual);
+        assert_eq!(e.sheet().instructions, usual, "nothing changes by opening it");
+        e.insert_page_break(0);
+        assert!(e.sheet().instructions.contains("1–4"));
+        let mut e = old("ענו על הכול.");
+        e.insert_page_break(0);
+        assert_eq!(e.sheet().instructions, "ענו על הכול.");
+    }
+
+    #[test]
+    fn points_make_a_hundred() {
+        let (mut e, u) = filled(3);
+        let points = |e: &SheetEditor| e.sheet().points_of().into_iter().map(|p| p.1).collect::<Vec<_>>();
+        assert_eq!(points(&e), ["34", "33", "33"]);
+        e.set_points(u[1], Some(50));
+        assert_eq!((points(&e), e.sheet().points_total()), (vec!["25".into(), "50".into(), "25".into()], Some(100)));
+        e.set_answers(2);
+        assert_eq!((points(&e), e.sheet().points_total()), (vec!["50".into(), "50".into(), "50".into()], None));
+        e.set_answers(3);
+        e.remove(u[1]);
+        assert_eq!(points(&e), ["50", "50"]);
+        assert!(e.sheet().points.is_empty());
+        e.set_options(Options { points: true, ..e.sheet().options.clone() });
+        assert!(e.sheet().instructions.ends_with("(הניקוד רשום ליד כל שאלה)."));
     }
 
     // Small questions. Question 1 of exam 35007-2006-1 and question 4 of 35582-2023-8 are divided for these.

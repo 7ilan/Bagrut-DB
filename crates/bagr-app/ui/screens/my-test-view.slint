@@ -54,6 +54,9 @@ export struct PageEdit {
     text: string,
 }
 
+// Papers whose exams a new test can be laid out after.
+export struct TemplateRow { units: string, codes: [string] }
+
 export struct SavedTest { id: string, name: string, detail: string, current: bool }
 
 export enum NoticeKind { none, busy, info, done, error }
@@ -69,8 +72,6 @@ export global TestView {
     in property <length> reveal-y;
     in property <length> reveal-h;
     in property <bool> needs-renumbering;
-    // What the instructions should say about the numbers, if they do not.
-    in property <string> suggestion;
     callback select(uid: int);
     callback edit-item(uid: int);
     callback drag(uid: int, y: length);
@@ -81,7 +82,6 @@ export global TestView {
     callback add-chapter();
     callback add-page-break();
     callback renumber();
-    callback take-suggestion(yes: bool);
 
     in property <[TestPage]> pages;
     in-out property <length> offset;
@@ -100,6 +100,9 @@ export global TestView {
     in property <bool> same-size;
     // Questions to answer according to the instructions; 0 if they do not say it in the usual words.
     in property <int> answers;
+    in property <int> answers-most;
+    // The instructions follow the questions until they are written by hand.
+    in property <bool> automatic;
     in property <int> margin;
     in property <bool> fields;
     in property <bool> closing;
@@ -107,6 +110,10 @@ export global TestView {
     in property <bool> page-numbers;
     in property <bool> question-per-page;
     in property <bool> answer-pages;
+    in property <bool> points;
+    in property <bool> made-with;
+    // What the points add up to; -1 if that says nothing, because the pupils choose which questions to answer.
+    in property <int> points-total: -1;
     // The heading texts that are empty, to bring them back.
     in property <[Spot]> absent;
     callback set-same-size(on: bool);
@@ -133,6 +140,11 @@ export global TestView {
     in property <[SavedTest]> saved;
     callback show-saved(on: bool);
     callback new-test();
+    in property <[TemplateRow]> templates;
+    in-out property <bool> templates-open;
+    callback new-from(code: string);
+    // Laid out after a real exam: there is something to see before the first question.
+    in property <bool> laid-out;
     callback open-test(id: string);
     callback rename-test(id: string, name: string);
     callback duplicate-test(id: string);

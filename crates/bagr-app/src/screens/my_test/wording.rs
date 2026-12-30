@@ -125,49 +125,6 @@ pub fn plain(markup: &str) -> String {
     to_field(markup).chars().filter(|&c| c != UNDERLINE).map(|c| if c == NARROW { ' ' } else { c }).collect()
 }
 
-const COUNTS: [&str; 8] = ["אחת", "שתיים", "שלוש", "ארבע", "חמש", "שש", "שבע", "שמונה"];
-
-/// Where the instructions say how many questions to answer (`ענו על __שלוש__ מן`), and how many.
-fn answers_at(instructions: &str) -> Option<(std::ops::Range<usize>, usize)> {
-    let start = instructions.find("ענו על ")? + "ענו על ".len();
-    let start = start + if instructions[start..].starts_with("__") { 2 } else { 0 };
-    let rest = &instructions[start..];
-    let end = rest.find(|c: char| !c.is_alphabetic()).unwrap_or(rest.len());
-    let n = COUNTS.iter().position(|w| *w == &rest[..end])?;
-    Some((start..start + end, n + 1))
-}
-
-/// How many questions the instructions ask for, when they say it in the usual words.
-pub fn answers(instructions: &str) -> Option<usize> {
-    answers_at(instructions).map(|a| a.1)
-}
-
-/// 100 points shared by `n` questions.
-fn points(n: usize) -> String {
-    let (whole, rest) = (100 / n, 100 % n);
-    if rest == 0 {
-        return whole.to_string();
-    }
-    let common = (1..=rest).rev().find(|d| rest.is_multiple_of(*d) && n.is_multiple_of(*d)).unwrap_or(1);
-    format!("{{{whole} {}/{}}}", rest / common, n / common)
-}
-
-/// The instructions for another number of questions; the points of a question follow if they shared 100 before.
-pub fn with_answers(instructions: &str, n: usize) -> Option<String> {
-    let (at, old) = answers_at(instructions)?;
-    let word = COUNTS.get(n.checked_sub(1)?)?;
-    let (before, after) = (&instructions[..at.start], &instructions[at.end..]);
-    let old = points(old);
-    let after = match after.find("לכל שאלה").and_then(|i| Some(i + after[i..].find(&old)?)) {
-        // Close behind the words, and not the start of a longer number.
-        Some(i) if !after[i + old.len()..].starts_with(|c: char| c.is_ascii_digit()) => {
-            format!("{}{}{}", &after[..i], points(n), &after[i + old.len()..])
-        }
-        _ => after.to_owned(),
-    };
-    Some(format!("{before}{word}{after}"))
-}
-
 /// A name for the PDF, which Windows accepts.
 pub fn file_name(name: &str) -> String {
     let clean: String = plain(name)
@@ -215,20 +172,6 @@ mod tests {
         assert_eq!(from_field("א\u{2060}\u{2060}ב"), "אב");
         assert_eq!(from_field("\u{2060}א\nב\u{2060}"), "__א__\n__ב__");
         assert_eq!(plain("__שלוש__ {33 1/3}"), "שלוש 33 1⁄3");
-    }
-
-    #[test]
-    fn number_of_answers() {
-        assert_eq!(answers(USUAL), Some(3));
-        let four = with_answers(USUAL, 4).unwrap();
-        assert!(
-            four.starts_with("ענו על __ארבע__ מן") && four.contains("על שאלה __אחת__") && four.contains("– 25 נקודות")
-        );
-        assert_eq!(with_answers(&four, 3).unwrap(), USUAL);
-        assert!(with_answers(USUAL, 6).unwrap().contains("{16 2/3}"));
-        assert!(with_answers(USUAL, 0).is_none() && with_answers(USUAL, 9).is_none());
-        assert_eq!(answers("ענו על כל השאלות."), None);
-        assert_eq!(with_answers("ענו על שתיים (לכל שאלה 500 נק׳)", 1).unwrap(), "ענו על אחת (לכל שאלה 500 נק׳)");
     }
 
     #[test]

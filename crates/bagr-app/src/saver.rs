@@ -80,7 +80,7 @@ mod tests {
         }
         saver.save(Job::Settings(Settings { last_sheet: Some(doc.sheet.id.clone()), ..Default::default() }));
         saver.finish();
-        assert_eq!(store.load_sheet(&doc.sheet.id).unwrap().sheet.title, "גרסה 19");
+        assert_eq!(store.load_sheet(&doc.sheet.id).unwrap().value.sheet.title, "גרסה 19");
         assert_eq!(store.load_settings().unwrap().value.last_sheet, Some(doc.sheet.id));
         let _ = std::fs::remove_dir_all(dir);
     }

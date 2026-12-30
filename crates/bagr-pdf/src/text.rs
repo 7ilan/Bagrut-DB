@@ -67,6 +67,7 @@ pub(crate) struct Style {
 pub(crate) enum Align {
     Right,
     Center,
+    Left,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -552,6 +553,7 @@ pub(crate) fn set(text: &str, style: &Style, width: f32, align: Align) -> Vec<Li
             line.shift(match align {
                 Align::Right => width - line.width,
                 Align::Center => (width - line.width) / 2.0,
+                Align::Left => 0.0,
             });
             lines.push(line);
             start = end;

@@ -1,12 +1,13 @@
 //! Filters, results and the index behind them. Use through [`crate::library::Library::search`].
 
 use std::collections::{BTreeSet, HashMap};
+use std::sync::OnceLock;
 
 use serde::{Deserialize, Serialize};
 
-use crate::catalog::{Catalog, ExamIx, QuestionIx};
+use crate::catalog::{Catalog, ExamIx, QuestionIx, Solved};
 use crate::labels::{Sitting, exam_label, units_label};
-use crate::text::{Query, haystack};
+use crate::text::{Query, Term, Words, haystack};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -130,6 +131,8 @@ pub struct SearchResults {
     pub exams: Vec<ExamHit>,
     pub questions: Vec<QuestionIx>,
     pub facets: Facets,
+    /// What was searched for instead of a misspelled text.
+    pub corrected: Option<String>,
 }
 
 /// Filter groups 0-3 belong to the exam (units, code, year, sitting), 4 is topics, 5 is contents.
@@ -159,6 +162,8 @@ struct QuestionRow {
     topics: Vec<u16>,
     contents: Vec<u16>,
     text: String,
+    /// The names of its tags in English.
+    english: String,
     needs_review: bool,
     has_solution: bool,
 }
@@ -172,6 +177,8 @@ pub(crate) struct Index {
     contents: HashMap<String, u16>,
     exams: Vec<ExamRow>,
     questions: Vec<QuestionRow>,
+    /// Made for the first search with words, and again after the words changed.
+    words: OnceLock<Words>,
 }
 
 fn position<T: PartialEq>(list: &[T], v: &T) -> u16 {
@@ -195,6 +202,7 @@ impl Index {
             contents: numbered(c.taxonomy().contents.iter().map(|t| &t.id).collect()),
             exams: Vec::new(),
             questions: vec![QuestionRow::default(); c.questions().len()],
+            words: OnceLock::new(),
         };
         for (i, e) in c.exams().iter().enumerate() {
             let sitting = Sitting::of(e);
@@ -244,13 +252,35 @@ impl Index {
         let mut parts = vec![t.summary];
         parts.extend(t.topics.iter().map(|s| c.topic_label(s)));
         parts.extend(t.contents.iter().map(|s| c.content_label(s)));
+        self.words.take();
         self.questions[ix.0 as usize] = QuestionRow {
             topics: slugs(t.topics, &self.topics),
             contents: slugs(t.contents, &self.contents),
             text: haystack(&parts),
+            english: haystack(&t.topics.iter().chain(t.contents).map(String::as_str).collect::<Vec<_>>()),
             needs_review: t.needs_review,
             has_solution: c.question_solution(ix).is_some(),
         };
+    }
+
+    /// Every word there is. The summaries are read as they are written, for showing what was meant.
+    fn words<'a>(&self, c: &'a Catalog, tagged: impl Fn(QuestionIx) -> Tagged<'a>) -> &Words {
+        self.words.get_or_init(|| {
+            let mut words = Words::default();
+            // As they are written, before the normalised text of the exams.
+            words.add("חורף קיץ מועד מיוחד מאוחר נבצרים שאלון יחידות");
+            let tax = c.taxonomy();
+            tax.topics.iter().for_each(|t| words.add(&t.he));
+            tax.contents.iter().for_each(|t| words.add(&t.he));
+            for row in &self.exams {
+                words.add(&row.text);
+            }
+            for (i, row) in self.questions.iter().enumerate() {
+                words.add(tagged(QuestionIx(i as u32)).summary);
+                words.add(&row.english);
+            }
+            words
+        })
     }
 
     fn values<'a>(&'a self, exam: usize, q: &'a QuestionRow, group: usize) -> &'a [u16] {
@@ -261,8 +291,16 @@ impl Index {
         }
     }
 
-    pub fn search(&self, c: &Catalog, f: &Filter) -> SearchResults {
-        let query = Query::parse(&f.text);
+    pub fn search<'a>(
+        &self,
+        c: &'a Catalog,
+        f: &Filter,
+        tagged: impl Fn(QuestionIx) -> Tagged<'a>,
+    ) -> SearchResults {
+        let query = match f.text.trim() {
+            "" => Query::default(),
+            text => Query::parse(text, self.words(c, tagged)),
+        };
         // Slugs that are not in the taxonomy can match nothing, but still count as a filter.
         let pick = |set: &BTreeSet<String>, map: &HashMap<String, u16>| -> Vec<u16> {
             set.iter().map(|s| map.get(s).copied().unwrap_or(u16::MAX)).collect()
@@ -285,7 +323,7 @@ impl Index {
                         && (exam.own.is_some() || !f.sittings.contains(&Sitting::ALL[row.values[3] as usize])),
                 ) << 3;
             for (found, term) in in_exam.iter_mut().zip(query.terms()) {
-                *found = term.find(row.text.as_bytes()).is_some();
+                *found = term.is_in(&row.text);
             }
             let questions = c.questions_of(ix);
             if questions.len() == 0 && !row.hidden {
@@ -297,7 +335,7 @@ impl Index {
                 if f.needs_review {
                     bits |= REVIEW;
                 }
-                if f.has_solution && c.exam_solution(ix).is_none() {
+                if f.has_solution && c.solved(ix) == Solved::No {
                     bits |= SOLUTION;
                 }
                 bare.push((e, bits));
@@ -318,8 +356,12 @@ impl Index {
                     bits |= 1 << CONTENTS;
                 }
                 if !query.is_empty() {
-                    let text = row.text.as_bytes();
-                    if !query.terms().iter().zip(&in_exam).all(|(t, &e)| e || t.find(text).is_some()) {
+                    let number = c.question(q).number;
+                    let here = |t: &Term| match t {
+                        Term::Number(n) => *n == number,
+                        t => t.is_in(&row.text) || t.is_in(&row.english),
+                    };
+                    if !query.terms().iter().zip(&in_exam).all(|(t, &e)| e || here(t)) {
                         bits |= TEXT;
                     }
                 }
@@ -340,10 +382,11 @@ impl Index {
                 && c.twins(q).iter().take_while(|&&t| t != q).any(|t| matches(t.0 as usize))
         };
 
-        let mut results = SearchResults::default();
+        let mut results = SearchResults { corrected: query.corrected.clone(), ..Default::default() };
         let mut matched = vec![0u32; self.exams.len()];
         // Small questions count as the one question that they make.
         let mut last = (None, 0);
+        let mut counted = [last; 2];
         for (i, q) in c.questions().iter().enumerate() {
             if fail[i] == 0 {
                 let this = (Some(q.exam), q.number);
@@ -353,12 +396,19 @@ impl Index {
                     results.questions.push(QuestionIx(i as u32));
                 }
             }
-            for (bit, has, total) in [
+            for ((bit, has, total), counted) in [
                 (REVIEW, (|r| r.needs_review) as fn(&QuestionRow) -> bool, &mut results.facets.needs_review),
                 (SOLUTION, |r| r.has_solution, &mut results.facets.has_solution),
-            ] {
+            ]
+            .into_iter()
+            .zip(&mut counted)
+            {
                 let matches = |t: usize| fail[t] & !bit == 0 && has(&self.questions[t]);
-                *total += u32::from(matches(i) && !shadowed(QuestionIx(i as u32), &matches));
+                let this = (Some(q.exam), q.number);
+                if *counted != this && matches(i) && !shadowed(QuestionIx(i as u32), &matches) {
+                    *total += 1;
+                    *counted = this;
+                }
             }
         }
         let mut listed: Vec<bool> = matched.iter().map(|&m| m > 0).collect();
@@ -375,6 +425,8 @@ impl Index {
             let ignore = if group == CONTENTS && f.contents_match == Match::All { 0 } else { 1u16 << group };
             let mut counts = vec![(0u32, 0u32); len];
             let mut last_exam = vec![usize::MAX; len];
+            // Small questions of one question count once, as in the results.
+            let mut counted = vec![(usize::MAX, 0); len];
             for (i, q) in c.questions().iter().enumerate() {
                 if fail[i] & !ignore != 0 {
                     continue;
@@ -390,7 +442,8 @@ impl Index {
                         let e = c.questions()[t].exam.0 as usize;
                         fail[t] & !ignore == 0 && self.values(e, &self.questions[t], group).contains(&v)
                     };
-                    if !shadowed(QuestionIx(i as u32), &matches) {
+                    if counted[slot] != (exam, q.number) && !shadowed(QuestionIx(i as u32), &matches) {
+                        counted[slot] = (exam, q.number);
                         counts[slot].0 += 1;
                     }
                 }

@@ -90,10 +90,10 @@ pub fn write(path: &Path, bytes: &[u8]) -> Result<(), String> {
         || path.parent().and_then(|d| d.file_name()).map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
     let say = |e: &std::io::Error| match e.kind() {
         ErrorKind::PermissionDenied | ErrorKind::ReadOnlyFilesystem => {
-            format!("אין הרשאה לשמור בתיקייה „{}”. בחרו תיקייה אחרת.", folder())
+            format!("אין הרשאה לשמור בתיקייה \"{}\". בחרו תיקייה אחרת.", folder())
         }
         ErrorKind::StorageFull | ErrorKind::QuotaExceeded => "אין מספיק מקום פנוי בכונן.".into(),
-        ErrorKind::NotFound => format!("התיקייה „{}” לא נמצאה. בחרו תיקייה אחרת.", folder()),
+        ErrorKind::NotFound => format!("התיקייה \"{}\" לא נמצאה. בחרו תיקייה אחרת.", folder()),
         _ => format!("הקובץ לא נשמר: {e}"),
     };
     let temporary = path.with_extension(format!("pdf.tmp-{}", std::process::id()));
@@ -119,12 +119,12 @@ pub fn write(path: &Path, bytes: &[u8]) -> Result<(), String> {
         let name = path.file_name().unwrap_or_default().to_string_lossy();
         match e.kind() {
             // The folder let us write, so it is the file itself.
-            _ if path.is_dir() => format!("יש כבר תיקייה בשם „{name}”. בחרו שם אחר."),
+            _ if path.is_dir() => format!("יש כבר תיקייה בשם \"{name}\". בחרו שם אחר."),
             ErrorKind::PermissionDenied | ErrorKind::ResourceBusy => {
-                format!("הקובץ „{name}” פתוח בתוכנה אחרת או מוגן מפני שינוי. סגרו אותו ונסו שוב, או בחרו שם אחר.")
+                format!("הקובץ \"{name}\" פתוח בתוכנה אחרת או מוגן מפני שינוי. סגרו אותו ונסו שוב, או בחרו שם אחר.")
             }
             _ if e.raw_os_error() == Some(ERROR_SHARING_VIOLATION as i32) => {
-                format!("הקובץ „{name}” פתוח בתוכנה אחרת. סגרו אותו ונסו שוב, או בחרו שם אחר.")
+                format!("הקובץ \"{name}\" פתוח בתוכנה אחרת. סגרו אותו ונסו שוב, או בחרו שם אחר.")
             }
             _ => say(&e),
         }

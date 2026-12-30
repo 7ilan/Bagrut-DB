@@ -1,13 +1,16 @@
 //! The saved tests. Files are read and written on the saving thread, after everything that was changed before.
 
-use bagr_core::editor::SheetDoc;
-use bagr_core::state::{SheetSummary, StateError, Store};
+use bagr_core::editor::{SheetDoc, copy_name, free_name, is_free_name};
+use bagr_core::state::{Loaded, SheetList, StateError, Store};
+use bagr_core::template::templates;
 use slint::{ComponentHandle, VecModel};
+
+use bagr_core::labels::short_code;
 
 use super::{end_edit, files, wording};
 use crate::app::{App, DEFAULT_CODE};
 use crate::words::{num, questions};
-use crate::{SavedTest, TestView};
+use crate::{SavedTest, TemplateRow, TestView};
 
 /// Whether there is anything to choose from, for the empty screen.
 pub fn look(app: &App) {
@@ -26,9 +29,14 @@ pub fn show(app: &App, on: bool) {
     list(app);
 }
 
+/// A test nobody named.
+fn is_unnamed(name: &str) -> bool {
+    name.trim().is_empty() || is_free_name(name)
+}
+
 /// No questions and no name: not worth keeping.
 fn is_blank(app: &App) -> bool {
-    app.ui().global::<TestView>().get_question_count() == 0 && app.test().doc().name.trim().is_empty()
+    app.test().sheet().question_count() == 0 && is_unnamed(&app.test().doc().name)
 }
 
 fn day(t: std::time::SystemTime) -> String {
@@ -51,14 +59,15 @@ fn list(app: &App) {
     });
 }
 
-fn fill(app: &App, found: Vec<SheetSummary>) {
+fn fill(app: &App, found: SheetList) {
+    tell(app, &found);
     let ui = app.ui();
     let view = ui.global::<TestView>();
     let current = app.test().sheet().id.clone();
-    let keep = |s: &SheetSummary| s.questions > 0 || s.id == current;
     let rows: Vec<_> = found
+        .sheets
         .into_iter()
-        .filter(keep)
+        .filter(|s| s.questions > 0 || s.id == current || !is_unnamed(&s.name))
         .map(|s| SavedTest {
             current: s.id == current,
             id: s.id.into(),
@@ -71,6 +80,16 @@ fn fill(app: &App, found: Vec<SheetSummary>) {
         .collect();
     view.set_has_saved(rows.iter().any(|r| !r.current));
     view.set_saved(VecModel::from_slice(&rows));
+}
+
+/// What became of damaged files.
+fn tell(app: &App, found: &SheetList) {
+    match found.restored.as_slice() {
+        [] if found.lost > 0 => app.toast("קובץ של מבחן שמור נפגם ואין לו עותק. הקובץ הפגום נשמר בתיקייה של התוכנה."),
+        [] => {}
+        [one] => app.toast(format!("הקובץ של \"{}\" נפגם, והמבחן חזר מהעותק השמור.", wording::plain(one).trim())),
+        all => app.toast(format!("הקבצים של {} מבחנים נפגמו, והמבחנים חזרו מהעותקים השמורים.", num(all.len()))),
+    }
 }
 
 fn say(app: &App, e: &StateError) {
@@ -90,11 +109,41 @@ fn replace(app: &App, doc: SheetDoc, save: bool) {
     list(app);
 }
 
-pub fn new_test(app: &App) {
-    if !is_blank(app) {
-        replace(app, SheetDoc::new(5, DEFAULT_CODE), true);
+/// Names of the saved tests, except for `but` and a blank one that is about to go away.
+fn with_names(app: &App, but: Option<String>, then: impl FnOnce(&App, Vec<String>) + 'static) {
+    app.with_store(Store::list_sheets, move |app, found| {
+        let blank = is_blank(app).then(|| app.test().sheet().id.clone());
+        let found = found.unwrap_or_default().sheets.into_iter();
+        let other = |id: &String| Some(id) != but.as_ref() && Some(id) != blank.as_ref();
+        then(app, found.filter(|s| other(&s.id)).map(|s| s.name).collect());
+    });
+}
+
+/// `code`: laid out like the exams of this paper.
+pub fn new_test(app: &App, code: Option<&str>) {
+    if code.is_none() && is_blank(app) && app.test().doc().template.is_none() {
+        return show(app, false);
     }
-    show(app, false);
+    let template = code.and_then(|c| templates(app.library().catalog()).into_iter().find(|t| t.code == c));
+    let mut doc = template.map_or_else(|| SheetDoc::new(5, DEFAULT_CODE), |t| t.sheet());
+    with_names(app, None, move |app, names| {
+        doc.name = free_name(&names);
+        replace(app, doc, true);
+        show(app, false);
+    });
+}
+
+/// The papers a new test can be laid out after, for the panel.
+pub fn show_templates(app: &App) {
+    let all = templates(app.library().catalog());
+    let row = |units: u8| TemplateRow {
+        units: format!("{} יחידות", num(units)).into(),
+        codes: VecModel::from_slice(
+            &all.iter().filter(|t| t.units == units).map(|t| short_code(&t.code).into()).collect::<Vec<_>>(),
+        ),
+    };
+    let rows: Vec<_> = [5, 4, 3].into_iter().filter(|u| all.iter().any(|t| t.units == *u)).map(row).collect();
+    app.ui().global::<TestView>().set_templates(VecModel::from_slice(&rows));
 }
 
 pub fn open(app: &App, id: &str) {
@@ -105,9 +154,13 @@ pub fn open(app: &App, id: &str) {
     app.with_store(
         move |store| store.load_sheet(&id),
         |app, doc| match doc {
-            Ok(doc) => {
-                replace(app, doc, false);
+            Ok(Loaded { value, set_aside }) => {
+                let name = value.display_name().to_owned();
+                replace(app, value, false);
                 show(app, false);
+                if set_aside.is_some() {
+                    tell(app, &SheetList { restored: vec![name], ..Default::default() });
+                }
             }
             Err(e) => {
                 say(app, &e);
@@ -131,7 +184,7 @@ pub fn rename(app: &App, id: &str, name: &str) {
     }
     let id = id.to_owned();
     let work = move |store: &Store| {
-        let mut doc = store.load_sheet(&id)?;
+        let mut doc = store.load_sheet(&id)?.value;
         if wording::plain(doc.display_name()).trim() == name {
             return Ok(());
         }
@@ -149,11 +202,12 @@ pub fn rename(app: &App, id: &str, name: &str) {
 pub fn duplicate(app: &App, id: &str) {
     let id = id.to_owned();
     app.with_store(
-        move |store| store.load_sheet(&id),
-        |app, doc| match doc {
-            Ok(doc) => {
+        move |store| Ok((store.load_sheet(&id)?.value, store.list_sheets()?)),
+        |app, found: Result<_, StateError>| match found {
+            Ok((doc, all)) => {
+                let names: Vec<_> = all.sheets.iter().map(|s| wording::plain(&s.name)).collect();
                 let mut copy = doc.duplicate();
-                copy.name = format!("עותק של {}", wording::plain(doc.display_name()).trim());
+                copy.name = copy_name(&wording::plain(doc.display_name()), &names);
                 replace(app, copy, true);
             }
             Err(e) => say(app, &e),
@@ -163,11 +217,23 @@ pub fn duplicate(app: &App, id: &str) {
 
 /// The file goes to a folder of deleted tests, from where `ביטול` brings it back.
 pub fn delete(app: &App, id: &str) {
-    let current = id == app.test().sheet().id;
-    if current {
-        app.open_test(SheetDoc::new(5, DEFAULT_CODE), false);
-    }
     let id = id.to_owned();
+    if id != app.test().sheet().id {
+        return delete_file(app, id, false);
+    }
+    with_names(app, Some(id.clone()), move |app, names| {
+        // Another one may have been opened by now.
+        let current = id == app.test().sheet().id;
+        if current {
+            let mut doc = SheetDoc::new(5, DEFAULT_CODE);
+            doc.name = free_name(&names);
+            app.open_test(doc, false);
+        }
+        delete_file(app, id, current);
+    });
+}
+
+fn delete_file(app: &App, id: String, current: bool) {
     let again = id.clone();
     app.with_store(
         move |store| store.delete_sheet(&id),

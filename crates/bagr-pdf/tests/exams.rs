@@ -105,6 +105,9 @@ fn sheet(items: Vec<Item>) -> Sheet {
         // As bagr-core stores them: the colon is part of the label.
         fields: vec!["שם:".into(), "תאריך:".into()],
         instructions: "ענו על __שלוש__ מן השאלות 1–5 (לכל שאלה – {33 1/3} נקודות).".into(),
+        rule: None,
+        by_hand: true,
+        points: Default::default(),
         items,
         closing: "בהצלחה!".into(),
         options: Options {
@@ -114,6 +117,8 @@ fn sheet(items: Vec<Item>) -> Sheet {
             margin_mm: 20.0,
             scaling: Scaling::FillWidth,
             answers: false,
+            points: false,
+            made_with: false,
         },
     }
 }
@@ -885,4 +890,26 @@ fn small_questions_get_new_letters() {
     let mut s = sheet(vec![small(1, &["35571-2026-8-q1-4", "35571-1999-1-q1-1"])]);
     s.closing.clear();
     assert_eq!(lay(&s).missing, [101]);
+}
+
+#[test]
+fn empty_chapters_points_and_the_line_at_the_foot() {
+    let chapter = |uid| Item::Chapter {
+        uid,
+        text: format!("פרק {uid}"),
+    };
+    let mut s = sheet(vec![chapter(101), chapter(102), question(1, 1), chapter(103)]);
+    let l = lay(&s);
+    let printed = |n| !parts(&l, Part::Chapter(n)).is_empty();
+    assert_eq!((printed(101), printed(102), printed(103)), (false, true, false));
+    let title = parts(&l, Part::QuestionTitle(1))[0];
+    s.options.points = true;
+    s.options.made_with = true;
+    s.options.page_numbers = true;
+    let with = lay(&s);
+    assert_eq!(parts(&with, Part::QuestionTitle(1))[0], title, "the points stand in the same line");
+    assert_eq!(parts(&with, Part::MadeWith).len(), with.pages.len());
+    s.items.clear();
+    s.items.extend([chapter(101), chapter(102)]);
+    assert_eq!(parts(&lay(&s), Part::Chapter(101)).len(), 1, "nothing but chapters: all of them");
 }

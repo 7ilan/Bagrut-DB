@@ -27,6 +27,14 @@ fn select_backend(renderer: Option<&str>) -> Result<(), PlatformError> {
 
 pub fn run() -> Result<(), PlatformError> {
     let store = Store::from_env();
+    // Scripts have folders of their own, and are not to wait for each other.
+    let scripted = cfg!(feature = "harness") && env("BAGRUT_DB_SCRIPT").is_some();
+    if let Some(store) = store.as_ref().filter(|_| !scripted)
+        && !crate::single::claim(store.dir())
+    {
+        return Ok(());
+    }
+    let dir = store.as_ref().map(|s| s.dir().to_owned());
     let settings = match store.as_ref().map(Store::load_settings) {
         Some(Ok(loaded)) => Some(loaded.value),
         // Unreadable: start with the defaults and leave the file alone.
@@ -57,6 +65,9 @@ pub fn run() -> Result<(), PlatformError> {
         let shown = match ui.window().winit_window().await {
             Ok(_) => {
                 frame::install(&ui, place, custom);
+                if let Some(dir) = &dir {
+                    crate::single::mark(frame::handle() as _, dir);
+                }
                 theme::apply(&start);
                 if opening() {
                     ui.global::<crate::Splash>().set_covers(true);

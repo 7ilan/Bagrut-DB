@@ -10,7 +10,7 @@ import { PrintScreen, PrintView } from "my-test-print.slint";
 export { TestView }
 
 export component TestScreen inherits Rectangle {
-    property <bool> empty: TestView.question-count == 0;
+    property <bool> empty: TestView.question-count == 0 && !TestView.laid-out;
     property <length> side-least: root.width >= 1170px ? 320px : 288px;
     property <length> side: empty && !TestView.saved-open ? 0px : Theme.u(side-least).min(root.width - Theme.u(395px)).max(side-least);
     property <length> right: root.width - side;
@@ -48,17 +48,17 @@ export component TestScreen inherits Rectangle {
                     kind: ButtonKind.primary;
                     icon: root.icons ? @image-url("../../../../design/icons/export.svg") : @image-url("");
                     element-id: "save-pdf";
-                    enabled: TestView.notice != NoticeKind.busy;
+                    enabled: TestView.notice != NoticeKind.busy && TestView.question-count > 0;
                     clicked => { TestView.save(); }
                 }
                 if !root.empty: Btn {
                     text: "הדפסה";
                     icon: root.icons ? @image-url("../../../../design/icons/print.svg") : @image-url("");
                     element-id: "print";
-                    enabled: TestView.notice != NoticeKind.busy;
+                    enabled: TestView.notice != NoticeKind.busy && TestView.question-count > 0;
                     clicked => { TestView.print(); }
                 }
-                if !root.empty || TestView.has-saved: Btn {
+                Btn {
                     text: "המבחנים שלי";
                     kind: TestView.saved-open ? ButtonKind.soft : ButtonKind.secondary;
                     element-id: "saved-tests";
@@ -97,8 +97,9 @@ export component TestScreen inherits Rectangle {
             height: root.height - header.height;
             icon: @image-url("../../../../design/icons/sheet.svg");
             title: "המבחן עוד ריק";
-            body: "פותחים בגרות ולוחצים על „הוספה למבחן” ליד כל שאלה שרוצים.\nכאן מסדרים, משנים כותרות ומדפיסים.";
+            body: "פותחים בגרות ולוחצים על \"הוספה למבחן\" ליד כל שאלה שרוצים.\nכאן מסדרים, משנים כותרות ומדפיסים.";
             Btn { text: "לבחירת בגרות"; kind: ButtonKind.primary; element-id: "empty-to-table"; clicked => { TestView.to-table(); } }
+            Btn { text: "מבחן במבנה של בגרות"; element-id: "empty-to-templates"; clicked => { TestView.templates-open = true; TestView.show-saved(true); } }
         }
         if !root.empty: Desk { x: root.side; y: header.height; width: root.right; height: root.height - header.height; }
 
@@ -113,18 +114,6 @@ export component TestScreen inherits Rectangle {
             answered(first) => { TestView.notice-clicked(first); }
             closed => { TestView.notice-closed(); }
         }
-        // Offered, never done by itself.
-        if TestView.notice == NoticeKind.none && !root.empty && TestView.suggestion != "" && !TestView.edit.open: Notice {
-            x: root.side + (root.right - self.width) / 2;
-            y: header.height + 12px;
-            width: min(Theme.u(620px), root.right - Theme.u(32px));
-            kind: NoticeKind.none;
-            text: TestView.suggestion;
-            first: "עדכון ההוראות";
-            answered => { TestView.take-suggestion(true); }
-            closed => { TestView.take-suggestion(false); }
-        }
-
         if root.side > 0px: Rectangle {
             x: 0px;
             width: root.side;

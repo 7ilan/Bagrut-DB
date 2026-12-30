@@ -17,6 +17,7 @@ use std::rc::Rc;
 
 use bagr_core::editor::item_uid;
 use bagr_core::labels::{letter, question_label, short_exam};
+use bagr_core::instructions;
 use bagr_core::pdfs::PdfKind;
 use bagr_core::sheet::{Item, Scaling, Sheet, auto_note};
 use bagr_pdf::Part;
@@ -50,7 +51,6 @@ struct State {
     /// Being dragged, and the place it would get.
     drag: Option<(u64, usize)>,
     editing: Option<Editing>,
-    suggestion_refused: bool,
     preview: preview::Preview,
     output: output::Output,
     print: print::Print,
@@ -107,19 +107,6 @@ pub fn wire(app: &App) {
         app.ui().invoke_drop_focus();
         app.edit_test(|test, _| test.renumber())
     });
-    on!(on_take_suggestion, |app, yes| {
-        app.ui().invoke_drop_focus();
-        let text = app.test().suggested_instructions().filter(|_| yes);
-        match text {
-            Some(text) => app.edit_test(|test, _| {
-                test.set_instructions(text);
-                test.end_typing();
-            }),
-            None => with(|s| s.suggestion_refused = true),
-        }
-        show_options(app);
-    });
-
     on!(on_seen, |app, width, offset, height| preview::seen(app, width, offset, height));
     on!(on_page_clicked, |app, page, x, y| page_clicked(app, page, x, y));
     on!(on_edit_spot, |app, id| if let Some(part) = part_of(&id) {
@@ -138,10 +125,8 @@ pub fn wire(app: &App) {
         app.edit_test(|test, _| test.set_scaling(if on { Scaling::SameType } else { Scaling::FillWidth }))
     });
     on!(on_step_answers, |app, by| app.edit_test(|test, _| {
-        let now = &test.sheet().instructions;
-        let n = wording::answers(now).and_then(|n| n.checked_add_signed(by as isize));
-        if let Some(text) = n.and_then(|n| wording::with_answers(now, n)) {
-            test.set_instructions(text);
+        if let Some(n) = answers(test.sheet()).and_then(|n| n.checked_add_signed(by as isize)).filter(|&n| n > 0) {
+            test.set_answers(n);
         }
     }));
     on!(on_step_margin, |app, by| app.edit_test(|test, _| {
@@ -164,7 +149,8 @@ pub fn wire(app: &App) {
         output::notice_closed(app);
     });
     on!(on_show_saved, |app, on| saved::show(app, on));
-    on!(on_new_test, |app| saved::new_test(app));
+    on!(on_new_test, |app| saved::new_test(app, None));
+    on!(on_new_from, |app, code| saved::new_test(app, Some(&format!("35{code}"))));
     on!(on_open_test, |app, id| saved::open(app, &id));
     on!(on_rename_test, |app, id, name| saved::rename(app, &id, &name));
     on!(on_duplicate_test, |app, id| saved::duplicate(app, &id));
@@ -176,12 +162,14 @@ pub fn on_event(app: &App, event: &Event) {
     match event {
         Event::Ready => {
             fill(app);
+            saved::show_templates(app);
             saved::look(app);
         }
         // A question of the test may have been unknown until now.
         Event::ArchiveChanged(_) => {
             output::archive_changed();
             fill(app);
+            saved::show_templates(app);
         }
         Event::TestChanged => fill(app),
         Event::TabActivated(TEST) => preview::refresh(app),
@@ -292,7 +280,7 @@ fn fill(app: &App) {
             let another = s.sheet != test.sheet().id;
             if another {
                 s.sheet = test.sheet().id.clone();
-                (s.selected, s.editing, s.suggestion_refused) = (None, None, false);
+                (s.selected, s.editing) = (None, None);
             }
             s.selected = s.selected.filter(|&uid| test.index_of(uid).is_some());
             s.drag = None;
@@ -311,6 +299,7 @@ fn fill(app: &App) {
         view.set_can_undo(test.can_undo());
         view.set_can_redo(test.can_redo());
         view.set_needs_renumbering(test.needs_renumbering());
+        view.set_laid_out(test.doc().template.is_some());
     }
     view.set_selected(with(|s| s.selected.map_or(-1, |u| u as i32)));
     show_items(app);
@@ -396,6 +385,10 @@ fn describe(app: &App, item: &Item) -> TestItem {
         Item::Chapter { text, .. } => {
             row.kind = ItemKind::Chapter;
             row.title = wording::plain(text).into();
+            let test = app.test();
+            if test.index_of(item_uid(item)).is_some_and(|i| !test.sheet().is_printed(i)) {
+                row.source = "ריק, לא יודפס".into();
+            }
         }
         Item::PageBreak { .. } => {
             row.kind = ItemKind::PageBreak;
@@ -466,7 +459,11 @@ fn show_summary(app: &App) {
     let ui = app.ui();
     let view = ui.global::<TestView>();
     let count = questions(view.get_question_count() as usize);
-    view.set_summary(match with(|s| s.pages.row_count()) {
+    let pages = with(|s| s.pages.row_count());
+    if view.get_question_count() == 0 {
+        return view.set_summary("עוד אין שאלות".into());
+    }
+    view.set_summary(match pages {
         0 => count.into(),
         1 => format!("{count}, עמוד אחד").into(),
         n => format!("{count}, {} עמודים", num(n)).into(),
@@ -480,7 +477,10 @@ fn show_options(app: &App) {
     let sheet = test.sheet();
     let o = &sheet.options;
     view.set_same_size(o.scaling == Scaling::SameType);
-    view.set_answers(wording::answers(&sheet.instructions).unwrap_or(0) as i32);
+    view.set_answers(answers(sheet).unwrap_or(0) as i32);
+    let most = if sheet.by_hand { instructions::COUNTS.len() } else { sheet.question_count().clamp(1, 10) };
+    view.set_answers_most(most as i32);
+    view.set_automatic(!sheet.by_hand);
     view.set_margin(o.margin_mm.round() as i32);
     view.set_source(o.show_source);
     view.set_page_numbers(o.page_numbers);
@@ -488,15 +488,17 @@ fn show_options(app: &App) {
     view.set_fields(!sheet.fields.is_empty());
     view.set_closing(!sheet.closing.trim().is_empty());
     view.set_answer_pages(o.answers);
+    view.set_points(o.points);
+    view.set_made_with(o.made_with);
+    view.set_points_total(if o.points { sheet.points_total().map_or(-1, |n| n as i32) } else { -1 });
+}
 
-    let numbers = || sheet.items.iter().filter_map(Item::number);
-    let offer = test.suggested_instructions().is_some() && numbers().count() > 1 && !with(|s| s.suggestion_refused);
-    view.set_suggestion(if offer {
-        let (low, high) = (numbers().min().unwrap_or(0), numbers().max().unwrap_or(0));
-        format!("במבחן יש עכשיו שאלות {}, ובהוראות כתוב אחרת.", num(format!("{low}–{high}"))).into()
-    } else {
-        "".into()
-    });
+/// How many questions the instructions ask for, if they say it in words that can be changed.
+fn answers(sheet: &Sheet) -> Option<usize> {
+    match &sheet.rule {
+        Some(rule) if !sheet.by_hand => Some(rule.answered(sheet.question_count() as u32) as usize).filter(|&n| n > 0),
+        _ => instructions::answers(&sheet.instructions),
+    }
 }
 
 fn set_option(app: &App, name: &str, on: bool) {
@@ -507,6 +509,9 @@ fn set_option(app: &App, name: &str, on: bool) {
             "page-numbers" => o.page_numbers = on,
             "question-per-page" => o.question_per_page = on,
             "answers" => o.answers = on,
+            "points" => o.points = on,
+            "made-with" => o.made_with = on,
+            "automatic" => return test.set_automatic(on),
             "fields" => test.set_fields(if on { vec!["שם:".into(), "תאריך:".into()] } else { Vec::new() }),
             "closing" => test.set_closing(if on { "בהצלחה!" } else { "" }),
             _ => {}
@@ -597,6 +602,7 @@ fn id_of(part: Part) -> String {
         Part::Answer(uid) => format!("answer-{uid}"),
         Part::AnswersTitle => "answers-title".into(),
         Part::PageNumber => "page-number".into(),
+        Part::MadeWith => "made-with".into(),
     }
 }
 
@@ -632,6 +638,7 @@ fn label_of(part: Part) -> &'static str {
         Part::Closing => "סיום",
         Part::Answer(_) | Part::AnswersTitle => "תשובות",
         Part::PageNumber => "מספר עמוד",
+        Part::MadeWith => "נוצר ב־Bagrut DB",
     }
 }
 
@@ -658,7 +665,7 @@ fn text_of(sheet: &Sheet, part: Part) -> Option<String> {
             }
             _ => None,
         }),
-        Part::Question(_) | Part::Answer(_) | Part::AnswersTitle | Part::PageNumber => None,
+        Part::Question(_) | Part::Answer(_) | Part::AnswersTitle | Part::PageNumber | Part::MadeWith => None,
     }
 }
 
@@ -773,7 +780,7 @@ fn edited(app: &App, text: &str) {
         }
         Part::Chapter(uid) | Part::QuestionTitle(uid) => test.set_item_text(uid, markup),
         Part::Note(uid) => test.set_note(uid, markup),
-        Part::Question(_) | Part::Answer(_) | Part::AnswersTitle | Part::PageNumber => {}
+        Part::Question(_) | Part::Answer(_) | Part::AnswersTitle | Part::PageNumber | Part::MadeWith => {}
     });
 }
 
